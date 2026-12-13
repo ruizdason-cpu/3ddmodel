@@ -66,24 +66,40 @@
     "physiology": {
       "blocks": [
         {
-          "h": "Before and after birth"
+          "h": "Before birth: the foramen ovale"
         },
         {
           "list": [
-            "Fetus: oxygen-rich blood from the IVC is steered by the Eustachian valve **through the foramen ovale into the left atrium**.",
-            "At birth lung resistance falls and left atrial pressure rises above right → the flap (septum primum) is pushed shut (functional closure); it fuses later.",
-            "**Patent foramen ovale** in about 1 in 4 adults → possible **paradoxical embolism** (venous clot → stroke)."
+            "Well-oxygenated blood from the placenta (umbilical vein → ductus venosus → inferior vena cava) is aimed straight across the back of the right atrium and through the **foramen ovale** into the **left atrium**.",
+            "The left ventricle then sends this best blood mainly to the **head and upper limbs**.",
+            "Blood from the superior vena cava (deoxygenated, from the head) goes the other way: down through the tricuspid valve to the right ventricle and out through the [[ductus-arteriosus|ductus arteriosus]]."
           ]
         },
         {
-          "h": "Atrial septal defect (ASD)"
+          "h": "At birth: why it closes"
         },
         {
           "list": [
-            "Left-to-right shunt → right heart volume overload.",
-            "**Wide, fixed splitting of S2**; pulmonary flow murmur.",
-            "Untreated large shunts can cause pulmonary hypertension and shunt reversal (**Eisenmenger syndrome**)."
+            "Loss of the placenta roughly **doubles systemic resistance**, so aortic, left ventricular and **left atrial pressures rise**.",
+            "Lung expansion and the end of fetal hypoxia cut **pulmonary resistance** up to about 5-fold, so pulmonary and **right atrial pressures fall**.",
+            "Blood now tries to flow **left → right**, which presses the small **flap valve** on the left side of the septum against the opening and closes it.",
+            "In about **two thirds** of people the flap fuses permanently within months to years. In the rest it stays unfused (**patent foramen ovale**), but stays shut because left atrial pressure is normally **2–4 mmHg higher** than right."
           ]
+        },
+        {
+          "h": "Shunts through the septum"
+        },
+        {
+          "list": [
+            "An opening between the left and right heart normally gives a **left-to-right shunt**: blood returns to the lungs instead of going round the body, so the right heart and lungs carry extra flow.",
+            "If pulmonary pressure eventually rises above systemic pressure, the shunt **reverses** (right-to-left) and the person becomes cyanotic: **Eisenmenger syndrome**."
+          ]
+        },
+        {
+          "p": "Electrically, the septum carries no special conducting tissue; the left atrium is activated mainly through **Bachmann's bundle** (interatrial band) running across the front of the atria."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 84 Fetal and neonatal physiology › Fetal circulation; changes at birth (PDF p. 1051–1052); ch. 23 Congenital defects (p. 294, 296); ch. 10 (p. 136)."
         }
       ]
     },
@@ -97,6 +113,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

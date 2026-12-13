@@ -44,6 +44,44 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "El nodo AV es la **única puerta eléctrica normal** entre atrios y ventrículos. Su función principal es **retrasar** el impulso, para que los atrios terminen de vaciarse en los ventrículos antes de que estos se contraigan."
+        },
+        {
+          "h": "El retraso AV"
+        },
+        {
+          "list": [
+            "El impulso llega unos **0,03 s** después de salir del nodo SA.",
+            "Se retiene **0,09 s** en el propio nodo y otros **0,04 s** en la porción penetrante del fascículo AV: en total unos **0,13 s**, de modo que llega a los ventrículos unos **0,16 s** después de la descarga del nodo SA (≈ el **intervalo PR** del ECG).",
+            "Por qué es tan lento: las fibras nodales tienen **pocas uniones comunicantes** entre sí, así que la corriente pasa con dificultad de una célula a otra. Algunas fibras nodales conducen unas 150 veces más lento que las de Purkinje."
+          ]
+        },
+        {
+          "h": "Marcapasos de reserva"
+        },
+        {
+          "p": "Si falla el nodo SA, las fibras del nodo AV pueden tomar el mando a **40–60 latidos/min**."
+        },
+        {
+          "h": "Nervios"
+        },
+        {
+          "list": [
+            "**Vago (acetilcolina)**: hiperpolariza las fibras de la unión, de modo que al impulso le cuesta más pasar. Una estimulación vagal intensa produce **bloqueo AV**.",
+            "**Simpático**: acorta el retraso AV y facilita la conducción."
+          ]
+        },
+        {
+          "note": "**Bloqueo AV completo y crisis de Stokes–Adams**: cuando el bloqueo aparece bruscamente, las fibras de Purkinje no empiezan a latir enseguida, porque el ritmo sinusal rápido las tenía frenadas (**supresión por sobrestimulación**). Suelen escapar tras **5–20 s** a 15–40/min. Sin flujo cerebral, la persona **se desmaya a los 4–5 s**; un marcapasos lo evita."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 10 Excitación rítmica del corazón › Nódulo AV; Control de la excitación (pág. PDF 137, 139–140); cap. 11 ECG (143)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -51,49 +89,6 @@
             "La fase ascendente del potencial de acción depende de **canales de Ca²⁺ tipo L** (no del Na⁺ rápido); por eso los bloqueantes de canales de Ca²⁺ lo enlentecen.",
             "Rico en **receptores A1 de adenosina**: Gi → ↓AMPc y apertura de canales de K⁺ → hiperpolarización y bloqueo transitorio.",
             "Fuerte control vagal (M2) y simpático (β1), como el [[sa-node|nodo SA]]."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "La conducción es lenta (≈ 0,05 m/s): el **retraso AV** (~0,1 s) es la mayor parte del intervalo PR y permite a los atrios completar el llenado ventricular.",
-            "**Conducción decremental**: cuanto más rápido se estimula, más lento conduce → protege a los ventrículos en la fibrilación/flúter auricular.",
-            "Marcapasos de reserva: ritmo de escape de la unión 40–60/min."
-          ]
-        },
-        {
-          "h": "Bloqueo AV"
-        },
-        {
-          "table": [
-            [
-              "Tipo",
-              "ECG",
-              "Sitio habitual"
-            ],
-            [
-              "1.er grado",
-              "PR > 200 ms, todas las P conducen",
-              "Nodo AV"
-            ],
-            [
-              "2.º grado Mobitz I (Wenckebach)",
-              "El PR se alarga hasta que un latido no conduce",
-              "Nodo AV"
-            ],
-            [
-              "2.º grado Mobitz II",
-              "Latido bloqueado súbito, PR fijo",
-              "His–Purkinje (necesita marcapasos)"
-            ],
-            [
-              "3.er grado (completo)",
-              "Ondas P y QRS independientes",
-              "Cualquiera"
-            ]
           ]
         }
       ]

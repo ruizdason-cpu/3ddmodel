@@ -123,25 +123,74 @@
       "blocks": [
         {
           "list": [
-            "Opens when LV pressure exceeds aortic pressure; closes → **A2**.",
-            "Coronary flow to the LV happens mainly in **diastole**, when the valve is closed."
+            "All heart valves open and close **passively**, pushed by pressure differences; no muscle opens or shuts them.",
+            "**AV valves** (tricuspid, mitral) are thin and filmy and close with almost no backflow. **Semilunar valves** (aortic, pulmonary) snap shut at the end of systole, carry blood at a much higher speed through a smaller opening, and suffer more wear; they have no chordae.",
+            "Valve **closure** makes the heart sounds; **opening** is normally silent."
           ]
+        },
+        {
+          "p": "The aortic valve opens when left ventricular pressure passes about **80 mmHg** (the diastolic aortic pressure) and closes as the ventricle relaxes at the end of systole. Its sudden closure gives the main part of **S2** and the **incisura** (notch) on the aortic pressure curve. The aortic area for listening lies up and to the right along the aorta, because sound travels along it."
         },
         {
           "table": [
             [
-              "Lesion",
-              "Signs"
+              "Sound",
+              "Cause",
+              "Character"
             ],
             [
-              "Aortic stenosis",
-              "Crescendo–decrescendo **ejection murmur** at the right upper sternal border → carotids; slow-rising small pulse; soft A2. Symptoms: **angina, syncope, breathlessness** – poor outlook once they appear"
+              "**S1** ('lub')",
+              "Closure of the **mitral and tricuspid** valves at the start of systole; the chordae stop the bulging leaflets and blood, valves and walls vibrate",
+              "Lower pitch, longer (~0.14 s)"
             ],
             [
-              "Aortic regurgitation",
-              "Early **diastolic decrescendo** murmur at the left sternal border; **wide pulse pressure**, collapsing (water-hammer) pulse"
+              "**S2** ('dub')",
+              "Closure of the **aortic and pulmonary** valves at the end of systole; blood reverberates between the valves and the artery walls",
+              "Higher pitch, shorter (~0.11 s): the semilunar valves and arterial walls are tauter"
+            ],
+            [
+              "**S3**",
+              "Blood rushing into the ventricle in early–mid diastole",
+              "Very low; normal in the young, usually failure in older adults"
+            ],
+            [
+              "**S4**",
+              "Atrial contraction into a stiff ventricle",
+              "Very low (≤ 20 Hz); common with LV hypertrophy"
             ]
           ]
+        },
+        {
+          "h": "Aortic stenosis"
+        },
+        {
+          "list": [
+            "Now the **commonest valve disease**: with age the valve thickens and calcifies (senile calcific stenosis, usually after **70**). People born with a **bicuspid** valve (2 cusps instead of 3) get it earlier (about 50–60) and often have a weak aortic wall too (dilatation, dissection).",
+            "The ventricle builds **concentric hypertrophy** and may reach **300 mmHg** (up to 400) in systole; the pressure gradient across the valve can be **75–100 mmHg**. EF may stay normal or high because the cavity is small.",
+            "**Symptoms**: exertional **angina**, poor exercise tolerance, **heart failure**, and in severe cases **syncope** (low output, low brain flow). Once symptoms appear the disease progresses and is fatal without treatment (surgery or **TAVR**, transcatheter valve replacement).",
+            "Why angina: the thick wall needs more oxygen, while high wall tension squeezes the coronary vessels, especially the **subendocardial** ones.",
+            "Heart rate rises to keep output up, so drugs that slow the heart (e.g. beta-blockers) need care in severe stenosis.",
+            "**Murmur**: loud, harsh **systolic** murmur from a jet through the narrow opening, carried up the aorta into the **neck**; often a palpable **thrill**. The aortic pulse is small and slow-rising."
+          ]
+        },
+        {
+          "h": "Aortic regurgitation"
+        },
+        {
+          "list": [
+            "Blood leaks back from the aorta into the left ventricle during diastole: a **blowing, high-pitched diastolic murmur**, loudest over the left ventricle.",
+            "The ventricle enlarges (**eccentric hypertrophy**) and can eject up to **250 mL** per beat, though up to 75% of it flows back; left ventricular mass can grow 4–5-fold.",
+            "Aortic pressure can fall toward zero between beats (a wide pulse pressure) and there is **no incisura**, because no valve closes. The low diastolic pressure also reduces coronary flow."
+          ]
+        },
+        {
+          "p": "In both lesions the ventricle copes for years (resting LV systolic pressure up to 200 mmHg in stenosis, or stroke volume doubled in regurgitation) before it fails; then left atrial pressure rises and **pulmonary oedema** follows once it exceeds about 25–40 mmHg."
+        },
+        {
+          "note": "**Rheumatic fever**: after a group A streptococcal throat infection, antibodies cross-react with the body's own proteins. Bulky, fibrinous lesions grow along the valve edges, then scar, so leaflets fuse (**stenosis**) or cannot meet (**regurgitation**); the two usually coexist. The **mitral** valve, which takes the most mechanical stress, is hit most often, then the **aortic**; the low-pressure right-sided valves much less."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Valves; aortic pressure curve (PDF p. 128–129); ch. 15 Abnormal pulse contours (p. 189); ch. 23 Heart sounds; valvular lesions; aortic stenosis and regurgitation (p. 288–293)."
         }
       ]
     },
@@ -162,6 +211,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

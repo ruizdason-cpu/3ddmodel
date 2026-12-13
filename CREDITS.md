@@ -34,3 +34,8 @@ The Histology tabs are study notes written in our own words from:
 Ross MH, Pawlina W. *Histología: Texto y Atlas*, 8.ª ed. Wolters Kluwer (Spanish edition of *Histology: A Text
 and Atlas*), chapters 11 (cardiac muscle) and 13 (cardiovascular system). No text or figures are copied; each tab
 ends with a "Source:" line giving the section and the page numbers printed in the book.
+
+The Physiology tabs are study notes written in our own words from:
+Hall JE, Hall ME. *Guyton y Hall. Tratado de Fisiología Médica*, 15.ª ed. Elsevier (Spanish edition of *Guyton and
+Hall Textbook of Medical Physiology*), chapters 9–11, 15, 20–23, 39 and 84. No text or figures are copied; each tab
+ends with a "Source:" line giving the section and PDF page numbers of the owner's copy.

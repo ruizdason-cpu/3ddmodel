@@ -60,12 +60,34 @@
     "physiology": {
       "blocks": [
         {
+          "p": "The pulmonary veins are short and empty straight into the left atrium. They carry oxygenated blood at very low pressure: mean left atrial / pulmonary venous pressure is about **2 mmHg** (1–5) lying down."
+        },
+        {
+          "h": "Key numbers"
+        },
+        {
           "list": [
-            "Carry the most oxygenated blood in the body; a little deoxygenated blood (bronchial and Thebesian veins) mixes in → arterial saturation slightly below 100%.",
-            "**Wedge pressure** estimates left atrial pressure.",
-            "High pulmonary venous pressure (left heart failure, mitral stenosis) → fluid leaves capillaries → **pulmonary oedema**.",
-            "Congenital: total or partial anomalous pulmonary venous return."
+            "**Wedge pressure** (a catheter wedged in a small pulmonary artery) is about **5 mmHg**, only 2–3 mmHg above left atrial pressure, so it is used to estimate left atrial and capillary pressure in heart failure.",
+            "The lungs hold about **450 mL** of blood (≈ 9% of the total; ~70 mL in the capillaries). This can range from half to double, e.g. a forceful blow on a trumpet can push up to 250 mL into the systemic circulation.",
+            "**Bronchial arteries** (1–2% of cardiac output) feed the lung tissue; their venous blood drains into the pulmonary veins, so left ventricular output is 1–2% greater than right and slightly less saturated than alveolar blood."
           ]
+        },
+        {
+          "h": "When left atrial pressure rises"
+        },
+        {
+          "list": [
+            "Even in hard exercise a healthy left atrium rarely passes **+6 mmHg**. Up to about 7–8 mmHg extra pressure just opens more capillaries.",
+            "Above **7–8 mmHg**, each further rise passes almost entirely back to the capillaries and pulmonary arteries, loading the right ventricle. In left heart failure it can reach **40–50 mmHg**.",
+            "**Pulmonary oedema safety factor**: capillary pressure is normally 7 mmHg and must exceed plasma colloid osmotic pressure (~**28 mmHg**) for serious oedema, a margin of about **21 mmHg**. With chronic high pressure (≥ 2 weeks) lymphatics expand up to 10-fold, so pressures of 40–45 mmHg can be tolerated.",
+            "If capillary pressure exceeds the safety factor by 25–30 mmHg (acute left failure, ~50 mmHg), fatal oedema can develop in **20–30 minutes**."
+          ]
+        },
+        {
+          "note": "Normal fluid balance at the pulmonary capillary: outward forces about **29 mmHg** against inward about **28 mmHg**, a net filtration of about **+1 mmHg**. The small leak is carried away by lung lymphatics, which keep the interstitium slightly negative (about −5 to −8 mmHg) and the alveoli dry."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 39 Pulmonary circulation, pulmonary oedema (PDF p. 503–509); ch. 23 Mitral valve disease (p. 293)."
         }
       ]
     },
@@ -82,6 +104,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

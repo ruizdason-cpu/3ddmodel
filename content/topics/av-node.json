@@ -67,43 +67,38 @@
     "physiology": {
       "blocks": [
         {
+          "p": "The AV node is the **only normal electrical gate** between atria and ventricles. Its main job is to **delay** the impulse, so the atria finish emptying into the ventricles before the ventricles contract."
+        },
+        {
+          "h": "The AV delay"
+        },
+        {
           "list": [
-            "Conduction is slow (≈ 0.05 m/s): the **AV delay** (~0.1 s) is the largest part of the PR interval and lets the atria top up ventricular filling.",
-            "**Decremental conduction**: the faster it is stimulated, the slower it conducts → protects the ventricles in atrial fibrillation/flutter.",
-            "Backup pacemaker: junctional escape rhythm 40–60/min."
+            "The impulse arrives about **0.03 s** after leaving the SA node.",
+            "It is held **0.09 s** in the node itself and another **0.04 s** in the penetrating part of the AV bundle: a total of about **0.13 s**, so the ventricles are reached about **0.16 s** after the SA node fires (≈ the ECG **PR interval**).",
+            "Why so slow: nodal fibres have **few gap junctions** between them, so current passes from cell to cell with difficulty. Some nodal fibres conduct about 150 times slower than Purkinje fibres."
           ]
         },
         {
-          "h": "AV block"
+          "h": "Back-up pacemaker"
         },
         {
-          "table": [
-            [
-              "Type",
-              "ECG",
-              "Usual site"
-            ],
-            [
-              "1st degree",
-              "PR > 200 ms, every P conducted",
-              "AV node"
-            ],
-            [
-              "2nd degree Mobitz I (Wenckebach)",
-              "PR lengthens until a beat drops",
-              "AV node"
-            ],
-            [
-              "2nd degree Mobitz II",
-              "Sudden dropped beat, fixed PR",
-              "His–Purkinje (needs pacing)"
-            ],
-            [
-              "3rd degree (complete)",
-              "P waves and QRS independent",
-              "Either"
-            ]
+          "p": "If the SA node fails, AV nodal fibres can take over at **40–60 beats/min**."
+        },
+        {
+          "h": "Nerves"
+        },
+        {
+          "list": [
+            "**Vagus (acetylcholine)**: hyperpolarises the junctional fibres, so it is harder for the impulse to get through. Strong vagal stimulation causes **AV block**.",
+            "**Sympathetic**: shortens the AV delay and makes conduction easier."
           ]
+        },
+        {
+          "note": "**Complete AV block and Stokes–Adams attacks**: when the block appears suddenly, the Purkinje fibres do not start beating at once, because the fast SA rhythm had been holding them down (**overdrive suppression**). They usually escape after **5–20 s** at 15–40/min. With no blood reaching the brain, the person **faints after 4–5 s**; a pacemaker prevents this."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 10 Rhythmical excitation of the heart › AV node; Control of excitation (PDF p. 137, 139–140); ch. 11 ECG (p. 143)."
         }
       ]
     },
@@ -141,6 +136,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

@@ -46,36 +46,52 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Antes del nacimiento: el foramen oval"
+        },
+        {
+          "list": [
+            "La sangre bien oxigenada de la placenta (vena umbilical → conducto venoso → vena cava inferior) se dirige en línea recta por la parte posterior del atrio derecho y a través del **foramen oval** hacia el **atrio izquierdo**.",
+            "El ventrículo izquierdo envía después esta sangre, la mejor oxigenada, sobre todo a la **cabeza y los miembros superiores**.",
+            "La sangre de la vena cava superior (desoxigenada, de la cabeza) va por otro camino: baja por la válvula tricúspide al ventrículo derecho y sale por el [[ductus-arteriosus|conducto arterioso]]."
+          ]
+        },
+        {
+          "h": "Al nacer: por qué se cierra"
+        },
+        {
+          "list": [
+            "La pérdida de la placenta casi **duplica la resistencia sistémica**, de modo que suben las presiones aórtica, ventricular izquierda y **atrial izquierda**.",
+            "La expansión pulmonar y el fin de la hipoxia fetal reducen la **resistencia pulmonar** hasta unas 5 veces, de modo que **bajan** las presiones pulmonar y **atrial derecha**.",
+            "La sangre tiende ahora a ir de **izquierda → derecha**, lo que aprieta la pequeña **válvula en colgajo** del lado izquierdo del tabique contra el orificio y lo cierra.",
+            "En cerca de **dos tercios** de las personas el colgajo se fusiona de forma permanente en meses o años. En el resto no se fusiona (**foramen oval permeable**), pero sigue cerrado porque la presión atrial izquierda es normalmente **2–4 mmHg mayor** que la derecha."
+          ]
+        },
+        {
+          "h": "Cortocircuitos a través del tabique"
+        },
+        {
+          "list": [
+            "Una comunicación entre el corazón izquierdo y el derecho produce normalmente un **cortocircuito de izquierda a derecha**: la sangre vuelve a los pulmones en lugar de recorrer el cuerpo, y el corazón derecho y los pulmones soportan un flujo extra.",
+            "Si con el tiempo la presión pulmonar supera a la sistémica, el cortocircuito se **invierte** (de derecha a izquierda) y aparece cianosis: **síndrome de Eisenmenger**."
+          ]
+        },
+        {
+          "p": "Eléctricamente, el tabique no lleva tejido de conducción especial; el atrio izquierdo se activa sobre todo a través del **haz de Bachmann** (banda interatrial), que cruza por delante de los atrios."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 84 Fisiología fetal y neonatal › Circulación fetal; cambios al nacer (pág. PDF 1051–1052); cap. 23 Defectos congénitos (294, 296); cap. 10 (136)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "**Síndrome de Holt–Oram** (mutación de TBX5): comunicación interauricular + defectos del miembro superior (pulgar/radio).",
             "**Síndrome de Down**: defectos del tabique auriculoventricular."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "h": "Antes y después del nacimiento"
-        },
-        {
-          "list": [
-            "Feto: la válvula de Eustaquio dirige la sangre oxigenada de la VCI **a través del foramen oval hacia el atrio izquierdo**.",
-            "Al nacer baja la resistencia pulmonar y la presión del atrio izquierdo supera a la del derecho → la lámina (septum primum) se cierra (cierre funcional) y se fusiona después.",
-            "**Foramen oval permeable** en 1 de cada 4 adultos → posible **embolia paradójica** (coágulo venoso → ictus)."
-          ]
-        },
-        {
-          "h": "Comunicación interauricular (CIA)"
-        },
-        {
-          "list": [
-            "Cortocircuito izquierda-derecha → sobrecarga de volumen del corazón derecho.",
-            "**Desdoblamiento amplio y fijo de R2**; soplo de hiperflujo pulmonar.",
-            "Los cortocircuitos grandes no tratados causan hipertensión pulmonar e inversión del cortocircuito (**síndrome de Eisenmenger**)."
           ]
         }
       ]

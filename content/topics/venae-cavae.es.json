@@ -96,20 +96,55 @@
         }
       ]
     },
-    "biochemistry": {
-      "blocks": []
-    },
     "physiology": {
       "blocks": [
         {
+          "p": "Toda la sangre venosa sistémica llega al atrio derecho por las venas cavas, así que **presión atrial derecha = presión venosa central**. Las venas son además el principal **reservorio de sangre** del cuerpo: más del **60 %** de la volemia está en ellas."
+        },
+        {
+          "h": "Presión venosa central"
+        },
+        {
           "list": [
-            "La presión del atrio derecho (presión venosa central) es de unos 2–8 mmHg; el **pulso venoso yugular** la refleja porque no hay válvulas entre la yugular interna y el atrio derecho.",
-            "La **inspiración** baja la presión torácica → más retorno venoso. Un ascenso paradójico de la presión yugular al inspirar = **signo de Kussmaul** (pericarditis constrictiva).",
-            "El retorno venoso depende de la presión media de llenado sistémico menos la presión del atrio derecho (Guyton).",
-            "Feto: la sangre de la VCI (oxigenada, de la placenta) se dirige al foramen oval; la de la VCS va al ventrículo derecho."
+            "Normalmente unos **0 mmHg** (presión atmosférica). La fija el equilibrio entre el corazón, que bombea sangre fuera del atrio derecho, y la sangre que llega desde la periferia.",
+            "Puede subir a **20–30 mmHg** en la insuficiencia cardíaca grave o tras una transfusión masiva, y bajar a unos **−3 a −5 mmHg** cuando el corazón bombea con mucha fuerza o tras una hemorragia.",
+            "Las grandes venas que entran en el tórax están parcialmente **colapsadas** en varios puntos (sobre la primera costilla, en el cuello, por la presión abdominal). Se abren del todo cuando la presión atrial derecha pasa de unos +4 a +6 mmHg.",
+            "**A pie de cama**: sentado, las venas del cuello normalmente no se ven. A unos **+10 mmHg** se marcan las venas inferiores del cuello; a **+15 mmHg** casi todas están distendidas."
           ]
+        },
+        {
+          "h": "Retorno venoso"
+        },
+        {
+          "p": "La sangre vuelve al corazón a favor de un gradiente de presión: **retorno venoso = (presión media de llenado sistémico − presión atrial derecha) ÷ resistencia al retorno venoso**. Valores típicos: (7 − 0) ÷ 1,4 ≈ **5 L/min**."
+        },
+        {
+          "list": [
+            "La **presión media de llenado sistémico** (~7 mmHg) es la que habría en todas partes si el corazón se parase. Sube con la volemia y con la constricción **simpática** de las venas (hasta ~14) y baja con la venodilatación (~4).",
+            "Si la presión atrial derecha sube a unos +7 mmHg, el retorno venoso se detiene. Si baja de unos −2 mmHg, el retorno deja de aumentar (**meseta**), porque las grandes venas se colapsan.",
+            "Las venas pueden ceder sangre cuando hace falta: la venoconstricción simpática permite que la circulación funcione casi con normalidad tras perder hasta un **20–25 %** de la volemia."
+          ]
+        },
+        {
+          "h": "Gravedad y bomba venosa"
+        },
+        {
+          "list": [
+            "De pie y totalmente inmóvil, la presión en las venas del pie es de unos **+90 mmHg** (el peso de la columna de sangre), mientras la presión atrial derecha se mantiene cerca de 0.",
+            "Cada movimiento de la pierna comprime las venas y las **válvulas venosas** solo dejan pasar la sangre hacia el corazón (**bomba muscular**). Estar de pie e inmóvil 15–30 min puede acumular tanta sangre que la persona se desmaya.",
+            "Un aumento de la **presión abdominal** (embarazo, tumores grandes, ascitis) eleva la presión en las venas de las piernas, porque deben superarla para vaciarse en la VCI."
+          ]
+        },
+        {
+          "p": "Antes del nacimiento, la **VCI** lleva sangre placentaria bien oxigenada (por el conducto venoso) que se dirige a través del foramen oval al atrio izquierdo, mientras la sangre de la **VCS** baja al ventrículo derecho; ver [[interatrial-septum|tabique interatrial]]."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 15 Las venas y sus funciones (pág. PDF 187, 192–195); cap. 20 Retorno venoso; presión media de llenado (256–258); cap. 84 Circulación fetal (1051)."
         }
       ]
+    },
+    "biochemistry": {
+      "blocks": []
     },
     "pharmacology": {
       "blocks": [

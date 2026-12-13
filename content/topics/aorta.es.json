@@ -141,6 +141,70 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "La aorta es el primer y mayor **reservorio de presión**. Su pared elástica se distiende durante la eyección y se retrae durante la diástole, de modo que la sangre sigue llegando a los tejidos entre latidos y alcanza los capilares casi sin pulsatilidad."
+        },
+        {
+          "h": "Presiones"
+        },
+        {
+          "list": [
+            "Unos **120/80 mmHg** en un adulto joven sano. La diferencia (≈ 40) es la **presión de pulso**.",
+            "La **presión arterial media** está más cerca de la diastólica que de la sistólica porque la diástole dura más: aproximadamente **60 % diastólica + 40 % sistólica**.",
+            "Al cerrarse la válvula aórtica, un breve reflujo produce una muesca, la **incisura**; después la presión cae lentamente durante la diástole mientras la pared distendida impulsa la sangre.",
+            "Todo el árbol arterial sistémico contiene unos **700 mL** con una presión media de 100 mmHg; con solo 400 mL la presión cae a cero."
+          ]
+        },
+        {
+          "h": "Presión de pulso y arterias rígidas"
+        },
+        {
+          "list": [
+            "La presión de pulso depende de (1) el **volumen sistólico** y (2) la **compliancia** arterial: presión de pulso ≈ volumen sistólico ÷ compliancia.",
+            "Las arterias endurecidas por la **arteriosclerosis** pueden duplicar la presión de pulso. Por eso la presión sistólica (y la de pulso) siguen subiendo después de los 60 años.",
+            "Las venas son unas **8 veces** más distensibles que las arterias; las arterias sistémicas son la parte menos distensible de la circulación."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Situación",
+              "Pulso aórtico"
+            ],
+            [
+              "Estenosis aórtica",
+              "Pulso pequeño y de ascenso lento"
+            ],
+            [
+              "Conducto arterioso persistente",
+              "Presión de pulso amplia: el 50 % o más de cada latido vuelve a la arteria pulmonar y la diastólica baja mucho"
+            ],
+            [
+              "Insuficiencia aórtica",
+              "La presión puede caer casi a cero entre latidos; **sin incisura**"
+            ],
+            [
+              "Arteriosclerosis",
+              "Presión de pulso hasta el doble de lo normal"
+            ]
+          ]
+        },
+        {
+          "h": "La onda de pulso"
+        },
+        {
+          "p": "El pulso es una **onda de presión**, no la sangre misma. Viaja a **3–5 m/s** en la aorta, **7–10 m/s** en las ramas grandes y **15–35 m/s** en las arterias pequeñas (cuanto menos distensible el vaso, más rápido): 15 o más veces más rápido que la sangre. Se va **amortiguando** en las arterias pequeñas y las arteriolas."
+        },
+        {
+          "note": "**Coartación de aorta**: estrechamiento congénito, en general en la aorta torácica descendente proximal, por encima del diafragma. La presión es mucho mayor en la parte superior del cuerpo que en la inferior; algo de sangre rodea el estrechamiento por pequeñas arterias colaterales."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Curva de presión aórtica (pág. PDF 129); cap. 15 Distensibilidad vascular; pulsaciones de presión arterial; presión arterial media (187–192); cap. 23 Coartación; aortopatía bicúspide (291, 294)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -149,20 +213,6 @@
             "**Fibrilina-1** (FBN1) – Marfan; **receptores de TGF-β** – Loeys–Dietz; **colágeno III** – Ehlers–Danlos vascular.",
             "La síntesis de colágeno necesita **vitamina C** (prolil y lisil hidroxilasas) – escorbuto."
           ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "**Efecto Windkessel**: la pared elástica se distiende en sístole y se retrae en diástole, manteniendo el flujo entre latidos.",
-            "La rigidez con la edad → más presión sistólica y mayor presión de pulso (hipertensión sistólica aislada).",
-            "Los **barorreceptores** del arco (aferencias por el vago) y del seno carotídeo (glosofaríngeo) regulan la presión arterial."
-          ]
-        },
-        {
-          "note": "**Disección aórtica**: dolor desgarrante hacia la espalda, presiones distintas en ambos brazos. Stanford **A** (ascendente) → cirugía; **B** (solo descendente) → normalmente tratamiento médico."
         }
       ]
     },

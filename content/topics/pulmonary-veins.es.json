@@ -42,22 +42,44 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "Las venas pulmonares son cortas y desembocan directamente en el atrio izquierdo. Llevan sangre oxigenada a muy baja presión: la presión media atrial izquierda / venosa pulmonar es de unos **2 mmHg** (1–5) en decúbito."
+        },
+        {
+          "h": "Cifras clave"
+        },
+        {
+          "list": [
+            "La **presión de enclavamiento** (catéter enclavado en una arteria pulmonar pequeña) es de unos **5 mmHg**, solo 2–3 mmHg mayor que la atrial izquierda, por eso se usa para estimar la presión atrial izquierda y capilar en la insuficiencia cardíaca.",
+            "Los pulmones contienen unos **450 mL** de sangre (≈ 9 % del total; ~70 mL en los capilares). Puede variar de la mitad al doble; p. ej., soplar con fuerza una trompeta puede expulsar hasta 250 mL a la circulación sistémica.",
+            "Las **arterias bronquiales** (1–2 % del gasto) nutren el tejido pulmonar; su sangre venosa drena en las venas pulmonares, por lo que el gasto del ventrículo izquierdo es un 1–2 % mayor que el del derecho y algo menos saturado que la sangre alveolar."
+          ]
+        },
+        {
+          "h": "Cuando sube la presión atrial izquierda"
+        },
+        {
+          "list": [
+            "Incluso en el ejercicio intenso, un atrio izquierdo sano rara vez pasa de **+6 mmHg**. Hasta unos 7–8 mmHg el aumento solo abre más capilares.",
+            "Por encima de **7–8 mmHg**, cada aumento se transmite casi entero a los capilares y arterias pulmonares y sobrecarga el ventrículo derecho. En la insuficiencia izquierda puede llegar a **40–50 mmHg**.",
+            "**Factor de seguridad del edema pulmonar**: la presión capilar normal es de 7 mmHg y debe superar la presión coloidosmótica del plasma (~**28 mmHg**) para que haya edema importante: un margen de unos **21 mmHg**. Con presión alta crónica (≥ 2 semanas) los linfáticos se amplían hasta 10 veces y se toleran presiones de 40–45 mmHg.",
+            "Si la presión capilar supera el factor de seguridad en 25–30 mmHg (insuficiencia izquierda aguda, ~50 mmHg), puede aparecer un edema mortal en **20–30 minutos**."
+          ]
+        },
+        {
+          "note": "Equilibrio normal en el capilar pulmonar: fuerzas hacia fuera de unos **29 mmHg** frente a unas **28 mmHg** hacia dentro, una filtración neta de unos **+1 mmHg**. Esa pequeña fuga la retiran los linfáticos pulmonares, que mantienen el intersticio algo negativo (unos −5 a −8 mmHg) y los alvéolos secos."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 39 Circulación pulmonar, edema pulmonar (pág. PDF 503–509); cap. 23 Valvulopatía mitral (293)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "Las células de las vainas miocárdicas tienen potenciales de acción cortos y pueden disparar latidos extra (actividad desencadenada por sobrecarga de Ca²⁺); es el desencadenante habitual de la fibrilación auricular."
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Llevan la sangre más oxigenada del cuerpo; se mezcla un poco de sangre desoxigenada (venas bronquiales y de Tebesio) → saturación arterial algo menor del 100 %.",
-            "La **presión de enclavamiento** estima la presión del atrio izquierdo.",
-            "La presión venosa pulmonar alta (insuficiencia cardíaca izquierda, estenosis mitral) → sale líquido de los capilares → **edema pulmonar**.",
-            "Congénito: drenaje venoso pulmonar anómalo total o parcial."
-          ]
         }
       ]
     },

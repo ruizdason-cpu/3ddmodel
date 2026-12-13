@@ -153,48 +153,107 @@
     "physiology": {
       "blocks": [
         {
-          "h": "Ventricular action potential"
+          "h": "Cardiac muscle in brief"
+        },
+        {
+          "list": [
+            "Cells are joined end to end by **intercalated discs** with gap junctions, so the muscle behaves as a **functional syncytium**: excite one cell and the whole mass follows.",
+            "The action potential rises from −85 to about +20 mV and then holds a **plateau of ~0.2 s**, because slow **L-type Ca²⁺ channels** stay open and K⁺ permeability falls.",
+            "The **refractory period** (0.25–0.30 s, plus ~0.05 s relative) is nearly as long as the contraction, so the heart cannot be tetanised and always relaxes to refill.",
+            "**Calcium-induced calcium release**: Ca²⁺ entering through T-tubule channels opens the **ryanodine receptors** of the sarcoplasmic reticulum, which release far more Ca²⁺ to trigger contraction."
+          ]
+        },
+        {
+          "h": "The cardiac cycle (left ventricle)"
         },
         {
           "table": [
             [
               "Phase",
-              "Main current"
+              "What happens",
+              "Numbers"
             ],
             [
-              "0 upstroke",
-              "Fast Na⁺ in"
+              "Filling",
+              "Mitral valve open. **Rapid filling** in the first third of diastole, little in the middle third, the **atrial kick** in the last third",
+              "Rises to ~110–120 mL"
             ],
             [
-              "1 notch",
-              "Transient K⁺ out (Ito)"
+              "**Isovolumetric contraction**",
+              "All valves shut; pressure climbs. Starts with mitral closure (**S1**)",
+              "0.02–0.03 s"
             ],
             [
-              "2 plateau",
-              "Ca²⁺ in (L-type) balanced by K⁺ out"
+              "Ejection",
+              "Aortic valve opens at ~80 mmHg. About 70% leaves in the first third (rapid ejection)",
+              "Stroke volume ~70 mL"
             ],
             [
-              "3 repolarisation",
-              "K⁺ out (IKr, IKs)"
-            ],
-            [
-              "4 rest (≈ −90 mV)",
-              "K⁺ (IK1)"
+              "**Isovolumetric relaxation**",
+              "Aortic valve closes (**S2**); pressure falls with all valves shut",
+              "0.03–0.06 s; ~40–50 mL left"
             ]
           ]
         },
         {
-          "p": "The long plateau gives a **long refractory period**, so heart muscle cannot be tetanised."
+          "list": [
+            "At 72 beats/min one cycle lasts **0.833 s**; systole takes about **40%** of it (about 65% at three times that rate, so fast rates shorten filling time).",
+            "**Ejection fraction** = stroke volume ÷ end-diastolic volume ≈ **60%** (normal 50–70%). In strong contraction end-systolic volume can fall to 10–20 mL; end-diastolic volume can reach 150–180 mL.",
+            "The **right ventricle** does the same cycle at about **1/6** of the pressure (≈ 25 mmHg systolic) and about 1/6 of the work."
+          ]
         },
         {
-          "h": "Pump numbers (approx., left ventricle)"
+          "h": "Pressure–volume loop, preload and afterload"
         },
         {
           "list": [
-            "End-diastolic volume ~120 mL, end-systolic ~50 mL → stroke volume ~70 mL; **ejection fraction 55–70%**.",
-            "**Frank–Starling**: more stretch (preload) → stronger contraction.",
-            "**Laplace**: wall stress ∝ pressure × radius / wall thickness. Pressure overload → **concentric** hypertrophy; volume overload → **eccentric** hypertrophy (dilatation)."
+            "The loop starts at ~50 mL and 2–3 mmHg, fills to ~120 mL at 5–7 mmHg, rises steeply in isovolumetric contraction, ejects, and returns. Its area is the **external work** of the beat.",
+            "**Preload** = the stretch at the end of filling (end-diastolic pressure/volume). **Afterload** = the pressure the ventricle must push against (aortic pressure).",
+            "Maximal isovolumetric pressure: **250–300 mmHg** for the left ventricle, 60–80 for the right.",
+            "**Frank–Starling**: the more the ventricle is filled, the more forcefully it contracts (within limits), so it pumps out whatever comes in."
           ]
+        },
+        {
+          "h": "Energy and wall stress"
+        },
+        {
+          "list": [
+            "Fuel at rest: mostly **fatty acids** (about 70%); the rest glucose and lactate. Oxygen use follows the **tension × time** of contraction.",
+            "**Laplace**: wall tension ∝ pressure × radius. A **dilated** ventricle needs more tension (and oxygen) to make the same pressure.",
+            "Efficiency is only **20–25%** (most energy becomes heat), and may fall to as little as 5% in heart failure."
+          ]
+        },
+        {
+          "h": "Hypertrophy and failure"
+        },
+        {
+          "table": [
+            [
+              "Type",
+              "Cause",
+              "Ventricle"
+            ],
+            [
+              "**Concentric** hypertrophy",
+              "Pressure overload: aortic stenosis, chronic hypertension",
+              "Thick wall, small cavity"
+            ],
+            [
+              "**Eccentric** hypertrophy",
+              "Volume overload: aortic or mitral regurgitation, VSD, systolic dysfunction",
+              "Big cavity, more mass"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "A heart may grow from about **300 g to 800 g**; coronary vessels do not keep up, so the inner (subendocardial) muscle becomes ischaemic and fibrotic, causing angina and arrhythmias.",
+            "**Heart failure with reduced EF** (HFrEF): EF below about **40%** (e.g. after infarction). **With preserved EF** (HFpEF): a stiff ventricle fills poorly; now more than half of all cases.",
+            "A **third heart sound (S3)** in mid-diastole is normal in young people but usually means systolic heart failure in older adults; an **S4** (atrial kick into a stiff ventricle) is common with left ventricular hypertrophy."
+          ]
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Cardiac muscle; the heart as a pump (PDF p. 121–133); ch. 10 (p. 138); ch. 22 Heart failure (p. 285–286); ch. 23 Heart sounds; hypertrophy (p. 288–289, 292, 296–297)."
         }
       ]
     },
@@ -240,6 +299,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

@@ -237,51 +237,91 @@
     "physiology": {
       "blocks": [
         {
-          "h": "Output"
+          "p": "The heart is two pumps in series: the **right heart** pushes blood through the lungs, the **left heart** through the rest of the body. Each beat is started by the [[sa-node|SA node]] and spread by the [[conduction-system|conduction system]]; the [[atria|atria]] act mainly as primer pumps for the [[ventricles|ventricles]], and the valves keep flow one way."
+        },
+        {
+          "h": "Cardiac output"
         },
         {
           "list": [
-            "**Cardiac output = heart rate × stroke volume** (about 5 L/min at rest).",
-            "Stroke volume depends on **preload**, **afterload** and **contractility**."
+            "**Cardiac output = heart rate × stroke volume.** At rest about **5.6 L/min** in a young 70 kg man and about **15% less (≈ 4.9 L/min)** in women; often rounded to 5 L/min.",
+            "**Cardiac index** = output per m² of body surface: about **3 L/min/m²** in an adult (≈ 1.7 m²). It peaks above 4 at about age 10 and falls to about 2.4 at age 80.",
+            "Over time the heart can only pump what returns to it: **cardiac output = venous return**. In everyday life output is set mostly by the **tissues** (their metabolism and local blood flow), not by the heart itself.",
+            "**Cardiac reserve**: a healthy young heart can raise output by **300–400%** (to about 5× rest); trained athletes reach 500–600%. Even with only 100% reserve, most daily activities are still possible."
           ]
         },
         {
-          "h": "Typical resting pressures (mmHg)"
+          "h": "Normal resting pressures (mmHg)"
         },
         {
           "table": [
             [
               "Chamber / vessel",
-              "Pressure"
+              "Pressure",
+              "Note"
             ],
             [
-              "Right atrium",
-              "about 2–6 (mean)"
+              "Right atrium (central venous pressure)",
+              "about **0** (range −3 to +6)",
+              "Rises to 20–30 only in severe failure or massive transfusion"
             ],
             [
               "Right ventricle",
-              "about 25 / 4"
+              "about **25 / 0–1**",
+              "Systolic pressure ≈ 1/5 of the left ventricle"
             ],
             [
               "Pulmonary artery",
-              "about 25 / 10"
+              "about **25 / 8**, mean **15**",
+              "See [[pulmonary-arteries|pulmonary arteries]]"
             ],
             [
-              "Left atrium (≈ wedge pressure)",
-              "about 6–12 (mean)"
+              "Pulmonary capillaries",
+              "about **7** (mean)",
+              "Low pressure keeps the alveoli dry"
+            ],
+            [
+              "Left atrium, pulmonary veins",
+              "about **2** (1–5); wedge pressure ≈ 5",
+              "See [[pulmonary-veins|pulmonary veins]]"
             ],
             [
               "Left ventricle",
-              "about 120 / 10"
+              "about **120 / 2–7**",
+              "Diastolic value rises from ~2–3 at the start of filling to ~5–7 at its end"
             ],
             [
               "Aorta",
-              "about 120 / 80"
+              "about **120 / 80**",
+              "Mean pressure ≈ 60% diastolic + 40% systolic"
             ]
           ]
         },
         {
-          "p": "Cycle: atrial contraction → isovolumetric contraction (S1) → ejection → isovolumetric relaxation (S2) → filling. See [[ventricles|ventricles]]."
+          "h": "How the heart adjusts its pumping"
+        },
+        {
+          "list": [
+            "**Intrinsic (Frank–Starling)**: more blood returning stretches the walls, and the muscle contracts more strongly, so whatever comes in is pumped out. Stretch of the right atrium also speeds the SA node by 10–20%.",
+            "**Sympathetic nerves**: raise the rate (to 180–200/min, rarely 250) and roughly **double** the force; together they can raise output by more than 100%. Resting sympathetic tone keeps pumping about 30% above what it would be without it.",
+            "**Vagus (parasympathetic)**: slows the rate and weakens contraction by 20–30%; strong stimulation can stop the heart for a few seconds."
+          ]
+        },
+        {
+          "h": "Ions and temperature"
+        },
+        {
+          "list": [
+            "**High K⁺** (8–12 mEq/L) makes the heart dilated and flaccid, slows conduction and can block the AV bundle: it can be fatal.",
+            "**High Ca²⁺** pushes the heart toward spastic contraction; **low Ca²⁺** weakens it.",
+            "**Fever** can double the heart rate; deep **hypothermia** (about 15–21 °C) slows it to a few beats per minute."
+          ]
+        },
+        {
+          "note": "**Heart failure** = the heart cannot pump enough for the body's needs. Early on, sympathetic reflexes and **kidney retention of salt and water** (raising the mean filling pressure from 7 to 10–13 mmHg) restore output, at the price of a higher right atrial pressure. If output stays below about 5 L/min the kidneys keep retaining fluid and the failure **decompensates** (oedema)."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Cardiac muscle (PDF p. 131–134); ch. 15 Veins (p. 192); ch. 20 Cardiac output and venous return (p. 250–258); ch. 22 Heart failure (p. 283–285); ch. 39 Pulmonary circulation (p. 503–504)."
         }
       ]
     },
@@ -329,6 +369,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

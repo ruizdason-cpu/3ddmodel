@@ -49,5 +49,6 @@ Inside any text: `**bold**`, and `[[topic-id|link text]]` to link to another top
 
 The draft notes were written as a starting point and must be checked against your textbook.
 The **Anatomy** tabs were rewritten from Moore, *Anatomía con orientación clínica*, 8.ª ed. (ch. 4, Thorax), and
-the **Histology** tabs from Ross, *Histología: Texto y Atlas*, 8.ª ed. (ch. 11 and 13), in our own words with page
+the **Histology** tabs from Ross, *Histología: Texto y Atlas*, 8.ª ed. (ch. 11 and 13), and the **Physiology** tabs
+from Guyton y Hall, *Tratado de Fisiología Médica*, 15.ª ed. (ch. 9–11, 15, 20–23, 39, 84), in our own words with page
 references: no book text is copied, and the books themselves are never put in this repo.

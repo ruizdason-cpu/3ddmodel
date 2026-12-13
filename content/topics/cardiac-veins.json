@@ -99,10 +99,44 @@
     "physiology": {
       "blocks": [
         {
-          "list": [
-            "Most left ventricular venous blood returns through the coronary sinus.",
-            "Thebesian veins emptying into the left heart are a tiny normal right-to-left shunt (part of the normal A–a gradient)."
+          "h": "Where coronary venous blood goes"
+        },
+        {
+          "table": [
+            [
+              "Route",
+              "Drains",
+              "Into"
+            ],
+            [
+              "**Coronary sinus**",
+              "About **75%** of venous blood from the **left ventricle**",
+              "Right atrium"
+            ],
+            [
+              "**Anterior cardiac veins**",
+              "Most venous blood from the **right ventricle**",
+              "Right atrium directly (not via the sinus)"
+            ],
+            [
+              "**Thebesian (smallest cardiac) veins**",
+              "A very small amount",
+              "All the heart chambers directly"
+            ]
           ]
+        },
+        {
+          "list": [
+            "Total coronary flow (≈ 225 mL/min at rest, 4–5% of cardiac output) returns this way.",
+            "Because the heart removes about **70%** of the oxygen from coronary blood even at rest, the blood in the coronary sinus is very poor in oxygen, and it has little reserve to give.",
+            "In severe ischaemia, **adenosine** and other breakdown products leave the muscle cells and enter the coronary venous blood (adenosine also dilates the coronary arterioles)."
+          ]
+        },
+        {
+          "p": "Thebesian veins that open into the **left** chambers add a little deoxygenated blood to the systemic arterial side, together with bronchial venous blood draining into the pulmonary veins (see [[pulmonary-veins|pulmonary veins]])."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 21 Coronary circulation › Physiological anatomy; normal flow; control; metabolism (PDF p. 267–269)."
         }
       ]
     },
@@ -119,6 +153,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

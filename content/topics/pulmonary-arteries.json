@@ -71,12 +71,44 @@
     "physiology": {
       "blocks": [
         {
+          "p": "The pulmonary circulation is a **low-pressure, low-resistance, high-compliance** circuit. It takes the whole output of the right ventricle (≈ the cardiac output) at about one sixth of systemic pressure."
+        },
+        {
+          "h": "Built for low pressure"
+        },
+        {
           "list": [
-            "Pressures about **25/10 mmHg** (mean ~15). Pulmonary hypertension: mean pressure **> 20 mmHg** (current definition).",
-            "Low resistance, high compliance; extra flow is handled by **recruiting and distending** vessels.",
-            "Hypoxic vasoconstriction matches perfusion to ventilation; if the whole lung is hypoxic (altitude, COPD) it causes pulmonary hypertension.",
-            "Fetus: resistance is high, so most blood bypasses the lungs through the [[ductus-arteriosus|ductus arteriosus]]."
+            "The pulmonary trunk runs only about **5 cm** beyond the right ventricle before dividing; its wall is about **one third** as thick as the aorta's.",
+            "Branches are short, wide and thin-walled: total compliance about **7 mL/mmHg**, similar to the whole systemic arterial tree; pulmonary arteries are about **6 times** as distensible as systemic arteries.",
+            "Pressures: **25/8 mmHg**, mean **15**; capillaries about **7**; left atrium about 2."
           ]
+        },
+        {
+          "h": "Hypoxic vasoconstriction"
+        },
+        {
+          "p": "Unlike systemic arteries, small pulmonary arteries **constrict when alveolar oxygen is low** (below about 70% of normal, PO₂ < 73 mmHg); resistance can rise more than 5-fold. Low O₂ closes O₂-sensitive K⁺ channels in the smooth muscle → depolarisation → Ca²⁺ entry → constriction (endothelin and reactive oxygen species may also help). This **diverts blood to well-ventilated alveoli**."
+        },
+        {
+          "h": "Gravity: the three zones"
+        },
+        {
+          "list": [
+            "Standing, the lung is about 30 cm tall: arterial pressure is about **15 mmHg lower at the apex** and **8 mmHg higher at the base** than at heart level, so flow at the base is about **5 times** that at the apex.",
+            "**Zone 1**: no flow at any time (alveolar pressure always higher); not seen in normal lungs. **Zone 2**: flow only in systole (normal **apex**). **Zone 3**: continuous flow (the rest of the lung)."
+          ]
+        },
+        {
+          "h": "Exercise"
+        },
+        {
+          "p": "Flow can rise **4–7-fold** with little rise in pressure, because closed capillaries open (up to 3-fold more) and open ones distend. At high output, blood crosses a capillary in about 0.3 s instead of 0.8 s, still long enough for gas exchange."
+        },
+        {
+          "p": "Before birth, lung resistance is so high (collapsed lungs, hypoxic constriction) that pulmonary artery pressure exceeds aortic pressure, and most right ventricular output goes through the [[ductus-arteriosus|ductus arteriosus]] instead; only about 12% of fetal output passes through the lungs."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 15 Vascular distensibility (PDF p. 187); ch. 39 Pulmonary circulation (p. 503–507); ch. 23 (p. 294); ch. 84 Fetal circulation (p. 1051)."
         }
       ]
     },
@@ -118,6 +150,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

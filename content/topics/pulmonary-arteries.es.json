@@ -49,6 +49,50 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "La circulación pulmonar es un circuito de **baja presión, baja resistencia y alta compliancia**. Recibe todo el gasto del ventrículo derecho (≈ el gasto cardíaco) con cerca de una sexta parte de la presión sistémica."
+        },
+        {
+          "h": "Hecha para presión baja"
+        },
+        {
+          "list": [
+            "El tronco pulmonar solo recorre unos **5 cm** desde el ventrículo derecho antes de dividirse; su pared tiene cerca de **un tercio** del grosor de la aórtica.",
+            "Las ramas son cortas, anchas y de pared fina: compliancia total de unos **7 mL/mmHg**, parecida a la de todo el árbol arterial sistémico; las arterias pulmonares son unas **6 veces** más distensibles que las sistémicas.",
+            "Presiones: **25/8 mmHg**, media **15**; capilares unos **7**; atrio izquierdo unos 2."
+          ]
+        },
+        {
+          "h": "Vasoconstricción hipóxica"
+        },
+        {
+          "p": "A diferencia de las arterias sistémicas, las arterias pulmonares pequeñas **se contraen cuando el oxígeno alveolar es bajo** (por debajo de un 70 % de lo normal, PO₂ < 73 mmHg); la resistencia puede aumentar más de 5 veces. El O₂ bajo cierra canales de K⁺ sensibles al O₂ del músculo liso → despolarización → entrada de Ca²⁺ → constricción (la endotelina y las especies reactivas de oxígeno también pueden intervenir). Así se **desvía la sangre hacia los alvéolos bien ventilados**."
+        },
+        {
+          "h": "Gravedad: las tres zonas"
+        },
+        {
+          "list": [
+            "De pie, el pulmón mide unos 30 cm: la presión arterial es unos **15 mmHg menor en el vértice** y **8 mmHg mayor en la base** que a la altura del corazón, por lo que el flujo en la base es unas **5 veces** el del vértice.",
+            "**Zona 1**: sin flujo en ningún momento (la presión alveolar siempre es mayor); no existe en pulmones normales. **Zona 2**: flujo solo en sístole (**vértice** normal). **Zona 3**: flujo continuo (el resto del pulmón)."
+          ]
+        },
+        {
+          "h": "Ejercicio"
+        },
+        {
+          "p": "El flujo puede aumentar **4–7 veces** con poco aumento de presión, porque se abren capilares cerrados (hasta 3 veces más) y los abiertos se distienden. Con gasto alto, la sangre cruza un capilar en unos 0,3 s en lugar de 0,8 s, todavía suficiente para el intercambio gaseoso."
+        },
+        {
+          "p": "Antes del nacimiento, la resistencia pulmonar es tan alta (pulmones colapsados, constricción hipóxica) que la presión en la arteria pulmonar supera a la aórtica, y la mayor parte del gasto del ventrículo derecho pasa por el [[ductus-arteriosus|conducto arterioso]]; solo cerca del 12 % del gasto fetal atraviesa los pulmones."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 15 Distensibilidad vascular (pág. PDF 187); cap. 39 Circulación pulmonar (503–507); cap. 23 (294); cap. 84 Circulación fetal (1051)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -57,18 +101,6 @@
             "Tres vías diana de fármacos: **endotelina-1** (contrae), **NO → GMPc** (relaja), **prostaciclina → AMPc** (relaja).",
             "Las mutaciones de **BMPR2** causan la mayoría de las hipertensiones arteriales pulmonares hereditarias.",
             "El endotelio pulmonar es rico en **ECA**: angiotensina I → II y degradación de bradicinina (por eso los IECA pueden dar tos)."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Presiones de unos **25/10 mmHg** (media ~15). Hipertensión pulmonar: presión media **> 20 mmHg** (definición actual).",
-            "Baja resistencia y alta distensibilidad; el flujo extra se acomoda **reclutando y distendiendo** vasos.",
-            "La vasoconstricción hipóxica ajusta la perfusión a la ventilación; si todo el pulmón está hipóxico (altitud, EPOC) causa hipertensión pulmonar.",
-            "Feto: la resistencia es alta y casi toda la sangre puentea los pulmones por el [[ductus-arteriosus|conducto arterioso]]."
           ]
         }
       ]

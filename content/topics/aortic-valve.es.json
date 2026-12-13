@@ -101,38 +101,87 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Todas las válvulas cardíacas se abren y se cierran de forma **pasiva**, empujadas por diferencias de presión; ningún músculo las abre ni las cierra.",
+            "Las **válvulas AV** (tricúspide, mitral) son finas y membranosas y se cierran casi sin reflujo. Las **semilunares** (aórtica, pulmonar) se cierran de golpe al final de la sístole, dejan pasar la sangre a mucha más velocidad por un orificio menor y se desgastan más; no tienen cuerdas.",
+            "El **cierre** de las válvulas produce los ruidos cardíacos; la **apertura** normalmente es silenciosa."
+          ]
+        },
+        {
+          "p": "La válvula aórtica se abre cuando la presión del ventrículo izquierdo supera unos **80 mmHg** (la presión diastólica aórtica) y se cierra al relajarse el ventrículo al final de la sístole. Su cierre brusco forma la parte principal del **R2** y la **incisura** de la curva de presión aórtica. El foco aórtico está arriba y a la derecha, a lo largo de la aorta, porque el sonido viaja por ella."
+        },
+        {
+          "table": [
+            [
+              "Ruido",
+              "Causa",
+              "Carácter"
+            ],
+            [
+              "**R1** ('lub')",
+              "Cierre de las válvulas **mitral y tricúspide** al inicio de la sístole; las cuerdas frenan las valvas abombadas y vibran la sangre, las válvulas y las paredes",
+              "Tono más grave, más largo (~0,14 s)"
+            ],
+            [
+              "**R2** ('dub')",
+              "Cierre de las válvulas **aórtica y pulmonar** al final de la sístole; la sangre reverbera entre las válvulas y las paredes arteriales",
+              "Tono más agudo, más corto (~0,11 s): las semilunares y las paredes arteriales están más tensas"
+            ],
+            [
+              "**R3**",
+              "Entrada rápida de sangre en el ventrículo en la diástole precoz-media",
+              "Muy grave; normal en jóvenes, suele indicar insuficiencia en adultos mayores"
+            ],
+            [
+              "**R4**",
+              "Contracción atrial contra un ventrículo rígido",
+              "Muy grave (≤ 20 Hz); frecuente en la hipertrofia del VI"
+            ]
+          ]
+        },
+        {
+          "h": "Estenosis aórtica"
+        },
+        {
+          "list": [
+            "Hoy es la **valvulopatía más frecuente**: con la edad la válvula se engrosa y calcifica (estenosis calcificada senil, en general después de los **70**). Quienes nacen con una válvula **bicúspide** (2 valvas en lugar de 3) la sufren antes (hacia los 50–60) y a menudo tienen también una pared aórtica débil (dilatación, disección).",
+            "El ventrículo desarrolla **hipertrofia concéntrica** y puede alcanzar **300 mmHg** (hasta 400) en sístole; el gradiente a través de la válvula puede ser de **75–100 mmHg**. La FE puede seguir normal o alta porque la cavidad es pequeña.",
+            "**Síntomas**: **angina** de esfuerzo, mala tolerancia al ejercicio, **insuficiencia cardíaca** y, en casos graves, **síncope** (gasto bajo, flujo cerebral bajo). Una vez que aparecen, la enfermedad progresa y es mortal sin tratamiento (cirugía o **TAVI**, reemplazo valvular por catéter).",
+            "Por qué hay angina: la pared gruesa necesita más oxígeno, mientras que su alta tensión comprime los vasos coronarios, sobre todo los **subendocárdicos**.",
+            "La frecuencia sube para mantener el gasto, por lo que los fármacos que la reducen (p. ej., betabloqueantes) requieren precaución en la estenosis grave.",
+            "**Soplo**: soplo **sistólico** intenso y áspero por el chorro a través del orificio estrecho, que se transmite por la aorta hasta el **cuello**; a menudo con **frémito** palpable. El pulso aórtico es pequeño y de ascenso lento."
+          ]
+        },
+        {
+          "h": "Insuficiencia aórtica"
+        },
+        {
+          "list": [
+            "La sangre refluye de la aorta al ventrículo izquierdo durante la diástole: un **soplo diastólico soplante y agudo**, más intenso sobre el ventrículo izquierdo.",
+            "El ventrículo se dilata (**hipertrofia excéntrica**) y puede expulsar hasta **250 mL** por latido, aunque hasta el 75 % vuelve; la masa ventricular izquierda puede aumentar 4–5 veces.",
+            "La presión aórtica puede caer casi a cero entre latidos (presión de pulso amplia) y **no hay incisura**, porque no se cierra ninguna válvula. La presión diastólica baja también reduce el flujo coronario."
+          ]
+        },
+        {
+          "p": "En ambas lesiones el ventrículo compensa durante años (presión sistólica del VI en reposo de hasta 200 mmHg en la estenosis, o volumen sistólico duplicado en la insuficiencia) antes de fallar; entonces sube la presión del atrio izquierdo y aparece **edema pulmonar** cuando pasa de unos 25–40 mmHg."
+        },
+        {
+          "note": "**Fiebre reumática**: tras una faringitis por estreptococo del grupo A, los anticuerpos reaccionan también con proteínas del propio cuerpo. En los bordes valvulares crecen lesiones fibrinosas y voluminosas que después cicatrizan, de modo que las valvas se fusionan (**estenosis**) o no llegan a cerrar (**insuficiencia**); ambas suelen coexistir. La **mitral**, que soporta más esfuerzo mecánico, es la más afectada, seguida de la **aórtica**; las válvulas derechas, de baja presión, mucho menos."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Válvulas; curva de presión aórtica (pág. PDF 128–129); cap. 15 Contornos anormales del pulso (189); cap. 23 Ruidos cardíacos; lesiones valvulares; estenosis e insuficiencia aórtica (288–293)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "La **estenosis aórtica calcificada** es un proceso activo, parecido a la ateroesclerosis: entran lípidos (LDL, **lipoproteína(a)**), sigue la inflamación y las células intersticiales cambian a un programa **osteogénico** (RUNX2, BMP-2) y depositan calcio.",
             "Valva bicúspide: algunas familias tienen mutaciones de **NOTCH1**; más frecuente en el **síndrome de Turner**; a menudo se acompaña de dilatación aórtica."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Se abre cuando la presión del VI supera la aórtica; su cierre → **A2**.",
-            "El flujo coronario al VI ocurre sobre todo en **diástole**, con la valva cerrada."
-          ]
-        },
-        {
-          "table": [
-            [
-              "Lesión",
-              "Signos"
-            ],
-            [
-              "Estenosis aórtica",
-              "**Soplo eyectivo** en crescendo–decrescendo en el borde esternal superior derecho → carótidas; pulso pequeño y lento (parvus et tardus); A2 débil. Síntomas: **angina, síncope, disnea**; mal pronóstico cuando aparecen"
-            ],
-            [
-              "Insuficiencia aórtica",
-              "Soplo **diastólico precoz decreciente** en el borde esternal izquierdo; **presión de pulso amplia**, pulso saltón (en martillo de agua)"
-            ]
           ]
         }
       ]

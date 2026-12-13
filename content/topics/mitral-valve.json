@@ -145,33 +145,56 @@
       "blocks": [
         {
           "list": [
-            "Closes at the start of isovolumetric contraction → main part of **S1**.",
-            "Opens when LV pressure falls below LA pressure → rapid filling (E wave), then atrial contraction (A wave)."
+            "All heart valves open and close **passively**, pushed by pressure differences; no muscle opens or shuts them.",
+            "**AV valves** (tricuspid, mitral) are thin and filmy and close with almost no backflow. **Semilunar valves** (aortic, pulmonary) snap shut at the end of systole, carry blood at a much higher speed through a smaller opening, and suffer more wear; they have no chordae.",
+            "Valve **closure** makes the heart sounds; **opening** is normally silent."
           ]
+        },
+        {
+          "p": "The mitral valve opens when left ventricular pressure falls below left atrial pressure (start of filling) and closes when the ventricle starts to contract; its closure makes up most of **S1**, heard best at the **apex** (mitral area). The [[papillary-muscles|papillary muscles]] and chordae keep it from turning inside out."
+        },
+        {
+          "h": "Murmurs"
         },
         {
           "table": [
             [
               "Lesion",
-              "Murmur",
-              "Key points"
+              "Timing",
+              "Sound"
             ],
             [
-              "Mitral stenosis",
-              "Low diastolic rumble after an **opening snap**",
-              "Usually rheumatic; ↑LA pressure → AF, pulmonary congestion; worse with fast heart rates"
+              "**Mitral regurgitation**",
+              "**Systolic**",
+              "Blowing, high-pitched; carried through the left ventricle to the **apex** (the left atrium is too deep to listen over)"
             ],
             [
-              "Mitral regurgitation",
-              "**Holosystolic** at apex → axilla",
-              "LV volume overload"
-            ],
-            [
-              "Mitral valve prolapse",
-              "**Mid-systolic click** ± late systolic murmur",
-              "Standing/Valsalva (less preload) → earlier click"
+              "**Mitral stenosis**",
+              "**Diastolic** (none in the first third of diastole)",
+              "Weak, very low rumble: left atrial pressure rarely exceeds 30 mmHg, so the driving pressure is small; much of the sound is below hearing range"
             ]
           ]
+        },
+        {
+          "h": "What goes wrong in the circulation"
+        },
+        {
+          "list": [
+            "Both lesions reduce net flow from the left atrium into the left ventricle, so blood backs up and **left atrial pressure rises**.",
+            "Above about 7–8 mmHg, each rise in left atrial pressure passes almost fully to the pulmonary capillaries and arteries, loading the right heart.",
+            "**Pulmonary oedema** usually appears only when mean left atrial pressure exceeds **25 mmHg** (sometimes 40), because the lung lymphatics enlarge many times over and carry fluid away. In chronic mitral stenosis capillary pressures of 40–45 mmHg have been measured without fatal oedema.",
+            "The stretched left atrium enlarges and often develops **atrial fibrillation**, especially in mitral stenosis.",
+            "Compensation: kidney salt and water retention raises **blood volume** and venous return; but cardiac reserve falls, and in mitral disease exercise can cause severe pulmonary oedema within about **10 minutes**."
+          ]
+        },
+        {
+          "note": "**Functional mitral regurgitation**: the valve itself is normal, but a dilated left ventricle (heart failure with reduced EF) pulls the papillary muscles apart so the leaflets cannot meet. Heart failure drugs that shrink the ventricle may lessen it; surgery or a catheter clip of the leaflets can relieve symptoms."
+        },
+        {
+          "note": "**Rheumatic fever**: after a group A streptococcal throat infection, antibodies cross-react with the body's own proteins. Bulky, fibrinous lesions grow along the valve edges, then scar, so leaflets fuse (**stenosis**) or cannot meet (**regurgitation**); the two usually coexist. The **mitral** valve, which takes the most mechanical stress, is hit most often, then the **aortic**; the low-pressure right-sided valves much less."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Function of the valves (PDF p. 128); ch. 23 Heart sounds; valvular lesions; mitral valve disease (p. 288–294); ch. 39 Pulmonary circulation (p. 507–509)."
         }
       ]
     },
@@ -193,6 +216,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

@@ -40,6 +40,59 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "El nodo SA es el **marcapasos** normal del corazón. Sus células descargan solas porque su membrana en reposo deja pasar sodio, de modo que cada célula sube hasta el umbral sin ninguna señal externa."
+        },
+        {
+          "h": "Tamaño y posición"
+        },
+        {
+          "p": "Una tira delgada y aplanada de unos **3 mm de ancho, 15 mm de largo y 1 mm de grosor**, en la pared posterolateral superior del atrio derecho, justo por debajo y lateral a la desembocadura de la vena cava superior. Sus fibras (3–5 µm) son mucho más finas que las atriales (10–15 µm) y casi no tienen filamentos contráctiles, pero se continúan directamente con el músculo atrial."
+        },
+        {
+          "h": "El potencial marcapasos, paso a paso"
+        },
+        {
+          "table": [
+            [
+              "Fase",
+              "Qué ocurre"
+            ],
+            [
+              "Nivel de reposo",
+              "Solo unos **−55 a −60 mV** (músculo ventricular: −85 a −90 mV). A este voltaje los **canales rápidos de Na⁺ están inactivados**, así que no intervienen."
+            ],
+            [
+              "Ascenso lento",
+              "Entra Na⁺ (y Ca²⁺) por canales lentos (la **corriente 'funny'**), y el potencial sube de forma continua."
+            ],
+            [
+              "Umbral ≈ −40 mV",
+              "Se abren los **canales de Ca²⁺ tipo L** → un potencial de acción más lento y redondeado."
+            ],
+            [
+              "Recuperación",
+              "A los 100–150 ms se cierran los canales de Ca²⁺ y se abren muchos **canales de K⁺**; la salida de K⁺ baja el potencial (hiperpolarización) y el ciclo vuelve a empezar."
+            ]
+          ]
+        },
+        {
+          "h": "Control nervioso de la frecuencia"
+        },
+        {
+          "list": [
+            "La **acetilcolina (vago)** abre más canales de K⁺: las células se hiperpolarizan hasta unos **−65 a −75 mV** y tardan más en llegar al umbral. Una actividad vagal moderada puede reducir la frecuencia a la mitad; una estimulación intensa puede detener el nodo.",
+            "La **noradrenalina (simpático)**, por **receptores β₁**, aumenta la entrada de Na⁺ y Ca²⁺: el ascenso lento es más empinado y la frecuencia sube (la estimulación máxima casi puede triplicarla).",
+            "La distensión de la pared del atrio derecho también acelera algo el nodo (10–20 %)."
+          ]
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 10 Excitación rítmica del corazón › Nódulo sinusal; Control de la excitación (pág. PDF 135–136, 139–140); cap. 9 (132)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -61,20 +114,6 @@
             "Simpático: noradrenalina → **β1** → Gs → ↑AMPc → más If e ICa-L → fase 4 más rápida → **más frecuencia**.",
             "Vagal: ACh → **M2** → Gi (↓AMPc) y Gβγ abre **IK-ACh (GIRK)** → hiperpolarización, fase 4 más lenta → **menos frecuencia**."
           ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Despolarización lenta de fase 4 → umbral → fase 0 (Ca²⁺) → repolarización de fase 3 (K⁺).",
-            "Frecuencia sinusal normal 60–100/min. Sin influencia autonómica (p. ej., corazón trasplantado) la frecuencia intrínseca es de unos 100/min: en reposo **predomina el tono vagal**.",
-            "La frecuencia cambia sobre todo al cambiar la **pendiente de la fase 4**."
-          ]
-        },
-        {
-          "note": "**Enfermedad del nodo sinusal**: bradicardia sinusal, pausas, a veces alternando con taquicardias auriculares (taqui-bradi). Marcapasos si hay síntomas."
         }
       ]
     },

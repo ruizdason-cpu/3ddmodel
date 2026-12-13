@@ -120,6 +120,63 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Todas las válvulas cardíacas se abren y se cierran de forma **pasiva**, empujadas por diferencias de presión; ningún músculo las abre ni las cierra.",
+            "Las **válvulas AV** (tricúspide, mitral) son finas y membranosas y se cierran casi sin reflujo. Las **semilunares** (aórtica, pulmonar) se cierran de golpe al final de la sístole, dejan pasar la sangre a mucha más velocidad por un orificio menor y se desgastan más; no tienen cuerdas.",
+            "El **cierre** de las válvulas produce los ruidos cardíacos; la **apertura** normalmente es silenciosa."
+          ]
+        },
+        {
+          "p": "La válvula mitral se abre cuando la presión del ventrículo izquierdo cae por debajo de la del atrio izquierdo (inicio del llenado) y se cierra cuando el ventrículo empieza a contraerse; su cierre forma la mayor parte del **R1**, que se oye mejor en el **ápex** (foco mitral). Los [[papillary-muscles|músculos papilares]] y las cuerdas impiden que se evierta."
+        },
+        {
+          "h": "Soplos"
+        },
+        {
+          "table": [
+            [
+              "Lesión",
+              "Momento",
+              "Sonido"
+            ],
+            [
+              "**Insuficiencia mitral**",
+              "**Sistólico**",
+              "Soplante, agudo; se transmite por el ventrículo izquierdo hasta el **ápex** (el atrio izquierdo está demasiado profundo)"
+            ],
+            [
+              "**Estenosis mitral**",
+              "**Diastólico** (nada en el primer tercio de la diástole)",
+              "Retumbo débil y muy grave: la presión del atrio izquierdo rara vez pasa de 30 mmHg, así que la presión impulsora es pequeña; gran parte del sonido queda por debajo de lo audible"
+            ]
+          ]
+        },
+        {
+          "h": "Qué falla en la circulación"
+        },
+        {
+          "list": [
+            "Ambas lesiones reducen el flujo neto del atrio izquierdo al ventrículo izquierdo, de modo que la sangre se estanca y **sube la presión atrial izquierda**.",
+            "Por encima de unos 7–8 mmHg, cada aumento de la presión atrial izquierda se transmite casi por completo a los capilares y arterias pulmonares y sobrecarga el corazón derecho.",
+            "El **edema pulmonar** suele aparecer solo cuando la presión media del atrio izquierdo pasa de **25 mmHg** (a veces 40), porque los linfáticos pulmonares aumentan mucho de tamaño y drenan el líquido. En la estenosis mitral crónica se han medido presiones capilares de 40–45 mmHg sin edema mortal.",
+            "El atrio izquierdo distendido se dilata y a menudo desarrolla **fibrilación atrial**, sobre todo en la estenosis mitral.",
+            "Compensación: la retención renal de sal y agua aumenta la **volemia** y el retorno venoso; pero la reserva cardíaca disminuye, y en la valvulopatía mitral el ejercicio puede causar edema pulmonar grave en unos **10 minutos**."
+          ]
+        },
+        {
+          "note": "**Insuficiencia mitral funcional**: la válvula es normal, pero un ventrículo izquierdo dilatado (insuficiencia con FE reducida) separa los músculos papilares y las valvas no se juntan. Los fármacos para la insuficiencia que reducen el ventrículo pueden atenuarla; la cirugía o un clip de las valvas por catéter alivian los síntomas."
+        },
+        {
+          "note": "**Fiebre reumática**: tras una faringitis por estreptococo del grupo A, los anticuerpos reaccionan también con proteínas del propio cuerpo. En los bordes valvulares crecen lesiones fibrinosas y voluminosas que después cicatrizan, de modo que las valvas se fusionan (**estenosis**) o no llegan a cerrar (**insuficiencia**); ambas suelen coexistir. La **mitral**, que soporta más esfuerzo mecánico, es la más afectada, seguida de la **aórtica**; las válvulas derechas, de baja presión, mucho menos."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Función de las válvulas (pág. PDF 128); cap. 23 Ruidos cardíacos; lesiones valvulares; valvulopatía mitral (288–294); cap. 39 Circulación pulmonar (507–509)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -128,40 +185,6 @@
             "**Degeneración mixomatosa** (prolapso mitral): exceso de proteoglucanos en la esponjosa, colágeno y elastina fragmentados; más señalización de **TGF-β**.",
             "**Síndrome de Marfan** (FBN1 / fibrilina-1) → ↑actividad de TGF-β → prolapso y dilatación de la raíz aórtica.",
             "**Cardiopatía reumática**: los anticuerpos contra la **proteína M** estreptocócica reaccionan de forma cruzada con proteínas cardíacas (**mimetismo molecular**, hipersensibilidad tipo II). La mitral es la valva más afectada."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Se cierra al inicio de la contracción isovolumétrica → componente principal de **R1**.",
-            "Se abre cuando la presión del VI cae por debajo de la del AI → llenado rápido (onda E) y luego contracción auricular (onda A)."
-          ]
-        },
-        {
-          "table": [
-            [
-              "Lesión",
-              "Soplo",
-              "Claves"
-            ],
-            [
-              "Estenosis mitral",
-              "Retumbo diastólico grave tras un **chasquido de apertura**",
-              "Casi siempre reumática; ↑presión del AI → FA, congestión pulmonar; empeora con frecuencias altas"
-            ],
-            [
-              "Insuficiencia mitral",
-              "**Holosistólico** en el vértice → axila",
-              "Sobrecarga de volumen del VI"
-            ],
-            [
-              "Prolapso de la valva mitral",
-              "**Clic mesosistólico** ± soplo telesistólico",
-              "Bipedestación/Valsalva (menos precarga) → clic más precoz"
-            ]
           ]
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "_readme": "Books the notes were written from (paraphrased in our own words, never copied). Moore: PDF page numbers of the user's copy. Ross: page numbers printed in the book.",
+  "_readme": "Books the notes were written from (paraphrased in our own words, never copied). Moore and Guyton: PDF page numbers of the user's copy. Ross: page numbers printed in the book.",
   "sources": {
     "moore-8": {
       "en": "Moore, Dalley & Agur. Clinically Oriented Anatomy, 8th ed. (Spanish edition: Anatomía con orientación clínica, 8.ª ed., Wolters Kluwer, 2018). Chapter 4, Thorax.",
@@ -8,6 +8,10 @@
     "ross-8": {
       "en": "Ross MH, Pawlina W. Histology: A Text and Atlas, 8th ed. (Spanish edition: Histología: Texto y Atlas, 8.ª ed., Wolters Kluwer). Chapters 11 (cardiac muscle) and 13 (cardiovascular system). Book page numbers.",
       "es": "Ross MH, Pawlina W. Histología: Texto y Atlas, 8.ª ed. Wolters Kluwer. Capítulos 11 (músculo cardíaco) y 13 (sistema cardiovascular). Números de página del libro."
+    },
+    "guyton-15": {
+      "en": "Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology, 15th ed. (Spanish edition: Tratado de Fisiología Médica, 15.ª ed., Elsevier). Chapters 9–11, 15, 20–23, 39 and 84. PDF page numbers of the user's copy.",
+      "es": "Hall JE, Hall ME. Guyton y Hall. Tratado de Fisiología Médica, 15.ª ed. Elsevier. Capítulos 9–11, 15, 20–23, 39 y 84. Números de página del PDF del usuario."
     }
   }
 }

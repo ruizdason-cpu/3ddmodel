@@ -97,6 +97,105 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "El sistema de conducción hace que el corazón lata por sí solo unas **70–80 veces por minuto** (unas 100 000 veces al día). Tiene dos funciones: **iniciar** cada latido en el [[sa-node|nodo SA]] y **propagarlo** de forma que los atrios se contraigan alrededor de **1/6 s antes** que los ventrículos y todas las partes de cada ventrículo se contraigan casi a la vez."
+        },
+        {
+          "h": "Cronología de un impulso"
+        },
+        {
+          "table": [
+            [
+              "Paso",
+              "Tiempo desde el nodo SA",
+              "Velocidad"
+            ],
+            [
+              "Nodo SA → músculo atrial (y haz de Bachmann al atrio izquierdo)",
+              "empieza en 0 s",
+              "Músculo atrial 0,3 m/s; vías internodales y haz de Bachmann ≈ 1 m/s"
+            ],
+            [
+              "Llega al [[av-node|nodo AV]]",
+              "**0,03 s**",
+              "—"
+            ],
+            [
+              "Retraso en el nodo AV",
+              "+0,09 s",
+              "Muy lenta (pocas uniones comunicantes)"
+            ],
+            [
+              "Retraso en el fascículo AV penetrante",
+              "+0,04 s (retraso AV total 0,13 s)",
+              "—"
+            ],
+            [
+              "Llega al tabique ventricular",
+              "**0,16 s**",
+              "—"
+            ],
+            [
+              "[[his-purkinje|Ramas → terminaciones de Purkinje]]",
+              "+0,03 s",
+              "**1,5–4 m/s** (la más rápida)"
+            ],
+            [
+              "Endocardio → epicardio por el músculo ventricular",
+              "+0,03 s",
+              "0,3–0,5 m/s"
+            ]
+          ]
+        },
+        {
+          "p": "Así, la última fibra ventricular se excita solo unos **0,06 s** después de la primera, mientras que la contracción dura unos 0,3 s: los ventrículos se contraen como un todo. El **intervalo PR (~0,16 s)** del ECG refleja sobre todo el retraso AV, y el **QRS (~0,08 s)** la propagación por los ventrículos."
+        },
+        {
+          "h": "Marcapasos de reserva"
+        },
+        {
+          "table": [
+            [
+              "Tejido",
+              "Frecuencia propia (por min)"
+            ],
+            [
+              "Nodo SA",
+              "70–80"
+            ],
+            [
+              "Fibras del nodo AV",
+              "40–60"
+            ],
+            [
+              "Fibras de Purkinje",
+              "15–40"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Normalmente manda el nodo SA porque descarga primero y reinicia a los demás antes de que alcancen el umbral.",
+            "Un **marcapasos ectópico** es cualquier otro punto que toma el control (por ejemplo, una zona del nodo AV o del sistema de Purkinje que se vuelve más rápida que el nodo SA, o que asume el ritmo tras un bloqueo).",
+            "La propagación lenta por músculo común en lugar de por las fibras de Purkinje (p. ej., bloqueo de rama) puede reducir la eficacia de bombeo un **20–30 %**; la estimulación biventricular (resincronización) la recupera."
+          ]
+        },
+        {
+          "h": "Nervios"
+        },
+        {
+          "list": [
+            "**Vago**: sobre todo a los nodos SA y AV, menos a los atrios y muy poco a los ventrículos. Reduce la frecuencia y la conducción AV.",
+            "**Simpático**: a todas las partes del corazón. Frecuencia más rápida, conducción más rápida, contracción más fuerte."
+          ]
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 10 Excitación rítmica del corazón (pág. PDF 135–141); cap. 11 El electrocardiograma normal (143–144)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -129,51 +228,6 @@
               "Canales de Ca²⁺, If, receptores autonómicos",
               "Canales de Na⁺ y K⁺"
             ]
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "h": "Tiempos y el ECG"
-        },
-        {
-          "table": [
-            [
-              "Parte del ECG",
-              "Qué representa",
-              "Normal"
-            ],
-            [
-              "Onda P",
-              "Despolarización auricular",
-              "< 120 ms"
-            ],
-            [
-              "Intervalo PR",
-              "Atrios + retraso del nodo AV + His–Purkinje",
-              "120–200 ms"
-            ],
-            [
-              "QRS",
-              "Despolarización ventricular",
-              "< 120 ms"
-            ],
-            [
-              "QT",
-              "Despolarización + repolarización ventricular",
-              "≈ < 440 ms en hombres, < 460 ms en mujeres (corregido)"
-            ]
-          ]
-        },
-        {
-          "h": "Jerarquía de marcapasos"
-        },
-        {
-          "list": [
-            "Nodo SA 60–100/min → unión AV 40–60/min → ventricular (Purkinje) 20–40/min.",
-            "El marcapasos más rápido suprime a los demás (**supresión por sobreestimulación**)."
           ]
         }
       ]

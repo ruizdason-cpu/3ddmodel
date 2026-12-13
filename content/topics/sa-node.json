@@ -76,14 +76,53 @@
     "physiology": {
       "blocks": [
         {
-          "list": [
-            "Phase 4 slow depolarisation → threshold → phase 0 (Ca²⁺) → phase 3 repolarisation (K⁺).",
-            "Normal sinus rate 60–100/min. With no autonomic input (e.g. transplanted heart) the intrinsic rate is about 100/min: at rest **vagal tone dominates**.",
-            "Rate changes mostly by changing the **slope of phase 4**."
+          "p": "The SA node is the heart's normal **pacemaker**. Its cells fire on their own because their resting membrane is leaky to sodium, so each cell drifts up to threshold without any outside signal."
+        },
+        {
+          "h": "Size and position"
+        },
+        {
+          "p": "A thin flattened strip about **3 mm wide, 15 mm long and 1 mm thick**, in the upper posterolateral wall of the right atrium just below and lateral to the opening of the superior vena cava. Its fibres (3–5 µm) are much thinner than atrial fibres (10–15 µm) and have almost no contractile filaments, but they connect directly to atrial muscle."
+        },
+        {
+          "h": "The pacemaker potential, step by step"
+        },
+        {
+          "table": [
+            [
+              "Phase",
+              "What happens"
+            ],
+            [
+              "Resting level",
+              "Only about **−55 to −60 mV** (ventricular muscle: −85 to −90 mV). At this voltage the **fast Na⁺ channels are inactivated**, so they play no part."
+            ],
+            [
+              "Slow rise",
+              "Na⁺ (and Ca²⁺) leak in through slow channels (the **'funny' current**), so the potential climbs steadily."
+            ],
+            [
+              "Threshold ≈ −40 mV",
+              "**L-type Ca²⁺ channels** open → the slower, rounder action potential."
+            ],
+            [
+              "Recovery",
+              "After 100–150 ms the Ca²⁺ channels close and many **K⁺ channels** open; K⁺ leaving the cell pulls the potential back down (hyperpolarisation), and the cycle restarts."
+            ]
           ]
         },
         {
-          "note": "**Sick sinus syndrome**: sinus bradycardia, pauses, sometimes alternating with atrial tachycardias (tachy-brady). Treated with a pacemaker if symptomatic."
+          "h": "Nerve control of the rate"
+        },
+        {
+          "list": [
+            "**Acetylcholine (vagus)** opens more K⁺ channels: the cells are hyperpolarised to about **−65 to −75 mV**, so they take longer to reach threshold. Moderate vagal activity can halve the rate; strong stimulation can stop the node.",
+            "**Noradrenaline (sympathetic)**, via **β₁ receptors**, increases Na⁺ and Ca²⁺ entry: the slow rise is steeper and the rate goes up (maximal stimulation can nearly triple it).",
+            "Stretch of the right atrial wall also speeds the node a little (10–20%)."
+          ]
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 10 Rhythmical excitation of the heart › Sinus node; Control of excitation (PDF p. 135–136, 139–140); ch. 9 (p. 132)."
         }
       ]
     },
@@ -126,6 +165,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

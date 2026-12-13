@@ -44,6 +44,9 @@ To add detail: add the model file, add one manifest entry, add one content file.
   paraphrased with PDF page references ("Source:" line at the end of each tab).
 - **Detailed Histology tabs from Ross** (*Histología: Texto y Atlas*, 8.ª ed., ch. 11 cardiac muscle and ch. 13
   cardiovascular system): all 20 topics, paraphrased with book page references.
+- **Detailed Physiology tabs from Guyton** (*Tratado de Fisiología Médica*, 15.ª ed.: heart, ECG, vessels, cardiac
+  output, coronary, valve and congenital disease, pulmonary and fetal circulation): all 20 topics, paraphrased with
+  PDF page references. Biochem and Pharm tabs are still our own drafts.
 - **English / Spanish**: the EN | ES button (or `?lang=es`) switches names, panel, cards and all five study tabs.
 - Not in the data, so not shown: pectinate muscles, trabeculae carneae, moderator band, fossa ovalis (as a shape),
   SA/AV nodal arteries, Thebesian veins. Chordae tendineae are part of each leaflet's mesh and are pointed to by labels.

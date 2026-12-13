@@ -100,12 +100,82 @@
     "physiology": {
       "blocks": [
         {
-          "list": [
-            "Three jobs: **reservoir** (ventricular systole), **conduit** (early diastole), **booster pump** (late diastole).",
-            "The atrial 'kick' adds roughly 20–30% of ventricular filling; more important with stiff ventricles and fast rates; **lost in atrial fibrillation**.",
-            "Atrial pressure waves (seen in the JVP): **a** (atrial contraction), **c** (tricuspid bulging), **v** (atrial filling); x and y descents.",
-            "ECG: P wave = atrial depolarisation; atrial repolarisation is hidden in the QRS."
+          "p": "The atria are mainly **entry chambers and primer pumps** for the ventricles. Most ventricular filling happens passively; the atrial contraction only tops it up."
+        },
+        {
+          "h": "Three roles in each cycle"
+        },
+        {
+          "table": [
+            [
+              "Role",
+              "When",
+              "Share of ventricular filling"
+            ],
+            [
+              "**Reservoir**",
+              "Ventricular systole: AV valves shut, the atria fill from the veins",
+              "—"
+            ],
+            [
+              "**Conduit**",
+              "Early and mid diastole: blood flows straight through the open AV valves",
+              "**70–80%**"
+            ],
+            [
+              "**Booster pump**",
+              "End of diastole: atrial contraction",
+              "**20–30%**"
+            ]
           ]
+        },
+        {
+          "p": "The atrial kick can raise ventricular pumping efficiency by up to about 30%, but because a resting heart can pump 300–400% more than the body needs, losing it (e.g. atrial fibrillation) often goes unnoticed at rest and shows up on exercise. It matters more when the ventricle is **stiff** (age, hypertension, diabetes)."
+        },
+        {
+          "h": "Atrial pressure waves"
+        },
+        {
+          "table": [
+            [
+              "Wave",
+              "Cause"
+            ],
+            [
+              "**a**",
+              "Atrial contraction: about +4–6 mmHg on the right, +7–8 mmHg on the left"
+            ],
+            [
+              "**c**",
+              "Start of ventricular contraction: slight backflow and AV valves bulging toward the atria"
+            ],
+            [
+              "**v**",
+              "Late systole: atria filling from the veins while the AV valves are closed; falls when they open"
+            ]
+          ]
+        },
+        {
+          "h": "Electrical facts"
+        },
+        {
+          "list": [
+            "Impulses spread through atrial muscle at about 0.3 m/s, and faster (~1 m/s) along the **anterior, middle and posterior internodal pathways** and **Bachmann's bundle** (to the left atrium).",
+            "The atrial refractory period is much **shorter** than the ventricular one, so atria can beat faster than ventricles.",
+            "Atrial **repolarisation** is hidden inside the QRS on the ECG."
+          ]
+        },
+        {
+          "h": "Stretch reflexes"
+        },
+        {
+          "p": "Stretching the right atrium speeds the SA node directly (10–20%) and through the **Bainbridge reflex** (vagal afferents → brainstem → sympathetic and vagal efferents), raising the rate by up to 40–60%. This helps the heart pump away extra returning blood."
+        },
+        {
+          "note": "**Mitral valve disease and atrial fibrillation**: a high left atrial pressure gradually **enlarges the left atrium**. The longer path lets impulses circle and re-enter (circus movement), so late mitral disease, especially **mitral stenosis**, often leads to **atrial fibrillation**, which weakens pumping further."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 The heart as a pump › Function of the atria (PDF p. 127, 132); ch. 10 (p. 136–137); ch. 11 ECG (p. 143); ch. 23 Mitral valve disease (p. 293)."
         }
       ]
     },
@@ -139,6 +209,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

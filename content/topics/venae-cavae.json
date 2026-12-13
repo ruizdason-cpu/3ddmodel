@@ -109,12 +109,47 @@
     "physiology": {
       "blocks": [
         {
+          "p": "All systemic venous blood ends in the right atrium through the venae cavae, so **right atrial pressure = central venous pressure**. The veins are also the body's main **blood reservoir**: more than **60%** of the blood volume sits in them."
+        },
+        {
+          "h": "Central venous pressure"
+        },
+        {
           "list": [
-            "Right atrial (central venous) pressure is about 2–8 mmHg; the **JVP** shows it because there are no valves between the internal jugular and the right atrium.",
-            "**Inspiration** lowers chest pressure → more venous return. A paradoxical rise in JVP on inspiration = **Kussmaul sign** (constrictive pericarditis).",
-            "Venous return depends on mean systemic filling pressure minus right atrial pressure (Guyton).",
-            "Fetus: IVC blood (oxygen-rich, from the placenta) is directed through the foramen ovale; SVC blood goes to the right ventricle."
+            "Normally about **0 mmHg** (atmospheric). It is set by the balance between the heart pumping blood out of the right atrium and blood flowing in from the periphery.",
+            "It can rise to **20–30 mmHg** in severe heart failure or after massive transfusion, and fall to about **−3 to −5 mmHg** when the heart pumps very strongly or after haemorrhage.",
+            "Large veins entering the chest are partly **collapsed** at several points (over the first rib, in the neck, by abdominal pressure). They open fully once right atrial pressure exceeds about +4 to +6 mmHg.",
+            "**At the bedside**: sitting up, neck veins are normally flat. At about **+10 mmHg** the lower neck veins bulge; at **+15 mmHg** nearly all are distended."
           ]
+        },
+        {
+          "h": "Venous return"
+        },
+        {
+          "p": "Blood returns to the heart down a pressure gradient: **venous return = (mean systemic filling pressure − right atrial pressure) ÷ resistance to venous return**. Typical values: (7 − 0) ÷ 1.4 ≈ **5 L/min**."
+        },
+        {
+          "list": [
+            "**Mean systemic filling pressure** (~7 mmHg) is the pressure everywhere if the heart stopped. It rises with blood volume and **sympathetic** constriction of the veins (up to ~14) and falls with venodilation (~4).",
+            "If right atrial pressure rises to about +7 mmHg, venous return stops. If it falls below about −2 mmHg, return stops increasing (**plateau**), because the great veins collapse.",
+            "Veins can give up blood when needed: sympathetic venoconstriction lets the circulation work almost normally after losing up to **20–25%** of blood volume."
+          ]
+        },
+        {
+          "h": "Gravity and the venous pump"
+        },
+        {
+          "list": [
+            "Standing completely still, foot vein pressure is about **+90 mmHg** (the weight of the blood column), while right atrial pressure stays near 0.",
+            "Each leg movement squeezes veins, and **venous valves** let blood go only toward the heart (**muscle pump**). Standing motionless for 15–30 min can pool so much blood that a person faints.",
+            "Raised **abdominal pressure** (pregnancy, large tumours, ascites) raises leg vein pressure, because leg veins must exceed it to empty into the IVC."
+          ]
+        },
+        {
+          "p": "Before birth, the **IVC** carries well-oxygenated placental blood (via the ductus venosus) that is aimed through the foramen ovale into the left atrium, while **SVC** blood goes down into the right ventricle; see [[interatrial-septum|interatrial septum]]."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 15 Veins and their functions (PDF p. 187, 192–195); ch. 20 Venous return; mean filling pressure (p. 256–258); ch. 84 Fetal circulation (p. 1051)."
         }
       ]
     },
@@ -131,6 +166,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

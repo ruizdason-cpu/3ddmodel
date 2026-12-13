@@ -163,14 +163,64 @@
     "physiology": {
       "blocks": [
         {
+          "p": "The aorta is the first and largest **pressure reservoir**. Its elastic wall stretches during ejection and recoils during diastole, so blood keeps flowing to the tissues between beats and arrives at the capillaries almost without pulsation."
+        },
+        {
+          "h": "Pressures"
+        },
+        {
           "list": [
-            "**Windkessel effect**: the elastic wall stretches in systole and recoils in diastole, keeping blood flowing between beats.",
-            "Stiffening with age → higher systolic pressure and wider pulse pressure (isolated systolic hypertension).",
-            "**Baroreceptors** in the arch (afferents in the vagus) and carotid sinus (glossopharyngeal) control blood pressure."
+            "About **120/80 mmHg** in a healthy young adult. The difference (≈ 40) is the **pulse pressure**.",
+            "**Mean arterial pressure** is closer to diastolic than systolic because diastole lasts longer: roughly **60% diastolic + 40% systolic**.",
+            "When the aortic valve closes, a brief backflow makes a notch, the **incisura**, then pressure falls slowly through diastole as the stretched wall pushes blood on.",
+            "The whole systemic arterial tree holds about **700 mL** at a mean pressure of 100 mmHg; with only 400 mL the pressure falls to zero."
           ]
         },
         {
-          "note": "**Aortic dissection**: tearing pain to the back, different blood pressures in the two arms. Stanford **A** (ascending) → surgery; **B** (descending only) → usually medical."
+          "h": "Pulse pressure and stiff arteries"
+        },
+        {
+          "list": [
+            "Pulse pressure depends on (1) **stroke volume** and (2) arterial **compliance**: pulse pressure ≈ stroke volume ÷ compliance.",
+            "Arteries stiffened by **arteriosclerosis** can double the pulse pressure. This is why systolic pressure (and pulse pressure) keep rising after about age 60.",
+            "Veins are about **8 times** more distensible than arteries; the systemic arteries are the least distensible part of the circulation."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Condition",
+              "Aortic pulse"
+            ],
+            [
+              "Aortic stenosis",
+              "Small, slow-rising pulse"
+            ],
+            [
+              "Patent ductus arteriosus",
+              "Wide pulse pressure: 50% or more of each stroke runs back into the pulmonary artery, so diastolic pressure falls low"
+            ],
+            [
+              "Aortic regurgitation",
+              "Pressure may fall near zero between beats; **no incisura**"
+            ],
+            [
+              "Arteriosclerosis",
+              "Pulse pressure up to twice normal"
+            ]
+          ]
+        },
+        {
+          "h": "The pulse wave"
+        },
+        {
+          "p": "The pulse is a **pressure wave**, not the blood itself. It travels at **3–5 m/s** in the aorta, **7–10 m/s** in large branches and **15–35 m/s** in small arteries (the less compliant the vessel, the faster): 15 or more times faster than the blood moves. It is progressively **damped** in small arteries and arterioles."
+        },
+        {
+          "note": "**Coarctation of the aorta**: a congenital narrowing, usually in the proximal descending thoracic aorta above the diaphragm. Pressure is much higher in the upper body than in the lower body; some blood bypasses the narrowing through small collateral arteries."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Aortic pressure curve (PDF p. 129); ch. 15 Vascular distensibility; arterial pressure pulsations; mean arterial pressure (p. 187–192); ch. 23 Coarctation; bicuspid aortopathy (p. 291, 294)."
         }
       ]
     },
@@ -188,6 +238,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

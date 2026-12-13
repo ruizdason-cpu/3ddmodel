@@ -144,45 +144,99 @@
     "physiology": {
       "blocks": [
         {
-          "h": "Timing and the ECG"
+          "p": "The conduction system makes the heart beat on its own about **70–80 times a minute** (about 100,000 times a day). It has two jobs: **start** each beat at the [[sa-node|SA node]], and **spread** it so the atria contract about **1/6 s before** the ventricles and all parts of each ventricle contract almost together."
+        },
+        {
+          "h": "Timing of one impulse"
         },
         {
           "table": [
             [
-              "ECG part",
-              "What it shows",
-              "Normal"
+              "Step",
+              "Time from SA node",
+              "Speed"
             ],
             [
-              "P wave",
-              "Atrial depolarisation",
-              "< 120 ms"
+              "SA node → atrial muscle (and Bachmann's bundle to the left atrium)",
+              "starts at 0 s",
+              "Atrial muscle 0.3 m/s; internodal pathways and Bachmann's bundle ≈ 1 m/s"
             ],
             [
-              "PR interval",
-              "Atria + AV node delay + His–Purkinje",
-              "120–200 ms"
+              "Reaches the [[av-node|AV node]]",
+              "**0.03 s**",
+              "—"
             ],
             [
-              "QRS",
-              "Ventricular depolarisation",
-              "< 120 ms"
+              "Delay in the AV node",
+              "+0.09 s",
+              "Very slow (few gap junctions)"
             ],
             [
-              "QT",
-              "Ventricular depolarisation + repolarisation",
-              "≈ < 440 ms men, < 460 ms women (corrected)"
+              "Delay in the penetrating AV bundle",
+              "+0.04 s (total AV delay 0.13 s)",
+              "—"
+            ],
+            [
+              "Reaches the ventricular septum",
+              "**0.16 s**",
+              "—"
+            ],
+            [
+              "[[his-purkinje|Bundle branches → Purkinje endings]]",
+              "+0.03 s",
+              "**1.5–4 m/s** (fastest)"
+            ],
+            [
+              "Endocardium → epicardium through ventricular muscle",
+              "+0.03 s",
+              "0.3–0.5 m/s"
             ]
           ]
         },
         {
-          "h": "Pacemaker hierarchy"
+          "p": "So the last ventricular fibre is excited only about **0.06 s** after the first, while contraction lasts about 0.3 s: the ventricles squeeze as one. The ECG **PR interval (~0.16 s)** mostly reflects the AV delay, and the **QRS (~0.08 s)** reflects spread through the ventricles."
+        },
+        {
+          "h": "Back-up pacemakers"
+        },
+        {
+          "table": [
+            [
+              "Tissue",
+              "Own rate (per min)"
+            ],
+            [
+              "SA node",
+              "70–80"
+            ],
+            [
+              "AV node fibres",
+              "40–60"
+            ],
+            [
+              "Purkinje fibres",
+              "15–40"
+            ]
+          ]
         },
         {
           "list": [
-            "SA node 60–100/min → AV junction 40–60/min → ventricular (Purkinje) 20–40/min.",
-            "The fastest pacemaker suppresses the others (**overdrive suppression**)."
+            "The SA node normally wins because it fires first and resets the others before they reach threshold.",
+            "An **ectopic pacemaker** is any other site that takes over (for example a part of the AV node or Purkinje system that becomes faster than the SA node, or one that takes over after block).",
+            "Slow spread through ordinary muscle instead of Purkinje fibres (e.g. bundle-branch block) can cut pumping efficiency by **20–30%**; biventricular pacing (resynchronisation) restores it."
           ]
+        },
+        {
+          "h": "Nerves"
+        },
+        {
+          "list": [
+            "**Vagus**: mostly to the SA and AV nodes, less to the atria, very little to the ventricles. Slows the rate and AV conduction.",
+            "**Sympathetic**: to all parts of the heart. Faster rate, faster conduction, stronger contraction."
+          ]
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 10 Rhythmical excitation of the heart (PDF p. 135–141); ch. 11 The normal ECG (p. 143–144)."
         }
       ]
     },
@@ -233,6 +287,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

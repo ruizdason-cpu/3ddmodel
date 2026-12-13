@@ -84,20 +84,54 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Adónde va la sangre venosa coronaria"
+        },
+        {
+          "table": [
+            [
+              "Vía",
+              "Drena",
+              "Hacia"
+            ],
+            [
+              "**Seno coronario**",
+              "Cerca del **75 %** de la sangre venosa del **ventrículo izquierdo**",
+              "Atrio derecho"
+            ],
+            [
+              "**Venas cardíacas anteriores**",
+              "La mayor parte de la sangre venosa del **ventrículo derecho**",
+              "Directamente al atrio derecho (no por el seno)"
+            ],
+            [
+              "**Venas de Tebesio (venas cardíacas mínimas)**",
+              "Una cantidad muy pequeña",
+              "Directamente a todas las cavidades"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Todo el flujo coronario (≈ 225 mL/min en reposo, 4–5 % del gasto cardíaco) vuelve por estas vías.",
+            "Como el corazón extrae cerca del **70 %** del oxígeno de la sangre coronaria incluso en reposo, la sangre del seno coronario es muy pobre en oxígeno y tiene poca reserva que ceder.",
+            "En la isquemia grave, la **adenosina** y otros productos de degradación salen de las células musculares y pasan a la sangre venosa coronaria (la adenosina también dilata las arteriolas coronarias)."
+          ]
+        },
+        {
+          "p": "Las venas de Tebesio que desembocan en las cavidades **izquierdas** añaden un poco de sangre desoxigenada al lado arterial sistémico, junto con la sangre venosa bronquial que drena en las venas pulmonares (ver [[pulmonary-veins|venas pulmonares]])."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 21 Circulación coronaria › Anatomía fisiológica; flujo normal; control; metabolismo (pág. PDF 267–269)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "La sangre del seno coronario tiene una **saturación de oxígeno muy baja** (en torno al 30 %) porque el corazón extrae mucho oxígeno."
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "La mayor parte de la sangre venosa del ventrículo izquierdo vuelve por el seno coronario.",
-            "Las venas de Tebesio que drenan en el corazón izquierdo son un pequeño cortocircuito derecha-izquierda normal (parte del gradiente A–a normal)."
-          ]
         }
       ]
     },

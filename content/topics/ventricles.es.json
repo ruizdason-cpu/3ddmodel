@@ -115,6 +115,113 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "El músculo cardíaco en resumen"
+        },
+        {
+          "list": [
+            "Las células se unen por sus extremos mediante **discos intercalares** con uniones comunicantes, de modo que el músculo se comporta como un **sincitio funcional**: si se excita una célula, la masa entera la sigue.",
+            "El potencial de acción sube de −85 a unos +20 mV y luego mantiene una **meseta de ~0,2 s**, porque los **canales lentos de Ca²⁺ tipo L** siguen abiertos y baja la permeabilidad al K⁺.",
+            "El **período refractario** (0,25–0,30 s, más ~0,05 s relativo) dura casi tanto como la contracción, por eso el corazón no puede tetanizarse y siempre se relaja para llenarse.",
+            "**Liberación de calcio inducida por calcio**: el Ca²⁺ que entra por los canales de los túbulos T abre los **receptores de rianodina** del retículo sarcoplásmico, que liberan mucho más Ca²⁺ y desencadenan la contracción."
+          ]
+        },
+        {
+          "h": "El ciclo cardíaco (ventrículo izquierdo)"
+        },
+        {
+          "table": [
+            [
+              "Fase",
+              "Qué ocurre",
+              "Cifras"
+            ],
+            [
+              "Llenado",
+              "Válvula mitral abierta. **Llenado rápido** en el primer tercio de la diástole, poco en el tercio medio y el **empuje atrial** en el último tercio",
+              "Sube a ~110–120 mL"
+            ],
+            [
+              "**Contracción isovolumétrica**",
+              "Todas las válvulas cerradas; sube la presión. Empieza con el cierre mitral (**R1**)",
+              "0,02–0,03 s"
+            ],
+            [
+              "Eyección",
+              "La válvula aórtica se abre a ~80 mmHg. Cerca del 70 % sale en el primer tercio (eyección rápida)",
+              "Volumen sistólico ~70 mL"
+            ],
+            [
+              "**Relajación isovolumétrica**",
+              "Se cierra la válvula aórtica (**R2**); la presión cae con todas las válvulas cerradas",
+              "0,03–0,06 s; quedan ~40–50 mL"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "A 72 latidos/min un ciclo dura **0,833 s**; la sístole ocupa cerca del **40 %** (cerca del 65 % al triple de esa frecuencia, por lo que las frecuencias altas acortan el llenado).",
+            "**Fracción de eyección** = volumen sistólico ÷ volumen telediastólico ≈ **60 %** (normal 50–70 %). Con una contracción intensa el volumen telesistólico puede bajar a 10–20 mL; el telediastólico puede llegar a 150–180 mL.",
+            "El **ventrículo derecho** hace el mismo ciclo con cerca de **1/6** de la presión (≈ 25 mmHg sistólica) y cerca de 1/6 del trabajo."
+          ]
+        },
+        {
+          "h": "Bucle presión–volumen, precarga y poscarga"
+        },
+        {
+          "list": [
+            "El bucle empieza en ~50 mL y 2–3 mmHg, se llena hasta ~120 mL a 5–7 mmHg, sube en vertical en la contracción isovolumétrica, expulsa y vuelve. Su área es el **trabajo externo** del latido.",
+            "**Precarga** = la distensión al final del llenado (presión/volumen telediastólico). **Poscarga** = la presión contra la que debe empujar el ventrículo (presión aórtica).",
+            "Presión isovolumétrica máxima: **250–300 mmHg** en el ventrículo izquierdo y 60–80 en el derecho.",
+            "**Frank–Starling**: cuanto más se llena el ventrículo, con más fuerza se contrae (dentro de unos límites), de modo que expulsa todo lo que le llega."
+          ]
+        },
+        {
+          "h": "Energía y tensión parietal"
+        },
+        {
+          "list": [
+            "Combustible en reposo: sobre todo **ácidos grasos** (alrededor del 70 %); el resto glucosa y lactato. El consumo de oxígeno sigue a la **tensión × tiempo** de la contracción.",
+            "**Laplace**: tensión parietal ∝ presión × radio. Un ventrículo **dilatado** necesita más tensión (y oxígeno) para generar la misma presión.",
+            "La eficiencia es solo del **20–25 %** (la mayor parte se convierte en calor) y puede bajar hasta un 5 % en la insuficiencia cardíaca."
+          ]
+        },
+        {
+          "h": "Hipertrofia e insuficiencia"
+        },
+        {
+          "table": [
+            [
+              "Tipo",
+              "Causa",
+              "Ventrículo"
+            ],
+            [
+              "Hipertrofia **concéntrica**",
+              "Sobrecarga de presión: estenosis aórtica, hipertensión crónica",
+              "Pared gruesa, cavidad pequeña"
+            ],
+            [
+              "Hipertrofia **excéntrica**",
+              "Sobrecarga de volumen: insuficiencia aórtica o mitral, CIV, disfunción sistólica",
+              "Cavidad grande, más masa"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "El corazón puede pasar de unos **300 g a 800 g**; los vasos coronarios no crecen al mismo ritmo, por lo que el músculo interno (subendocárdico) se vuelve isquémico y fibrótico, con angina y arritmias.",
+            "**Insuficiencia cardíaca con FE reducida** (ICFEr): FE por debajo de un **40 %** (p. ej., tras un infarto). **Con FE preservada** (ICFEp): un ventrículo rígido se llena mal; hoy es más de la mitad de los casos.",
+            "Un **tercer ruido (R3)** en la mesodiástole es normal en jóvenes, pero en adultos mayores suele indicar insuficiencia sistólica; un **R4** (empuje atrial contra un ventrículo rígido) es frecuente en la hipertrofia ventricular izquierda."
+          ]
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Músculo cardíaco; el corazón como bomba (pág. PDF 121–133); cap. 10 (138); cap. 22 Insuficiencia cardíaca (285–286); cap. 23 Ruidos cardíacos; hipertrofia (288–289, 292, 296–297)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -137,54 +244,6 @@
             "Isoformas cardíacas de **troponina I y T** → análisis de daño miocárdico.",
             "Mutaciones de la **cadena pesada de β-miosina (MYH7)** y de la **proteína C de unión a miosina (MYBPC3)** → miocardiopatía hipertrófica.",
             "La **titina** determina la rigidez pasiva (llenado diastólico); las mutaciones truncantes de titina → miocardiopatía dilatada."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "h": "Potencial de acción ventricular"
-        },
-        {
-          "table": [
-            [
-              "Fase",
-              "Corriente principal"
-            ],
-            [
-              "0 ascenso",
-              "Entrada rápida de Na⁺"
-            ],
-            [
-              "1 muesca",
-              "Salida transitoria de K⁺ (Ito)"
-            ],
-            [
-              "2 meseta",
-              "Entrada de Ca²⁺ (tipo L) equilibrada con salida de K⁺"
-            ],
-            [
-              "3 repolarización",
-              "Salida de K⁺ (IKr, IKs)"
-            ],
-            [
-              "4 reposo (≈ −90 mV)",
-              "K⁺ (IK1)"
-            ]
-          ]
-        },
-        {
-          "p": "La meseta larga da un **periodo refractario largo**, así que el músculo cardíaco no puede tetanizarse."
-        },
-        {
-          "h": "Cifras de la bomba (aprox., ventrículo izquierdo)"
-        },
-        {
-          "list": [
-            "Volumen telediastólico ~120 mL, telesistólico ~50 mL → volumen sistólico ~70 mL; **fracción de eyección 55–70 %**.",
-            "**Frank–Starling**: más estiramiento (precarga) → contracción más fuerte.",
-            "**Laplace**: tensión parietal ∝ presión × radio / grosor de la pared. Sobrecarga de presión → hipertrofia **concéntrica**; sobrecarga de volumen → hipertrofia **excéntrica** (dilatación)."
           ]
         }
       ]

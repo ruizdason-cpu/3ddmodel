@@ -99,11 +99,28 @@
     "physiology": {
       "blocks": [
         {
+          "p": "A common mistake: the papillary muscles **do not close** the AV valves. The valves open and close **passively**, by pressure differences. The papillary muscles contract with the ventricle and pull on the **chordae tendineae** so the leaflets do not bulge too far back into the atria."
+        },
+        {
+          "h": "What they do during the beat"
+        },
+        {
           "list": [
-            "They contract during systole to **keep the leaflets from prolapsing**; they do not open or close the valve.",
-            "**Papillary muscle rupture** after MI (usually days 2–7, typically posteromedial) → sudden severe mitral regurgitation, pulmonary oedema, shock.",
-            "Ischaemic dysfunction or LV dilation pulls the leaflets apart → functional regurgitation."
+            "As the ventricle shortens, the distance from papillary tips to valve ring would fall; the papillary muscles shorten too and keep the chordae taut.",
+            "When the AV valves snap shut at the start of systole, they bulge toward the atria until the chordae **stop them abruptly**. The rebound makes the blood, valves and walls vibrate: this is a main source of the **first heart sound (S1)**."
           ]
+        },
+        {
+          "h": "When they fail"
+        },
+        {
+          "list": [
+            "A **ruptured chorda** or a **paralysed papillary muscle** (e.g. after infarction) lets a leaflet bulge far back, sometimes so much that the valve leaks badly: severe **regurgitation**, possibly fatal.",
+            "**Functional mitral regurgitation**: when the left ventricle dilates (heart failure with reduced EF), the papillary muscles are pulled apart and tether the leaflets so they cannot meet; blood leaks centrally into the left atrium. Drugs that shrink the ventricle can reduce it; surgery or a catheter clip can help."
+          ]
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Function of the valves › Papillary muscles (PDF p. 128); ch. 23 Heart sounds; mitral regurgitation (p. 288, 291)."
         }
       ]
     },
@@ -117,6 +134,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

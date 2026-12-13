@@ -167,13 +167,86 @@
     "physiology": {
       "blocks": [
         {
+          "h": "Normal coronary flow"
+        },
+        {
           "list": [
-            "Resting coronary flow ≈ 250 mL/min (about 5% of cardiac output).",
-            "Left ventricular flow occurs mainly in **diastole** – systole squeezes the vessels. Fast heart rates shorten diastole.",
-            "The **subendocardium** is the most vulnerable layer.",
-            "Oxygen extraction is already high, so more demand is met by **more flow**: metabolic vasodilators (adenosine, NO, K⁺, H⁺, CO₂, low O₂).",
-            "**Coronary steal**: dilating normal vessels can divert flow away from narrowed ones."
+            "At rest about **70 mL/min per 100 g** of heart, about **225 mL/min**: **4–5%** of cardiac output.",
+            "In heavy exercise the heart's work rises 6–9-fold but coronary flow only **3–4-fold**, so the heart extracts more of what it gets.",
+            "The heart already removes about **70%** of the oxygen from coronary blood at rest, so the only real way to get more oxygen is **more flow**.",
+            "Only the innermost 0.1 mm of muscle can be fed directly from blood inside the chambers."
           ]
+        },
+        {
+          "h": "Flow happens mainly in diastole"
+        },
+        {
+          "list": [
+            "In **systole**, the contracting left ventricle squeezes its intramuscular vessels and capillary flow falls sharply; in **diastole** the muscle relaxes and blood flows freely. Right ventricular flow changes much less because that wall is weaker.",
+            "**Subendocardial** vessels are compressed most. Extra vessels in the subendocardial plexus normally make up for this, but this layer is the first to become ischaemic (e.g. hypertrophy, aortic valve disease).",
+            "Fast heart rates shorten diastole, which is one reason tachycardia worsens ischaemia."
+          ]
+        },
+        {
+          "h": "Control"
+        },
+        {
+          "list": [
+            "**Local metabolism is the main controller**: flow rises almost in proportion to the heart's oxygen use. Low O₂ and high metabolism release vasodilators, especially **adenosine** (from breakdown of ATP).",
+            "**Nerves** matter less. Their indirect effect (changing the heart's work) outweighs the direct one: sympathetic stimulation raises work and so dilates the vessels; vagal slowing reduces work and flow.",
+            "Directly, epicardial vessels have mostly **α (constrictor)** receptors and intramuscular ones more **β (dilator)** receptors; strong α constriction can occasionally contribute to spasm."
+          ]
+        },
+        {
+          "h": "Ischaemic heart disease"
+        },
+        {
+          "list": [
+            "Main cause: **atherosclerotic plaques**, often in the first few centimetres of the main coronary arteries. **Acute occlusion** comes from a **thrombus** on a ruptured plaque (or an embolus from it) or from **spasm** (cold, stress, cocaine, smoking).",
+            "**Collaterals**: large coronary arteries barely connect, but small arteries (20–250 µm) do. After sudden occlusion they dilate within seconds but carry less than half the flow needed; flow doubles by day 2–3 and is often near normal in about a month. Slow narrowing over years lets collaterals grow in time.",
+            "In an infarct, central muscle dies within **1–3 h** of total loss of flow; around it lie a non-contracting zone and a weakly contracting zone. Over weeks dead muscle is replaced by **scar**, and healthy muscle hypertrophies.",
+            "Severe ischaemia makes cells lose adenine nucleotides: about half within 30 min, replaced at only about **2% per hour**."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Cause of death after infarction",
+              "Why"
+            ],
+            [
+              "Low output (**cardiogenic shock**)",
+              "Dead muscle bulges out in systole (**systolic stretch**); shock is almost certain when > **40%** of the LV is infarcted; 40–50% of those patients die"
+            ],
+            [
+              "Pulmonary oedema",
+              "Low output → kidneys retain fluid → congestion, often days later"
+            ],
+            [
+              "**Ventricular fibrillation**",
+              "Highest risk in the first **10 min** and again from about 1 h for several hours: K⁺ leak, injury currents, sympathetic reflexes, a dilated ventricle with long conduction paths"
+            ],
+            [
+              "**Rupture**",
+              "Dead wall thins over a few days and gives way → **cardiac tamponade**"
+            ]
+          ]
+        },
+        {
+          "h": "Angina and treatment"
+        },
+        {
+          "list": [
+            "**Angina pectoris**: pain when the heart's demand outstrips coronary flow (exercise, emotion, cold, a full stomach), probably from acid products (lactic acid, histamine, kinins) stimulating pain endings. Felt under the upper sternum and **referred to the left arm, shoulder, neck or face**, because these share spinal segments with the heart (the heart starts in the neck in the embryo).",
+            "Drugs: **nitrates** (nitroglycerin) for attacks; **beta-blockers** reduce the heart's oxygen demand; ACE inhibitors, angiotensin receptor blockers, calcium blockers and ranolazine for chronic stable angina.",
+            "**Bypass grafting (CABG)**: a vein or artery graft from the aorta to beyond the block. **Angioplasty** with a balloon (often with a **stent**) raises flow 3–4-fold; restenosis occurs in 25–40%, often within 6 months, less with drug-eluting stents."
+          ]
+        },
+        {
+          "note": "**Coronary steal**: in a heart working hard, vessels in healthy muscle dilate widely and take most of the flow, leaving little for small collaterals into an ischaemic area. One reason for **rest** in the acute phase of infarction; supervised exercise later improves survival."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 21 Coronary circulation and ischaemic heart disease (PDF p. 267–275); ch. 23 (p. 293)."
         }
       ]
     },
@@ -228,6 +301,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

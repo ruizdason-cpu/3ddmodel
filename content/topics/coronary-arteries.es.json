@@ -145,6 +145,92 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Flujo coronario normal"
+        },
+        {
+          "list": [
+            "En reposo, unos **70 mL/min por 100 g** de corazón, unos **225 mL/min**: el **4–5 %** del gasto cardíaco.",
+            "En el ejercicio intenso el trabajo del corazón aumenta 6–9 veces, pero el flujo coronario solo **3–4 veces**, así que el corazón aprovecha más lo que recibe.",
+            "El corazón ya extrae cerca del **70 %** del oxígeno de la sangre coronaria en reposo, así que la única forma real de obtener más oxígeno es **más flujo**.",
+            "Solo la décima de milímetro más interna del músculo puede nutrirse directamente de la sangre de las cavidades."
+          ]
+        },
+        {
+          "h": "El flujo ocurre sobre todo en diástole"
+        },
+        {
+          "list": [
+            "En la **sístole**, el ventrículo izquierdo al contraerse comprime sus vasos intramusculares y el flujo capilar cae mucho; en la **diástole** el músculo se relaja y la sangre fluye libremente. En el ventrículo derecho el cambio es mucho menor porque su pared es más débil.",
+            "Los vasos **subendocárdicos** son los más comprimidos. Normalmente vasos extra del plexo subendocárdico lo compensan, pero esta capa es la primera en sufrir isquemia (p. ej., hipertrofia, valvulopatía aórtica).",
+            "Las frecuencias rápidas acortan la diástole, una de las razones por las que la taquicardia empeora la isquemia."
+          ]
+        },
+        {
+          "h": "Control"
+        },
+        {
+          "list": [
+            "**El metabolismo local es el regulador principal**: el flujo aumenta casi en proporción al consumo de oxígeno del corazón. El O₂ bajo y el metabolismo alto liberan vasodilatadores, sobre todo **adenosina** (de la degradación del ATP).",
+            "Los **nervios** importan menos. Su efecto indirecto (cambiar el trabajo del corazón) pesa más que el directo: la estimulación simpática aumenta el trabajo y por eso dilata los vasos; la bradicardia vagal reduce el trabajo y el flujo.",
+            "Directamente, los vasos epicárdicos tienen sobre todo receptores **α (constrictores)** y los intramusculares más receptores **β (dilatadores)**; una constricción α intensa puede contribuir a veces al espasmo."
+          ]
+        },
+        {
+          "h": "Cardiopatía isquémica"
+        },
+        {
+          "list": [
+            "Causa principal: **placas de ateroma**, a menudo en los primeros centímetros de las arterias coronarias principales. La **oclusión aguda** se debe a un **trombo** sobre una placa rota (o a un émbolo desprendido) o a un **espasmo** (frío, estrés, cocaína, tabaco).",
+            "**Colaterales**: las grandes arterias coronarias apenas se comunican, pero las pequeñas (20–250 µm) sí. Tras una oclusión brusca se dilatan en segundos, pero llevan menos de la mitad del flujo necesario; el flujo se duplica hacia el 2.º–3.er día y a menudo es casi normal en un mes. Un estrechamiento lento durante años da tiempo a que crezcan.",
+            "En un infarto, el músculo central muere en **1–3 h** de pérdida total de flujo; a su alrededor hay una zona que no se contrae y otra que se contrae débilmente. En semanas el músculo muerto se sustituye por **cicatriz** y el músculo sano se hipertrofia.",
+            "La isquemia grave hace que las células pierdan nucleótidos de adenina: cerca de la mitad en 30 min, que se reponen a solo un **2 % por hora**."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Causa de muerte tras un infarto",
+              "Por qué"
+            ],
+            [
+              "Gasto bajo (**shock cardiogénico**)",
+              "El músculo muerto se abomba hacia fuera en sístole (**estiramiento sistólico**); el shock es casi seguro si se infarta > **40 %** del VI; muere el 40–50 % de esos pacientes"
+            ],
+            [
+              "Edema pulmonar",
+              "Gasto bajo → los riñones retienen líquido → congestión, a menudo días después"
+            ],
+            [
+              "**Fibrilación ventricular**",
+              "Riesgo máximo en los primeros **10 min** y de nuevo desde 1 h durante varias horas: salida de K⁺, corrientes de lesión, reflejos simpáticos, ventrículo dilatado con vías de conducción largas"
+            ],
+            [
+              "**Rotura**",
+              "La pared muerta se adelgaza en unos días y cede → **taponamiento cardíaco**"
+            ]
+          ]
+        },
+        {
+          "h": "Angina y tratamiento"
+        },
+        {
+          "list": [
+            "**Angina de pecho**: dolor cuando la demanda del corazón supera al flujo coronario (ejercicio, emoción, frío, estómago lleno), probablemente por productos ácidos (ácido láctico, histamina, cininas) que estimulan las terminaciones del dolor. Se siente bajo el esternón superior y se **refiere al brazo, hombro, cuello o cara izquierdos**, porque comparten segmentos medulares con el corazón (que en el embrión se origina en el cuello).",
+            "Fármacos: **nitratos** (nitroglicerina) para las crisis; los **betabloqueantes** reducen la demanda de oxígeno; IECA, ARA II, antagonistas del calcio y ranolazina para la angina crónica estable.",
+            "**Bypass coronario (CABG)**: injerto de vena o arteria desde la aorta hasta más allá de la obstrucción. La **angioplastia** con balón (a menudo con **stent**) multiplica el flujo por 3–4; hay reestenosis en el 25–40 %, a menudo en 6 meses, menos con stents farmacoactivos."
+          ]
+        },
+        {
+          "note": "**Robo coronario**: en un corazón que trabaja mucho, los vasos del músculo sano se dilatan y se llevan la mayor parte del flujo, dejando poco a las pequeñas colaterales de una zona isquémica. Es una razón para el **reposo** en la fase aguda del infarto; el ejercicio supervisado posterior mejora la supervivencia."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 21 Circulación coronaria y cardiopatía isquémica (pág. PDF 267–275); cap. 23 (293)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -153,19 +239,6 @@
             "La síntesis de colesterol la controla la **HMG-CoA reductasa** (diana de las estatinas). La **PCSK9** destruye receptores de LDL (diana de los inhibidores de PCSK9). La lipoproteína(a) es un factor de riesgo independiente.",
             "**Óxido nítrico**: la NO sintasa endotelial produce NO a partir de L-arginina → guanilil ciclasa soluble → GMPc → relajación del músculo liso.",
             "La **troponina** sube a las pocas horas del infarto y sigue alta 1–2 semanas; la **CK-MB** se normaliza en 2–3 días (útil para el reinfarto)."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Flujo coronario en reposo ≈ 250 mL/min (un 5 % del gasto cardíaco).",
-            "El flujo del ventrículo izquierdo ocurre sobre todo en **diástole**: la sístole comprime los vasos. Las frecuencias altas acortan la diástole.",
-            "El **subendocardio** es la capa más vulnerable.",
-            "La extracción de oxígeno ya es alta, así que la mayor demanda se cubre con **más flujo**: vasodilatadores metabólicos (adenosina, NO, K⁺, H⁺, CO₂, O₂ bajo).",
-            "**Robo coronario**: dilatar los vasos sanos puede desviar flujo de los estenosados."
           ]
         }
       ]

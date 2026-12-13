@@ -76,32 +76,44 @@
     "physiology": {
       "blocks": [
         {
-          "table": [
-            [
-              "Tissue",
-              "Conduction speed (approx.)"
-            ],
-            [
-              "AV node",
-              "0.05 m/s"
-            ],
-            [
-              "Atrial / ventricular muscle",
-              "0.3–1 m/s"
-            ],
-            [
-              "His–Purkinje",
-              "2–4 m/s (fastest)"
-            ]
-          ]
+          "p": "The bundle of His, its branches and the Purkinje fibres carry the impulse from the [[av-node|AV node]] to the whole ventricular muscle almost instantly, so both ventricles contract together."
+        },
+        {
+          "h": "Why Purkinje fibres are so fast"
         },
         {
           "list": [
-            "Order of activation: **septum (left → right)** first, then apex, then the free walls from **endocardium to epicardium**, base last.",
-            "Normal QRS < 120 ms. **Bundle branch block** → QRS ≥ 120 ms (RBBB: rSR′ in V1; LBBB: broad notched R in V6).",
-            "Left anterior fascicular block → left axis deviation.",
-            "Escape rhythm 20–40/min (broad QRS)."
+            "They conduct at **1.5–4.0 m/s**: about **6 times** faster than ventricular muscle and about **150 times** faster than some AV nodal fibres.",
+            "They are **large** fibres with very **permeable gap junctions** at the intercalated discs, so ions pass easily from cell to cell; they have few myofibrils and barely contract."
           ]
+        },
+        {
+          "h": "Pathway"
+        },
+        {
+          "list": [
+            "The distal bundle runs **5–15 mm** down the septum toward the apex, then splits into **left and right bundle branches** under the endocardium on each side of the septum.",
+            "Branches spread to the apex and turn back toward the base; Purkinje endings penetrate about **one third** of the way into the muscle wall.",
+            "From the start of the bundle branches to the last Purkinje endings takes only about **0.03 s**; then the impulse crosses the muscle (0.3–0.5 m/s), from endocardium to epicardium, in another ~0.03 s."
+          ]
+        },
+        {
+          "h": "One-way conduction"
+        },
+        {
+          "p": "The AV bundle normally lets impulses pass **only from atria to ventricles**, and the fibrous skeleton insulates everywhere else. This stops ventricular impulses from re-entering the atria."
+        },
+        {
+          "note": "**Wolff–Parkinson–White (WPW)**: an extra muscular pathway crosses the fibrous barrier. Impulses can then go round the loop atria → ventricles → atria (**re-entry**) and cause severe tachycardias."
+        },
+        {
+          "h": "Last back-up pacemaker"
+        },
+        {
+          "p": "Purkinje fibres fire on their own at only **15–40/min**. After a sudden complete AV block they need **5–20 s** to start (overdrive suppression), long enough to cause fainting (Stokes–Adams). Slow spread through muscle instead of Purkinje fibres (bundle-branch block) lowers pumping efficiency by 20–30%."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 10 Rhythmical excitation of the heart › Purkinje system; Ventricular muscle; Abnormal pacemakers (PDF p. 137–139)."
         }
       ]
     },
@@ -145,6 +157,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

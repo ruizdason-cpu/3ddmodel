@@ -71,6 +71,88 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "Los atrios son sobre todo **cámaras de entrada y bombas de cebado** de los ventrículos. La mayor parte del llenado ventricular es pasivo; la contracción atrial solo lo completa."
+        },
+        {
+          "h": "Tres funciones en cada ciclo"
+        },
+        {
+          "table": [
+            [
+              "Función",
+              "Cuándo",
+              "Parte del llenado ventricular"
+            ],
+            [
+              "**Reservorio**",
+              "Sístole ventricular: válvulas AV cerradas, los atrios se llenan desde las venas",
+              "—"
+            ],
+            [
+              "**Conducto**",
+              "Diástole precoz y media: la sangre pasa directamente por las válvulas AV abiertas",
+              "**70–80 %**"
+            ],
+            [
+              "**Bomba de refuerzo**",
+              "Final de la diástole: contracción atrial",
+              "**20–30 %**"
+            ]
+          ]
+        },
+        {
+          "p": "El empuje atrial puede aumentar la eficacia de bombeo ventricular hasta cerca de un 30 %, pero como el corazón en reposo puede bombear un 300–400 % más de lo que el cuerpo necesita, su pérdida (p. ej., fibrilación atrial) suele pasar inadvertida en reposo y se nota con el esfuerzo. Importa más cuando el ventrículo es **rígido** (edad, hipertensión, diabetes)."
+        },
+        {
+          "h": "Ondas de presión atrial"
+        },
+        {
+          "table": [
+            [
+              "Onda",
+              "Causa"
+            ],
+            [
+              "**a**",
+              "Contracción atrial: unos +4–6 mmHg en el lado derecho y +7–8 mmHg en el izquierdo"
+            ],
+            [
+              "**c**",
+              "Inicio de la contracción ventricular: leve reflujo y abombamiento de las válvulas AV hacia los atrios"
+            ],
+            [
+              "**v**",
+              "Final de la sístole: los atrios se llenan desde las venas con las válvulas AV cerradas; cae cuando se abren"
+            ]
+          ]
+        },
+        {
+          "h": "Datos eléctricos"
+        },
+        {
+          "list": [
+            "Los impulsos se propagan por el músculo atrial a unos 0,3 m/s, y más rápido (~1 m/s) por las **vías internodales anterior, media y posterior** y por el **haz de Bachmann** (hacia el atrio izquierdo).",
+            "El período refractario atrial es mucho **más corto** que el ventricular, por lo que los atrios pueden latir más rápido que los ventrículos.",
+            "La **repolarización** atrial queda oculta dentro del QRS en el ECG."
+          ]
+        },
+        {
+          "h": "Reflejos de distensión"
+        },
+        {
+          "p": "La distensión del atrio derecho acelera directamente el nodo SA (10–20 %) y a través del **reflejo de Bainbridge** (aferencias vagales → tronco encefálico → eferencias simpáticas y vagales), elevando la frecuencia hasta un 40–60 %. Así el corazón expulsa el exceso de sangre que le llega."
+        },
+        {
+          "note": "**Valvulopatía mitral y fibrilación atrial**: una presión alta en el atrio izquierdo lo va **dilatando**. El recorrido más largo permite que los impulsos circulen y reentren (movimiento circular), por eso la valvulopatía mitral avanzada, sobre todo la **estenosis mitral**, suele llevar a **fibrilación atrial**, que debilita aún más el bombeo."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 El corazón como bomba › Función de los atrios (pág. PDF 127, 132); cap. 10 (136–137); cap. 11 ECG (143); cap. 23 Valvulopatía mitral (293)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -86,18 +168,6 @@
         {
           "list": [
             "Canales propios del atrio: Kv1.5 (IKur) y una IK-ACh mayor; dianas de fármacos selectivos auriculares."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Tres funciones: **reservorio** (sístole ventricular), **conducto** (diástole temprana) y **bomba de refuerzo** (diástole tardía).",
-            "La «patada» auricular aporta un 20–30 % del llenado ventricular; importa más con ventrículos rígidos y frecuencias altas; **se pierde en la fibrilación auricular**.",
-            "Ondas de presión auricular (en el pulso venoso yugular): **a** (contracción auricular), **c** (abombamiento tricuspídeo), **v** (llenado auricular); descensos x e y.",
-            "ECG: onda P = despolarización auricular; la repolarización auricular queda oculta en el QRS."
           ]
         }
       ]

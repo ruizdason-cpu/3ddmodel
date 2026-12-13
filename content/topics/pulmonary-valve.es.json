@@ -89,25 +89,70 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Todas las válvulas cardíacas se abren y se cierran de forma **pasiva**, empujadas por diferencias de presión; ningún músculo las abre ni las cierra.",
+            "Las **válvulas AV** (tricúspide, mitral) son finas y membranosas y se cierran casi sin reflujo. Las **semilunares** (aórtica, pulmonar) se cierran de golpe al final de la sístole, dejan pasar la sangre a mucha más velocidad por un orificio menor y se desgastan más; no tienen cuerdas.",
+            "El **cierre** de las válvulas produce los ruidos cardíacos; la **apertura** normalmente es silenciosa."
+          ]
+        },
+        {
+          "p": "La válvula pulmonar se abre cuando la presión del ventrículo derecho supera unos **8 mmHg** (la diastólica de la arteria pulmonar) y se cierra al final de la sístole. Su cierre es el componente pulmonar del **R2**, que se oye en el **foco pulmonar** (borde esternal superior izquierdo), a lo largo de la arteria pulmonar. Las presiones de este lado son cerca de **1/6** de las aórticas."
+        },
+        {
+          "table": [
+            [
+              "Ruido",
+              "Causa",
+              "Carácter"
+            ],
+            [
+              "**R1** ('lub')",
+              "Cierre de las válvulas **mitral y tricúspide** al inicio de la sístole; las cuerdas frenan las valvas abombadas y vibran la sangre, las válvulas y las paredes",
+              "Tono más grave, más largo (~0,14 s)"
+            ],
+            [
+              "**R2** ('dub')",
+              "Cierre de las válvulas **aórtica y pulmonar** al final de la sístole; la sangre reverbera entre las válvulas y las paredes arteriales",
+              "Tono más agudo, más corto (~0,11 s): las semilunares y las paredes arteriales están más tensas"
+            ],
+            [
+              "**R3**",
+              "Entrada rápida de sangre en el ventrículo en la diástole precoz-media",
+              "Muy grave; normal en jóvenes, suele indicar insuficiencia en adultos mayores"
+            ],
+            [
+              "**R4**",
+              "Contracción atrial contra un ventrículo rígido",
+              "Muy grave (≤ 20 Hz); frecuente en la hipertrofia del VI"
+            ]
+          ]
+        },
+        {
+          "h": "Lesiones y soplos"
+        },
+        {
+          "list": [
+            "La **estenosis** y la **insuficiencia pulmonares** dan soplos parecidos a los aórticos (sistólico y diastólico, respectivamente), pero con presiones menores y más **variación con la respiración**: más intensos en la inspiración.",
+            "El **soplo continuo 'en maquinaria'** de un [[ductus-arteriosus|conducto arterioso persistente]] se oye mejor en este mismo foco pulmonar."
+          ]
+        },
+        {
+          "note": "**Tetralogía de Fallot**, la causa más frecuente de 'bebé azul': (1) la aorta cabalga sobre un defecto septal y recibe sangre de ambos ventrículos; (2) la **estenosis pulmonar** deja llegar poca sangre a los pulmones; (3) una **comunicación interventricular**; (4) **hipertrofia ventricular derecha**. Hasta el 75 % de la sangre venosa evita los pulmones, con cianosis. La cirugía (abrir la estenosis, cerrar el defecto, reconstruir la salida) eleva la esperanza de vida de 3–4 años a 50 o más."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Válvulas; presiones pulmonares (pág. PDF 128–129); cap. 23 Ruidos cardíacos; soplos derechos; CAP; tetralogía de Fallot (288–291, 294–296)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "**Síndrome de Noonan** (PTPN11 y otros genes RAS–MAPK): valva pulmonar gruesa y displásica → estenosis.",
             "La cardiopatía carcinoide también la afecta (ver [[tricuspid-valve|valva tricúspide]])."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Su cierre → **P2**, normalmente justo después de A2.",
-            "La **inspiración** lleva más sangre al corazón derecho → P2 más tardío → **desdoblamiento fisiológico** de R2.",
-            "Desdoblamiento amplio **fijo**: CIA. Desdoblamiento **paradójico**: BRI, estenosis aórtica grave. **P2 intenso**: hipertensión pulmonar.",
-            "Insuficiencia pulmonar en la hipertensión pulmonar = **soplo de Graham Steell**.",
-            "La estenosis pulmonar forma parte de la **tetralogía de Fallot** (con CIV, aorta cabalgante e hipertrofia del VD)."
           ]
         }
       ]

@@ -208,6 +208,97 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "El corazón son dos bombas en serie: el **corazón derecho** impulsa la sangre a través de los pulmones y el **izquierdo** al resto del cuerpo. Cada latido lo inicia el [[sa-node|nodo SA]] y lo propaga el [[conduction-system|sistema de conducción]]; los [[atria|atrios]] actúan sobre todo como bombas de cebado de los [[ventricles|ventrículos]] y las válvulas mantienen el flujo en un solo sentido."
+        },
+        {
+          "h": "Gasto cardíaco"
+        },
+        {
+          "list": [
+            "**Gasto cardíaco = frecuencia cardíaca × volumen sistólico.** En reposo, unos **5,6 L/min** en un varón joven de 70 kg y alrededor de un **15 % menos (≈ 4,9 L/min)** en la mujer; suele redondearse a 5 L/min.",
+            "**Índice cardíaco** = gasto por m² de superficie corporal: unos **3 L/min/m²** en el adulto (≈ 1,7 m²). Supera 4 hacia los 10 años y baja a unos 2,4 a los 80.",
+            "A lo largo del tiempo el corazón solo puede bombear lo que le llega: **gasto cardíaco = retorno venoso**. En la vida diaria el gasto lo fijan sobre todo los **tejidos** (su metabolismo y su flujo local), no el propio corazón.",
+            "**Reserva cardíaca**: un corazón joven y sano puede aumentar el gasto un **300–400 %** (hasta unas 5 veces el reposo); los deportistas entrenados llegan al 500–600 %. Incluso con solo un 100 % de reserva se pueden hacer casi todas las actividades diarias."
+          ]
+        },
+        {
+          "h": "Presiones normales en reposo (mmHg)"
+        },
+        {
+          "table": [
+            [
+              "Cavidad / vaso",
+              "Presión",
+              "Nota"
+            ],
+            [
+              "Atrio derecho (presión venosa central)",
+              "unos **0** (de −3 a +6)",
+              "Solo sube a 20–30 en la insuficiencia grave o tras una transfusión masiva"
+            ],
+            [
+              "Ventrículo derecho",
+              "unos **25 / 0–1**",
+              "Presión sistólica ≈ 1/5 de la del ventrículo izquierdo"
+            ],
+            [
+              "Arteria pulmonar",
+              "unos **25 / 8**, media **15**",
+              "Ver [[pulmonary-arteries|arterias pulmonares]]"
+            ],
+            [
+              "Capilares pulmonares",
+              "unos **7** (media)",
+              "La presión baja mantiene secos los alvéolos"
+            ],
+            [
+              "Atrio izquierdo, venas pulmonares",
+              "unos **2** (1–5); presión de enclavamiento ≈ 5",
+              "Ver [[pulmonary-veins|venas pulmonares]]"
+            ],
+            [
+              "Ventrículo izquierdo",
+              "unos **120 / 2–7**",
+              "La diastólica pasa de ~2–3 al inicio del llenado a ~5–7 al final"
+            ],
+            [
+              "Aorta",
+              "unos **120 / 80**",
+              "Presión media ≈ 60 % diastólica + 40 % sistólica"
+            ]
+          ]
+        },
+        {
+          "h": "Cómo ajusta el corazón su bombeo"
+        },
+        {
+          "list": [
+            "**Intrínseco (Frank–Starling)**: más sangre de retorno distiende las paredes y el músculo se contrae con más fuerza, de modo que se bombea todo lo que llega. La distensión del atrio derecho también acelera el nodo SA un 10–20 %.",
+            "**Nervios simpáticos**: elevan la frecuencia (a 180–200/min, rara vez 250) y aproximadamente **duplican** la fuerza; juntos pueden aumentar el gasto más del 100 %. El tono simpático de reposo mantiene el bombeo un 30 % por encima de lo que sería sin él.",
+            "**Vago (parasimpático)**: reduce la frecuencia y debilita la contracción un 20–30 %; una estimulación intensa puede parar el corazón unos segundos."
+          ]
+        },
+        {
+          "h": "Iones y temperatura"
+        },
+        {
+          "list": [
+            "El **K⁺ alto** (8–12 mEq/L) deja el corazón dilatado y flácido, enlentece la conducción y puede bloquear el fascículo AV: puede ser mortal.",
+            "El **Ca²⁺ alto** lleva al corazón hacia la contracción espástica; el **Ca²⁺ bajo** lo debilita.",
+            "La **fiebre** puede duplicar la frecuencia; la **hipotermia** profunda (unos 15–21 °C) la reduce a pocos latidos por minuto."
+          ]
+        },
+        {
+          "note": "**Insuficiencia cardíaca** = el corazón no bombea lo suficiente para las necesidades del cuerpo. Al principio, los reflejos simpáticos y la **retención renal de sal y agua** (que sube la presión media de llenado de 7 a 10–13 mmHg) recuperan el gasto, a costa de una presión mayor en el atrio derecho. Si el gasto queda por debajo de unos 5 L/min, los riñones siguen reteniendo líquido y la insuficiencia se **descompensa** (edemas)."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Músculo cardíaco (pág. PDF 131–134); cap. 15 Venas (192); cap. 20 Gasto cardíaco y retorno venoso (250–258); cap. 22 Insuficiencia cardíaca (283–285); cap. 39 Circulación pulmonar (503–504)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -223,57 +314,6 @@
         },
         {
           "note": "Marcadores de daño: **troponinas I y T** cardíacas (muy específicas); CK-MB (baja antes, útil para el reinfarto)."
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "h": "Gasto"
-        },
-        {
-          "list": [
-            "**Gasto cardíaco = frecuencia cardíaca × volumen sistólico** (unos 5 L/min en reposo).",
-            "El volumen sistólico depende de la **precarga**, la **poscarga** y la **contractilidad**."
-          ]
-        },
-        {
-          "h": "Presiones habituales en reposo (mmHg)"
-        },
-        {
-          "table": [
-            [
-              "Cavidad / vaso",
-              "Presión"
-            ],
-            [
-              "Atrio derecho",
-              "unos 2–6 (media)"
-            ],
-            [
-              "Ventrículo derecho",
-              "unos 25 / 4"
-            ],
-            [
-              "Arteria pulmonar",
-              "unos 25 / 10"
-            ],
-            [
-              "Atrio izquierdo (≈ presión de enclavamiento)",
-              "unos 6–12 (media)"
-            ],
-            [
-              "Ventrículo izquierdo",
-              "unos 120 / 10"
-            ],
-            [
-              "Aorta",
-              "unos 120 / 80"
-            ]
-          ]
-        },
-        {
-          "p": "Ciclo: contracción auricular → contracción isovolumétrica (R1) → eyección → relajación isovolumétrica (R2) → llenado. Ver [[ventricles|ventrículos]]."
         }
       ]
     },

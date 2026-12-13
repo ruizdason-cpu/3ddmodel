@@ -82,21 +82,38 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "Un error frecuente: los músculos papilares **no cierran** las válvulas AV. Las válvulas se abren y cierran de forma **pasiva**, por diferencias de presión. Los músculos papilares se contraen con el ventrículo y tiran de las **cuerdas tendinosas** para que las valvas no se abomben demasiado hacia los atrios."
+        },
+        {
+          "h": "Qué hacen durante el latido"
+        },
+        {
+          "list": [
+            "Al acortarse el ventrículo, se reduciría la distancia entre las puntas papilares y el anillo valvular; los músculos papilares también se acortan y mantienen tensas las cuerdas.",
+            "Cuando las válvulas AV se cierran al inicio de la sístole, se abomban hacia los atrios hasta que las cuerdas las **frenan bruscamente**. El rebote hace vibrar la sangre, las válvulas y las paredes: es una de las fuentes principales del **primer ruido (R1)**."
+          ]
+        },
+        {
+          "h": "Cuando fallan"
+        },
+        {
+          "list": [
+            "Una **cuerda rota** o un **músculo papilar paralizado** (p. ej., tras un infarto) deja que una valva se abombe mucho hacia atrás, a veces tanto que la válvula fuga gravemente: **insuficiencia** severa, potencialmente mortal.",
+            "**Insuficiencia mitral funcional**: cuando el ventrículo izquierdo se dilata (insuficiencia con FE reducida), los músculos papilares se separan y traccionan de las valvas, que no llegan a juntarse; la sangre fuga en sentido central hacia el atrio izquierdo. Los fármacos que reducen el ventrículo pueden disminuirla; también ayudan la cirugía o un clip por catéter."
+          ]
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Función de las válvulas › Músculos papilares (pág. PDF 128); cap. 23 Ruidos cardíacos; insuficiencia mitral (288, 291)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "Las enfermedades del tejido conectivo (Marfan, Ehlers–Danlos) y la degeneración mixomatosa debilitan y alargan las cuerdas → prolapso o rotura."
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Se contraen en sístole para **impedir el prolapso de las cúspides**; no abren ni cierran la valva.",
-            "**Rotura de músculo papilar** tras un IAM (habitualmente días 2–7, típicamente el posteromedial) → insuficiencia mitral grave súbita, edema pulmonar, shock.",
-            "La disfunción isquémica o la dilatación del VI separan las cúspides → insuficiencia funcional."
-          ]
         }
       ]
     },

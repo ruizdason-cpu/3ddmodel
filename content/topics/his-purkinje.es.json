@@ -54,6 +54,50 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "p": "El fascículo de His, sus ramas y las fibras de Purkinje llevan el impulso desde el [[av-node|nodo AV]] a todo el músculo ventricular casi al instante, de modo que ambos ventrículos se contraen a la vez."
+        },
+        {
+          "h": "Por qué las fibras de Purkinje son tan rápidas"
+        },
+        {
+          "list": [
+            "Conducen a **1,5–4,0 m/s**: unas **6 veces** más rápido que el músculo ventricular y unas **150 veces** más que algunas fibras del nodo AV.",
+            "Son fibras **grandes** con **uniones comunicantes muy permeables** en los discos intercalares, de modo que los iones pasan fácilmente de célula a célula; tienen pocas miofibrillas y apenas se contraen."
+          ]
+        },
+        {
+          "h": "Trayecto"
+        },
+        {
+          "list": [
+            "La porción distal del fascículo desciende **5–15 mm** por el tabique hacia el ápex y luego se divide en las **ramas izquierda y derecha** bajo el endocardio, a cada lado del tabique.",
+            "Las ramas se extienden hasta el ápex y vuelven hacia la base; las terminaciones de Purkinje penetran aproximadamente **un tercio** del espesor del músculo.",
+            "Desde el inicio de las ramas hasta las últimas terminaciones de Purkinje solo pasan unos **0,03 s**; después el impulso atraviesa el músculo (0,3–0,5 m/s), del endocardio al epicardio, en otros ~0,03 s."
+          ]
+        },
+        {
+          "h": "Conducción en un solo sentido"
+        },
+        {
+          "p": "El fascículo AV normalmente solo deja pasar los impulsos **de los atrios a los ventrículos**, y el esqueleto fibroso aísla todo lo demás. Así se impide que los impulsos ventriculares vuelvan a entrar en los atrios."
+        },
+        {
+          "note": "**Wolff–Parkinson–White (WPW)**: una vía muscular accesoria atraviesa la barrera fibrosa. Los impulsos pueden entonces dar la vuelta atrios → ventrículos → atrios (**reentrada**) y causar taquicardias graves."
+        },
+        {
+          "h": "Último marcapasos de reserva"
+        },
+        {
+          "p": "Las fibras de Purkinje descargan por sí solas a solo **15–40/min**. Tras un bloqueo AV completo brusco necesitan **5–20 s** para arrancar (supresión por sobrestimulación), tiempo suficiente para causar un síncope (Stokes–Adams). La propagación lenta por músculo en lugar de por fibras de Purkinje (bloqueo de rama) reduce la eficacia de bombeo un 20–30 %."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 10 Excitación rítmica del corazón › Sistema de Purkinje; Músculo ventricular; Marcapasos anormales (pág. PDF 137–139)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -61,38 +105,6 @@
             "Los **canales rápidos de Na⁺ (Nav1.5, gen SCN5A)** dan una fase 0 muy rápida.",
             "Muchas uniones comunicantes grandes → baja resistencia entre células → conducción rápida.",
             "Su depósito de glucógeno las sostiene durante la isquemia."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Tejido",
-              "Velocidad de conducción (aprox.)"
-            ],
-            [
-              "Nodo AV",
-              "0,05 m/s"
-            ],
-            [
-              "Músculo auricular / ventricular",
-              "0,3–1 m/s"
-            ],
-            [
-              "His–Purkinje",
-              "2–4 m/s (el más rápido)"
-            ]
-          ]
-        },
-        {
-          "list": [
-            "Orden de activación: primero el **tabique (izquierda → derecha)**, luego el vértice, después las paredes libres del **endocardio al epicardio**, y la base al final.",
-            "QRS normal < 120 ms. **Bloqueo de rama** → QRS ≥ 120 ms (BRD: rSR′ en V1; BRI: R ancha y mellada en V6).",
-            "Bloqueo del fascículo anterior izquierdo → desviación del eje a la izquierda.",
-            "Ritmo de escape 20–40/min (QRS ancho)."
           ]
         }
       ]

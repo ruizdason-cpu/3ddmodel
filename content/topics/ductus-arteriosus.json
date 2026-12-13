@@ -57,12 +57,43 @@
     "physiology": {
       "blocks": [
         {
+          "h": "In the fetus"
+        },
+        {
           "list": [
-            "Fetus: lung resistance is high, so blood flows **pulmonary artery → aorta**, bypassing the lungs.",
-            "After birth: lung resistance falls; if the duct stays open (**PDA**) blood flows aorta → pulmonary artery.",
-            "PDA: **continuous 'machinery' murmur** under the left clavicle; more common in **prematurity** and congenital rubella.",
-            "Reversed shunt (Eisenmenger) → **differential cyanosis** (blue toes, pink fingers)."
+            "The lungs are collapsed and their vessels squeezed and constricted (hypoxia), so **pulmonary resistance is very high**; meanwhile the placenta gives the aorta a low-resistance outlet, so **aortic pressure is lower than pulmonary artery pressure**.",
+            "So almost all pulmonary trunk blood goes through the ductus into the **descending aorta** and on to the placenta via the umbilical arteries. Only about **12%** of fetal output passes through the lungs; about **55%** goes through the placenta.",
+            "This is harmless because the placenta oxygenates the blood."
           ]
+        },
+        {
+          "h": "At birth: closure"
+        },
+        {
+          "list": [
+            "Breathing expands the lungs and pulmonary resistance falls (up to 5-fold); losing the placenta doubles systemic resistance. Aortic pressure now exceeds pulmonary pressure and flow through the ductus **reverses** (aorta → pulmonary artery).",
+            "Within hours the muscular wall contracts; **functional closure** usually takes **1–8 days**. Fibrous tissue then seals it (**anatomical closure**) over **1–4 months**.",
+            "Triggers: **more oxygen** (ductal blood PO₂ rises from 15–20 mmHg to about 100 mmHg) and loss of the relaxing effect of **prostaglandin E₂ (PGE₂)**.",
+            "**Indomethacin**, which blocks prostaglandin synthesis, often closes a ductus that stays open."
+          ]
+        },
+        {
+          "h": "Patent ductus arteriosus (PDA)"
+        },
+        {
+          "list": [
+            "About **1 in 5500** babies. Little trouble at first, but as the child grows the aorta–pulmonary pressure gap widens and the ductus may enlarge.",
+            "**Left-to-right shunt**: in an older child, **half to two thirds** of aortic blood flows back through the ductus and round the lungs again. No cyanosis early on (blood is, if anything, better oxygenated) until the heart fails or the lungs congest.",
+            "The left ventricle pumps about **twice** normal output: cardiac and respiratory **reserve** fall; exercise causes weakness or fainting; lung pressures rise (congestion, oedema). Most untreated patients die of heart disease at **20–40 years**.",
+            "**Signs**: a **wide pulse pressure** (diastolic aortic pressure falls as blood runs off into the pulmonary artery) and, from about 1–3 years, a harsh **'machinery' murmur** in the pulmonary area, loud in systole and softer in diastole, waxing and waning with each beat.",
+            "Treatment: surgical **ligation**/division (one of the first successful heart operations) or a **catheter** coil or occluder device."
+          ]
+        },
+        {
+          "note": "**Eisenmenger syndrome**: in an uncorrected left-to-right shunt, pulmonary pressure can eventually exceed systemic pressure; the shunt then reverses (right-to-left) and cyanosis appears."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 23 Patent ductus arteriosus (PDF p. 294–296); ch. 15 Abnormal pulse contours (p. 189); ch. 84 Fetal circulation; closure of the ductus (p. 1051–1052)."
         }
       ]
     },
@@ -95,6 +126,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

@@ -79,23 +79,71 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Todas las válvulas cardíacas se abren y se cierran de forma **pasiva**, empujadas por diferencias de presión; ningún músculo las abre ni las cierra.",
+            "Las **válvulas AV** (tricúspide, mitral) son finas y membranosas y se cierran casi sin reflujo. Las **semilunares** (aórtica, pulmonar) se cierran de golpe al final de la sístole, dejan pasar la sangre a mucha más velocidad por un orificio menor y se desgastan más; no tienen cuerdas.",
+            "El **cierre** de las válvulas produce los ruidos cardíacos; la **apertura** normalmente es silenciosa."
+          ]
+        },
+        {
+          "p": "La válvula tricúspide funciona como la mitral, pero con presiones mucho menores: el atrio derecho está a unos **0 mmHg** y el ventrículo derecho solo alcanza unos **25 mmHg**. Su cierre se suma al mitral en el **R1**; el foco tricuspídeo está sobre el **ventrículo derecho**, en el borde esternal inferior izquierdo."
+        },
+        {
+          "table": [
+            [
+              "Ruido",
+              "Causa",
+              "Carácter"
+            ],
+            [
+              "**R1** ('lub')",
+              "Cierre de las válvulas **mitral y tricúspide** al inicio de la sístole; las cuerdas frenan las valvas abombadas y vibran la sangre, las válvulas y las paredes",
+              "Tono más grave, más largo (~0,14 s)"
+            ],
+            [
+              "**R2** ('dub')",
+              "Cierre de las válvulas **aórtica y pulmonar** al final de la sístole; la sangre reverbera entre las válvulas y las paredes arteriales",
+              "Tono más agudo, más corto (~0,11 s): las semilunares y las paredes arteriales están más tensas"
+            ],
+            [
+              "**R3**",
+              "Entrada rápida de sangre en el ventrículo en la diástole precoz-media",
+              "Muy grave; normal en jóvenes, suele indicar insuficiencia en adultos mayores"
+            ],
+            [
+              "**R4**",
+              "Contracción atrial contra un ventrículo rígido",
+              "Muy grave (≤ 20 Hz); frecuente en la hipertrofia del VI"
+            ]
+          ]
+        },
+        {
+          "h": "Lesiones del lado derecho"
+        },
+        {
+          "list": [
+            "La estenosis y la insuficiencia tricuspídeas dan soplos parecidos a los mitrales, pero los soplos derechos **cambian con la respiración**: la **inspiración** aumenta el retorno venoso al corazón derecho y suele hacerlos **más intensos**.",
+            "La fiebre reumática afecta a las válvulas derechas mucho menos que a las izquierdas, probablemente porque soportan poca presión.",
+            "Todo lo que obstruye o hace fugar esta válvula eleva la **presión atrial derecha (venosa central)**: cuando llega a unos **+10 mmHg** las venas inferiores del cuello se marcan con la persona sentada, y a **+15 mmHg** se distienden prácticamente todas las venas del cuello."
+          ]
+        },
+        {
+          "p": "Antes del nacimiento, la sangre de la vena cava superior pasa sobre todo por la válvula tricúspide al ventrículo derecho y luego al tronco pulmonar y al [[ductus-arteriosus|conducto arterioso]]."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 9 Válvulas (pág. PDF 128); cap. 15 Presión venosa central; estimación clínica (192, 195); cap. 23 Ruidos cardíacos; soplos derechos (288–291); cap. 84 Circulación fetal (1051)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "**Cardiopatía carcinoide**: la serotonina de metástasis hepáticas de tumores neuroendocrinos llega al corazón derecho → placas fibrosas en las valvas **tricúspide y pulmonar**. Los pulmones (MAO) degradan la serotonina, así que el lado izquierdo suele librarse. Prueba: **5-HIAA** en orina.",
             "La anomalía de Ebstein se ha relacionado con la exposición a **litio** en el embarazo (el riesgo es pequeño)."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Se cierra con la mitral (componente tricuspídeo de R1).",
-            "**Insuficiencia tricuspídea**: soplo holosistólico en el borde esternal inferior izquierdo que **aumenta con la inspiración** (signo de Rivero-Carvallo: los soplos derechos aumentan al inspirar); ondas v grandes en el pulso yugular; hígado pulsátil.",
-            "La mayoría de las IT son **funcionales**: el anillo se distiende por un ventrículo derecho dilatado (hipertensión pulmonar, cardiopatía izquierda)."
           ]
         }
       ]

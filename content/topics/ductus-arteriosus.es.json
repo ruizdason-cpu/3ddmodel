@@ -36,24 +36,55 @@
         }
       ]
     },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "En el feto"
+        },
+        {
+          "list": [
+            "Los pulmones están colapsados y sus vasos comprimidos y contraídos (hipoxia), así que la **resistencia pulmonar es muy alta**; a la vez, la placenta da a la aorta una salida de baja resistencia, de modo que la **presión aórtica es menor que la pulmonar**.",
+            "Por eso casi toda la sangre del tronco pulmonar pasa por el conducto a la **aorta descendente** y de ahí a la placenta por las arterias umbilicales. Solo cerca del **12 %** del gasto fetal atraviesa los pulmones; cerca del **55 %** pasa por la placenta.",
+            "Esto no es perjudicial porque la placenta oxigena la sangre."
+          ]
+        },
+        {
+          "h": "Al nacer: el cierre"
+        },
+        {
+          "list": [
+            "La respiración expande los pulmones y la resistencia pulmonar cae (hasta 5 veces); la pérdida de la placenta duplica la resistencia sistémica. Ahora la presión aórtica supera a la pulmonar y el flujo por el conducto se **invierte** (aorta → arteria pulmonar).",
+            "En pocas horas se contrae su pared muscular; el **cierre funcional** suele producirse en **1–8 días**. Después el tejido fibroso lo sella (**cierre anatómico**) en **1–4 meses**.",
+            "Desencadenantes: **más oxígeno** (la PO₂ de la sangre del conducto sube de 15–20 mmHg a unos 100 mmHg) y pérdida del efecto relajante de la **prostaglandina E₂ (PGE₂)**.",
+            "La **indometacina**, que bloquea la síntesis de prostaglandinas, a menudo cierra un conducto que sigue abierto."
+          ]
+        },
+        {
+          "h": "Conducto arterioso persistente (CAP)"
+        },
+        {
+          "list": [
+            "Cerca de **1 de cada 5500** recién nacidos. Al principio da pocos problemas, pero al crecer el niño aumenta la diferencia de presión entre aorta y pulmonar y el conducto puede ensancharse.",
+            "**Cortocircuito de izquierda a derecha**: en un niño mayor, entre **la mitad y dos tercios** de la sangre aórtica vuelve por el conducto y recorre otra vez los pulmones. Sin cianosis al principio (la sangre está incluso mejor oxigenada) hasta que el corazón falla o los pulmones se congestionan.",
+            "El ventrículo izquierdo bombea unas **dos veces** el gasto normal: disminuyen la **reserva** cardíaca y respiratoria; el ejercicio provoca debilidad o síncope; suben las presiones pulmonares (congestión, edema). La mayoría de los pacientes no tratados mueren de cardiopatía entre los **20 y 40 años**.",
+            "**Signos**: **presión de pulso amplia** (la diastólica aórtica baja porque la sangre escapa a la arteria pulmonar) y, desde 1–3 años, un **soplo 'en maquinaria'** áspero en el foco pulmonar, intenso en sístole y más suave en diástole, que crece y decrece con cada latido.",
+            "Tratamiento: **ligadura**/sección quirúrgica (una de las primeras cirugías cardíacas con éxito) o un dispositivo oclusor o espiral por **catéter**."
+          ]
+        },
+        {
+          "note": "**Síndrome de Eisenmenger**: en un cortocircuito de izquierda a derecha no corregido, la presión pulmonar puede acabar superando a la sistémica; entonces el cortocircuito se invierte (de derecha a izquierda) y aparece cianosis."
+        },
+        {
+          "src": "Guyton y Hall, Tratado de Fisiología Médica, 15.ª ed., cap. 23 Conducto arterioso persistente (pág. PDF 294–296); cap. 15 Contornos anormales del pulso (189); cap. 84 Circulación fetal; cierre del conducto (1051–1052)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "En el feto lo mantienen abierto la **prostaglandina E2** (de la placenta, por receptores EP4) y el **oxígeno bajo**.",
             "Tras el nacimiento: sube el oxígeno y baja la PGE2 (no hay placenta y los pulmones la degradan) → el conducto se contrae, normalmente en pocos días."
-          ]
-        }
-      ]
-    },
-    "physiology": {
-      "blocks": [
-        {
-          "list": [
-            "Feto: la resistencia pulmonar es alta, así que la sangre va **arteria pulmonar → aorta**, puenteando los pulmones.",
-            "Tras el nacimiento: baja la resistencia pulmonar; si el conducto sigue abierto (**CAP**, conducto arterioso persistente) la sangre va aorta → arteria pulmonar.",
-            "CAP: **soplo continuo «en maquinaria»** bajo la clavícula izquierda; más frecuente en **prematuros** y en la rubéola congénita.",
-            "Cortocircuito invertido (Eisenmenger) → **cianosis diferencial** (pies azules, manos rosadas)."
           ]
         }
       ]

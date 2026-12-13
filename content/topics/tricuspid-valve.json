@@ -101,10 +101,58 @@
       "blocks": [
         {
           "list": [
-            "Closes with the mitral valve (tricuspid part of S1).",
-            "**Tricuspid regurgitation**: holosystolic murmur at the left lower sternal border that **gets louder on inspiration** (Carvallo sign – right-sided murmurs increase with inspiration); large v waves in the JVP; pulsatile liver.",
-            "Most TR is **functional**: the annulus is stretched by a dilated right ventricle (pulmonary hypertension, left heart disease)."
+            "All heart valves open and close **passively**, pushed by pressure differences; no muscle opens or shuts them.",
+            "**AV valves** (tricuspid, mitral) are thin and filmy and close with almost no backflow. **Semilunar valves** (aortic, pulmonary) snap shut at the end of systole, carry blood at a much higher speed through a smaller opening, and suffer more wear; they have no chordae.",
+            "Valve **closure** makes the heart sounds; **opening** is normally silent."
           ]
+        },
+        {
+          "p": "The tricuspid valve works like the mitral valve but at much lower pressures: the right atrium sits at about **0 mmHg** and the right ventricle reaches only about **25 mmHg**. Its closure joins the mitral closure in **S1**; the tricuspid area lies over the **right ventricle**, at the lower left sternal border."
+        },
+        {
+          "table": [
+            [
+              "Sound",
+              "Cause",
+              "Character"
+            ],
+            [
+              "**S1** ('lub')",
+              "Closure of the **mitral and tricuspid** valves at the start of systole; the chordae stop the bulging leaflets and blood, valves and walls vibrate",
+              "Lower pitch, longer (~0.14 s)"
+            ],
+            [
+              "**S2** ('dub')",
+              "Closure of the **aortic and pulmonary** valves at the end of systole; blood reverberates between the valves and the artery walls",
+              "Higher pitch, shorter (~0.11 s): the semilunar valves and arterial walls are tauter"
+            ],
+            [
+              "**S3**",
+              "Blood rushing into the ventricle in early–mid diastole",
+              "Very low; normal in the young, usually failure in older adults"
+            ],
+            [
+              "**S4**",
+              "Atrial contraction into a stiff ventricle",
+              "Very low (≤ 20 Hz); common with LV hypertrophy"
+            ]
+          ]
+        },
+        {
+          "h": "Right-sided lesions"
+        },
+        {
+          "list": [
+            "Stenosis and regurgitation of the tricuspid valve give murmurs like those of the mitral valve, but right-sided murmurs **change with breathing**: **inspiration** increases venous return to the right heart and usually makes them **louder**.",
+            "Rheumatic fever damages the right-sided valves far less often than the left, probably because the pressure stress on them is low.",
+            "Anything that obstructs or leaks at this valve raises **right atrial (central venous) pressure**: when it reaches about **+10 mmHg** the lower neck veins bulge in a person sitting up, and at **+15 mmHg** essentially all the neck veins are distended."
+          ]
+        },
+        {
+          "p": "Before birth, blood from the superior vena cava passes mainly through the tricuspid valve into the right ventricle, then to the pulmonary trunk and the [[ductus-arteriosus|ductus arteriosus]]."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Valves (PDF p. 128); ch. 15 Central venous pressure; clinical estimate (p. 192, 195); ch. 23 Heart sounds; right-sided murmurs (p. 288–291); ch. 84 Fetal circulation (p. 1051)."
         }
       ]
     },
@@ -125,6 +173,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }

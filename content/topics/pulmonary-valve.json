@@ -111,12 +111,57 @@
       "blocks": [
         {
           "list": [
-            "Closes → **P2**, normally just after A2.",
-            "**Inspiration** brings more blood to the right heart → P2 later → **physiological splitting** of S2.",
-            "Wide **fixed** splitting: ASD. **Paradoxical** splitting: LBBB, severe aortic stenosis. **Loud P2**: pulmonary hypertension.",
-            "Pulmonary regurgitation in pulmonary hypertension = **Graham Steell murmur**.",
-            "Pulmonary stenosis is part of **tetralogy of Fallot** (with VSD, overriding aorta, RV hypertrophy)."
+            "All heart valves open and close **passively**, pushed by pressure differences; no muscle opens or shuts them.",
+            "**AV valves** (tricuspid, mitral) are thin and filmy and close with almost no backflow. **Semilunar valves** (aortic, pulmonary) snap shut at the end of systole, carry blood at a much higher speed through a smaller opening, and suffer more wear; they have no chordae.",
+            "Valve **closure** makes the heart sounds; **opening** is normally silent."
           ]
+        },
+        {
+          "p": "The pulmonary valve opens when right ventricular pressure passes about **8 mmHg** (the diastolic pressure in the pulmonary artery) and closes at the end of systole. Its closure is the pulmonary part of **S2**, heard at the **pulmonary area** (left upper sternal border), up along the pulmonary artery. Pressures on this side are about **1/6** of those in the aorta."
+        },
+        {
+          "table": [
+            [
+              "Sound",
+              "Cause",
+              "Character"
+            ],
+            [
+              "**S1** ('lub')",
+              "Closure of the **mitral and tricuspid** valves at the start of systole; the chordae stop the bulging leaflets and blood, valves and walls vibrate",
+              "Lower pitch, longer (~0.14 s)"
+            ],
+            [
+              "**S2** ('dub')",
+              "Closure of the **aortic and pulmonary** valves at the end of systole; blood reverberates between the valves and the artery walls",
+              "Higher pitch, shorter (~0.11 s): the semilunar valves and arterial walls are tauter"
+            ],
+            [
+              "**S3**",
+              "Blood rushing into the ventricle in early–mid diastole",
+              "Very low; normal in the young, usually failure in older adults"
+            ],
+            [
+              "**S4**",
+              "Atrial contraction into a stiff ventricle",
+              "Very low (≤ 20 Hz); common with LV hypertrophy"
+            ]
+          ]
+        },
+        {
+          "h": "Lesions and murmurs"
+        },
+        {
+          "list": [
+            "**Pulmonary stenosis** and **regurgitation** give murmurs like their aortic counterparts (systolic and diastolic respectively), but at lower pressures and with more **variation with breathing**: louder on inspiration.",
+            "The continuous **'machinery' murmur** of a [[ductus-arteriosus|patent ductus arteriosus]] is heard best in this same pulmonary area."
+          ]
+        },
+        {
+          "note": "**Tetralogy of Fallot**, the commonest cause of a 'blue baby': (1) the aorta overrides a septal hole and receives blood from both ventricles; (2) **pulmonary stenosis** lets little blood reach the lungs; (3) a **ventricular septal defect**; (4) **right ventricular hypertrophy**. Up to 75% of venous blood bypasses the lungs, giving cyanosis. Surgery (opening the stenosis, closing the defect, rebuilding the outflow) raises life expectancy from 3–4 years to 50 years or more."
+        },
+        {
+          "src": "Guyton & Hall, Textbook of Medical Physiology 15th ed. (Spanish edition), ch. 9 Valves; pulmonary pressures (PDF p. 128–129); ch. 23 Heart sounds; right-sided murmurs; PDA; tetralogy of Fallot (p. 288–291, 294–296)."
         }
       ]
     },
@@ -133,6 +178,7 @@
   },
   "sources": [
     "moore-8",
-    "ross-8"
+    "ross-8",
+    "guyton-15"
   ]
 }
