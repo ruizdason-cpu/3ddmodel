@@ -3,21 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>3D Body Map – test page</title>
-  <style>
-    html, body { margin: 0; height: 100%; background: #10151c; color: #dfe6ee;
-                 font-family: system-ui, sans-serif; overflow: hidden; }
-    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-    #info { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
-            font-size: 14px; line-height: 1.4; background: rgba(0,0,0,.55);
-            padding: 8px 12px; border-radius: 8px; max-width: 80vw; }
-    #err { display: none; padding: 24px; }
-  </style>
+  <title>3D Body Map</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+  } }
+  </script>
 </head>
 <body>
   <canvas id="view"></canvas>
-  <div id="info">Hello cube. Drag to rotate, scroll or pinch to zoom.<br><span id="status">Loading…</span></div>
-  <div id="err">This browser could not start 3D graphics (WebGL).</div>
+
+  <div id="panel">
+    <button id="panelToggle" aria-expanded="true">Layers ▾</button>
+    <div id="panelBody">
+      <div id="layers"></div>
+      <button id="resetView">Reset view</button>
+    </div>
+  </div>
+
+  <div id="card" hidden>
+    <div id="cardName"></div>
+    <div id="cardMeta"></div>
+    <div id="cardNote"></div>
+    <div class="row">
+      <button id="hideSel">Hide this part</button>
+      <button id="showAll">Show all</button>
+    </div>
+  </div>
+
+  <div id="loading">Loading body… <span id="loadCount"></span></div>
+  <div id="err" hidden></div>
+  <div id="hint">Drag: rotate · Scroll / pinch: zoom · Tap a part</div>
+
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

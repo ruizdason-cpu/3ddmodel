@@ -14,12 +14,18 @@
     },
     {
       "id": "heart",
-      "name": "Heart",
+      "name": "Heart (simplified outline)",
       "parent": "body",
-      "file": null,
-      "source": "bodyparts3d-3.0+4.0",
+      "file": "models/body/heart.glb",
+      "source": "bodyparts3d-3.0",
       "content": "content/heart/heart.json",
-      "status": "planned"
+      "status": "draft",
+      "layer": "organs",
+      "color": "#b3262d",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7274"
+      ]
     },
     {
       "id": "sa-node",
@@ -42,6 +48,561 @@
       "position_mm": null,
       "content": "content/heart/av-node.json",
       "status": "planned"
+    },
+    {
+      "id": "skin",
+      "name": "Skin",
+      "parent": "body",
+      "file": "models/body/skin.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skin",
+      "color": "#e0b8a0",
+      "opacity": 0.13,
+      "fma": [
+        "FMA7163"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "skull",
+      "name": "Skull",
+      "parent": "body",
+      "file": "models/body/skull.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA12513",
+        "FMA52734",
+        "FMA52735",
+        "FMA52736",
+        "FMA52738",
+        "FMA52739",
+        "FMA52740",
+        "FMA52748",
+        "FMA52749",
+        "FMA52788",
+        "FMA52789",
+        "FMA52892"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "spine",
+      "name": "Vertebral column",
+      "parent": "body",
+      "file": "models/body/spine.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#ddd5bd",
+      "opacity": 1.0,
+      "fma": [
+        "FMA10014",
+        "FMA10037",
+        "FMA10059",
+        "FMA10081",
+        "FMA10458",
+        "FMA12519",
+        "FMA12520",
+        "FMA12521",
+        "FMA12522",
+        "FMA12523",
+        "FMA12524",
+        "FMA12525"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "ribcage",
+      "name": "Rib cage and sternum",
+      "parent": "body",
+      "file": "models/body/ribcage.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7486",
+        "FMA7487",
+        "FMA7488",
+        "FMA7857",
+        "FMA7875",
+        "FMA7882",
+        "FMA7886",
+        "FMA7909",
+        "FMA7913",
+        "FMA7957",
+        "FMA7976",
+        "FMA7987"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis",
+      "parent": "body",
+      "file": "models/body/pelvis.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#ddd5bd",
+      "opacity": 1.0,
+      "fma": [
+        "FMA16586",
+        "FMA16587"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "arm-right",
+      "name": "Right arm bones",
+      "parent": "body",
+      "file": "models/body/arm-right.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA13322",
+        "FMA13395",
+        "FMA23130",
+        "FMA23464",
+        "FMA23467",
+        "FMA23707",
+        "FMA23725",
+        "FMA24435",
+        "FMA24437",
+        "FMA24439",
+        "FMA24441",
+        "FMA24443"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "arm-left",
+      "name": "Left arm bones",
+      "parent": "body",
+      "file": "models/body/arm-left.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA13323",
+        "FMA13396",
+        "FMA23131",
+        "FMA23465",
+        "FMA23468",
+        "FMA23708",
+        "FMA23938",
+        "FMA23940",
+        "FMA23942",
+        "FMA23944",
+        "FMA23951",
+        "FMA23953"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "leg-right",
+      "name": "Right leg bones",
+      "parent": "body",
+      "file": "models/body/leg-right.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA230986",
+        "FMA24474",
+        "FMA24477",
+        "FMA24480",
+        "FMA24482",
+        "FMA24486",
+        "FMA24497",
+        "FMA24500",
+        "FMA24507",
+        "FMA24509",
+        "FMA24511",
+        "FMA24513"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "leg-left",
+      "name": "Left leg bones",
+      "parent": "body",
+      "file": "models/body/leg-left.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "skeleton",
+      "color": "#e8e2d0",
+      "opacity": 1.0,
+      "fma": [
+        "FMA230988",
+        "FMA24475",
+        "FMA24478",
+        "FMA24481",
+        "FMA24483",
+        "FMA24487",
+        "FMA24498",
+        "FMA24501",
+        "FMA24508",
+        "FMA24510",
+        "FMA24512",
+        "FMA24514"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "lung-right",
+      "name": "Right lung",
+      "parent": "body",
+      "file": "models/body/lung-right.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#e59aa6",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7333",
+        "FMA7337",
+        "FMA7383"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "lung-left",
+      "name": "Left lung",
+      "parent": "body",
+      "file": "models/body/lung-left.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#e59aa6",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7370",
+        "FMA7371"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "parent": "body",
+      "file": "models/body/liver.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#8c3b2a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7197"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach",
+      "parent": "body",
+      "file": "models/body/stomach.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#d98a7a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7148"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "spleen",
+      "name": "Spleen",
+      "parent": "body",
+      "file": "models/body/spleen.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#7a2a3a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7196"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "pancreas",
+      "name": "Pancreas",
+      "parent": "body",
+      "file": "models/body/pancreas.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#e8b86a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA10419",
+        "FMA7198nsn"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "gallbladder",
+      "name": "Gallbladder",
+      "parent": "body",
+      "file": "models/body/gallbladder.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#5a8f3c",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7202"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "kidney-right",
+      "name": "Right kidney",
+      "parent": "body",
+      "file": "models/body/kidney-right.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#9b3a3a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7204"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "kidney-left",
+      "name": "Left kidney",
+      "parent": "body",
+      "file": "models/body/kidney-left.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#9b3a3a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7205"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "bladder",
+      "name": "Urinary bladder",
+      "parent": "body",
+      "file": "models/body/bladder.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#d9b36a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA15900"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "small-intestine",
+      "name": "Small intestine",
+      "parent": "body",
+      "file": "models/body/small-intestine.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#e0a07a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7206",
+        "FMA7207",
+        "FMA7208"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "large-intestine",
+      "name": "Large intestine",
+      "parent": "body",
+      "file": "models/body/large-intestine.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#c98a6a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA14542",
+        "FMA14543nsn",
+        "FMA14544",
+        "FMA76891",
+        "FMA76892",
+        "FMA76893"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "esophagus",
+      "name": "Esophagus",
+      "parent": "body",
+      "file": "models/body/esophagus.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#d98a7a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7131"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "trachea",
+      "name": "Trachea",
+      "parent": "body",
+      "file": "models/body/trachea.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#a9c7d9",
+      "opacity": 1.0,
+      "fma": [
+        "FMA7394"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "diaphragm",
+      "name": "Diaphragm",
+      "parent": "body",
+      "file": "models/body/diaphragm.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#b5503c",
+      "opacity": 1.0,
+      "fma": [
+        "FMA13295"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "thymus",
+      "name": "Thymus",
+      "parent": "body",
+      "file": "models/body/thymus.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "organs",
+      "color": "#e6c98f",
+      "opacity": 1.0,
+      "fma": [
+        "FMA71194",
+        "FMA71195"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "brain",
+      "name": "Brain",
+      "parent": "body",
+      "file": "models/body/brain.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "nervous",
+      "color": "#d9b8c4",
+      "opacity": 1.0,
+      "fma": [
+        "FMA258714",
+        "FMA258716",
+        "FMA61844",
+        "FMA61993nsn",
+        "FMA62004",
+        "FMA62008nsn",
+        "FMA62032",
+        "FMA62033",
+        "FMA62327",
+        "FMA62394",
+        "FMA67943",
+        "FMA67944"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "spinal-cord",
+      "name": "Spinal cord",
+      "parent": "body",
+      "file": "models/body/spinal-cord.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "nervous",
+      "color": "#e6d36a",
+      "opacity": 1.0,
+      "fma": [
+        "FMA78497"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "aorta",
+      "name": "Aorta",
+      "parent": "body",
+      "file": "models/body/aorta.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "vessels",
+      "color": "#c0392b",
+      "opacity": 1.0,
+      "fma": [
+        "FMA3736",
+        "FMA3768",
+        "FMA3784"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "venae-cavae",
+      "name": "Superior and inferior vena cava",
+      "parent": "body",
+      "file": "models/body/venae-cavae.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "vessels",
+      "color": "#3b5fa8",
+      "opacity": 1.0,
+      "fma": [
+        "FMA10951",
+        "FMA4720"
+      ],
+      "content": null,
+      "status": "draft"
+    },
+    {
+      "id": "pulmonary-vessels",
+      "name": "Pulmonary arteries and veins",
+      "parent": "body",
+      "file": "models/body/pulmonary-vessels.glb",
+      "source": "bodyparts3d-3.0",
+      "layer": "vessels",
+      "color": "#7a5fa8",
+      "opacity": 1.0,
+      "fma": [
+        "FMA66326",
+        "FMA66643"
+      ],
+      "content": null,
+      "status": "draft"
     }
   ],
   "_fields": {

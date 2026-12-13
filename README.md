@@ -20,7 +20,17 @@ Target: Windows laptop (mouse/trackpad), also iPhone Safari. Light graphics.
 To add detail: add the model file, add one manifest entry, add one content file. No code change.
 
 ## Current state
-Hello-cube test page only (checks GitHub Pages and WebGL). No anatomy yet.
+Simplified whole body (BodyParts3D v3.0, 31 parts, about 375k triangles, 6.8 MB): see-through skin, skeleton,
+organs, major vessels, brain and spinal cord. Layer toggles, tap a part to select it. The heart here is only a
+simplified outline; the detailed heart (v3.0 + v4.0) and the study tabs come next. Muscles are not included yet.
+
+## Rebuilding the body models
+Raw data goes in `raw/` (not committed). Then:
+
+    pip install numpy trimesh fast-simplification
+    python3 tools/build_body.py --data raw/<path to>/BodyParts3D_data
+
+This rewrites `models/body/*.glb` and the body entries in `models/manifest.json`.
 
 ## Run locally
 ES modules do not load from `file://`, so use a small web server:
