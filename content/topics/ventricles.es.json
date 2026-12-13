@@ -1,0 +1,167 @@
+{
+  "id": "ventricles",
+  "lang": "es",
+  "title": "Ventrículos y miocardio ventricular",
+  "summary": "Las dos cavidades de bombeo: un ventrículo izquierdo grueso de alta presión y un ventrículo derecho delgado en forma de media luna.",
+  "_readme": "Spanish version of ventricles.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Ventrículo derecho"
+        },
+        {
+          "list": [
+            "Forma la mayor parte de la **cara anterior**, una pequeña parte de la diafragmática y casi todo el **borde inferior**.",
+            "Arriba se estrecha en el **cono arterioso (infundíbulo)**, un embudo liso que lleva al tronco pulmonar.",
+            "La porción de entrada tiene relieves musculares irregulares, las **trabéculas carnosas**; una cresta gruesa, la **cresta supraventricular**, separa la entrada trabeculada de la salida lisa.",
+            "**Trabécula septomarginal (banda moderadora)**: haz curvo desde la parte inferior del tabique hasta la base del músculo papilar anterior; lleva parte de la **rama derecha del fascículo AV**.",
+            "La sangre sigue un **recorrido en U (unos 140°)**: entra por detrás y sale hacia arriba y a la izquierda. Los orificios de entrada (tricúspide) y salida (pulmonar) distan unos **2 cm**."
+          ]
+        },
+        {
+          "h": "Ventrículo izquierdo"
+        },
+        {
+          "list": [
+            "Forma el **vértice**, casi toda la cara y el borde izquierdos (pulmonares) y la mayor parte de la **cara diafragmática**.",
+            "Paredes **2–3 veces más gruesas** que las del ventrículo derecho (la presión sistémica es mucho mayor).",
+            "Trabéculas carnosas **más finas y numerosas**; cavidad **cónica y más larga**; **músculos papilares anterior y posterior** mayores que los del derecho.",
+            "Salida: el **vestíbulo de la aorta**, de pared lisa, hacia arriba y a la derecha, hasta la valva aórtica.",
+            "La sangre hace **dos giros en ángulo recto (180° en total)** alrededor de la **cúspide anterior de la mitral**."
+          ]
+        },
+        {
+          "h": "Tabique interventricular (TIV)"
+        },
+        {
+          "list": [
+            "Pared robusta y oblicua entre los ventrículos, con porciones **muscular** y **membranosa**.",
+            "La porción muscular es tan gruesa como la pared del VI y **se abomba hacia el ventrículo derecho**.",
+            "La pequeña **porción membranosa** (parte del esqueleto fibroso) está arriba y atrás. La **cúspide septal de la tricúspide se inserta en su parte media**: por debajo es tabique interventricular y por encima **tabique atrioventricular** (entre atrio derecho y ventrículo izquierdo).",
+            "Irrigación: **dos tercios anteriores por ramas septales de la DAI**, **tercio posterior por la interventricular posterior**."
+          ]
+        },
+        {
+          "note": "Las **comunicaciones interventriculares (DTV)** son los defectos cardíacos congénitos más frecuentes (las aisladas ≈ 25 % de las cardiopatías congénitas). La mayoría están en la **porción membranosa**, de origen embrionario complejo. Miden 1–25 mm; derivación izquierda-derecha; las grandes producen hipertensión pulmonar e insuficiencia cardíaca. Las musculares son más raras y suelen cerrarse solas en la infancia."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo derecho (pág. PDF 692–695); Ventrículo izquierdo (696–697); Defectos de tabicación (710–711)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Acoplamiento excitación–contracción"
+        },
+        {
+          "list": [
+            "La despolarización abre **canales de Ca²⁺ tipo L** en los túbulos T.",
+            "Ese Ca²⁺ desencadena más liberación desde el RS por **RyR2** (**liberación de Ca²⁺ inducida por Ca²⁺**).",
+            "El Ca²⁺ se une a la **troponina C** → se desplaza la tropomiosina → las cabezas de miosina se unen a la actina → contracción (gasta ATP).",
+            "Relajación: el Ca²⁺ vuelve al RS por la **SERCA2a** (frenada por el **fosfolambán**; la fosforilación del fosfolambán por PKA acelera la relajación) y sale de la célula por el **intercambiador Na⁺/Ca²⁺**.",
+            "Separar la miosina de la actina también requiere ATP."
+          ]
+        },
+        {
+          "h": "Proteínas que conviene conocer"
+        },
+        {
+          "list": [
+            "Isoformas cardíacas de **troponina I y T** → análisis de daño miocárdico.",
+            "Mutaciones de la **cadena pesada de β-miosina (MYH7)** y de la **proteína C de unión a miosina (MYBPC3)** → miocardiopatía hipertrófica.",
+            "La **titina** determina la rigidez pasiva (llenado diastólico); las mutaciones truncantes de titina → miocardiopatía dilatada."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Potencial de acción ventricular"
+        },
+        {
+          "table": [
+            [
+              "Fase",
+              "Corriente principal"
+            ],
+            [
+              "0 ascenso",
+              "Entrada rápida de Na⁺"
+            ],
+            [
+              "1 muesca",
+              "Salida transitoria de K⁺ (Ito)"
+            ],
+            [
+              "2 meseta",
+              "Entrada de Ca²⁺ (tipo L) equilibrada con salida de K⁺"
+            ],
+            [
+              "3 repolarización",
+              "Salida de K⁺ (IKr, IKs)"
+            ],
+            [
+              "4 reposo (≈ −90 mV)",
+              "K⁺ (IK1)"
+            ]
+          ]
+        },
+        {
+          "p": "La meseta larga da un **periodo refractario largo**, así que el músculo cardíaco no puede tetanizarse."
+        },
+        {
+          "h": "Cifras de la bomba (aprox., ventrículo izquierdo)"
+        },
+        {
+          "list": [
+            "Volumen telediastólico ~120 mL, telesistólico ~50 mL → volumen sistólico ~70 mL; **fracción de eyección 55–70 %**.",
+            "**Frank–Starling**: más estiramiento (precarga) → contracción más fuerte.",
+            "**Laplace**: tensión parietal ∝ presión × radio / grosor de la pared. Sobrecarga de presión → hipertrofia **concéntrica**; sobrecarga de volumen → hipertrofia **excéntrica** (dilatación)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Insuficiencia cardíaca con FE reducida: fármacos que reducen la mortalidad"
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Ejemplos"
+            ],
+            [
+              "IECA / ARA-II, o INRA",
+              "ramipril, losartán; **sacubitrilo–valsartán**"
+            ],
+            [
+              "Betabloqueante",
+              "bisoprolol, carvedilol, succinato de metoprolol"
+            ],
+            [
+              "Antagonista del receptor de mineralocorticoides",
+              "espironolactona, eplerenona"
+            ],
+            [
+              "Inhibidor de SGLT2",
+              "dapagliflozina, empagliflozina"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Los diuréticos de asa (furosemida) alivian la congestión pero no reducen la mortalidad.",
+            "**Digoxina**: bloquea la Na⁺/K⁺-ATPasa → más Na⁺ dentro → el intercambiador Na⁺/Ca²⁺ saca menos Ca²⁺ → más Ca²⁺ → contracción más fuerte. La toxicidad empeora con **hipopotasemia**.",
+            "Inotrópicos: dobutamina (agonista β1), milrinona (inhibidor de la PDE3), levosimendán (sensibilizador al Ca²⁺).",
+            "Miocardiopatía hipertrófica: betabloqueantes, verapamilo, **mavacamten** (inhibidor de la miosina cardíaca); evitar vasodilatadores y deshidratación."
+          ]
+        }
+      ]
+    }
+  }
+}

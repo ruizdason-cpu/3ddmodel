@@ -16,12 +16,84 @@
     "anatomy": {
       "blocks": [
         {
+          "h": "Ascending aorta"
+        },
+        {
           "list": [
-            "**Ascending aorta**: from the aortic valve (root with sinuses), inside the pericardium.",
-            "**Arch**: starts and ends at the level of the **sternal angle (T4)**. Branches: **brachiocephalic trunk** (→ right subclavian + right common carotid), **left common carotid**, **left subclavian**.",
-            "**Descending thoracic aorta**: from T4 to the aortic hiatus of the diaphragm at **T12**.",
-            "The [[ductus-arteriosus|ligamentum arteriosum]] joins the underside of the arch to the left pulmonary artery; the **left recurrent laryngeal nerve** hooks under the arch here (hoarseness with an arch aneurysm)."
+            "About **2.5 cm** wide; begins at the aortic orifice. Its **only branches are the coronary arteries** (from the aortic sinuses).",
+            "**Intrapericardial** and below the transverse thoracic plane, so it belongs to the **middle mediastinum**. It drags the pericardium up to the level of the sternal angle."
           ]
+        },
+        {
+          "h": "Arch of the aorta"
+        },
+        {
+          "list": [
+            "Begins behind the **2nd right sternocostal joint** at the level of the sternal angle; arches up, back and to the left, then down.",
+            "Ascends in front of the **right pulmonary artery** and the tracheal bifurcation; its highest point is on the left of the trachea and oesophagus, passing **over the root of the left lung**; descends behind the left lung root beside **T4**.",
+            "Ends behind the **2nd left sternocostal joint**, becoming the thoracic (descending) aorta. Its top is usually about 2.5 cm below the upper border of the manubrium.",
+            "The **azygos arch** mirrors it on the right, over the right lung root (blood flows the other way).",
+            "The [[ductus-arteriosus|ligamentum arteriosum]] runs from the root of the left pulmonary artery to the underside of the arch."
+          ]
+        },
+        {
+          "h": "Branches of the arch (usual pattern, 65%)"
+        },
+        {
+          "table": [
+            [
+              "Branch",
+              "Course"
+            ],
+            [
+              "1. **Brachiocephalic trunk** (first, largest)",
+              "Arises behind the manubrium, in front of the trachea and behind the left brachiocephalic vein; divides behind the right sternoclavicular joint into right common carotid and right subclavian arteries"
+            ],
+            [
+              "2. **Left common carotid**",
+              "Behind the manubrium, a little behind and left of the trunk; ascends in front of the left subclavian; enters the neck behind the left sternoclavicular joint"
+            ],
+            [
+              "3. **Left subclavian**",
+              "From the back of the arch about 1 cm beyond the left common carotid; ascends lateral to the trachea; **no branches in the mediastinum**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Variations (35%): left common carotid from the brachiocephalic trunk **27%**; no brachiocephalic trunk (four separate arteries) **2.5%**; left vertebral from the arch **5%**; right and left brachiocephalic trunks **1.2%**.",
+            "**Retro-oesophageal right subclavian** (last branch of the arch) can compress the oesophagus → dysphagia. A **thyroid ima** artery may arise from the arch or brachiocephalic trunk. Rare **right arch** or **double arch** (vascular ring around trachea and oesophagus)."
+          ]
+        },
+        {
+          "h": "Thoracic (descending) aorta"
+        },
+        {
+          "list": [
+            "Starts on the left at the lower border of **T4**, descends in the posterior mediastinum on the left of **T5–T12**, moving toward the midline and pushing the oesophagus to the right.",
+            "Lies behind the left lung root, pericardium and oesophagus; surrounded by the thoracic aortic plexus.",
+            "Becomes the abdominal aorta at the lower border of **T12**, through the **aortic hiatus**, with the thoracic duct and azygos vein on its right.",
+            "Branches in three planes: unpaired **oesophageal** arteries (front); paired **bronchial** arteries (side; the right one usually from the 3rd right posterior intercostal); paired parietal **posterior intercostals** (nine, for all but the upper two spaces) and **subcostals**. Exceptions: superior phrenic, pericardial and mediastinal branches."
+          ]
+        },
+        {
+          "h": "Nerves next to the arch"
+        },
+        {
+          "list": [
+            "The **left vagus** crosses the left side of the arch; at its lower border it gives the **left recurrent laryngeal nerve**, which passes under the arch just **lateral to the ligamentum arteriosum** and climbs in the groove between trachea and oesophagus.",
+            "The **left phrenic** crosses the arch in front of the vagus. Phrenic nerves pass **in front of** the lung roots, vagus nerves **behind** them.",
+            "Order in the superior mediastinum, front to back: thymus → veins → arteries → trachea → oesophagus → lymphatic trunks."
+          ]
+        },
+        {
+          "note": "**Ascending aortic aneurysm**: the distal ascending aorta is not reinforced by fibrous pericardium and takes the full force of each ejection; an aneurysm causes chest pain radiating to the back and may compress trachea, oesophagus and recurrent laryngeal nerve (hoarseness, dysphagia)."
+        },
+        {
+          "note": "**Coarctation**: narrowing of the arch or thoracic aorta, most often **near the ligamentum arteriosum**. Below it (postductal), collaterals through intercostal and internal thoracic arteries keep the lower body supplied; enlarged intercostals can **notch the ribs** on X-ray."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Superior mediastinum and great vessels (PDF p. 728–736); Posterior mediastinum › Thoracic aorta (p. 737–739); clinical boxes (p. 750–754)."
         }
       ]
     },
@@ -72,5 +144,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

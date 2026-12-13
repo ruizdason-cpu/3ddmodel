@@ -14,16 +14,33 @@
       "blocks": [
         {
           "list": [
-            "**Coronary sinus**: in the posterior AV groove; opens into the right atrium between the IVC opening and the tricuspid valve (Thebesian valve).",
-            "**Great cardiac vein**: starts as the anterior interventricular vein beside the LAD, then follows the circumflex.",
-            "**Middle cardiac vein**: beside the PDA. **Small cardiac vein**: beside the right marginal artery / RCA.",
-            "Also: posterior vein of the LV, left marginal vein, oblique vein of the left atrium (Marshall – remnant of the left SVC).",
-            "**Anterior cardiac veins** drain straight into the right atrium; **smallest (Thebesian) veins** open directly into the chambers.",
-            "The coronary sinus opening is the base of the [[av-node|triangle of Koch]]."
+            "Most venous blood drains into the **coronary sinus**; some small veins open straight into the right atrium.",
+            "**Coronary sinus**: the main vein of the heart, a wide channel running **left to right** in the posterior coronary sulcus. It receives the great cardiac vein at its left end and the middle and small cardiac veins at its right end; also the posterior vein of the left ventricle and the left marginal vein.",
+            "**Great cardiac vein**: main tributary. First part = **anterior interventricular vein**, starting near the apex and climbing with the LAD; it then turns left in the coronary sulcus with the circumflex. (Unusually, artery and vein here carry blood in the **same direction**.) Drains the territory of the LCA.",
+            "**Middle cardiac vein** (posterior interventricular vein) with the posterior interventricular branch; **small cardiac vein** with the right marginal branch – together they drain most of the RCA territory.",
+            "**Oblique vein of the left atrium (of Marshall)**: small vein on the back of the left atrium that joins the great cardiac vein to form the coronary sinus (marking where the sinus begins). Remnant of the embryonic **left SVC**, which sometimes persists in adults.",
+            "**Anterior cardiac veins**: begin on the front of the right ventricle, cross the coronary sulcus and usually open directly into the right atrium (sometimes into the small cardiac vein).",
+            "**Smallest cardiac veins (Thebesian)**: tiny valveless channels from myocardial capillary beds straight into the chambers, mostly the atria; they can also carry blood from the chambers *to* the myocardium.",
+            "None of these venous routes has valves."
           ]
         },
         {
-          "note": "A **persistent left SVC** drains into the coronary sinus, which then looks dilated on echo."
+          "h": "Embryology"
+        },
+        {
+          "p": "The coronary sinus comes from the **left horn of the sinus venosus**."
+        },
+        {
+          "h": "Lymphatic drainage of the heart"
+        },
+        {
+          "p": "Lymph from myocardium and subendocardial tissue → **subepicardial plexus** → vessels along the coronary arteries in the coronary sulcus → a single vessel ascends between the pulmonary trunk and left atrium → **inferior tracheobronchial nodes**, usually on the right."
+        },
+        {
+          "note": "Reversed flow in anterior and smallest cardiac veins can bring some chamber blood to the myocardium, but this rarely prevents an infarct unless these channels have already enlarged (e.g. chronic ischaemia with exercise training)."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Venous drainage; Lymphatic drainage (PDF p. 703–705); Embryology of the right atrium (p. 708–710); Collateral circulation via smallest cardiac veins (p. 721)."
         }
       ]
     },
@@ -61,5 +78,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

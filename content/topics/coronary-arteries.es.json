@@ -1,0 +1,187 @@
+{
+  "id": "coronary-arteries",
+  "lang": "es",
+  "title": "Arterias coronarias",
+  "summary": "Las arterias propias del corazón, que nacen de los senos aórticos.",
+  "_readme": "Spanish version of coronary-arteries.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Son las **primeras ramas de la aorta**; irrigan miocardio y epicardio. El endocardio y el tejido subendocárdico inmediato se nutren por difusión desde las cavidades.",
+            "Nacen de los **senos aórticos derecho e izquierdo**, justo encima de la valva aórtica, y pasan a ambos lados del tronco pulmonar; discurren en grasa **justo debajo del epicardio** (a veces algún segmento se hunde en el miocardio).",
+            "Las coronarias **se llenan durante la diástole ventricular** gracias a la retracción elástica de la aorta."
+          ]
+        },
+        {
+          "h": "Arteria coronaria derecha (ACD)"
+        },
+        {
+          "list": [
+            "Nace del seno aórtico derecho; pasa a la derecha del tronco pulmonar hasta el **surco coronario**.",
+            "Cerca de su origen suele dar la **rama del nodo SA**, ascendente.",
+            "La **rama marginal derecha** recorre el borde derecho hacia el vértice (sin alcanzarlo).",
+            "Gira a la izquierda por el surco coronario hacia la cara posterior; en la **cruz del corazón** (unión de los tabiques interatrial e interventricular) da la **rama del nodo AV**.",
+            "Con predominio derecho da la gran **rama interventricular posterior** (descendente posterior), que baja por el surco interventricular posterior hacia el vértice con ramas septales perforantes; una corta rama terminal (ventricular izquierda) sigue por el surco.",
+            "Habitualmente irriga: **atrio derecho; la mayor parte del ventrículo derecho; la cara diafragmática del ventrículo izquierdo; el tercio posterior del TIV; el nodo SA (60 %); el nodo AV (80 %)**."
+          ]
+        },
+        {
+          "h": "Arteria coronaria izquierda (ACI)"
+        },
+        {
+          "list": [
+            "Nace del seno aórtico izquierdo; pasa entre la **orejuela izquierda** y el lado izquierdo del tronco pulmonar hasta el surco coronario.",
+            "En el extremo superior del surco interventricular anterior se divide en la **rama interventricular anterior (DAI)** y la **rama circunfleja**.",
+            "**DAI**: baja por el surco interventricular anterior, rodea el borde inferior en el vértice y suele anastomosarse con la interventricular posterior. Irriga partes adyacentes de ambos ventrículos y, por sus ramas septales, los **dos tercios anteriores del TIV** (incluido el fascículo AV). A menudo da una **rama diagonal** por la cara anterior.",
+            "**Circunfleja**: más pequeña; sigue el surco coronario alrededor del borde izquierdo hasta la cara posterior; su **rama marginal izquierda** irriga el ventrículo izquierdo. Suele terminar antes de la cruz, pero en un tercio de los corazones da una rama en el surco interventricular posterior o cerca. Da la rama del nodo SA en un 40 %.",
+            "Habitualmente irriga: **atrio izquierdo; la mayor parte del ventrículo izquierdo; parte del ventrículo derecho; los dos tercios anteriores del TIV con el fascículo AV; el nodo SA (40 %)**."
+          ]
+        },
+        {
+          "h": "Predominio y variaciones (Moore)"
+        },
+        {
+          "table": [
+            [
+              "Patrón",
+              "Quién da la rama interventricular posterior",
+              "Frecuencia"
+            ],
+            [
+              "Predominio derecho",
+              "ACD",
+              "**67 %**"
+            ],
+            [
+              "Predominio izquierdo",
+              "Circunfleja (ACI)",
+              "**15 %**"
+            ],
+            [
+              "Codominancia",
+              "Ambas alcanzan la cruz",
+              "**18 %**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Otras variantes: arteria coronaria única; circunfleja que nace del seno aórtico derecho; **arteria coronaria accesoria en un 4 %**.",
+            "**Colaterales**: las ramas se comportan como **arterias terminales funcionales**, aunque existen anastomosis (entre los extremos de ACD y ACI en el surco coronario y entre las ramas interventriculares en el vértice en un 10 % de corazones normales) que pueden crecer con el tiempo.",
+            "**Inervación**: el simpático dilata las coronarias (sobre todo receptores β2) y el parasimpático las contrae; lo contrario que en la mayoría de las arterias."
+          ]
+        },
+        {
+          "h": "Anatomía clínica"
+        },
+        {
+          "table": [
+            [
+              "Lugares de oclusión más frecuentes",
+              "Porcentaje"
+            ],
+            [
+              "DAI (rama interventricular anterior)",
+              "40–50 %"
+            ],
+            [
+              "ACD",
+              "30–40 %"
+            ],
+            [
+              "Circunfleja",
+              "15–20 %"
+            ]
+          ]
+        },
+        {
+          "note": "La **ateroesclerosis** (lípidos en la íntima) empieza al inicio de la edad adulta y estrecha lentamente la luz. Si el estrechamiento es **lento**, crecen colaterales (incluso extracardíacas desde los vasa vasorum de la aorta y las arterias pulmonares, y las arterias torácica interna, bronquiales y frénicas) y puede evitarse el infarto; una oclusión **repentina** suele producir algún grado de infarto."
+        },
+        {
+          "note": "**Angina de pecho**: opresión retroesternal breve (15 s – 15 min) por isquemia sin necrosis; el ácido láctico estimula las terminaciones dolorosas. La desencadenan el esfuerzo (sobre todo tras una comida copiosa), el frío o el estrés; cede con 1–2 min de reposo o con **nitroglicerina sublingual**. El dolor del infarto es más intenso y no cede con el reposo. Se refiere sobre todo al **hombro y la cara medial del brazo izquierdos** (segmentos T1–T3/T4, compartidos con el nervio cutáneo medial del brazo y los intercostobraquiales), a veces al lado derecho o al dorso."
+        },
+        {
+          "note": "**Revascularización**: derivación aortocoronaria con la **vena safena magna** (invertida para que sus válvulas no bloqueen el flujo), la **arteria radial** o la **arteria torácica interna**; o **angioplastia percutánea** con globo y normalmente **stent**. La angiografía coronaria se hace con un catéter desde la arteria femoral; cada vez más se sustituye por angio-TC o angio-RM."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Vascularización del corazón (pág. PDF 699–705); Cardiopatía isquémica, angina, derivación, angioplastia (716–721); Dolor cardíaco referido (725–727)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Las LDL quedan atrapadas en la íntima y se **oxidan**; los macrófagos las captan por **receptores basurero** (CD36, SR-A) y se convierten en células espumosas.",
+            "La síntesis de colesterol la controla la **HMG-CoA reductasa** (diana de las estatinas). La **PCSK9** destruye receptores de LDL (diana de los inhibidores de PCSK9). La lipoproteína(a) es un factor de riesgo independiente.",
+            "**Óxido nítrico**: la NO sintasa endotelial produce NO a partir de L-arginina → guanilil ciclasa soluble → GMPc → relajación del músculo liso.",
+            "La **troponina** sube a las pocas horas del infarto y sigue alta 1–2 semanas; la **CK-MB** se normaliza en 2–3 días (útil para el reinfarto)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Flujo coronario en reposo ≈ 250 mL/min (un 5 % del gasto cardíaco).",
+            "El flujo del ventrículo izquierdo ocurre sobre todo en **diástole**: la sístole comprime los vasos. Las frecuencias altas acortan la diástole.",
+            "El **subendocardio** es la capa más vulnerable.",
+            "La extracción de oxígeno ya es alta, así que la mayor demanda se cubre con **más flujo**: vasodilatadores metabólicos (adenosina, NO, K⁺, H⁺, CO₂, O₂ bajo).",
+            "**Robo coronario**: dilatar los vasos sanos puede desviar flujo de los estenosados."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Grupo",
+              "Fármacos",
+              "Claves"
+            ],
+            [
+              "Nitratos",
+              "Nitroglicerina, mononitrato de isosorbida",
+              "Donadores de NO; sobre todo **venodilatación** (↓precarga). Tolerancia. **Nunca con inhibidores de la PDE5** (sildenafilo)"
+            ],
+            [
+              "Betabloqueantes, bloqueantes de canales de Ca²⁺",
+              "metoprolol; amlodipino, diltiazem",
+              "↓Demanda de O₂"
+            ],
+            [
+              "Otros",
+              "ranolazina (corriente tardía de Na⁺), ivabradina, nicorandil",
+              "Complemento en la angina"
+            ],
+            [
+              "Antiagregantes",
+              "ácido acetilsalicílico (COX-1 irreversible); P2Y12: clopidogrel (profármaco, CYP2C19), prasugrel, ticagrelor (reversible)",
+              "SCA, stents"
+            ],
+            [
+              "Anticoagulantes",
+              "heparina, enoxaparina, fondaparinux",
+              "SCA"
+            ],
+            [
+              "Hipolipemiantes",
+              "estatinas; ezetimiba (NPC1L1); inhibidores de PCSK9 (evolocumab, alirocumab, inclisirán)",
+              "Estabilización de la placa"
+            ],
+            [
+              "Fibrinolíticos",
+              "alteplasa, tenecteplasa",
+              "IAMCEST cuando no hay ICP a tiempo"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

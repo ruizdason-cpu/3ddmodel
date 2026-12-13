@@ -1,0 +1,93 @@
+{
+  "id": "papillary-muscles",
+  "lang": "es",
+  "title": "Músculos papilares y cuerdas tendinosas",
+  "summary": "El aparato subvalvular: músculos y cuerdas que impiden que las cúspides AV se viertan a los atrios.",
+  "_readme": "Spanish version of papillary-muscles.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "p": "Los músculos papilares son **proyecciones musculares cónicas** con la base unida a la pared ventricular; de sus vértices salen las **cuerdas tendinosas** hacia las cúspides, **como las cuerdas de un paracaídas**."
+        },
+        {
+          "h": "Ventrículo derecho (tres)"
+        },
+        {
+          "table": [
+            [
+              "Músculo",
+              "Origen",
+              "Sus cuerdas van a"
+            ],
+            [
+              "**Anterior** (el mayor y más prominente)",
+              "Pared anterior del VD; a su base llega la trabécula septomarginal",
+              "Cúspides anterior y posterior"
+            ],
+            [
+              "**Posterior** (más pequeño, puede tener varias porciones)",
+              "Pared inferior del VD",
+              "Cúspides posterior y septal"
+            ],
+            [
+              "**Septal**",
+              "Tabique interventricular",
+              "Cúspides anterior y septal"
+            ]
+          ]
+        },
+        {
+          "h": "Ventrículo izquierdo (dos)"
+        },
+        {
+          "list": [
+            "Músculos papilares **anterior** y **posterior** (en clínica: anterolateral y posteromedial), mayores que los del ventrículo derecho.",
+            "Cada cúspide mitral recibe cuerdas de **más de un** músculo papilar."
+          ]
+        },
+        {
+          "h": "Cómo funcionan"
+        },
+        {
+          "list": [
+            "Los músculos papilares empiezan a contraerse **antes que el ventrículo**, tensan las cuerdas y mantienen juntas las cúspides.",
+            "Como las cuerdas de cada músculo van a los **lados adyacentes de dos cúspides**, impiden que estas se separen y **prolapsen** hacia el atrio durante la sístole.",
+            "Las cuerdas se insertan en los **bordes libres y las caras ventriculares** de las cúspides."
+          ]
+        },
+        {
+          "note": "La insuficiencia puede deberse a las estructuras de sostén y no solo a las cúspides: la **rotura de cuerdas** produce una insuficiencia aguda; la cicatrización y retracción, una crónica."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo derecho (pág. PDF 693–694); Ventrículo izquierdo (696–697); Valvulopatía (712–714)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "Las enfermedades del tejido conectivo (Marfan, Ehlers–Danlos) y la degeneración mixomatosa debilitan y alargan las cuerdas → prolapso o rotura."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Se contraen en sístole para **impedir el prolapso de las cúspides**; no abren ni cierran la valva.",
+            "**Rotura de músculo papilar** tras un IAM (habitualmente días 2–7, típicamente el posteromedial) → insuficiencia mitral grave súbita, edema pulmonar, shock.",
+            "La disfunción isquémica o la dilatación del VI separan las cúspides → insuficiencia funcional."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Insuficiencia mitral aguda grave: bajar la poscarga (nitroprusiato IV), diuréticos, balón de contrapulsación intraaórtico como puente a cirugía urgente."
+        }
+      ]
+    }
+  }
+}

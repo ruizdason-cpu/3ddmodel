@@ -27,5 +27,14 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Bomba muscular de cuatro cavidades: el lado derecho envía sangre a los pulmones y el izquierdo al resto del cuerpo.",
+    "facts": [
+      "Toca una parte y luego «Abrir vista detallada» para verla con más detalle.",
+      "Corazón derecho: atrio y ventrículo derechos (circulación pulmonar, baja presión). Corazón izquierdo: atrio y ventrículo izquierdos (circulación sistémica, alta presión).",
+      "Cuatro valvas mantienen el flujo en un solo sentido: tricúspide y mitral (atrioventriculares), pulmonar y aórtica (semilunares).",
+      "Irrigado por las arterias coronarias derecha e izquierda; drenado sobre todo por el seno coronario hacia el atrio derecho."
+    ]
   }
 }

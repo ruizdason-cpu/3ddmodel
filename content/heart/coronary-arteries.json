@@ -30,5 +30,17 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Arterias que irrigan el músculo cardíaco; nacen de los senos aórticos.",
+    "facts": [
+      "Arteria coronaria izquierda (ACI): nace del seno aórtico izquierdo y se divide en la rama interventricular anterior (DAI) y la rama circunfleja.",
+      "La DAI recorre el surco interventricular anterior; las ramas diagonales irrigan la pared anterolateral del VI y las ramas septales perforantes los dos tercios anteriores del tabique.",
+      "La circunfleja recorre el surco coronario izquierdo y da la rama marginal izquierda a la pared lateral del VI.",
+      "ACD: nace del seno aórtico derecho y recorre el surco coronario derecho; da la rama del cono, la rama marginal derecha y (en el 60 %) la rama del nodo SA.",
+      "El predominio lo define qué arteria da la rama interventricular posterior. En este modelo nace de la ACD: predominio derecho, el patrón más frecuente (67 % según Moore).",
+      "El músculo del ventrículo izquierdo se irriga sobre todo durante la diástole.",
+      "No están en este modelo: las ramas del nodo SA y del nodo AV."
+    ]
   }
 }

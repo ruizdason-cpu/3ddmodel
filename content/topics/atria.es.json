@@ -1,0 +1,116 @@
+{
+  "id": "atria",
+  "lang": "es",
+  "title": "Atrios",
+  "summary": "Cavidades receptoras de pared delgada que además producen una hormona (PNA).",
+  "_readme": "Spanish version of atria.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Atrio derecho"
+        },
+        {
+          "list": [
+            "Forma el **borde derecho** del corazón; recibe sangre venosa de la **VCS, la VCI y el seno coronario**.",
+            "**Orejuela derecha**: pequeño saco muscular cónico que se superpone a la aorta ascendente y aumenta la capacidad.",
+            "Por dentro: una porción posterior lisa y delgada, el **seno de las venas cavas** (donde desembocan VCS, VCI y seno coronario); una pared rugosa con **músculos pectinados**; y el **orificio AV derecho** hacia el ventrículo derecho.",
+            "Las partes lisa y rugosa se separan por fuera por el **surco terminal** y por dentro por la **cresta terminal**.",
+            "La VCS desemboca a nivel del **3.er cartílago costal derecho**; la VCI desemboca abajo, casi en línea, cerca del **5.º cartílago costal**.",
+            "El **orificio del seno coronario** está entre el orificio AV derecho y el de la VCI.",
+            "Tabique interatrial: la **fosa oval**, del tamaño de la huella de un pulgar; ver [[interatrial-septum|tabique interatrial]].",
+            "Flujo: la sangre de la VCS se dirige al orificio tricuspídeo; la de la VCI, hacia la fosa oval (como antes de nacer)."
+          ]
+        },
+        {
+          "h": "Embriología del atrio derecho"
+        },
+        {
+          "list": [
+            "Atrio primitivo → **orejuela derecha** (con músculos pectinados).",
+            "Asta derecha del seno venoso → **seno de las venas cavas** (liso); asta izquierda → **seno coronario**.",
+            "La línea de fusión es la **cresta / surco terminal**; el **nodo SA** está en su extremo superior, delante del orificio de la VCS.",
+            "La **válvula de la VCI** dirigía la sangre placentaria al foramen oval antes del nacimiento; después es un pliegue semilunar sin función, de tamaño variable (puede faltar)."
+          ]
+        },
+        {
+          "h": "Atrio izquierdo"
+        },
+        {
+          "list": [
+            "Forma la mayor parte de la **base** del corazón.",
+            "Recibe **cuatro venas pulmonares sin válvulas** (dos superiores y dos inferiores) por su pared posterior lisa.",
+            "Embriología: la **vena pulmonar común** única y cuatro tributarias se incorporaron a su pared → la gran parte lisa.",
+            "**Orejuela izquierda**: tubular, muscular, con músculos pectinados; forma la parte superior del borde izquierdo y cubre la raíz del tronco pulmonar. Resto de la parte izquierda del atrio primitivo.",
+            "Pared **algo más gruesa** que la del atrio derecho; el tabique interatrial se inclina hacia atrás y a la derecha.",
+            "Relaciones: el **esófago** es la principal relación posterior de la base (detrás del pericardio y del atrio izquierdo)."
+          ]
+        },
+        {
+          "note": "En algunas cardiopatías se forman trombos en las paredes del atrio izquierdo (sobre todo en la fibrilación atrial). Si se desprenden pasan a la circulación sistémica; si ocluyen una arteria cerebral producen un **ictus**."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Atrio derecho (pág. PDF 690–692); Atrio izquierdo (696); Embriología del atrio derecho; Ictus (708–712); Esófago (739–740)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Péptidos natriuréticos"
+        },
+        {
+          "list": [
+            "El **PNA** se libera cuando los atrios se **distienden**; el **BNP** sobre todo por distensión ventricular (el NT-proBNP es el análisis de insuficiencia cardíaca).",
+            "El receptor **NPR-A** es una guanilil ciclasa → **↑GMPc** → excreción de sodio, vasodilatación, menos renina y aldosterona.",
+            "Lo degrada la **neprilisina**, diana del **sacubitrilo**."
+          ]
+        },
+        {
+          "list": [
+            "Canales propios del atrio: Kv1.5 (IKur) y una IK-ACh mayor; dianas de fármacos selectivos auriculares."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Tres funciones: **reservorio** (sístole ventricular), **conducto** (diástole temprana) y **bomba de refuerzo** (diástole tardía).",
+            "La «patada» auricular aporta un 20–30 % del llenado ventricular; importa más con ventrículos rígidos y frecuencias altas; **se pierde en la fibrilación auricular**.",
+            "Ondas de presión auricular (en el pulso venoso yugular): **a** (contracción auricular), **c** (abombamiento tricuspídeo), **v** (llenado auricular); descensos x e y.",
+            "ECG: onda P = despolarización auricular; la repolarización auricular queda oculta en el QRS."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Fibrilación auricular"
+        },
+        {
+          "table": [
+            [
+              "Objetivo",
+              "Opciones"
+            ],
+            [
+              "Control de frecuencia",
+              "Betabloqueantes, diltiazem/verapamilo, digoxina"
+            ],
+            [
+              "Control del ritmo",
+              "Cardioversión; amiodarona, flecainida (sin cardiopatía estructural), sotalol, dronedarona; [[pulmonary-veins|aislamiento de venas pulmonares]] con catéter"
+            ],
+            [
+              "Prevención del ictus",
+              "Anticoagulación según CHA₂DS₂-VASc: **ACOD** (apixabán, rivaroxabán, edoxabán, dabigatrán); **warfarina** en prótesis mecánicas o estenosis mitral moderada–grave"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "aortic-valve",
+  "lang": "es",
+  "title": "Valva aórtica",
+  "summary": "Valva semilunar de tres valvas entre el ventrículo izquierdo y la aorta.",
+  "_readme": "Spanish version of aortic-valve.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Entre el ventrículo izquierdo y la aorta ascendente; situada **oblicuamente**, detrás del lado izquierdo del esternón a nivel del **3.er espacio intercostal**.",
+            "El orificio aórtico está en la porción posterosuperior derecha del VI, rodeado por un **anillo fibroso** al que se unen las tres válvulas: **derecha, posterior e izquierda** (nombres de Moore; en clínica, coronaria derecha, no coronaria y coronaria izquierda).",
+            "La **arteria coronaria derecha** nace en el **seno aórtico derecho** y la **izquierda** en el **seno izquierdo**; del seno **posterior (no coronario)** no nace ninguna arteria.",
+            "**Foco aórtico**: 2.º espacio intercostal derecho junto al esternón."
+          ]
+        },
+        {
+          "h": "Valvas semilunares en general"
+        },
+        {
+          "list": [
+            "Cada válvula es **cóncava vista desde arriba**; **no hay cuerdas tendinosas**.",
+            "Su área es menor que la de las cúspides AV y la fuerza que soportan es **menos de la mitad**.",
+            "Durante la eyección son empujadas **hacia la pared (no contra ella)**; en diástole, la retracción elástica de la arteria hace retroceder la sangre y se cierran bruscamente **como un paraguas plegado por el viento**.",
+            "El borde se engruesa en la zona de contacto (**lúnula**) y aún más en su vértice (**nódulo**).",
+            "Sobre cada válvula la pared del vaso se dilata en un **seno**; la sangre que contiene evita que la válvula se pegue a la pared, lo que impediría el cierre."
+          ]
+        },
+        {
+          "h": "Por qué las válvulas se llaman así"
+        },
+        {
+          "p": "El **tronco arterioso** embrionario tenía cuatro válvulas. Se dividió en aorta y tronco pulmonar (tres válvulas cada uno) y luego el corazón rotó parcialmente con el vértice hacia la izquierda. Las válvulas conservan su nombre **embrionario**, no su posición adulta: pulmonar = **derecha, izquierda y anterior**; aórtica = **derecha, izquierda y posterior**."
+        },
+        {
+          "note": "La **estenosis aórtica** es la **anomalía valvular más frecuente**. Hoy la fiebre reumática explica menos del 10 % de los casos; la mayoría se debe a **calcificación degenerativa** y se manifiesta en la 6.ª década o después. Aumenta el trabajo del corazón → **hipertrofia ventricular izquierda**."
+        },
+        {
+          "note": "La **insuficiencia aórtica** → regurgitación hacia el ventrículo izquierdo, un soplo y un **pulso saltón** (fuerte y que cae rápidamente)."
+        },
+        {
+          "note": "Variante: una arteria coronaria derecha que nace del seno **izquierdo** puede comprimirse entre la aorta y el tronco pulmonar."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo izquierdo; Valvas semilunares (pág. PDF 697–699); Denominación de las válvulas; Valvulopatía (712–715)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "La **estenosis aórtica calcificada** es un proceso activo, parecido a la ateroesclerosis: entran lípidos (LDL, **lipoproteína(a)**), sigue la inflamación y las células intersticiales cambian a un programa **osteogénico** (RUNX2, BMP-2) y depositan calcio.",
+            "Valva bicúspide: algunas familias tienen mutaciones de **NOTCH1**; más frecuente en el **síndrome de Turner**; a menudo se acompaña de dilatación aórtica."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Se abre cuando la presión del VI supera la aórtica; su cierre → **A2**.",
+            "El flujo coronario al VI ocurre sobre todo en **diástole**, con la valva cerrada."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Lesión",
+              "Signos"
+            ],
+            [
+              "Estenosis aórtica",
+              "**Soplo eyectivo** en crescendo–decrescendo en el borde esternal superior derecho → carótidas; pulso pequeño y lento (parvus et tardus); A2 débil. Síntomas: **angina, síncope, disnea**; mal pronóstico cuando aparecen"
+            ],
+            [
+              "Insuficiencia aórtica",
+              "Soplo **diastólico precoz decreciente** en el borde esternal izquierdo; **presión de pulso amplia**, pulso saltón (en martillo de agua)"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Ningún fármaco frena la estenosis aórtica (los ensayos con estatinas fueron negativos); el tratamiento es el reemplazo valvular (quirúrgico o TAVI).",
+            "En la EA grave, cuidado con **vasodilatadores y nitratos**: el gasto es fijo y pueden causar hipotensión brusca.",
+            "Insuficiencia aórtica: vasodilatadores (p. ej., IECA, dihidropiridina) para tratar la hipertensión."
+          ]
+        },
+        {
+          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
+        }
+      ]
+    }
+  }
+}

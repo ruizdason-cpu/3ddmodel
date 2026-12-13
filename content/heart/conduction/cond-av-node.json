@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Retrasa el impulso entre atrios y ventrículos. Posición esquemática en el vértice del triángulo de Koch."
   }
 }

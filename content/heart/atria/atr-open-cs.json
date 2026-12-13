@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Orificio del seno coronario, entre el orificio de la VCI y el orificio tricuspídeo; con la válvula de Tebesio (no modelada)."
   }
 }

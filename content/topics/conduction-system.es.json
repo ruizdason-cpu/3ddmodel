@@ -1,0 +1,190 @@
+{
+  "id": "conduction-system",
+  "lang": "es",
+  "title": "Sistema de conducción cardíaco",
+  "summary": "Músculo especializado que inicia cada latido y lo propaga en orden: nodo SA → atrios → nodo AV → His–Purkinje → ventrículos.",
+  "_readme": "Spanish version of conduction-system.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "El sistema de conducción = **tejido nodal** que inicia el latido + **fibras de conducción** rápidas que lo distribuyen; luego el impulso pasa de músculo a músculo y las paredes de cada cavidad se contraen a la vez.",
+            "Secuencia: [[sa-node|nodo SA]] → músculo atrial (conducción miógena) → [[av-node|nodo AV]] → **fascículo AV** (único puente a través del esqueleto fibroso) → ramas derecha e izquierda → ramas subendocárdicas (fibras de Purkinje) → músculos papilares y paredes."
+          ]
+        },
+        {
+          "h": "Irrigación (Moore)"
+        },
+        {
+          "table": [
+            [
+              "Estructura",
+              "Arteria",
+              "Frecuencia"
+            ],
+            [
+              "Nodo SA",
+              "Rama del nodo SA de la **ACD**; si no, de la circunfleja (ACI)",
+              "ACD 60 % · ACI 40 %"
+            ],
+            [
+              "Nodo AV",
+              "Arteria del nodo AV: la mayor y normalmente la primera rama septal de la interventricular posterior",
+              "De la ACD en el 80 %"
+            ],
+            [
+              "Fascículo AV y ramas",
+              "Ramas septales de la **interventricular anterior (DAI)**",
+              "La mayoría"
+            ]
+          ]
+        },
+        {
+          "h": "Inervación"
+        },
+        {
+          "list": [
+            "Las fibras autónomas llegan desde el **plexo cardíaco**, situado sobre todo detrás de la aorta ascendente y la bifurcación del tronco pulmonar (en la disección se ve delante de la bifurcación traqueal).",
+            "**Simpático**: neuronas presinápticas en las astas laterales de los 5–6 segmentos torácicos superiores; postsinápticas en ganglios paravertebrales cervicales y torácicos superiores; las fibras van por los **nervios esplácnicos cardiopulmonares**. Efecto: ↑ frecuencia, ↑ conducción AV, ↑ fuerza y dilatación coronaria (β2).",
+            "**Parasimpático**: fibras presinápticas de los **nervios vagos**; neuronas postsinápticas en **ganglios intrínsecos** de la pared atrial y el tabique interatrial, cerca de los nodos SA y AV, y a lo largo de las coronarias. La ACh en receptores muscarínicos: ↓ frecuencia, ↓ conducción AV, ↓ fuerza atrial y constricción coronaria."
+          ]
+        },
+        {
+          "note": "Un infarto puede dañar el sistema: como la DAI irriga el fascículo AV y la ACD los dos nodos, la oclusión coronaria puede producir **bloqueo cardíaco**. En el bloqueo completo los ventrículos laten a su propia frecuencia (unos **25–30/min**) y los atrios siguen la del nodo SA. Si se lesiona una rama aparece un **bloqueo de rama** (un ventrículo se contrae tarde). Puede requerir un **marcapasos artificial**: el electrodo pasa por la VCS, el atrio derecho y la tricúspide, y se fija en las trabéculas carnosas del ventrículo derecho."
+        },
+        {
+          "note": "**Fibrilación atrial**: espasmos atriales irregulares y descoordinados; los ventrículos responden de forma irregular, pero la circulación suele mantenerse. **Fibrilación ventricular**: no hay gasto eficaz; es mortal si no se **desfibrila** (una descarga a través del tórax detiene toda la actividad para que se reinicie un ritmo normal)."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Sistemas de estimulación, conducción y regulación (pág. PDF 705–708, 728); cuadros clínicos (721–725)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Dos tipos de potencial de acción"
+        },
+        {
+          "table": [
+            [
+              "",
+              "Nodal (SA, AV)",
+              "Rápido (atrios, Purkinje, ventrículos)"
+            ],
+            [
+              "Potencial de reposo / diastólico",
+              "unos −60 mV, asciende (fase 4)",
+              "unos −90 mV, estable (IK1)"
+            ],
+            [
+              "Ascenso (fase 0)",
+              "Corriente de Ca²⁺ tipo L – lento",
+              "Corriente de Na⁺ (Nav1.5) – rápido"
+            ],
+            [
+              "Conducción",
+              "Lenta",
+              "Rápida"
+            ],
+            [
+              "Dianas farmacológicas principales",
+              "Canales de Ca²⁺, If, receptores autonómicos",
+              "Canales de Na⁺ y K⁺"
+            ]
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Tiempos y el ECG"
+        },
+        {
+          "table": [
+            [
+              "Parte del ECG",
+              "Qué representa",
+              "Normal"
+            ],
+            [
+              "Onda P",
+              "Despolarización auricular",
+              "< 120 ms"
+            ],
+            [
+              "Intervalo PR",
+              "Atrios + retraso del nodo AV + His–Purkinje",
+              "120–200 ms"
+            ],
+            [
+              "QRS",
+              "Despolarización ventricular",
+              "< 120 ms"
+            ],
+            [
+              "QT",
+              "Despolarización + repolarización ventricular",
+              "≈ < 440 ms en hombres, < 460 ms en mujeres (corregido)"
+            ]
+          ]
+        },
+        {
+          "h": "Jerarquía de marcapasos"
+        },
+        {
+          "list": [
+            "Nodo SA 60–100/min → unión AV 40–60/min → ventricular (Purkinje) 20–40/min.",
+            "El marcapasos más rápido suprime a los demás (**supresión por sobreestimulación**)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Clases de Vaughan Williams (simplificado)"
+        },
+        {
+          "table": [
+            [
+              "Clase",
+              "Acción",
+              "Ejemplos"
+            ],
+            [
+              "I a / b / c",
+              "Bloqueo de canales de Na⁺",
+              "procainamida; lidocaína; flecainida"
+            ],
+            [
+              "II",
+              "Bloqueo β",
+              "metoprolol, bisoprolol, esmolol"
+            ],
+            [
+              "III",
+              "Bloqueo de canales de K⁺ (PA / QT más largos)",
+              "amiodarona, sotalol, dofetilida"
+            ],
+            [
+              "IV",
+              "Bloqueo de canales de Ca²⁺ tipo L",
+              "verapamilo, diltiazem"
+            ],
+            [
+              "Otros",
+              "",
+              "adenosina, digoxina, ivabradina, atropina, magnesio"
+            ]
+          ]
+        },
+        {
+          "note": "Los fármacos de clase III y Ia alargan el QT → riesgo de **torsades de pointes**. Se trata con magnesio IV."
+        }
+      ]
+    }
+  }
+}

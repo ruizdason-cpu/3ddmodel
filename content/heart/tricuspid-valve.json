@@ -29,5 +29,16 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Valva atrioventricular derecha, entre el atrio y el ventrículo derechos. Tres cúspides.",
+    "facts": [
+      "Cúspides: anterior (normalmente la mayor), posterior y septal.",
+      "Músculos papilares: anterior (el mayor), posterior y septal (pequeño, puede faltar).",
+      "La cúspide septal se inserta un poco más cerca del vértice que la cúspide anterior mitral (desplazamiento apical normal; muy aumentado en la anomalía de Ebstein).",
+      "Se cierra al inicio de la sístole (componente tricuspídeo del 1.er ruido).",
+      "Se ausculta mejor en el borde esternal izquierdo bajo (4.º–5.º espacio intercostal).",
+      "En este modelo las cuerdas forman parte de la malla de cada cúspide; las etiquetas las señalan."
+    ]
   }
 }

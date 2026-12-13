@@ -1,0 +1,74 @@
+{
+  "id": "ductus-arteriosus",
+  "lang": "es",
+  "title": "Conducto arterioso / ligamento arterioso",
+  "summary": "Derivación fetal de la arteria pulmonar a la aorta; tras el nacimiento se cierra y queda como ligamento.",
+  "_readme": "Spanish version of ductus-arteriosus.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Derivación fetal que permitía a la sangre **puentear los pulmones aún no funcionales**, del tronco pulmonar / arteria pulmonar izquierda a la aorta.",
+            "Tras el nacimiento se convierte en el **ligamento arterioso**, que va de la **raíz de la arteria pulmonar izquierda** a la **cara inferior del arco de la aorta**.",
+            "El **nervio laríngeo recurrente izquierdo** pasa bajo el arco **justo lateral a él** y luego asciende entre tráquea y esófago."
+          ]
+        },
+        {
+          "note": "La **coartación de la aorta** suele estar cerca del ligamento arterioso. El nervio laríngeo recurrente izquierdo puede distenderse por un aneurisma del arco o afectarse por un carcinoma esofágico o bronquial o por nódulos aumentados → disfonía."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Mediastino superior (pág. PDF 733–735); Coartación; Lesión de los nervios laríngeos recurrentes (753–754)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "En el feto lo mantienen abierto la **prostaglandina E2** (de la placenta, por receptores EP4) y el **oxígeno bajo**.",
+            "Tras el nacimiento: sube el oxígeno y baja la PGE2 (no hay placenta y los pulmones la degradan) → el conducto se contrae, normalmente en pocos días."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Feto: la resistencia pulmonar es alta, así que la sangre va **arteria pulmonar → aorta**, puenteando los pulmones.",
+            "Tras el nacimiento: baja la resistencia pulmonar; si el conducto sigue abierto (**CAP**, conducto arterioso persistente) la sangre va aorta → arteria pulmonar.",
+            "CAP: **soplo continuo «en maquinaria»** bajo la clavícula izquierda; más frecuente en **prematuros** y en la rubéola congénita.",
+            "Cortocircuito invertido (Eisenmenger) → **cianosis diferencial** (pies azules, manos rosadas)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Objetivo",
+              "Fármaco",
+              "Por qué"
+            ],
+            [
+              "Cerrarlo (prematuro)",
+              "**Indometacina, ibuprofeno** o **paracetamol**",
+              "Bajan la PGE2"
+            ],
+            [
+              "Mantenerlo abierto",
+              "**Alprostadil (PGE1)**",
+              "Cardiopatías ductus-dependientes: transposición, corazón izquierdo hipoplásico, estenosis pulmonar crítica, coartación. Efecto adverso: apnea"
+            ]
+          ]
+        },
+        {
+          "note": "Los AINE al final del embarazo pueden cerrar antes de tiempo el conducto fetal."
+        }
+      ]
+    }
+  }
+}

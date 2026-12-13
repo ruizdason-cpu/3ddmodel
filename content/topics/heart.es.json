@@ -1,0 +1,262 @@
+{
+  "id": "heart",
+  "lang": "es",
+  "title": "Corazón",
+  "summary": "Bomba muscular de cuatro cavidades en el mediastino medio.",
+  "_readme": "Spanish version of heart.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Forma, posición y tamaño"
+        },
+        {
+          "list": [
+            "Algo más grande que un puño cerrado; una bomba doble de succión y presión.",
+            "Ocupa oblicuamente el **mediastino medio**, unos **dos tercios a la izquierda y un tercio a la derecha** del plano medio. Girar la cabeza 45° a la izquierda sin mover los hombros imita su rotación.",
+            "Tiene forma de **pirámide invertida** (trapecio visto de frente): un vértice, una base y cuatro caras."
+          ]
+        },
+        {
+          "h": "Vértice y base"
+        },
+        {
+          "table": [
+            [
+              "",
+              "Vértice",
+              "Base"
+            ],
+            [
+              "Formado por",
+              "Porción inferolateral del **ventrículo izquierdo**",
+              "Sobre todo el **atrio izquierdo** (un poco el derecho)"
+            ],
+            [
+              "Dónde",
+              "Detrás del **5.º espacio intercostal** izquierdo, a unos **9 cm** (un palmo) del plano medio",
+              "Mira hacia atrás, a **T6–T9**, separada por el pericardio, el seno oblicuo, el **esófago** y la aorta"
+            ],
+            [
+              "Notas",
+              "Casi inmóvil durante el ciclo; el cierre mitral se oye más aquí (choque de la punta)",
+              "Recibe las venas pulmonares (AI) y ambas venas cavas (AD); llega hasta la bifurcación del tronco pulmonar y el surco coronario"
+            ]
+          ]
+        },
+        {
+          "h": "Caras y bordes"
+        },
+        {
+          "table": [
+            [
+              "Cara / borde",
+              "Formado principalmente por"
+            ],
+            [
+              "Cara anterior (esternocostal)",
+              "Ventrículo derecho (unos 2/3) y ventrículo izquierdo (1/3)"
+            ],
+            [
+              "Cara diafragmática (inferior)",
+              "Ventrículo izquierdo y en parte el derecho; apoyada en el centro tendinoso"
+            ],
+            [
+              "Cara pulmonar derecha",
+              "Atrio derecho"
+            ],
+            [
+              "Cara pulmonar izquierda",
+              "Ventrículo izquierdo (impresión cardíaca del pulmón izquierdo)"
+            ],
+            [
+              "Borde derecho",
+              "Atrio derecho, entre VCS y VCI (ligeramente convexo)"
+            ],
+            [
+              "Borde inferior",
+              "Sobre todo ventrículo derecho, algo de ventrículo izquierdo (casi horizontal)"
+            ],
+            [
+              "Borde izquierdo",
+              "Sobre todo ventrículo izquierdo, algo de orejuela izquierda (oblicuo)"
+            ],
+            [
+              "Borde superior",
+              "Atrios y orejuelas; salen la aorta y el tronco pulmonar y entra la VCS a la derecha. Es el límite inferior del seno transverso del pericardio"
+            ]
+          ]
+        },
+        {
+          "p": "Surcos externos: el **surco coronario (atrioventricular)** separa atrios y ventrículos; los **surcos interventriculares anterior y posterior** separan los dos ventrículos."
+        },
+        {
+          "h": "Pared y esqueleto fibroso"
+        },
+        {
+          "list": [
+            "Tres capas: **endocardio** (endotelio + tejido conectivo subendotelial; también cubre las valvas), **miocardio** (grueso, dispuesto en doble hélice) y **epicardio** (lámina visceral del pericardio seroso).",
+            "El miocardio ventricular puede desenrollarse como una **banda** continua que empieza sobre todo en el anillo fibroso pulmonar y termina en el aórtico (Torrent-Guasp); por eso los ventrículos se «exprimen» en vez de solo comprimirse.",
+            "**Esqueleto fibroso** (colágeno denso): cuatro anillos fibrosos, trígonos fibrosos derecho e izquierdo y porciones membranosas de los tabiques interatrial e interventricular.",
+            "Funciones: mantiene los orificios valvulares abiertos y de tamaño constante; da inserción a cúspides y miocardio; **aísla** eléctricamente atrios y ventrículos, dejando solo el [[his-purkinje|fascículo AV]] como paso."
+          ]
+        },
+        {
+          "h": "Pericardio"
+        },
+        {
+          "list": [
+            "**Pericardio fibroso**: resistente e inelástico; se continúa arriba con la adventicia de los grandes vasos y la lámina pretraqueal; fijado al esternón por los **ligamentos esternopericárdicos**; abajo se fusiona con el **centro tendinoso del diafragma** (ligamento pericardiofrénico).",
+            "**Pericardio seroso** (mesotelio): la lámina parietal tapiza el saco fibroso; la visceral es el epicardio. La cavidad pericárdica contiene una fina película de líquido.",
+            "**Seno transverso**: detrás de la aorta y el tronco pulmonar intrapericárdicos, delante de la VCS y sobre los atrios. El cirujano pasa un dedo o una pinza por él para detener el flujo de ambas arterias (cirugía con circulación extracorpórea).",
+            "**Seno oblicuo**: fondo de saco ciego detrás del atrio izquierdo, limitado por las reflexiones alrededor de las venas pulmonares y la VCI; detrás está el esófago.",
+            "Arterias: sobre todo la **arteria pericardiofrénica** (de la torácica interna), y ramas musculofrénica, bronquiales, esofágicas y frénicas superiores; las coronarias solo irrigan la lámina visceral. Venas: pericardiofrénicas → braquiocefálicas; tributarias del sistema ácigos.",
+            "Nervios: los **nervios frénicos (C3–C5)** llevan su dolor (referido al hombro / región supraclavicular); vagos (función incierta); troncos simpáticos (vasomotores).",
+            "Embriología: los nervios frénicos discurren en las membranas pleuropericárdicas que forman el pericardio fibroso; por eso pasan entre el corazón y los pulmones."
+          ]
+        },
+        {
+          "note": "**Taponamiento**: el líquido o la sangre (hemopericardio por rotura tras un infarto, cirugía o arma blanca) llena el saco inelástico; el corazón no se llena y cae el gasto; se ingurgitan las venas de cara y cuello. **Pericardiocentesis**: aguja en el 5.º–6.º espacio intercostal izquierdo junto al esternón (el «área desnuda» que dejan las incisuras del pulmón y la pleura), o desde el ángulo infraesternal hacia arriba y atrás, evitando la arteria torácica interna. La pericarditis produce un **roce pericárdico** como de seda."
+        },
+        {
+          "h": "Anatomía de superficie (silueta del corazón en el tórax)"
+        },
+        {
+          "list": [
+            "**Borde superior**: borde inferior del 2.º cartílago costal izquierdo → borde superior del 3.er cartílago costal derecho.",
+            "**Borde derecho**: 3.er → 6.º cartílago costal derecho, ligeramente convexo.",
+            "**Borde inferior**: desde el extremo inferior del borde derecho hasta el **5.º espacio intercostal izquierdo junto a la línea medioclavicular** (vértice).",
+            "**Borde izquierdo**: une los extremos izquierdos de las líneas superior e inferior.",
+            "Choque de la punta: 4.º o 5.º espacio intercostal, a 6–10 cm de la línea media. La matidez cardíaca a la percusión empieza unos 6 cm a la izquierda del esternón."
+          ]
+        },
+        {
+          "h": "Silueta en la radiografía PA"
+        },
+        {
+          "list": [
+            "Borde derecho: vena braquiocefálica derecha, VCS, atrio derecho, VCI.",
+            "Borde izquierdo: final del arco de la aorta (botón aórtico), tronco pulmonar, orejuela izquierda, ventrículo izquierdo.",
+            "Tipos de silueta según el biotipo: transversa (obesidad, embarazo, lactantes), oblicua (la mayoría) y vertical (tórax estrecho)."
+          ]
+        },
+        {
+          "note": "**Dextrocardia**: el vértice apunta a la derecha. Con situs inversus el corazón suele funcionar bien; la dextrocardia aislada suele acompañarse de defectos graves (p. ej., transposición de las grandes arterias)."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Pericardio (pág. PDF 669–682); Corazón (684–690); Anatomía de superficie (746–748); Radiografías del mediastino (755–757)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Aporte de energía"
+        },
+        {
+          "list": [
+            "En reposo, la mayor parte del ATP viene de la **β-oxidación de ácidos grasos** (60–90 %); el resto de glucosa, lactato y cetonas. El corazón es «metabólicamente flexible».",
+            "Las mitocondrias ocupan un tercio del volumen del cardiomiocito: el corazón depende de la fosforilación oxidativa.",
+            "La lanzadera **fosfocreatina / creatina cinasa** amortigua el ATP entre mitocondrias y miofibrillas.",
+            "La extracción de oxígeno ya es alta en reposo (~70–75 %), así que más trabajo exige más [[coronary-arteries|flujo coronario]]."
+          ]
+        },
+        {
+          "note": "Marcadores de daño: **troponinas I y T** cardíacas (muy específicas); CK-MB (baja antes, útil para el reinfarto)."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Gasto"
+        },
+        {
+          "list": [
+            "**Gasto cardíaco = frecuencia cardíaca × volumen sistólico** (unos 5 L/min en reposo).",
+            "El volumen sistólico depende de la **precarga**, la **poscarga** y la **contractilidad**."
+          ]
+        },
+        {
+          "h": "Presiones habituales en reposo (mmHg)"
+        },
+        {
+          "table": [
+            [
+              "Cavidad / vaso",
+              "Presión"
+            ],
+            [
+              "Atrio derecho",
+              "unos 2–6 (media)"
+            ],
+            [
+              "Ventrículo derecho",
+              "unos 25 / 4"
+            ],
+            [
+              "Arteria pulmonar",
+              "unos 25 / 10"
+            ],
+            [
+              "Atrio izquierdo (≈ presión de enclavamiento)",
+              "unos 6–12 (media)"
+            ],
+            [
+              "Ventrículo izquierdo",
+              "unos 120 / 10"
+            ],
+            [
+              "Aorta",
+              "unos 120 / 80"
+            ]
+          ]
+        },
+        {
+          "p": "Ciclo: contracción auricular → contracción isovolumétrica (R1) → eyección → relajación isovolumétrica (R2) → llenado. Ver [[ventricles|ventrículos]]."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Principales grupos de fármacos cardíacos"
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Ejemplos",
+              "Uso principal"
+            ],
+            [
+              "Frecuencia / ritmo",
+              "Betabloqueantes, verapamilo, amiodarona, adenosina, digoxina",
+              "[[conduction-system|Arritmias]]"
+            ],
+            [
+              "Insuficiencia cardíaca",
+              "IECA / ARA-II / INRA, betabloqueante, ARM, iSGLT2, diuréticos",
+              "[[ventricles|ICFEr]]"
+            ],
+            [
+              "Antianginosos",
+              "Nitratos, betabloqueantes, antagonistas del calcio, ranolazina",
+              "[[coronary-arteries|Angina]]"
+            ],
+            [
+              "Antitrombóticos",
+              "AAS, inhibidores P2Y12, heparinas, ACOD, warfarina",
+              "SCA, FA, valvulopatías"
+            ],
+            [
+              "Inotrópicos",
+              "Dobutamina, milrinona, levosimendán, digoxina",
+              "Estados de bajo gasto"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

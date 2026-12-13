@@ -15,14 +15,43 @@
     "anatomy": {
       "blocks": [
         {
+          "h": "Brachiocephalic veins and SVC"
+        },
+        {
           "list": [
-            "**SVC**: formed by the right and left brachiocephalic veins behind the right 1st costal cartilage; receives the **azygos vein**; enters the right atrium at the 3rd costal cartilage. **No valve.**",
-            "The **left brachiocephalic vein** crosses in front of the arch branches.",
-            "**IVC**: passes through the diaphragm at **T8** (with the right phrenic nerve); a short segment in the thorax; enters the right atrium guarded by the rudimentary **Eustachian valve**."
+            "Right and left **brachiocephalic veins** form behind the sternoclavicular joints from internal jugular + subclavian veins.",
+            "The **left** is more than twice as long as the right: it crosses **in front of the roots of the three arch branches**.",
+            "They join at the lower border of the **right 1st costal cartilage** to form the **SVC**.",
+            "**SVC**: returns blood from everything above the diaphragm **except the lungs and heart**; ends at the **3rd costal cartilage** in the right atrium. No valve.",
+            "Relations: right side of the superior mediastinum, anterolateral to the trachea, posterolateral to the ascending aorta; the **right phrenic nerve** lies between it and the mediastinal pleura. Its lower half is in the middle mediastinum, forming the **back wall of the transverse sinus**.",
+            "Receives the **azygos arch** from behind, just above the right lung root."
           ]
         },
         {
-          "note": "**SVC syndrome** (often lung cancer or lymphoma): swollen face and arms, distended neck and chest veins."
+          "h": "IVC"
+        },
+        {
+          "list": [
+            "After passing through the diaphragm, its whole thoracic part (**about 2 cm**) is inside the pericardium – the sac must be opened to expose it. Part of the SVC is also intrapericardial.",
+            "Enters the lower right atrium, almost in line with the SVC, near the **5th costal cartilage**; its rudimentary valve directed fetal blood to the foramen ovale.",
+            "The **right phrenic nerve** descends on the right side of the IVC to the diaphragm, piercing it near the caval opening."
+          ]
+        },
+        {
+          "h": "Azygos system: a bypass between the cavae"
+        },
+        {
+          "list": [
+            "The **azygos vein** ascends on the right of the lower eight thoracic vertebrae and arches over the right lung root into the SVC; it drains the posterior thoracic and abdominal walls, and mediastinal, oesophageal and bronchial veins.",
+            "**Hemiazygos** and **accessory hemiazygos** veins on the left cross behind the aorta (around T9 and T7–T8) to join it.",
+            "If the IVC is blocked, the azygos system returns blood to the SVC; if the SVC is blocked above the azygos, blood can return through abdominal wall veins to the IVC."
+          ]
+        },
+        {
+          "note": "On a PA chest X-ray the **right border** of the cardiac shadow is formed by the right brachiocephalic vein, SVC, right atrium and IVC. Tears of the great vessels (e.g. after frontal impact) bleed into the mediastinum and **widen** it."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Superior mediastinum › Great vessels (PDF p. 729–730); Exposure of the venae cavae (p. 678); Right atrium (p. 692); Azygos system (p. 744–745, 754–755)."
         }
       ]
     },
@@ -58,5 +87,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

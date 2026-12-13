@@ -16,13 +16,40 @@
     "anatomy": {
       "blocks": [
         {
-          "h": "Position"
+          "h": "Shape, position and size"
         },
         {
           "list": [
-            "In the **middle mediastinum**, inside the pericardium, about two-thirds to the left of the midline.",
-            "Apex: left **5th intercostal space, mid-clavicular line** (apex beat).",
-            "Base (posterior surface) is mostly the **left atrium**; it faces the vertebrae and oesophagus."
+            "A little larger than a clenched fist; a double suction–pressure pump.",
+            "Lies obliquely in the **middle mediastinum**, about **two-thirds left and one-third right** of the median plane. Turning your head 45° to the left without moving the shoulders mimics its rotation.",
+            "Shaped like an **inverted pyramid** (trapezoid seen from the front): an apex, a base and four surfaces."
+          ]
+        },
+        {
+          "h": "Apex and base"
+        },
+        {
+          "table": [
+            [
+              "",
+              "Apex",
+              "Base"
+            ],
+            [
+              "Formed by",
+              "Inferolateral part of the **left ventricle**",
+              "Mainly the **left atrium** (a little right atrium)"
+            ],
+            [
+              "Where",
+              "Behind the left **5th intercostal space**, about **9 cm** (a hand's breadth) from the median plane",
+              "Faces back toward **T6–T9**, separated from them by pericardium, oblique sinus, **oesophagus** and aorta"
+            ],
+            [
+              "Notes",
+              "Stays nearly still during the cycle; mitral closure is loudest here (apex beat)",
+              "Receives the pulmonary veins (LA) and both venae cavae (RA); reaches up to the pulmonary trunk bifurcation and down to the coronary sulcus"
+            ]
           ]
         },
         {
@@ -35,45 +62,97 @@
               "Formed mainly by"
             ],
             [
-              "Sternocostal (anterior) surface",
-              "Right ventricle"
+              "Anterior (sternocostal) surface",
+              "Right ventricle (about 2/3) and left ventricle (1/3)"
             ],
             [
               "Diaphragmatic (inferior) surface",
-              "Left ventricle (and some right ventricle)"
+              "Left ventricle, partly right ventricle; rests on the central tendon"
             ],
             [
-              "Right border",
+              "Right pulmonary surface",
               "Right atrium"
             ],
             [
-              "Left border",
-              "Left ventricle (and left auricle)"
+              "Left pulmonary surface",
+              "Left ventricle (makes the cardiac impression on the left lung)"
             ],
             [
-              "Base",
-              "Left atrium"
+              "Right border",
+              "Right atrium, between SVC and IVC (slightly convex)"
+            ],
+            [
+              "Inferior border",
+              "Mainly right ventricle, a little left ventricle (almost horizontal)"
+            ],
+            [
+              "Left border",
+              "Mainly left ventricle, a little left auricle (oblique)"
+            ],
+            [
+              "Superior border",
+              "Both atria and auricles; aorta and pulmonary trunk leave here, SVC enters on the right. It is the floor of the transverse pericardial sinus"
             ]
           ]
         },
         {
-          "h": "Coverings"
+          "p": "External grooves: the **coronary (atrioventricular) sulcus** separates atria from ventricles; the **anterior and posterior interventricular sulci** separate the two ventricles."
+        },
+        {
+          "h": "Wall and fibrous skeleton"
         },
         {
           "list": [
-            "**Fibrous pericardium** (tough, fused to the diaphragm's central tendon).",
-            "**Serous pericardium**: parietal layer lines the fibrous layer; visceral layer = epicardium. Between them is the pericardial cavity.",
-            "Transverse sinus: behind the aorta and pulmonary trunk. Oblique sinus: behind the left atrium."
+            "Three layers: **endocardium** (endothelium + subendothelial connective tissue, also covers the valves), **myocardium** (thick, arranged as a double helix), **epicardium** (visceral layer of serous pericardium).",
+            "The ventricular myocardium can be unrolled as one continuous **band** that starts mostly at the pulmonary fibrous ring and ends at the aortic ring (Torrent-Guasp); this is why the ventricles 'wring' rather than simply squeeze.",
+            "**Fibrous skeleton** (dense collagen): four fibrous rings, right and left fibrous trigones, membranous parts of the interatrial and interventricular septa.",
+            "Its jobs: keeps the valve orifices open and the right size; anchors cusps and myocardium; **insulates** atria from ventricles electrically, leaving only the [[his-purkinje|AV bundle]] to cross."
           ]
         },
         {
-          "h": "Fibrous skeleton"
+          "h": "Pericardium"
         },
         {
-          "p": "Four rings of dense connective tissue around the valves. They anchor the valves and **electrically insulate** the atria from the ventricles, so the only normal path for the impulse is the [[his-purkinje|bundle of His]]."
+          "list": [
+            "**Fibrous pericardium**: tough, inelastic; continuous above with the adventitia of the great vessels and the pretracheal fascia; fixed to the sternum by **sternopericardial ligaments**; blends below with the **central tendon of the diaphragm** (pericardiophrenic ligament).",
+            "**Serous pericardium** (mesothelium): parietal layer lines the fibrous sac; visceral layer = epicardium. The pericardial cavity holds a thin film of fluid.",
+            "**Transverse sinus**: behind the intrapericardial aorta and pulmonary trunk, in front of the SVC, above the atria. Surgeons pass a finger or clamp through it to stop flow in both great arteries (bypass surgery).",
+            "**Oblique sinus**: blind pocket behind the left atrium, bounded by the reflections around the pulmonary veins and IVC; the oesophagus lies behind it.",
+            "Arteries: mainly the **pericardiacophrenic artery** (from the internal thoracic), plus musculophrenic, bronchial, oesophageal and superior phrenic branches; coronaries supply only the visceral layer. Veins: pericardiacophrenic veins → brachiocephalic veins; azygos tributaries.",
+            "Nerves: **phrenic nerves (C3–C5)** carry its pain (referred to the shoulder / supraclavicular skin); vagus (function unclear); sympathetic trunks (vasomotor).",
+            "Embryology: the phrenic nerves run in the pleuropericardial membranes that become the fibrous pericardium – that is why they pass between heart and lungs."
+          ]
         },
         {
-          "note": "Clinical: a **pericardial effusion / tamponade** compresses the low-pressure right heart first (Beck's triad: hypotension, raised JVP, muffled heart sounds)."
+          "note": "**Tamponade**: fluid or blood (haemopericardium after MI rupture, surgery or a stab wound) fills the inelastic sac, the heart cannot fill and output falls; face and neck veins engorge. **Pericardiocentesis**: needle in the left 5th–6th intercostal space next to the sternum (the 'bare area' left by the cardiac notch of the lung and pleura), or from the infrasternal angle aimed up and back – avoid the internal thoracic artery. Pericarditis causes a **friction rub** like rustling silk."
+        },
+        {
+          "h": "Surface anatomy (outline of the heart on the chest)"
+        },
+        {
+          "list": [
+            "**Superior border**: lower edge of the left 2nd costal cartilage → upper edge of the right 3rd costal cartilage.",
+            "**Right border**: right 3rd → right 6th costal cartilage, slightly convex.",
+            "**Inferior border**: from the lower end of the right border to the left **5th intercostal space near the midclavicular line** (apex).",
+            "**Left border**: joins the left ends of the superior and inferior lines.",
+            "Apex beat: 4th or 5th intercostal space, 6–10 cm from the midline. Heart dullness on percussion starts about 6 cm left of the sternum."
+          ]
+        },
+        {
+          "h": "Chest X-ray (PA) silhouette"
+        },
+        {
+          "list": [
+            "Right border: right brachiocephalic vein, SVC, right atrium, IVC.",
+            "Left border: end of the aortic arch (aortic knob), pulmonary trunk, left auricle, left ventricle.",
+            "Silhouette types by build: transverse (obesity, pregnancy, infants), oblique (most people), vertical (narrow chest)."
+          ]
+        },
+        {
+          "note": "**Dextrocardia**: the apex points right. With situs inversus the heart usually works normally; isolated dextrocardia often comes with serious defects (e.g. transposition of the great arteries)."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Pericardium (PDF p. 669–682); Heart (p. 684–690); Surface anatomy (p. 746–748); Mediastinal X-rays (p. 755–757)."
         }
       ]
     },
@@ -217,5 +296,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

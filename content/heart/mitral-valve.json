@@ -30,5 +30,17 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Valva atrioventricular izquierda, entre el atrio y el ventrículo izquierdos. Dos cúspides.",
+    "facts": [
+      "Cúspides: anterior (aórtica) y posterior (mural). La cúspide anterior tiene continuidad fibrosa con la valva aórtica.",
+      "Comisuras: anterolateral y posteromedial.",
+      "Las cuerdas tendinosas unen las cúspides a los músculos papilares; cada cúspide recibe cuerdas de más de un músculo papilar.",
+      "Se abre en la diástole ventricular; se cierra al inicio de la sístole (componente mitral del 1.er ruido, R1).",
+      "Se ausculta mejor en el vértice (5.º espacio intercostal izquierdo, línea medioclavicular).",
+      "Área normal del orificio: unos 4–6 cm².",
+      "En este modelo las cuerdas forman parte de la malla de cada cúspide; las etiquetas las señalan."
+    ]
   }
 }

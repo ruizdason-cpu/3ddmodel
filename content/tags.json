@@ -9,7 +9,9 @@
         "pacemaker",
         "arrhythmia",
         "ion-channels"
-      ]
+      ],
+      "name_es": "Sistema de conducción cardíaco",
+      "about_es": "Cómo empieza y se propaga cada latido."
     },
     {
       "id": "pacemaker",
@@ -18,7 +20,9 @@
       "related": [
         "conduction",
         "autonomic"
-      ]
+      ],
+      "name_es": "Actividad marcapasos",
+      "about_es": "Células que se despolarizan solas."
     },
     {
       "id": "autonomic",
@@ -26,7 +30,9 @@
       "about": "Sympathetic (β1) and vagal (M2) effects on rate and conduction.",
       "related": [
         "pacemaker"
-      ]
+      ],
+      "name_es": "Control autonómico del corazón",
+      "about_es": "Efectos simpáticos (β1) y vagales (M2) sobre la frecuencia y la conducción."
     },
     {
       "id": "ion-channels",
@@ -35,7 +41,9 @@
       "related": [
         "conduction",
         "antiarrhythmics"
-      ]
+      ],
+      "name_es": "Canales iónicos y potenciales de acción",
+      "about_es": "Las corrientes de los potenciales nodales y rápidos."
     },
     {
       "id": "arrhythmia",
@@ -44,7 +52,9 @@
       "related": [
         "conduction",
         "antiarrhythmics"
-      ]
+      ],
+      "name_es": "Arritmias",
+      "about_es": "Frecuencia o ritmo anormales, y de qué parte del corazón vienen."
     },
     {
       "id": "antiarrhythmics",
@@ -53,7 +63,9 @@
       "related": [
         "arrhythmia",
         "ion-channels"
-      ]
+      ],
+      "name_es": "Antiarrítmicos",
+      "about_es": "Clases de Vaughan Williams y otros fármacos del ritmo."
     },
     {
       "id": "myocardium",
@@ -62,7 +74,9 @@
       "related": [
         "excitation-contraction",
         "cardiac-cycle"
-      ]
+      ],
+      "name_es": "Miocardio",
+      "about_es": "El músculo cardíaco: estructura y contracción."
     },
     {
       "id": "excitation-contraction",
@@ -70,7 +84,9 @@
       "about": "From the action potential to Ca²⁺ and cross-bridges.",
       "related": [
         "myocardium"
-      ]
+      ],
+      "name_es": "Acoplamiento excitación–contracción",
+      "about_es": "Del potencial de acción al Ca²⁺ y los puentes cruzados."
     },
     {
       "id": "cardiac-cycle",
@@ -79,7 +95,9 @@
       "related": [
         "cardiac-valves",
         "conduction"
-      ]
+      ],
+      "name_es": "Ciclo cardíaco",
+      "about_es": "Presiones, volúmenes, tiempos valvulares y ruidos cardíacos."
     },
     {
       "id": "heart-failure",
@@ -88,7 +106,9 @@
       "related": [
         "myocardium",
         "cardiac-cycle"
-      ]
+      ],
+      "name_es": "Insuficiencia cardíaca",
+      "about_es": "Cuando el corazón no bombea lo suficiente con presiones de llenado normales."
     },
     {
       "id": "cardiac-valves",
@@ -97,7 +117,9 @@
       "related": [
         "valvular-disease",
         "cardiac-cycle"
-      ]
+      ],
+      "name_es": "Valvas cardíacas",
+      "about_es": "Estructura y función de las cuatro valvas."
     },
     {
       "id": "valvular-disease",
@@ -106,7 +128,9 @@
       "related": [
         "cardiac-valves",
         "endocarditis"
-      ]
+      ],
+      "name_es": "Valvulopatías",
+      "about_es": "Estenosis, insuficiencia, prolapso y sus soplos."
     },
     {
       "id": "endocarditis",
@@ -114,7 +138,9 @@
       "about": "Infection of the valves and endocardium.",
       "related": [
         "valvular-disease"
-      ]
+      ],
+      "name_es": "Endocarditis infecciosa",
+      "about_es": "Infección de las valvas y el endocardio."
     },
     {
       "id": "collagen-ecm",
@@ -123,7 +149,9 @@
       "related": [
         "cardiac-valves",
         "great-vessels"
-      ]
+      ],
+      "name_es": "Colágeno y matriz extracelular",
+      "about_es": "Proteínas del tejido conectivo de valvas y vasos, y sus enfermedades."
     },
     {
       "id": "coronary-circulation",
@@ -132,7 +160,9 @@
       "related": [
         "ischemic-heart-disease",
         "myocardium"
-      ]
+      ],
+      "name_es": "Circulación coronaria",
+      "about_es": "Irrigación y drenaje del propio corazón."
     },
     {
       "id": "ischemic-heart-disease",
@@ -141,7 +171,9 @@
       "related": [
         "coronary-circulation",
         "atherosclerosis"
-      ]
+      ],
+      "name_es": "Cardiopatía isquémica",
+      "about_es": "Angina e infarto de miocardio."
     },
     {
       "id": "atherosclerosis",
@@ -149,7 +181,9 @@
       "about": "Plaque formation, lipids and plaque rupture.",
       "related": [
         "ischemic-heart-disease"
-      ]
+      ],
+      "name_es": "Ateroesclerosis",
+      "about_es": "Formación de la placa, lípidos y rotura de la placa."
     },
     {
       "id": "great-vessels",
@@ -157,7 +191,9 @@
       "about": "Aorta, pulmonary arteries and veins, venae cavae.",
       "related": [
         "cardiac-cycle"
-      ]
+      ],
+      "name_es": "Grandes vasos",
+      "about_es": "Aorta, arterias y venas pulmonares, venas cavas."
     },
     {
       "id": "pulmonary-circulation",
@@ -165,7 +201,9 @@
       "about": "The low-pressure circuit through the lungs.",
       "related": [
         "great-vessels"
-      ]
+      ],
+      "name_es": "Circulación pulmonar",
+      "about_es": "El circuito de baja presión por los pulmones."
     },
     {
       "id": "venous-return",
@@ -174,7 +212,9 @@
       "related": [
         "great-vessels",
         "cardiac-cycle"
-      ]
+      ],
+      "name_es": "Retorno venoso",
+      "about_es": "Cómo vuelve la sangre al corazón."
     },
     {
       "id": "hypertension",
@@ -183,7 +223,9 @@
       "related": [
         "great-vessels",
         "heart-failure"
-      ]
+      ],
+      "name_es": "Hipertensión",
+      "about_es": "Presión arterial alta y sus efectos en vasos y corazón."
     },
     {
       "id": "embryology",
@@ -191,7 +233,9 @@
       "about": "Fetal circulation and how it changes at birth.",
       "related": [
         "congenital-heart-disease"
-      ]
+      ],
+      "name_es": "Desarrollo del corazón",
+      "about_es": "Circulación fetal y cómo cambia al nacer."
     },
     {
       "id": "congenital-heart-disease",
@@ -199,7 +243,9 @@
       "about": "Defects present from birth.",
       "related": [
         "embryology"
-      ]
+      ],
+      "name_es": "Cardiopatías congénitas",
+      "about_es": "Defectos presentes desde el nacimiento."
     }
   ]
 }

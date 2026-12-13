@@ -13,6 +13,19 @@ Everything the app *says* lives here, as plain JSON text files. You can edit the
 
 `topics/topics.json` lists all topic ids: add the id of a new topic there.
 
+## English and Spanish
+
+The EN | ES button in the app switches language. Spanish text sits next to the English:
+
+| Spanish text for | Where |
+|---|---|
+| A topic's title, summary and tabs | `topics/<id>.es.json` (same layout as `<id>.json`). A tab missing or empty there is shown in English with a short note. |
+| A part's summary and facts | an `"es": {"summary": ..., "facts": [...]}` block inside the part's own file |
+| Names of parts, views, layers | `i18n/names.es.json` (by part id / view id) |
+| Tags | `name_es` and `about_es` in `tags.json` |
+
+Spanish terms follow Moore, *Anatomía con orientación clínica* (atrio, valva, cúspide, válvula semilunar…).
+
 ## Writing tab text ("blocks")
 
 Each tab is `{"blocks": [ ... ]}`, and each block is one of:
@@ -23,7 +36,10 @@ Each tab is `{"blocks": [ ... ]}`, and each block is one of:
 {"list": ["First point", "Second point"]}
 {"note": "A highlighted clinical / high-yield box."}
 {"table": [["Header 1", "Header 2"], ["cell", "cell"]]}
+{"src": "Book, chapter › section (PDF p. 699–705)"}
 ```
+
+`src` is a small "Source:" line saying which book and pages the notes come from (`sources.json` lists the books).
 
 Inside any text: `**bold**`, and `[[topic-id|link text]]` to link to another topic (for example
 `[[av-node|AV node]]`).
@@ -32,3 +48,5 @@ Inside any text: `**bold**`, and `[[topic-id|link text]]` to link to another top
 `"done"` once you have checked a topic.
 
 The draft notes were written as a starting point and must be checked against your textbook.
+The **Anatomy** tabs were rewritten from Moore, *Anatomía con orientación clínica*, 8.ª ed. (ch. 4, Thorax),
+in our own words with page references: no book text is copied, and the books themselves are never put in this repo.

@@ -40,6 +40,11 @@ To add detail: add the model file, add one manifest entry, add one content file.
   The chosen tab stays open as you tap other parts. **Tags** (chips at the bottom) list every topic that shares them,
   and underlined links jump to another topic in its 3D view. All notes are drafts: check against your textbook.
   How to edit them: `content/README.md`.
+- **Detailed Anatomy tabs from Moore** (*Anatomía con orientación clínica*, 8.ª ed., ch. 4 Thorax): all 20 topics,
+  paraphrased with PDF page references ("Source:" line at the end of each tab).
+- **English / Spanish**: the EN | ES button (or `?lang=es`) switches names, panel, cards and notes. Anatomy,
+  Biochem, Physiology and Pharm are in both languages; Histology is still English only (next: notes from Ross,
+  *Histología: Texto y Atlas*).
 - Not in the data, so not shown: pectinate muscles, trabeculae carneae, moderator band, fossa ovalis (as a shape),
   SA/AV nodal arteries, Thebesian veins. Chordae tendineae are part of each leaflet's mesh and are pointed to by labels.
 

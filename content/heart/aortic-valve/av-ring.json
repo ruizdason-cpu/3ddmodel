@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Base de las válvulas. El «anillo» real de una valva semilunar tiene forma de corona; este anillo es aproximado."
   }
 }

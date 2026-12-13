@@ -18,13 +18,29 @@
       "blocks": [
         {
           "list": [
-            "**Anterior (aortic) leaflet**: larger area, attached to about one-third of the annulus, in fibrous continuity with the aortic valve.",
-            "**Posterior (mural) leaflet**: attached to about two-thirds of the annulus; has three scallops (**P1, P2, P3**; the facing parts of the anterior leaflet are A1–A3).",
-            "**Saddle-shaped annulus**; two commissures (anterolateral, posteromedial).",
-            "Opening area about **4–6 cm²**.",
-            "Chordae from both [[papillary-muscles|papillary muscles]] go to both leaflets.",
-            "Listen at the **apex** (5th intercostal space, mid-clavicular line)."
+            "**Left atrioventricular (mitral) valve**: closes the left AV orifice; **two cusps, anterior and posterior**.",
+            "Lies behind the sternum at the level of the **4th costal cartilage**.",
+            "Each cusp receives chordae tendineae from **more than one papillary muscle**; muscles and chordae let the cusps withstand the pressure of LV contraction.",
+            "Chordae tighten **just before and during systole**, stopping the cusps from being pushed into the left atrium.",
+            "Blood turns **180°** around the **anterior cusp** on its way from the mitral orifice to the aortic vestibule – the anterior cusp separates inflow from outflow.",
+            "Surrounded by one of the **fibrous rings** of the fibrous skeleton.",
+            "**Mitral area** for auscultation: the **apex** (left 5th intercostal space, midclavicular line) – sound travels in the direction of flow, into the left ventricle."
           ]
+        },
+        {
+          "h": "Clinical anatomy"
+        },
+        {
+          "note": "**Mitral valve prolapse**: one or both cusps are too large or floppy and bulge into the left atrium in systole → regurgitation and a typical murmur. Very common (up to **1 in 20 people**, mostly young women); usually an incidental finding, occasionally causing chest pain and fatigue."
+        },
+        {
+          "note": "Valve disease is either **stenosis** (the valve cannot open fully, so less blood leaves the chamber) or **insufficiency / regurgitation** (it cannot close fully, so blood leaks back). Both overload the heart. Turbulent flow makes **murmurs**, and sometimes a **thrill** you can feel on the skin. Stenosis is almost always a chronic problem of the valve itself; insufficiency can be acute (e.g. ruptured chordae) or chronic (scarring)."
+        },
+        {
+          "p": "Damaged valves are replaced surgically with mechanical prostheses or **xenografts** (e.g. pig valves). Doppler echocardiography shows stenosis and regurgitation, especially on the left side."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Left ventricle (PDF p. 696–697); Valvular heart disease; Echocardiography (p. 712–716); Auscultation areas (p. 748)."
         }
       ]
     },
@@ -124,5 +140,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

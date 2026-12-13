@@ -17,13 +17,21 @@
       "blocks": [
         {
           "list": [
-            "Leaflets: **anterior** (largest), **septal**, **posterior**.",
-            "Papillary muscles: anterior (largest), posterior, septal (small) – see [[papillary-muscles|papillary muscles]].",
-            "Largest valve opening of the heart.",
-            "The septal leaflet attaches slightly **lower (more apical)** than the mitral valve; this offset is exaggerated in **Ebstein anomaly**.",
-            "The septal leaflet's attachment is one border of the [[av-node|triangle of Koch]].",
-            "Listen at the **left lower sternal border**."
+            "**Right atrioventricular (tricuspid) valve**: closes the right AV orifice; **three cusps: anterior, posterior and septal**.",
+            "The orifice lies behind the body of the sternum at the level of the **4th–5th intercostal spaces**.",
+            "A **fibrous ring** keeps its size constant (wide enough for the tips of **three fingers**) and resists dilation, so the cusps meet the same way every beat.",
+            "Bases of the cusps attach to the fibrous ring; chordae attach to their **free edges and ventricular surfaces**.",
+            "Papillary muscles and their cusps: anterior → anterior + posterior; posterior → posterior + septal; septal → anterior + septal. See [[papillary-muscles|papillary muscles]].",
+            "The **septal cusp** attaches to the middle of the **membranous septum** – so the membrane above it is an atrioventricular septum (right atrium / left ventricle).",
+            "When the right atrium contracts, blood pushes the cusps aside **like curtains**.",
+            "**Tricuspid area** for auscultation: lower left sternal border."
           ]
+        },
+        {
+          "note": "Valve disease is either **stenosis** (the valve cannot open fully, so less blood leaves the chamber) or **insufficiency / regurgitation** (it cannot close fully, so blood leaks back). Both overload the heart. Turbulent flow makes **murmurs**, and sometimes a **thrill** you can feel on the skin. Stenosis is almost always a chronic problem of the valve itself; insufficiency can be acute (e.g. ruptured chordae) or chronic (scarring)."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right ventricle (PDF p. 692–695); Valvular heart disease (p. 712–714); Auscultation areas (p. 748)."
         }
       ]
     },
@@ -97,5 +105,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

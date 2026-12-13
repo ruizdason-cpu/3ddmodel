@@ -15,56 +15,105 @@
     "anatomy": {
       "blocks": [
         {
-          "h": "Left coronary artery"
-        },
-        {
           "list": [
-            "**Left main** (from the left aortic sinus, behind the pulmonary trunk) → splits into:",
-            "**LAD** (anterior interventricular artery): diagonals (to the anterior LV wall) and septal perforators (anterior two-thirds of the septum). Supplies the anterior LV, apex and most of the septum.",
-            "**Circumflex**: runs in the left AV groove; obtuse marginal branches to the lateral LV."
+            "The **first branches of the aorta**; they supply myocardium and epicardium. Endocardium and the tissue just under it are fed by diffusion from the chambers.",
+            "They arise from the **right and left aortic sinuses** just above the aortic valve and pass on opposite sides of the pulmonary trunk; they run in fat **just deep to the epicardium** (segments sometimes dip into the myocardium).",
+            "Coronary arteries **fill during ventricular diastole**, driven by the elastic recoil of the aorta."
           ]
         },
         {
-          "h": "Right coronary artery"
+          "h": "Right coronary artery (RCA)"
         },
         {
           "list": [
-            "From the right aortic sinus, along the right AV groove.",
-            "Branches: conus artery, **SA nodal artery** (~60%), acute marginal, **AV nodal artery** and **PDA** (in right-dominant hearts), posterolateral branches."
+            "From the right aortic sinus; passes to the right of the pulmonary trunk into the **coronary sulcus**.",
+            "Near its origin it usually gives the ascending **SA nodal branch**.",
+            "**Right marginal branch** runs along the right border toward (not reaching) the apex.",
+            "Turns left in the coronary sulcus onto the back of the heart; at the **crux** (meeting point of the interatrial and interventricular septa) gives the **AV nodal branch**.",
+            "In right dominance it gives the large **posterior interventricular branch** (posterior descending), down the posterior interventricular sulcus toward the apex, with septal perforators; a short terminal (left ventricular) branch continues in the sulcus.",
+            "Usually supplies: **right atrium; most of the right ventricle; diaphragmatic surface of the left ventricle; posterior third of the septum; SA node (60%); AV node (80%)**."
           ]
         },
         {
-          "h": "Dominance"
+          "h": "Left coronary artery (LCA)"
         },
         {
-          "p": "The artery that gives the **PDA** is 'dominant': **right in most people** (roughly 70–85%), left (circumflex) in about 10%, the rest co-dominant."
+          "list": [
+            "From the left aortic sinus; passes between the **left auricle** and the left side of the pulmonary trunk into the coronary sulcus.",
+            "At the top of the anterior interventricular sulcus it divides into the **anterior interventricular branch (LAD)** and the **circumflex branch**.",
+            "**LAD**: runs down the anterior interventricular sulcus, turns around the inferior border at the apex and usually anastomoses with the posterior interventricular branch. Supplies adjacent parts of both ventricles and, through septal branches, the **anterior two-thirds of the septum** (including the AV bundle). Often gives a **diagonal** branch down the anterior surface.",
+            "**Circumflex**: smaller; follows the coronary sulcus around the left border to the back; its **left marginal branch** supplies the left ventricle. Usually ends before the crux, but in about a third of hearts gives a branch in or near the posterior interventricular sulcus. Gives the SA nodal branch in about 40%.",
+            "Usually supplies: **left atrium; most of the left ventricle; part of the right ventricle; anterior two-thirds of the septum incl. the AV bundle; SA node (40%)**."
+          ]
         },
         {
-          "h": "Infarct territories on the ECG"
+          "h": "Dominance and variations (Moore)"
         },
         {
           "table": [
             [
-              "Artery",
-              "Wall",
-              "ECG leads"
+              "Pattern",
+              "Who gives the posterior interventricular branch",
+              "Frequency"
             ],
             [
-              "LAD",
-              "Anterior / septal",
-              "V1–V4"
+              "Right dominant",
+              "RCA",
+              "**67%**"
             ],
             [
-              "Circumflex",
-              "Lateral",
-              "I, aVL, V5–V6"
+              "Left dominant",
+              "Circumflex (LCA)",
+              "**15%**"
+            ],
+            [
+              "Co-dominant",
+              "Both reach the crux",
+              "**18%**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Other variants: a single coronary artery; circumflex from the right aortic sinus; an **accessory coronary artery in about 4%**.",
+            "**Collaterals**: branches behave as **functional end arteries**, but anastomoses exist (between RCA and LCA ends in the coronary sulcus, and between the interventricular branches at the apex in about 10% of normal hearts) and can enlarge over time.",
+            "**Nerves**: sympathetic stimulation dilates the coronaries (mostly β2 receptors); parasympathetic stimulation constricts them – the opposite of most arteries."
+          ]
+        },
+        {
+          "h": "Clinical anatomy"
+        },
+        {
+          "table": [
+            [
+              "Most common occlusion sites",
+              "Share of occlusions"
+            ],
+            [
+              "LAD (anterior interventricular branch)",
+              "40–50%"
             ],
             [
               "RCA",
-              "Inferior (± right ventricle, posterior)",
-              "II, III, aVF – watch for bradycardia / AV block"
+              "30–40%"
+            ],
+            [
+              "Circumflex",
+              "15–20%"
             ]
           ]
+        },
+        {
+          "note": "**Atherosclerosis** (lipid in the intima) starts in early adulthood and slowly narrows the lumen. With **slow** narrowing, collaterals can grow (also extracardiac ones from vasa vasorum of the aorta and pulmonary arteries, internal thoracic, bronchial and phrenic arteries), so an infarct may be avoided; a **sudden** block usually causes some infarction."
+        },
+        {
+          "note": "**Angina**: brief (15 s – 15 min) retrosternal tightness from ischaemia without necrosis; lactic acid stimulates pain endings. Triggered by exertion (especially after a big meal), cold or stress; relieved by 1–2 min of rest or **sublingual nitroglycerin**. Infarct pain is stronger and does not settle with rest. Pain is referred mainly to the **left shoulder and medial arm** (spinal segments T1–T3/T4 shared with the medial cutaneous nerve of the arm and intercostobrachial nerves), sometimes to the right side or back."
+        },
+        {
+          "note": "**Revascularisation**: coronary bypass with the **great saphenous vein** (reversed so its valves do not block flow), the **radial artery** or the **internal thoracic artery**; or **percutaneous angioplasty** with a balloon and usually a **stent**. Coronary angiography is done through a catheter from the femoral artery; CT and MR angiography increasingly replace it."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Vasculature of the heart (PDF p. 699–705); Coronary artery disease, angina, bypass, angioplasty (p. 716–721); Referred cardiac pain (p. 725–727)."
         }
       ]
     },
@@ -164,5 +213,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

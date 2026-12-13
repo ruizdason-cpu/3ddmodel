@@ -17,11 +17,19 @@
       "blocks": [
         {
           "list": [
-            "**Bundle of His**: from the AV node through the **central fibrous body**, along the top of the muscular septum just below the membranous septum.",
-            "**Right bundle branch**: thin cord down the right side of the septum, into the **moderator band** (septomarginal trabecula) to the anterior papillary muscle.",
-            "**Left bundle branch**: broad sheet on the left septum that splits into the **left anterior fascicle** (thin, to the anterolateral papillary muscle) and the **left posterior fascicle** (broad, to the posteromedial papillary muscle). Some describe a septal fascicle too.",
-            "**Purkinje fibres**: network under the endocardium of both ventricles."
+            "**AV bundle (of His)**: the **only conducting bridge** between atrial and ventricular muscle. From the AV node it passes **through the fibrous skeleton** and along the **membranous part of the interventricular septum**.",
+            "It divides into **right and left bundle branches** at the junction of the **membranous and muscular** parts of the septum.",
+            "The branches run down each side of the muscular septum **deep to the endocardium**, then break into **subendocardial branches (Purkinje fibres)**.",
+            "**Right branch**: stimulates the septal muscle, the **anterior papillary muscle via the septomarginal trabecula (moderator band)** – a shortcut across the cavity – and the right ventricular wall.",
+            "**Left branch**: divides near its origin into about **six smaller bundles** (clinically grouped as anterior and posterior fascicles) for the septum, the anterior and posterior papillary muscles and the left ventricular wall.",
+            "Blood: the bundle runs through the centre of the septum, whose anterior two-thirds is supplied by **septal branches of the LAD**."
           ]
+        },
+        {
+          "note": "In a **ventricular septal defect** the AV bundle usually runs along the edge of the defect: surgeons must spare it, or complete heart block follows."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Stimulating and conducting system (PDF p. 706–707); clinical boxes (p. 722–724)."
         }
       ]
     },
@@ -116,5 +124,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

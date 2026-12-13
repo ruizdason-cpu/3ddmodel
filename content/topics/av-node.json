@@ -17,18 +17,24 @@
     "anatomy": {
       "blocks": [
         {
-          "h": "Triangle of Koch (where the AV node lies)"
-        },
-        {
           "list": [
-            "Borders: **tendon of Todaro** · attachment of the **septal leaflet of the tricuspid valve** · **coronary sinus opening** (base).",
-            "The compact AV node lies near the **apex** of the triangle; from there the [[his-purkinje|His bundle]] pierces the central fibrous body.",
-            "Two inputs from the atria: a **fast pathway** (anterior/superior) and a **slow pathway** (posterior, near the coronary sinus) – the basis of AV nodal re-entry (AVNRT).",
-            "Blood: **AV nodal artery** from the dominant artery – the RCA in most people (right dominance)."
+            "A smaller cluster of nodal tissue than the SA node, in the **posteroinferior interatrial septum near the opening of the coronary sinus**.",
+            "The SA signal reaches it through the right atrial wall (myogenic conduction); it then passes the signal to the ventricles through the **AV bundle**.",
+            "Sympathetic stimulation **speeds** AV conduction; parasympathetic stimulation **slows** it.",
+            "Blood: **AV nodal artery** – the largest and usually the **first septal branch of the posterior interventricular artery**, which comes from the **RCA in 80%**. It arises at the **crux** of the heart."
           ]
         },
         {
-          "note": "Surgeons and ablation operators use the triangle of Koch as a 'danger zone' to avoid causing complete heart block."
+          "h": "Triangle of Koch (surgical landmark)"
+        },
+        {
+          "p": "Not described in Moore, but standard in cardiology: the compact AV node lies at the apex of a triangle bounded by the **tendon of Todaro**, the **attachment of the septal tricuspid cusp** and the **coronary sinus opening**. Surgeons and electrophysiologists avoid it to prevent heart block."
+        },
+        {
+          "note": "Because the RCA usually supplies **both nodes**, an inferior (RCA) infarction often causes bradycardia or AV block."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Stimulating and conducting system (PDF p. 706); Coronary arteries (p. 699–700)."
         }
       ]
     },
@@ -127,5 +133,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

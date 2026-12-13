@@ -1,0 +1,89 @@
+{
+  "id": "pulmonary-arteries",
+  "lang": "es",
+  "title": "Tronco y arterias pulmonares",
+  "summary": "Llevan sangre desoxigenada del ventrículo derecho a los pulmones a baja presión.",
+  "_readme": "Spanish version of pulmonary-arteries.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Tronco pulmonar**: continuación arterial del ventrículo derecho, de unos **5 cm de largo y 3 cm de ancho**; empieza en la valva pulmonar (3.er cartílago costal izquierdo).",
+            "En parte **intrapericárdico**; con la aorta ascendente forma la pared anterior del seno transverso del pericardio.",
+            "Se divide a nivel del **ángulo del esternón** en arterias pulmonares derecha e izquierda (una Y invertida en la TC), justo delante de la bifurcación traqueal.",
+            "La **arteria pulmonar derecha** pasa **bajo el arco de la aorta** (entre aorta ascendente y descendente) hacia el pulmón derecho; la **izquierda** queda completamente a la izquierda del arco.",
+            "Cada una entra en la raíz de su pulmón y se divide en arterias **lobulares** y luego **segmentarias**, que acompañan a los bronquios; cada rama segmentaria termina en capilares alrededor de los alvéolos.",
+            "En la raíz del pulmón **izquierdo**, la arteria pulmonar es la estructura **más superior**.",
+            "Llevan sangre **poco oxigenada**; reciben toda la sangre que vuelve por las venas cavas."
+          ]
+        },
+        {
+          "note": "**Embolia pulmonar**: un coágulo de una vena de la pierna pasa por el corazón derecho y se aloja en una arteria pulmonar o una rama. Un émbolo grande produce disnea aguda (la sangre no puede oxigenarse) y puede ser mortal."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón (pág. PDF 690); Pulmones › Vascularización de los pulmones (640, 644–645); Embolia pulmonar (662–663); TC del tórax (760–761)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Vasoconstricción pulmonar hipóxica**: el O₂ bajo cierra canales de K⁺ del músculo liso → despolarización → entrada de Ca²⁺ → constricción (al revés que en las arterias sistémicas).",
+            "Tres vías diana de fármacos: **endotelina-1** (contrae), **NO → GMPc** (relaja), **prostaciclina → AMPc** (relaja).",
+            "Las mutaciones de **BMPR2** causan la mayoría de las hipertensiones arteriales pulmonares hereditarias.",
+            "El endotelio pulmonar es rico en **ECA**: angiotensina I → II y degradación de bradicinina (por eso los IECA pueden dar tos)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Presiones de unos **25/10 mmHg** (media ~15). Hipertensión pulmonar: presión media **> 20 mmHg** (definición actual).",
+            "Baja resistencia y alta distensibilidad; el flujo extra se acomoda **reclutando y distendiendo** vasos.",
+            "La vasoconstricción hipóxica ajusta la perfusión a la ventilación; si todo el pulmón está hipóxico (altitud, EPOC) causa hipertensión pulmonar.",
+            "Feto: la resistencia es alta y casi toda la sangre puentea los pulmones por el [[ductus-arteriosus|conducto arterioso]]."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Vía",
+              "Fármacos"
+            ],
+            [
+              "Antagonistas de receptores de endotelina",
+              "bosentán, ambrisentán, macitentán (teratógenos; vigilar función hepática)"
+            ],
+            [
+              "NO / GMPc",
+              "Inhibidores de la PDE5 (sildenafilo, tadalafilo); riociguat (estimulador de la GCs; nunca con un inhibidor de la PDE5); NO inhalado"
+            ],
+            [
+              "Prostaciclina",
+              "epoprostenol, iloprost, treprostinil; selexipag (agonista del receptor IP)"
+            ],
+            [
+              "Señalización por activina",
+              "sotatercept"
+            ],
+            [
+              "Antagonistas del calcio",
+              "solo en pacientes que responden a la prueba de vasorreactividad"
+            ]
+          ]
+        },
+        {
+          "p": "Embolia pulmonar: anticoagulación; trombólisis si hay shock."
+        }
+      ]
+    }
+  }
+}

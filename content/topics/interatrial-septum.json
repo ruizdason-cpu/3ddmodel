@@ -16,10 +16,26 @@
       "blocks": [
         {
           "list": [
-            "Seen from the right atrium: the **fossa ovalis** (an oval dip) with its raised rim, the **limbus**.",
-            "Floor of the fossa = embryonic **septum primum**; rim = **septum secundum**.",
-            "The true septum is small: much of what looks like septum is folded atrial wall."
+            "Seen from the right atrium: a shallow oval depression, the **fossa ovalis**, the size of a thumbprint – remnant of the fetal **foramen ovale** and its valve.",
+            "Its **border (limbus)** surrounds the fossa; its **floor** is the former **valve of the foramen ovale**.",
+            "Seen from the left atrium: a semilunar depression marks the floor of the fossa; the ridge around it is the valve of the foramen ovale.",
+            "The AV node lies in the **posteroinferior** part of the septum near the coronary sinus opening."
           ]
+        },
+        {
+          "h": "Before and after birth (Moore)"
+        },
+        {
+          "list": [
+            "Before birth the valve of the IVC sends most oxygenated placental blood through the foramen ovale into the left atrium; its flap-like valve allows **right-to-left** flow only.",
+            "At the first breath the lungs expand, right atrial pressure falls below left, and the foramen closes for good; the valve usually fuses with the septum."
+          ]
+        },
+        {
+          "note": "**Atrial septal defects**: in **15–25% of adults** a probe-sized gap remains at the top of the fossa ovalis; it causes no haemodynamic change and is not counted as a true ASD. Clinically significant ASDs vary in size and site; a left-to-right shunt overloads the pulmonary circulation → hypertrophy of the right atrium and ventricle and dilation of the pulmonary trunk."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right atrium; Left atrium (PDF p. 692, 696); Embryology of the right atrium; Septal defects (p. 708–710)."
         }
       ]
     },
@@ -71,5 +87,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Parte del drenaje venoso pulmonar derecho (tal como lo modela BodyParts3D)."
   }
 }

@@ -17,37 +17,27 @@
     "anatomy": {
       "blocks": [
         {
-          "table": [
-            [
-              "",
-              "Left ventricle",
-              "Right ventricle"
-            ],
-            [
-              "Shape",
-              "Cone; circular in cross-section",
-              "Crescent wrapped around the septum"
-            ],
-            [
-              "Wall",
-              "Thick (about 8–11 mm)",
-              "Thin (about 3–5 mm)"
-            ],
-            [
-              "Inside",
-              "Fine trabeculae; two papillary muscles",
-              "Coarse trabeculae; **moderator band**; three papillary muscles"
-            ],
-            [
-              "Inflow → outflow",
-              "Mitral and aortic valves touch (**aortic–mitral fibrous continuity**)",
-              "Tricuspid and pulmonary valves separated by a muscular **infundibulum (conus)**"
-            ],
-            [
-              "Forms",
-              "Apex, left border, most of the diaphragmatic surface",
-              "Most of the sternocostal surface"
-            ]
+          "h": "Right ventricle"
+        },
+        {
+          "list": [
+            "Forms most of the **anterior surface**, a small part of the diaphragmatic surface and almost all of the **inferior border**.",
+            "Narrows above into the **conus arteriosus (infundibulum)**, a smooth funnel leading to the pulmonary trunk.",
+            "Inflow part has irregular muscular ridges, the **trabeculae carneae**; a thick ridge, the **supraventricular crest**, separates the trabeculated inflow from the smooth outflow.",
+            "**Septomarginal trabecula (moderator band)**: curved bundle from the lower septum to the base of the anterior papillary muscle; carries part of the **right bundle branch**.",
+            "Blood takes a **U-shaped path (about 140°)**: in from behind, out upward and to the left. Inflow (tricuspid) and outflow (pulmonary) orifices are about **2 cm apart**."
+          ]
+        },
+        {
+          "h": "Left ventricle"
+        },
+        {
+          "list": [
+            "Forms the **apex**, nearly all the left (pulmonary) surface and border, and most of the **diaphragmatic surface**.",
+            "Walls **2–3 times thicker** than the right ventricle (systemic pressure is much higher).",
+            "Trabeculae carneae **finer and more numerous**; a **longer, conical** cavity; **anterior and posterior papillary muscles** larger than those of the right ventricle.",
+            "Outflow: the smooth-walled **aortic vestibule**, upward and to the right toward the aortic valve.",
+            "Blood makes **two right-angle turns (180° in total)** around the **anterior mitral cusp**."
           ]
         },
         {
@@ -55,10 +45,17 @@
         },
         {
           "list": [
-            "Mostly **muscular**; a small **membranous** part at the top, just under the aortic valve.",
-            "**Perimembranous VSD** is the most common type of ventricular septal defect.",
-            "Blood: anterior two-thirds from **LAD septal branches**, posterior third from **PDA septal branches**."
+            "Strong, oblique wall between the ventricles, with **muscular** and **membranous** parts.",
+            "The muscular part is as thick as the LV wall and **bulges into the right ventricle**.",
+            "The small **membranous part** (part of the fibrous skeleton) lies above and behind. The **septal tricuspid cusp attaches across its middle**: below that line it is an interventricular septum, above it an **atrioventricular septum** (between right atrium and left ventricle).",
+            "Blood: **anterior two-thirds from LAD septal branches**, **posterior third from the posterior interventricular artery**."
           ]
+        },
+        {
+          "note": "**Ventricular septal defects** are the most common congenital heart defects (isolated VSDs ≈ 25% of congenital heart disease). Most are in the **membranous part**, which develops separately and in a complex way. Size 1–25 mm; left-to-right shunt; large shunts cause pulmonary hypertension and heart failure. Muscular VSDs are rarer and often close by themselves in childhood."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right ventricle (PDF p. 692–695); Left ventricle (p. 696–697); Septal defects (p. 710–711)."
         }
       ]
     },
@@ -226,5 +223,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

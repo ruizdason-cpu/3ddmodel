@@ -1,0 +1,70 @@
+{
+  "id": "cardiac-veins",
+  "lang": "es",
+  "title": "Venas cardíacas y seno coronario",
+  "summary": "Venas que drenan el músculo cardíaco, sobre todo en el seno coronario.",
+  "_readme": "Spanish version of cardiac-veins.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "La mayor parte de la sangre venosa drena en el **seno coronario**; algunas venas pequeñas desembocan directamente en el atrio derecho.",
+            "**Seno coronario**: la vena principal del corazón, un conducto amplio que va **de izquierda a derecha** por la parte posterior del surco coronario. Recibe la vena cardíaca magna en su extremo izquierdo y las venas cardíacas media y menor en el derecho; también la vena posterior del ventrículo izquierdo y la marginal izquierda.",
+            "**Vena cardíaca magna**: tributaria principal. Su primera parte es la **vena interventricular anterior**, que empieza cerca del vértice y asciende con la DAI; luego gira a la izquierda por el surco coronario con la circunfleja. (Aquí, de forma poco habitual, arteria y vena llevan la sangre en el **mismo sentido**.) Drena el territorio de la ACI.",
+            "**Vena cardíaca media** (interventricular posterior) con la rama interventricular posterior; **vena cardíaca menor** con la rama marginal derecha; juntas drenan casi todo el territorio de la ACD.",
+            "**Vena oblicua del atrio izquierdo (de Marshall)**: pequeña vena en la cara posterior del atrio izquierdo que se une a la cardíaca magna para formar el seno coronario (marca su inicio). Vestigio de la **VCS izquierda** embrionaria, que a veces persiste en el adulto.",
+            "**Venas cardíacas anteriores**: empiezan en la cara anterior del ventrículo derecho, cruzan el surco coronario y suelen desembocar directamente en el atrio derecho (a veces en la cardíaca menor).",
+            "**Venas cardíacas mínimas (de Tebesio)**: diminutos conductos sin válvulas desde los capilares del miocardio directamente a las cavidades, sobre todo a los atrios; también pueden llevar sangre desde las cavidades *hacia* el miocardio.",
+            "Ninguna de estas vías venosas tiene válvulas."
+          ]
+        },
+        {
+          "h": "Embriología"
+        },
+        {
+          "p": "El seno coronario deriva del **asta izquierda del seno venoso**."
+        },
+        {
+          "h": "Drenaje linfático del corazón"
+        },
+        {
+          "p": "La linfa del miocardio y del tejido subendocárdico → **plexo linfático subepicárdico** → vasos que siguen a las coronarias por el surco coronario → un vaso único asciende entre el tronco pulmonar y el atrio izquierdo → **nódulos traqueobronquiales inferiores**, normalmente del lado derecho."
+        },
+        {
+          "note": "La inversión del flujo en las venas cardíacas anteriores y mínimas puede llevar algo de sangre de las cavidades al miocardio, pero rara vez evita un infarto salvo que estos conductos ya se hayan dilatado (p. ej., isquemia crónica con entrenamiento físico)."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Drenaje venoso; Drenaje linfático (pág. PDF 703–705); Embriología del atrio derecho (708–710); Circulación colateral por venas cardíacas mínimas (721)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "La sangre del seno coronario tiene una **saturación de oxígeno muy baja** (en torno al 30 %) porque el corazón extrae mucho oxígeno."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "La mayor parte de la sangre venosa del ventrículo izquierdo vuelve por el seno coronario.",
+            "Las venas de Tebesio que drenan en el corazón izquierdo son un pequeño cortocircuito derecha-izquierda normal (parte del gradiente A–a normal)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "La **cardioplejía** en cirugía cardíaca (solución rica en potasio → el corazón se detiene en diástole) puede darse de forma **retrógrada** por el seno coronario.",
+            "La terapia de resincronización cardíaca coloca su electrodo ventricular izquierdo a través del seno coronario en una vena lateral."
+          ]
+        }
+      ]
+    }
+  }
+}

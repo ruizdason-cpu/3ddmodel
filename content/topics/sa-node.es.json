@@ -1,0 +1,100 @@
+{
+  "id": "sa-node",
+  "lang": "es",
+  "title": "Nodo sinoatrial (SA)",
+  "summary": "El marcapasos natural del corazón.",
+  "_readme": "Spanish version of sa-node.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Pequeño acúmulo de **tejido nodal** (fibras musculares cardíacas especializadas en tejido conectivo fibroelástico): el **marcapasos** del corazón.",
+            "Posición: **anterolateral, justo profundo al epicardio**, en la unión de la **VCS con el atrio derecho**, cerca del extremo superior del **surco terminal** (por dentro, la cresta terminal).",
+            "Su nombre: está en el límite entre el **seno venoso** embrionario (→ seno de las venas cavas) y el atrio primitivo (→ orejuela).",
+            "Genera unos **70 impulsos por minuto** en la mayoría de las personas; el impulso se propaga por el músculo de ambos atrios.",
+            "Irrigación: **arteria del nodo SA**, normalmente rama atrial de la **ACD (60 %)**, si no de la **circunfleja de la ACI (40 %)**, que asciende por la cara posterior del atrio izquierdo.",
+            "Inervación: el simpático la **acelera**; el parasimpático (vago) la **frena** hacia la frecuencia basal. Cerca hay ganglios vagales intrínsecos en la pared atrial."
+          ]
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Sistema de estimulación y conducción (pág. PDF 705); Embriología del atrio derecho (708–709)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Por qué dispara solo"
+        },
+        {
+          "list": [
+            "Los **canales HCN4** llevan la **corriente «funny» (If)**: corriente entrante de Na⁺/K⁺ que se abre con la hiperpolarización y aumenta cuando el AMPc se une directamente al canal.",
+            "**Reloj de calcio**: la liberación espontánea de Ca²⁺ del RS (RyR2) genera corriente entrante por el intercambiador Na⁺/Ca²⁺ al final de la fase 4.",
+            "Los canales de Ca²⁺ tipo T y tipo L (Cav1.3) completan la fase 4; la corriente de Ca²⁺ tipo L produce el ascenso lento.",
+            "Casi sin IK1 → no hay potencial de reposo estable (el más negativo ≈ −60 mV)."
+          ]
+        },
+        {
+          "h": "Señalización autonómica"
+        },
+        {
+          "list": [
+            "Simpático: noradrenalina → **β1** → Gs → ↑AMPc → más If e ICa-L → fase 4 más rápida → **más frecuencia**.",
+            "Vagal: ACh → **M2** → Gi (↓AMPc) y Gβγ abre **IK-ACh (GIRK)** → hiperpolarización, fase 4 más lenta → **menos frecuencia**."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Despolarización lenta de fase 4 → umbral → fase 0 (Ca²⁺) → repolarización de fase 3 (K⁺).",
+            "Frecuencia sinusal normal 60–100/min. Sin influencia autonómica (p. ej., corazón trasplantado) la frecuencia intrínseca es de unos 100/min: en reposo **predomina el tono vagal**.",
+            "La frecuencia cambia sobre todo al cambiar la **pendiente de la fase 4**."
+          ]
+        },
+        {
+          "note": "**Enfermedad del nodo sinusal**: bradicardia sinusal, pausas, a veces alternando con taquicardias auriculares (taqui-bradi). Marcapasos si hay síntomas."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Efecto sobre el nodo SA"
+            ],
+            [
+              "**Ivabradina**",
+              "Bloquea If (HCN) → baja la frecuencia sin reducir la contractilidad (ICFEr en ritmo sinusal con FC ≥ 70; angina)"
+            ],
+            [
+              "Betabloqueantes",
+              "Bloquean β1 → fase 4 más lenta"
+            ],
+            [
+              "Verapamilo, diltiazem",
+              "Bloquean canales de Ca²⁺ tipo L → menos frecuencia"
+            ],
+            [
+              "**Atropina**",
+              "Antagonista muscarínico → quita el freno vagal → más frecuencia (bradicardia sintomática)"
+            ],
+            [
+              "Digoxina",
+              "Aumenta el tono vagal → enlentece el nodo sinusal y el AV"
+            ],
+            [
+              "Isoprenalina / adrenalina",
+              "Agonistas β → más frecuencia"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

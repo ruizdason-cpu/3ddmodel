@@ -15,29 +15,59 @@
     "anatomy": {
       "blocks": [
         {
+          "p": "Papillary muscles are **conical muscular projections** whose bases are attached to the ventricular wall; **chordae tendineae** run from their tips to the cusps, **like the cords of a parachute**."
+        },
+        {
+          "h": "Right ventricle (three)"
+        },
+        {
           "table": [
             [
-              "Ventricle",
-              "Papillary muscles",
-              "Notes"
+              "Muscle",
+              "Origin",
+              "Chordae go to"
             ],
             [
-              "Left",
-              "**Anterolateral** and **posteromedial**",
-              "Anterolateral: often a dual blood supply (LAD diagonal + circumflex). Posteromedial: usually a single supply (PDA) → ruptures more often"
+              "**Anterior** (largest, most prominent)",
+              "Anterior wall of the RV; the septomarginal trabecula reaches its base",
+              "Anterior and posterior cusps"
             ],
             [
-              "Right",
-              "**Anterior** (largest), **posterior**, **septal** (small, variable)",
-              "The moderator band (carrying the right bundle branch) reaches the anterior one"
+              "**Posterior** (smaller, may have several parts)",
+              "Inferior wall of the RV",
+              "Posterior and septal cusps"
+            ],
+            [
+              "**Septal**",
+              "Interventricular septum",
+              "Anterior and septal cusps"
             ]
           ]
         },
         {
+          "h": "Left ventricle (two)"
+        },
+        {
           "list": [
-            "Each papillary muscle sends chordae to the **adjacent halves of both leaflets**.",
-            "Chordae: **primary** (to the free edge), **secondary** (to the underside), **tertiary** (to the base, from the wall)."
+            "**Anterior** and **posterior** papillary muscles (clinically: anterolateral and posteromedial), larger than those of the right ventricle.",
+            "Each mitral cusp receives chordae from **more than one** papillary muscle."
           ]
+        },
+        {
+          "h": "How they work"
+        },
+        {
+          "list": [
+            "Papillary muscles start contracting **before the ventricle**, tightening the chordae and holding the cusps together.",
+            "Because each papillary muscle's chordae go to the **adjacent sides of two cusps**, they stop the cusps separating and **prolapsing** into the atrium during systole.",
+            "Chordae attach to the **free edges and ventricular surfaces** of the cusps."
+          ]
+        },
+        {
+          "note": "Insufficiency can come from the supporting structures as well as from the cusps: **ruptured chordae** cause acute regurgitation; scarring and retraction cause chronic regurgitation."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right ventricle (PDF p. 693–694); Left ventricle (p. 696–697); Valvular heart disease (p. 712–714)."
         }
       ]
     },
@@ -76,5 +106,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

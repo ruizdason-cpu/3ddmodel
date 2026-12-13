@@ -28,5 +28,16 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Las grandes arterias y venas que entran y salen del corazón.",
+    "facts": [
+      "Aorta: porción ascendente, arco (tronco braquiocefálico, arterias carótida común izquierda y subclavia izquierda) y porción descendente.",
+      "Tronco pulmonar: se divide en las arterias pulmonares derecha e izquierda.",
+      "Ligamento arterioso: vestigio del conducto arterioso fetal; une la raíz de la arteria pulmonar izquierda con la cara inferior del arco; el nervio laríngeo recurrente izquierdo pasa por debajo. Posición aproximada.",
+      "Vena cava superior: formada por las venas braquiocefálicas derecha e izquierda. La vena cava inferior entra en el atrio derecho por abajo.",
+      "Cuatro venas pulmonares (dos derechas y dos izquierdas) llevan sangre oxigenada al atrio izquierdo.",
+      "Los vasos están recortados a una caja alrededor del corazón."
+    ]
   }
 }

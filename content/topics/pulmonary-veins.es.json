@@ -1,0 +1,59 @@
+{
+  "id": "pulmonary-veins",
+  "lang": "es",
+  "title": "Venas pulmonares",
+  "summary": "Normalmente cuatro venas que llevan sangre oxigenada de los pulmones al atrio izquierdo.",
+  "_readme": "Spanish version of pulmonary-veins.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Normalmente **dos a cada lado** (superior e inferior), que llevan sangre **bien oxigenada** de cada pulmón al atrio izquierdo. La vena del lóbulo medio drena en la vena pulmonar superior derecha.",
+            "**Sin válvulas**; desembocan en la pared posterior lisa del atrio izquierdo.",
+            "Dentro del pulmón discurren **independientes de arterias y bronquios**, entre segmentos broncopulmonares (intersegmentarias), y drenan segmentos vecinos.",
+            "En la raíz del pulmón son las estructuras **más anteriores e inferiores**.",
+            "Las venas de la pleura visceral y parte de la sangre venosa bronquial también drenan en ellas → una pequeña cantidad de sangre poco oxigenada se mezcla con el retorno oxigenado.",
+            "Embriología: una **vena pulmonar común** única y cuatro tributarias se incorporaron a la pared del atrio izquierdo.",
+            "La reflexión pericárdica a su alrededor forma las paredes laterales del **seno oblicuo**."
+          ]
+        },
+        {
+          "note": "Las células tumorales que invaden vénulas pulmonares viajan por el corazón izquierdo y la aorta; es una vía de diseminación del cáncer de pulmón al encéfalo, los huesos y otros órganos."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Pulmones › Raíz del pulmón; Vascularización de los pulmones (pág. PDF 638–647); Atrio izquierdo (696); Pericardio (674–675)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "Las células de las vainas miocárdicas tienen potenciales de acción cortos y pueden disparar latidos extra (actividad desencadenada por sobrecarga de Ca²⁺); es el desencadenante habitual de la fibrilación auricular."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Llevan la sangre más oxigenada del cuerpo; se mezcla un poco de sangre desoxigenada (venas bronquiales y de Tebesio) → saturación arterial algo menor del 100 %.",
+            "La **presión de enclavamiento** estima la presión del atrio izquierdo.",
+            "La presión venosa pulmonar alta (insuficiencia cardíaca izquierda, estenosis mitral) → sale líquido de los capilares → **edema pulmonar**.",
+            "Congénito: drenaje venoso pulmonar anómalo total o parcial."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "El **aislamiento de venas pulmonares** (ablación con catéter) trata la fibrilación auricular aislando estos focos.",
+            "Edema pulmonar: los diuréticos de asa (furosemida) y los nitratos bajan la presión."
+          ]
+        }
+      ]
+    }
+  }
+}

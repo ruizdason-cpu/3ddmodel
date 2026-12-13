@@ -1,0 +1,109 @@
+{
+  "id": "his-purkinje",
+  "lang": "es",
+  "title": "Fascículo de His, ramas y fibras de Purkinje",
+  "summary": "Red de conducción rápida que activa ambos ventrículos casi a la vez.",
+  "_readme": "Spanish version of his-purkinje.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Fascículo AV (de His)**: el **único puente de conducción** entre el miocardio atrial y el ventricular. Desde el nodo AV atraviesa el **esqueleto fibroso** y sigue la **porción membranosa del tabique interventricular**.",
+            "Se divide en **ramas derecha e izquierda** en la unión de las porciones **membranosa y muscular** del tabique.",
+            "Las ramas descienden por cada lado del tabique muscular **profundas al endocardio** y luego se dividen en **ramas subendocárdicas (fibras de Purkinje)**.",
+            "**Rama derecha**: estimula el músculo del tabique, el **músculo papilar anterior a través de la trabécula septomarginal (banda moderadora)** –un atajo a través de la cavidad– y la pared del ventrículo derecho.",
+            "**Rama izquierda**: cerca de su origen se divide en unos **seis haces** (en clínica, fascículos anterior y posterior) para el tabique, los músculos papilares anterior y posterior y la pared del ventrículo izquierdo.",
+            "Irrigación: el fascículo cruza el centro del tabique, cuyos dos tercios anteriores irrigan las **ramas septales de la DAI**."
+          ]
+        },
+        {
+          "note": "En una **comunicación interventricular** el fascículo AV suele discurrir por el borde del defecto: el cirujano debe respetarlo o se produce un bloqueo completo."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Sistema de estimulación y conducción (pág. PDF 706–707); cuadros clínicos (722–724)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Los **canales rápidos de Na⁺ (Nav1.5, gen SCN5A)** dan una fase 0 muy rápida.",
+            "Muchas uniones comunicantes grandes → baja resistencia entre células → conducción rápida.",
+            "Su depósito de glucógeno las sostiene durante la isquemia."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Tejido",
+              "Velocidad de conducción (aprox.)"
+            ],
+            [
+              "Nodo AV",
+              "0,05 m/s"
+            ],
+            [
+              "Músculo auricular / ventricular",
+              "0,3–1 m/s"
+            ],
+            [
+              "His–Purkinje",
+              "2–4 m/s (el más rápido)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Orden de activación: primero el **tabique (izquierda → derecha)**, luego el vértice, después las paredes libres del **endocardio al epicardio**, y la base al final.",
+            "QRS normal < 120 ms. **Bloqueo de rama** → QRS ≥ 120 ms (BRD: rSR′ en V1; BRI: R ancha y mellada en V6).",
+            "Bloqueo del fascículo anterior izquierdo → desviación del eje a la izquierda.",
+            "Ritmo de escape 20–40/min (QRS ancho)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Los bloqueantes de canales de Na⁺ (clase I) enlentecen este tejido → QRS más ancho"
+        },
+        {
+          "table": [
+            [
+              "Clase",
+              "Fármacos",
+              "Claves"
+            ],
+            [
+              "Ia",
+              "procainamida, quinidina, disopiramida",
+              "También alargan el QT"
+            ],
+            [
+              "Ib",
+              "lidocaína, mexiletina",
+              "Actúan en tejido despolarizado/isquémico; arritmias ventriculares"
+            ],
+            [
+              "Ic",
+              "flecainida, propafenona",
+              "Potentes; **evitar en cardiopatía estructural / tras un IAM** (ensayo CAST)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "**Dependencia del uso**: los bloqueantes de Na⁺ actúan más a frecuencias altas.",
+            "La hiperpotasemia y la **intoxicación por tricíclicos** también ensanchan el QRS (ATC: tratar con bicarbonato sódico)."
+          ]
+        }
+      ]
+    }
+  }
+}

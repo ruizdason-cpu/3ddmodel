@@ -1,0 +1,129 @@
+{
+  "id": "aorta",
+  "lang": "es",
+  "title": "Aorta y ramas del arco",
+  "summary": "La principal arteria sistémica: aorta ascendente, arco y aorta torácica descendente.",
+  "_readme": "Spanish version of aorta.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Aorta ascendente"
+        },
+        {
+          "list": [
+            "Mide unos **2,5 cm** de diámetro; empieza en el orificio aórtico. Sus **únicas ramas son las arterias coronarias** (de los senos aórticos).",
+            "Es **intrapericárdica** y está por debajo del plano transverso del tórax, así que pertenece al **mediastino medio**. Arrastra el pericardio hasta el nivel del ángulo del esternón."
+          ]
+        },
+        {
+          "h": "Arco de la aorta"
+        },
+        {
+          "list": [
+            "Empieza detrás de la **2.ª articulación esternocostal derecha**, a nivel del ángulo del esternón; se arquea hacia arriba, atrás y a la izquierda, y luego desciende.",
+            "Asciende delante de la **arteria pulmonar derecha** y de la bifurcación traqueal; su punto más alto está a la izquierda de la tráquea y el esófago, pasando **sobre la raíz del pulmón izquierdo**; desciende detrás de esta raíz junto a **T4**.",
+            "Termina detrás de la **2.ª articulación esternocostal izquierda**, donde se convierte en aorta torácica (descendente). Su punto más alto suele estar unos 2,5 cm por debajo del borde superior del manubrio.",
+            "El **arco de la vena ácigos** lo imita a la derecha, sobre la raíz del pulmón derecho (la sangre va en sentido contrario).",
+            "El [[ductus-arteriosus|ligamento arterioso]] va de la raíz de la arteria pulmonar izquierda a la cara inferior del arco."
+          ]
+        },
+        {
+          "h": "Ramas del arco (patrón habitual, 65 %)"
+        },
+        {
+          "table": [
+            [
+              "Rama",
+              "Recorrido"
+            ],
+            [
+              "1. **Tronco braquiocefálico** (primera y mayor)",
+              "Nace detrás del manubrio, delante de la tráquea y detrás de la vena braquiocefálica izquierda; se divide detrás de la articulación esternoclavicular derecha en carótida común derecha y subclavia derecha"
+            ],
+            [
+              "2. **Carótida común izquierda**",
+              "Detrás del manubrio, algo posterior e izquierda respecto al tronco; asciende delante de la subclavia izquierda; entra en el cuello detrás de la articulación esternoclavicular izquierda"
+            ],
+            [
+              "3. **Subclavia izquierda**",
+              "De la parte posterior del arco, 1 cm distal a la carótida común izquierda; asciende lateral a la tráquea; **sin ramas en el mediastino**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Variaciones (35 %): carótida común izquierda desde el tronco braquiocefálico **27 %**; sin tronco braquiocefálico (cuatro arterias separadas) **2,5 %**; vertebral izquierda desde el arco **5 %**; troncos braquiocefálicos derecho e izquierdo **1,2 %**.",
+            "Una **subclavia derecha retroesofágica** (última rama del arco) puede comprimir el esófago → disfagia. Puede nacer una **arteria tiroidea ima** del arco o del tronco braquiocefálico. Raro: **arco aórtico derecho** o **doble** (anillo vascular alrededor de tráquea y esófago)."
+          ]
+        },
+        {
+          "h": "Aorta torácica (descendente)"
+        },
+        {
+          "list": [
+            "Empieza a la izquierda del borde inferior de **T4** y desciende por el mediastino posterior a la izquierda de **T5–T12**, acercándose a la línea media y desplazando el esófago a la derecha.",
+            "Está detrás de la raíz del pulmón izquierdo, el pericardio y el esófago; rodeada por el plexo aórtico torácico.",
+            "Se convierte en aorta abdominal en el borde inferior de **T12**, a través del **hiato aórtico**, con el conducto torácico y la vena ácigos a su derecha.",
+            "Ramas en tres planos: **esofágicas** impares (anterior); **bronquiales** pares (lateral; la derecha suele nacer de la 3.ª intercostal posterior derecha); **intercostales posteriores** parietales pares (nueve, para todos los espacios salvo los dos superiores) y **subcostales**. Excepciones: frénicas superiores, ramas pericárdicas y mediastínicas."
+          ]
+        },
+        {
+          "h": "Nervios junto al arco"
+        },
+        {
+          "list": [
+            "El **vago izquierdo** cruza el lado izquierdo del arco; en su borde inferior da el **nervio laríngeo recurrente izquierdo**, que pasa bajo el arco justo **lateral al ligamento arterioso** y asciende en el surco entre tráquea y esófago.",
+            "El **frénico izquierdo** cruza el arco por delante del vago. Los frénicos pasan **por delante** de las raíces pulmonares y los vagos **por detrás**.",
+            "Orden en el mediastino superior, de delante atrás: timo → venas → arterias → tráquea → esófago → troncos linfáticos."
+          ]
+        },
+        {
+          "note": "**Aneurisma de la aorta ascendente**: la porción distal de la aorta ascendente no está reforzada por el pericardio fibroso y recibe toda la fuerza de cada eyección; el aneurisma produce dolor torácico que irradia al dorso y puede comprimir tráquea, esófago y nervio laríngeo recurrente (disfonía, disfagia)."
+        },
+        {
+          "note": "**Coartación**: estrechamiento del arco o la aorta torácica, sobre todo **cerca del ligamento arterioso**. Por debajo de él (posductal), colaterales por arterias intercostales y torácicas internas mantienen la irrigación inferior; las intercostales dilatadas pueden **erosionar las costillas** en la radiografía."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Mediastino superior y grandes vasos (pág. PDF 728–736); Mediastino posterior › Aorta torácica (737–739); cuadros clínicos (750–754)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "La **elastina** se entrecruza (desmosina) gracias a la **lisil oxidasa**, una enzima con cobre (el déficit de cobre / enfermedad de Menkes debilita los vasos).",
+            "**Fibrilina-1** (FBN1) – Marfan; **receptores de TGF-β** – Loeys–Dietz; **colágeno III** – Ehlers–Danlos vascular.",
+            "La síntesis de colágeno necesita **vitamina C** (prolil y lisil hidroxilasas) – escorbuto."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "**Efecto Windkessel**: la pared elástica se distiende en sístole y se retrae en diástole, manteniendo el flujo entre latidos.",
+            "La rigidez con la edad → más presión sistólica y mayor presión de pulso (hipertensión sistólica aislada).",
+            "Los **barorreceptores** del arco (aferencias por el vago) y del seno carotídeo (glosofaríngeo) regulan la presión arterial."
+          ]
+        },
+        {
+          "note": "**Disección aórtica**: dolor desgarrante hacia la espalda, presiones distintas en ambos brazos. Stanford **A** (ascendente) → cirugía; **B** (solo descendente) → normalmente tratamiento médico."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Disección: primero un **betabloqueante** IV (esmolol, labetalol) para bajar la frecuencia y la fuerza de eyección, y después un vasodilatador (p. ej., nitroprusiato) si hace falta.",
+            "Síndrome de Marfan: betabloqueantes o **losartán** para frenar la dilatación de la raíz aórtica.",
+            "Las **fluoroquinolonas** se asocian a mayor riesgo de aneurisma y disección aórticos."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -18,11 +18,16 @@
       "blocks": [
         {
           "list": [
-            "Under the epicardium at the **junction of the superior vena cava and right atrium**, at the top of the crista terminalis / sulcus terminalis.",
-            "Crescent-shaped, about 1–2 cm long.",
-            "Blood: **SA nodal artery**, from the RCA in about 60% and the circumflex in about 40%.",
-            "Nerves: rich vagal (mainly right vagus) and sympathetic supply."
+            "Small mass of **nodal tissue** (specialised cardiac muscle fibres in fibroelastic connective tissue): the **pacemaker** of the heart.",
+            "Position: **anterolateral, just deep to the epicardium**, at the junction of the **SVC and right atrium**, near the upper end of the **sulcus terminalis** (inside: crista terminalis).",
+            "Its name: it lies on the border between the embryonic **sinus venosus** (→ sinus venarum) and the primitive atrium (→ auricle).",
+            "Fires about **70 times per minute** in most people; the impulse spreads through the muscle of both atria.",
+            "Blood: **SA nodal artery**, usually an atrial branch of the **RCA (60%)**, otherwise from the **circumflex of the LCA (40%)**, which climbs the back of the left atrium.",
+            "Nerves: sympathetic stimulation **speeds** it; parasympathetic (vagal) stimulation **slows** it back toward the basal rate. Intrinsic vagal ganglia lie nearby in the atrial wall."
           ]
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Stimulating and conducting system (PDF p. 705); Embryology of the right atrium (p. 708–709)."
         }
       ]
     },
@@ -111,5 +116,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

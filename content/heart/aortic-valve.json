@@ -30,5 +30,17 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Valva semilunar entre el ventrículo izquierdo y la aorta. Tres válvulas semilunares, sin cuerdas tendinosas.",
+    "facts": [
+      "Válvulas: derecha (coronaria derecha), izquierda (coronaria izquierda) y posterior (no coronaria).",
+      "Detrás de cada válvula hay un seno aórtico (de Valsalva). Las arterias coronarias derecha e izquierda nacen de los senos derecho e izquierdo.",
+      "Cada válvula tiene un nódulo (de Arancio) en el centro de su borde libre, con lúnulas delgadas a cada lado.",
+      "Se abre pasivamente cuando la presión del VI supera la aórtica; se cierra cuando cae (componente aórtico del 2.º ruido, A2).",
+      "Se ausculta mejor en el 2.º espacio intercostal derecho, junto al esternón.",
+      "Área normal del orificio: unos 3–4 cm².",
+      "Los nombres se comprobaron con los orificios coronarios: la válvula bajo el orificio de la coronaria derecha es la válvula derecha, y así sucesivamente."
+    ]
   }
 }

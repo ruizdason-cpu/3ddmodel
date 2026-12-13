@@ -1,0 +1,118 @@
+{
+  "id": "av-node",
+  "lang": "es",
+  "title": "Nodo atrioventricular (AV)",
+  "summary": "Retrasa el impulso para que los atrios terminen de vaciarse y filtra los ritmos auriculares rápidos.",
+  "_readme": "Spanish version of av-node.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Agrupación de tejido nodal más pequeña que el nodo SA, en la **región posteroinferior del tabique interatrial, cerca del orificio del seno coronario**.",
+            "La señal del nodo SA le llega por la pared del atrio derecho (conducción miógena); luego la envía a los ventrículos por el **fascículo AV**.",
+            "El simpático **acelera** la conducción AV; el parasimpático la **enlentece**.",
+            "Irrigación: **arteria del nodo AV**, la mayor y normalmente la **primera rama septal de la interventricular posterior**, que procede de la **ACD en el 80 %**. Nace en la **cruz del corazón**."
+          ]
+        },
+        {
+          "h": "Triángulo de Koch (referencia quirúrgica)"
+        },
+        {
+          "p": "No aparece en Moore, pero es clásico en cardiología: el nodo AV compacto está en el vértice de un triángulo limitado por el **tendón de Todaro**, la **inserción de la cúspide septal de la tricúspide** y el **orificio del seno coronario**. Cirujanos y electrofisiólogos lo evitan para no causar bloqueo."
+        },
+        {
+          "note": "Como la ACD suele irrigar **ambos nodos**, un infarto inferior (ACD) causa a menudo bradicardia o bloqueo AV."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Sistema de estimulación y conducción (pág. PDF 706); Arterias coronarias (699–700)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "La fase ascendente del potencial de acción depende de **canales de Ca²⁺ tipo L** (no del Na⁺ rápido); por eso los bloqueantes de canales de Ca²⁺ lo enlentecen.",
+            "Rico en **receptores A1 de adenosina**: Gi → ↓AMPc y apertura de canales de K⁺ → hiperpolarización y bloqueo transitorio.",
+            "Fuerte control vagal (M2) y simpático (β1), como el [[sa-node|nodo SA]]."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "La conducción es lenta (≈ 0,05 m/s): el **retraso AV** (~0,1 s) es la mayor parte del intervalo PR y permite a los atrios completar el llenado ventricular.",
+            "**Conducción decremental**: cuanto más rápido se estimula, más lento conduce → protege a los ventrículos en la fibrilación/flúter auricular.",
+            "Marcapasos de reserva: ritmo de escape de la unión 40–60/min."
+          ]
+        },
+        {
+          "h": "Bloqueo AV"
+        },
+        {
+          "table": [
+            [
+              "Tipo",
+              "ECG",
+              "Sitio habitual"
+            ],
+            [
+              "1.er grado",
+              "PR > 200 ms, todas las P conducen",
+              "Nodo AV"
+            ],
+            [
+              "2.º grado Mobitz I (Wenckebach)",
+              "El PR se alarga hasta que un latido no conduce",
+              "Nodo AV"
+            ],
+            [
+              "2.º grado Mobitz II",
+              "Latido bloqueado súbito, PR fijo",
+              "His–Purkinje (necesita marcapasos)"
+            ],
+            [
+              "3.er grado (completo)",
+              "Ondas P y QRS independientes",
+              "Cualquiera"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Uso / clave"
+            ],
+            [
+              "**Adenosina** (IV, semivida muy corta)",
+              "Termina la TRNAV/TRAV; desenmascara ondas de flúter. Efecto ↑ con dipiridamol, ↓ con cafeína/teofilina. Produce rubor y opresión torácica breves."
+            ],
+            [
+              "Betabloqueantes, verapamilo, diltiazem",
+              "Control de frecuencia en FA/flúter"
+            ],
+            [
+              "Digoxina",
+              "Control de frecuencia por efecto vagal (débil durante el ejercicio)"
+            ],
+            [
+              "Atropina",
+              "Acelera la conducción AV en el bloqueo de origen vagal"
+            ]
+          ]
+        },
+        {
+          "note": "**No dar bloqueantes del nodo AV en la FA preexcitada (WPW)**: favorecen la conducción por la vía accesoria → riesgo de FV. Usar procainamida o cardioversión."
+        }
+      ]
+    }
+  }
+}

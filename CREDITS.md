@@ -22,5 +22,10 @@ and show approximate positions only.
 - The app code in `src/` is separate from the models and the study content.
 
 ## Study content
-Text in `content/` is written by the project owner. Add your own licence/notes here
+Text in `content/` is written for the project owner. Add your own licence/notes here
 before sharing it widely, and cite your sources inside the content files.
+
+The Anatomy tabs are study notes written in our own words from:
+Moore KL, Dalley AF, Agur AMR. *Anatomía con orientación clínica*, 8.ª ed. Wolters Kluwer, 2018
+(Spanish edition of *Clinically Oriented Anatomy*), chapter 4 (Thorax). No text or figures from the
+book are copied; each tab ends with a "Source:" line giving the section and PDF page numbers.

@@ -17,10 +17,20 @@
       "blocks": [
         {
           "list": [
-            "Usually **four**: right superior and inferior, left superior and inferior. Variations are common (e.g. a common left trunk).",
-            "**No valves.** They enter the back of the [[atria|left atrium]].",
-            "Sleeves of atrial muscle extend a short way into each vein."
+            "Usually **two on each side** (superior and inferior), carrying **well-oxygenated** blood from each lung to the left atrium. The middle lobe vein drains into the right superior vein.",
+            "**Valveless**; they enter the smooth posterior wall of the left atrium.",
+            "Inside the lung they run **independently of arteries and bronchi**, between bronchopulmonary segments (intersegmental), draining neighbouring segments.",
+            "In the lung root they are the **most anterior and inferior** structures.",
+            "Veins from the visceral pleura and part of the bronchial venous blood also drain into them → a small amount of poorly oxygenated blood mixes with the oxygenated return.",
+            "Embryology: a single **common pulmonary vein** and four tributaries were absorbed into the left atrial wall.",
+            "The pericardial reflection around them forms the side walls of the **oblique sinus**."
           ]
+        },
+        {
+          "note": "Tumour cells that enter pulmonary venules travel through the left heart and aorta – one route for lung cancer to spread to brain, bone and other organs."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Lungs › Root of the lung; Vasculature of the lungs (PDF p. 638–647); Left atrium (p. 696); Pericardium (p. 674–675)."
         }
       ]
     },
@@ -60,5 +70,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

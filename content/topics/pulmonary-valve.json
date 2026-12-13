@@ -17,10 +17,39 @@
       "blocks": [
         {
           "list": [
-            "Cusps: **anterior, right, left**, each with a sinus behind it.",
-            "The most **anterior and highest** valve, on top of the muscular infundibulum (no fibrous link to the tricuspid valve).",
-            "Behind the left 3rd costal cartilage; listen at the **left 2nd intercostal space**."
+            "At the **apex of the conus arteriosus**, at the level of the **left 3rd costal cartilage**.",
+            "Three semilunar cusps: **anterior, right and left**.",
+            "Above each cusp is a **pulmonary sinus**.",
+            "The **pulmonary trunk** that follows is about **5 cm long and 3 cm wide**.",
+            "**Pulmonary area** for auscultation: left 2nd intercostal space at the sternal border (Moore counts two pulmonary areas among the five auscultation areas)."
           ]
+        },
+        {
+          "h": "Semilunar valves in general"
+        },
+        {
+          "list": [
+            "Each cusp is **concave when seen from above**; there are **no chordae**.",
+            "Their area is smaller than that of AV cusps, and the force on them is **less than half**.",
+            "During ejection they are pushed **toward (not against)** the arterial wall; in diastole the elastic recoil of the artery drives blood back and they snap shut **like an umbrella caught by the wind**.",
+            "The edge is thickened where cusps touch (**lunule**); its apex is thickened further (**nodule**).",
+            "Above each cusp the vessel wall bulges into a **sinus**; the blood in it keeps the cusp from sticking to the wall, which would stop it closing."
+          ]
+        },
+        {
+          "h": "Why the cusps have these names"
+        },
+        {
+          "p": "The embryonic **truncus arteriosus** had four cusps. It split into aorta and pulmonary trunk (three cusps each), then the heart rotated partly so the apex pointed left. Cusps keep their **embryonic** names, not their adult positions: pulmonary = **right, left, anterior**; aortic = **right, left, posterior**."
+        },
+        {
+          "note": "**Pulmonary stenosis**: either the cusps fuse into a dome with a narrow central opening (**valvular**), or the conus arteriosus is underdeveloped (**infundibular**); both restrict RV outflow and may occur together. RV hypertrophy varies."
+        },
+        {
+          "note": "**Pulmonary insufficiency**: thickened, stiff or damaged cusp edges (lunules) cannot close the valve → high-pressure blood flows back into the right ventricle in diastole → a murmur."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right ventricle; Semilunar valves (PDF p. 690, 695, 697–698); Naming of the cusps; Valvular heart disease (p. 712–715)."
         }
       ]
     },
@@ -95,5 +124,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

@@ -17,32 +17,55 @@
       "blocks": [
         {
           "list": [
-            "[[sa-node|SA node]] (junction of SVC and right atrium) → atrial muscle → [[av-node|AV node]] (triangle of Koch) → [[his-purkinje|bundle of His]] → right and left bundle branches → Purkinje fibres.",
-            "The fibrous skeleton blocks every other route between atria and ventricles. An extra muscular route = **accessory pathway** (e.g. Wolff–Parkinson–White)."
+            "The conduction system = **nodal tissue** that starts the beat + **fast conducting fibres** that spread it; then the impulse travels muscle-to-muscle so each chamber's wall contracts together.",
+            "Sequence: [[sa-node|SA node]] → atrial muscle (myogenic conduction) → [[av-node|AV node]] → **AV bundle** (only bridge across the fibrous skeleton) → right and left bundle branches → subendocardial branches (Purkinje fibres) → papillary muscles and walls."
           ]
         },
         {
-          "h": "Blood supply"
+          "h": "Blood supply (Moore)"
         },
         {
           "table": [
             [
               "Structure",
-              "Usual artery"
+              "Artery",
+              "How often"
             ],
             [
               "SA node",
-              "SA nodal artery: from RCA (~60%) or circumflex (~40%)"
+              "SA nodal branch of the **RCA**; otherwise of the circumflex (LCA)",
+              "RCA 60% · LCA 40%"
             ],
             [
               "AV node",
-              "AV nodal artery: from the dominant artery, usually RCA"
+              "AV nodal artery: largest and usually first septal branch of the posterior interventricular artery",
+              "From the RCA in 80%"
             ],
             [
-              "His bundle / proximal branches",
-              "AV nodal artery + septal branches of LAD"
+              "AV bundle and branches",
+              "Septal branches of the **anterior interventricular (LAD)** artery",
+              "Most people"
             ]
           ]
+        },
+        {
+          "h": "Nerves"
+        },
+        {
+          "list": [
+            "Autonomic fibres reach it from the **cardiac plexus**, which lies mainly behind the ascending aorta and the pulmonary trunk bifurcation (in dissection it is seen in front of the tracheal bifurcation).",
+            "**Sympathetic**: presynaptic neurons in the lateral horns of the upper 5–6 thoracic segments; postsynaptic neurons in cervical and upper thoracic paravertebral ganglia; fibres travel in the **cardiopulmonary splanchnic nerves**. Effect: ↑ rate, ↑ AV conduction, ↑ force, coronary dilation (β2).",
+            "**Parasympathetic**: presynaptic fibres in the **vagus nerves**; postsynaptic neurons in **intrinsic ganglia** in the atrial wall and interatrial septum near the SA and AV nodes and along the coronary arteries. ACh on muscarinic receptors: ↓ rate, ↓ AV conduction, ↓ atrial force, coronary constriction."
+          ]
+        },
+        {
+          "note": "Infarction can damage the system: because the LAD supplies the AV bundle and the RCA supplies both nodes, coronary occlusion may cause **heart block**. In complete block the ventricles beat at their own rate (about **25–30/min**) while the atria keep the sinus rate. A damaged bundle branch gives **bundle branch block** (one ventricle contracts late). Treatment may need an **artificial pacemaker**: the lead goes through the SVC, right atrium and tricuspid valve and is lodged in the trabeculae carneae of the right ventricle."
+        },
+        {
+          "note": "**Atrial fibrillation**: irregular, uncoordinated atrial twitching; the ventricles respond irregularly but circulation usually holds. **Ventricular fibrillation**: no effective output – fatal unless **defibrillated** (a shock through the chest wall stops all activity so a normal rhythm can restart)."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Stimulating, conducting and regulating systems (PDF p. 705–708, 728); clinical boxes (p. 721–725)."
         }
       ]
     },
@@ -181,5 +204,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

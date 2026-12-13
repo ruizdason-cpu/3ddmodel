@@ -28,5 +28,15 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Las dos cavidades de bombeo, separadas por el tabique interventricular.",
+    "facts": [
+      "Ventrículo derecho: pared libre delgada (unos 3–5 mm), en forma de media luna alrededor del tabique; trabéculas carnosas gruesas; tracto de salida liso (cono arterioso / infundíbulo) hacia la valva pulmonar.",
+      "Ventrículo izquierdo: pared gruesa (2–3 veces la del derecho), forma el vértice; trabéculas finas y numerosas; dos músculos papilares; salida por el vestíbulo de la aorta.",
+      "Tabique interventricular: sobre todo muscular, con una pequeña porción membranosa justo debajo de la valva aórtica.",
+      "No están en este modelo: las trabéculas carnosas ni la trabécula septomarginal (banda moderadora), que lleva la rama derecha del fascículo AV.",
+      "La división en pared izquierda, pared derecha y tabique se calculó por la distancia a cada cavidad, así que los límites son aproximados."
+    ]
   }
 }

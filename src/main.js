@@ -9,13 +9,51 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const $ = id => document.getElementById(id);
 const canvas = $('view');
 
+// ---- language (English / Spanish) --------------------------------------------------------------
+// Chosen with the EN | ES button (remembered on this device) or ?lang=es in the address.
+// Spanish text lives next to the English: content/i18n/names.es.json (names of parts and views),
+// "es" blocks in part files, content/topics/<id>.es.json, name_es/about_es in tags.json.
+const UI = {
+  en: { layers: 'Layers', about: 'ⓘ About this view', reset: 'Reset view', hide: 'Hide this part', showAll: 'Show all',
+        hint: 'Drag: rotate · Scroll / pinch: zoom · Tap a part', loading: 'Loading', names: 'Names (labels)',
+        aboutMeta: 'About this view', openView: 'Open detailed view: ', notesFrom: 'Study notes from: ',
+        noNotes: 'No notes written yet.', emptyTab: 'Nothing written yet for this tab.', addIn: 'Add notes in ',
+        draft: 'Draft notes: check against your textbook.', tagMeta: 'Tag: topics that share it',
+        noTopics: 'No topics use this tag yet.', related: 'Related tags:', topicMeta: 'Study topic', source: 'Source: ',
+        enOnly: '', noWebGL: 'This browser could not start 3D graphics (WebGL).', noModels: 'Could not load the models: ',
+        tabs: { anatomy: 'Anatomy', histology: 'Histology', biochemistry: 'Biochem', physiology: 'Physiology', pharmacology: 'Pharm' },
+        sources: { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
+                   'own-schematic': 'Approximate: drawn or placed by this project, not in the dataset' } },
+  es: { layers: 'Capas', about: 'ⓘ Sobre esta vista', reset: 'Restablecer vista', hide: 'Ocultar esta parte', showAll: 'Mostrar todo',
+        hint: 'Arrastra: girar · Rueda / pellizco: zoom · Toca una parte', loading: 'Cargando', names: 'Nombres (etiquetas)',
+        aboutMeta: 'Sobre esta vista', openView: 'Abrir vista detallada: ', notesFrom: 'Notas de estudio de: ',
+        noNotes: 'Aún no hay notas.', emptyTab: 'Aún no hay nada escrito en esta pestaña.', addIn: 'Añade notas en ',
+        draft: 'Notas en borrador: compruébalas con tu libro.', tagMeta: 'Etiqueta: temas que la comparten',
+        noTopics: 'Ningún tema usa esta etiqueta todavía.', related: 'Etiquetas relacionadas:', topicMeta: 'Tema de estudio', source: 'Fuente: ',
+        enOnly: 'Esta pestaña aún solo está en inglés.', noWebGL: 'Este navegador no pudo iniciar los gráficos 3D (WebGL).',
+        noModels: 'No se pudieron cargar los modelos: ',
+        tabs: { anatomy: 'Anatomía', histology: 'Histología', biochemistry: 'Bioquímica', physiology: 'Fisiología', pharmacology: 'Farmaco' },
+        sources: { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplificado)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
+                   'own-schematic': 'Aproximado: dibujado o colocado por este proyecto, no está en el conjunto de datos' } },
+};
+const urlLang = new URLSearchParams(location.search).get('lang');
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+let lang = UI[urlLang] ? urlLang : UI[saved] ? saved : 'en';
+const t = key => UI[lang][key] ?? UI.en[key];
+let namesEs = { parts: {}, aka: {}, views: {} };   // filled from content/i18n/names.es.json at start
+const es = () => lang === 'es';
+const partName = e => (es() && namesEs.parts[e.id]) || e.name;
+const partAka = e => (es() && namesEs.aka[e.id]) || e.aka;
+const viewText = (id, key) => (es() && namesEs.views[id]?.[key]) || null;
+const viewName = id => viewText(id, 'name') || views[id].def.name;
+
 function fail(msg) { const e = $('err'); e.hidden = false; e.textContent = msg; $('loading').hidden = true; }
 
 let renderer;
 try {
   // Light on graphics: no antialiasing, pixel ratio capped, low-power GPU preferred.
   renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
-} catch (e) { fail('This browser could not start 3D graphics (WebGL).'); throw e; }
+} catch (e) { fail(t('noWebGL')); throw e; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
 const scene = new THREE.Scene();
@@ -100,7 +138,7 @@ async function loadView(id) {
   const v = views[id];
   if (v.loaded) return;
   const todo = manifest.parts.filter(p => p.parent === v.def.root && (p.file || p.shape));
-  $('loading').hidden = false; $('loadWhat').textContent = v.def.name;
+  $('loading').hidden = false; $('loadWhat').textContent = viewName(id);
   let done = 0;
   await Promise.all(todo.map(async entry => {
     let mesh = null;
@@ -174,7 +212,7 @@ function makeLabel(item) {
   const e = item.entry;
   const text = document.createElement('div');
   text.className = 'label' + (e.hint ? ' hint' : '') + (e.schematic ? ' approx' : '');
-  text.textContent = e.name; text.hidden = true;
+  text.textContent = partName(e); text.hidden = true;
   const dot = document.createElement('div');
   dot.className = 'ldot' + (e.schematic ? ' approx' : ''); dot.hidden = true;
   const line = document.createElementNS(svgNS, 'line'); line.setAttribute('class', 'lline');
@@ -241,18 +279,20 @@ function checkbox(label, checked, onchange) {
   l.append(cb, label); return l;
 }
 function buildPanel() {
-  const def = current.def;
-  $('viewName').textContent = def.name;
-  $('viewCaption').textContent = def.caption || ''; $('viewCaption').hidden = !def.caption;
+  const def = current.def, vid = current.id;
+  $('viewName').textContent = viewName(vid);
+  const caption = viewText(vid, 'caption') || def.caption;
+  $('viewCaption').textContent = caption || ''; $('viewCaption').hidden = !caption;
   $('back').hidden = !def.back;
-  $('back').textContent = def.back ? '◂ ' + views[def.back].def.name : '';
+  $('back').textContent = def.back ? '◂ ' + viewName(def.back) : '';
   const box = $('layers'); box.textContent = '';
-  for (const L of def.layers) box.append(checkbox(L.label, current.layers[L.id].visible, on => { current.layers[L.id].visible = on; }));
-  if (def.labels) box.append(checkbox('Names (labels)', labelsOn, on => { labelsOn = on; }));
+  const layerName = L => (es() && namesEs.views[vid]?.layers?.[L.id]) || L.label;
+  for (const L of def.layers) box.append(checkbox(layerName(L), current.layers[L.id].visible, on => { current.layers[L.id].visible = on; }));
+  if (def.labels) box.append(checkbox(t('names'), labelsOn, on => { labelsOn = on; }));
   const s = def.opacitySlider, wrap = $('sliderWrap');
   wrap.hidden = !s;
   if (s) {
-    $('sliderLabel').textContent = s.label;
+    $('sliderLabel').textContent = viewText(vid, 'slider') || s.label;
     const input = $('slider');
     input.value = current.sliderValue ?? s.value;
     input.oninput = () => {
@@ -265,10 +305,8 @@ function buildPanel() {
   }
   $('about').hidden = !def.content;
 }
-$('panelToggle').onclick = () => {
-  const p = $('panel'); p.classList.toggle('collapsed');
-  $('panelToggle').textContent = p.classList.contains('collapsed') ? 'Layers ▸' : 'Layers ▾';
-};
+const panelToggleText = () => { $('panelToggle').textContent = t('layers') + ($('panel').classList.contains('collapsed') ? ' ▸' : ' ▾'); };
+$('panelToggle').onclick = () => { $('panel').classList.toggle('collapsed'); panelToggleText(); };
 if (window.innerWidth < 700) $('panelToggle').click();   // start collapsed on phones
 
 // ---- tap to select ---------------------------------------------------------------------------
@@ -295,32 +333,48 @@ function pick(x, y) {
 }
 
 const EMISSIVE = new THREE.Color(0x2a4a7a);
-const SOURCES = { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
-                  'own-schematic': 'Approximate: drawn or placed by this project, not in the dataset' };
 const contentCache = {};
 function loadJSON(path) {
   if (!path) return Promise.resolve(null);
   if (!(path in contentCache)) contentCache[path] = fetch('./' + path).then(r => (r.ok ? r.json() : null)).catch(() => null);
   return contentCache[path];
 }
-const loadTopic = id => loadJSON(`content/topics/${id}.json`);
+// A topic in the current language. In Spanish, each tab comes from <id>.es.json when it has been
+// translated; otherwise the English tab is shown with a small note (enOnly).
+async function loadTopic(id) {
+  const en = await loadJSON(`content/topics/${id}.json`);
+  if (!en || !es()) return en;
+  const sp = await loadJSON(`content/topics/${id}.es.json`);
+  if (!sp) return { ...en, enOnly: Object.keys(en.tabs || {}) };
+  const tabs = {}, enOnly = [];
+  for (const [k, v] of Object.entries(en.tabs || {})) {
+    if (sp.tabs?.[k]?.blocks?.length) tabs[k] = sp.tabs[k];
+    else { tabs[k] = v; if (v.blocks?.length) enOnly.push(k); }
+  }
+  return { ...en, title: sp.title || en.title, summary: sp.summary || en.summary, tabs, enOnly };
+}
+// A part or view file in the current language: its "es" block replaces summary and facts.
+const localPart = p => (p && es() && p.es ? { ...p, ...p.es } : p);
 
+let redraw = null;   // shows the current card again (used when the language changes)
 function select(item) {
   if (selected?.mesh) selected.mesh.material.emissive.setHex(0x000000);
   if (selected?.label) selected.label.text.classList.remove('sel');
   selected = item;
+  redraw = null;
   if (!item) { $('card').hidden = true; requestRender(); return; }
   if (item.mesh) item.mesh.material.emissive.copy(EMISSIVE);
   if (item.label) item.label.text.classList.add('sel');
-  showCard({ name: item.entry.name, meta: [SOURCES[item.entry.source] || item.entry.source || '', item.entry.aka].filter(Boolean).join(' · '),
-             content: item.entry.content, opens: item.entry.opens, canHide: !!item.mesh, isPart: true });
+  const e = item.entry;
+  showCard({ name: partName(e), meta: [t('sources')[e.source] || e.source || '', partAka(e)].filter(Boolean).join(' · '),
+             content: e.content, opens: e.opens, canHide: !!item.mesh, isPart: true });
+  redraw = () => select(item);
 }
 
 // ---- study card: summary + five tabs + tags ---------------------------------------------------
 // A part's own file (content/...) has a short summary and may name a shared study "topic"
 // (content/topics/<id>.json); the tabs show the part's own notes first, then the topic's.
-const TABS = [['anatomy', 'Anatomy'], ['histology', 'Histology'], ['biochemistry', 'Biochem'],
-              ['physiology', 'Physiology'], ['pharmacology', 'Pharm']];
+const TABS = ['anatomy', 'histology', 'biochemistry', 'physiology', 'pharmacology'];
 let currentTab = 'anatomy';     // stays the same when you tap another part (study one subject across parts)
 let cardToken = 0;              // ignore slow loads for a card that is no longer shown
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -340,16 +394,18 @@ function inline(text) {
   return frag;
 }
 // Blocks: {h: heading} {p: text} {list: [..]} {note: clinical / high-yield box} {table: [[header..], [row..]..]}
+//         {src: where in which book these notes come from}
 function renderBlocks(blocks, into) {
   for (const b of blocks || []) {
     if (b.h) { const h = el('h4'); h.append(inline(b.h)); into.append(h); }
     if (b.p) { const p = el('p'); p.append(inline(b.p)); into.append(p); }
+    if (b.src) { const p = el('p', 'src', t('source')); p.append(inline(b.src)); into.append(p); }
     if (b.note) { const d = el('div', 'clin'); d.append(inline(b.note)); into.append(d); }
     if (b.list) { const ul = el('ul'); for (const t of b.list) { const li = el('li'); li.append(inline(t)); ul.append(li); } into.append(ul); }
     if (b.table) {
-      const wrap = el('div', 'twrap'), t = el('table');
-      b.table.forEach((row, i) => { const tr = el('tr'); for (const c of row) { const td = el(i ? 'td' : 'th'); td.append(inline(String(c))); tr.append(td); } t.append(tr); });
-      wrap.append(t); into.append(wrap);
+      const wrap = el('div', 'twrap'), tbl = el('table');
+      b.table.forEach((row, i) => { const tr = el('tr'); for (const c of row) { const td = el(i ? 'td' : 'th'); td.append(inline(String(c))); tr.append(td); } tbl.append(tr); });
+      wrap.append(tbl); into.append(wrap);
     }
   }
 }
@@ -359,7 +415,7 @@ function cardHead({ name, meta, opens, canHide, isPart }) {
   $('cardName').textContent = name;
   $('cardMeta').textContent = meta || '';
   $('openView').hidden = !opens;
-  if (opens) $('openView').textContent = 'Open detailed view: ' + views[opens].def.name + ' ▸';
+  if (opens) $('openView').textContent = t('openView') + viewName(opens) + ' ▸';
   $('hideSel').hidden = !canHide; $('cardRow').hidden = !isPart;
   $('cardNote').textContent = '';
   $('card').hidden = false; $('card').scrollTop = 0; requestRender();
@@ -368,7 +424,7 @@ function cardHead({ name, meta, opens, canHide, isPart }) {
 
 async function showCard(opts) {
   const token = cardHead(opts);
-  const part = await loadJSON(opts.content);
+  const part = localPart(await loadJSON(opts.content));
   const topicId = opts.topic || part?.topic;
   const topic = topicId ? await loadTopic(topicId) : null;
   if (token !== cardToken) return;
@@ -377,11 +433,11 @@ async function showCard(opts) {
   if (part?.summary) note.append(el('p', 'summary', part.summary));
   else if (!part && topic?.summary) note.append(el('p', 'summary', topic.summary));
   if (topic && topic.title !== opts.name) {
-    const t = el('div', 'topicline', 'Study notes from: ');
+    const line = el('div', 'topicline', t('notesFrom'));
     const a = el('a', 'tlink', topic.title); a.href = '#'; a.onclick = ev => { ev.preventDefault(); openTopic(topicId); };
-    t.append(a); note.append(t);
+    line.append(a); note.append(line);
   }
-  if (!part && !topic) { note.append(el('p', null, 'No notes written yet.')); return; }
+  if (!part && !topic) { note.append(el('p', null, t('noNotes'))); return; }
 
   // the tab bar; a tab with nothing written is dimmed but still opens (to say so)
   const bar = el('div', 'tabs'), body = el('div', 'tabbody');
@@ -396,15 +452,16 @@ async function showCard(opts) {
     const { own, shared } = content(currentTab);
     renderBlocks(own, body);
     if (own.length && shared.length) body.append(el('hr'));
+    if (shared.length && topic?.enOnly?.includes(currentTab)) body.append(el('p', 'enonly', t('enOnly')));
     renderBlocks(shared, body);
     if (!own.length && !shared.length) {
-      body.append(el('p', 'empty', 'Nothing written yet for this tab.'));
-      if (topicId) body.append(el('p', 'where', `Add notes in content/topics/${topicId}.json`));
+      body.append(el('p', 'empty', t('emptyTab')));
+      if (topicId) body.append(el('p', 'where', `${t('addIn')}content/topics/${topicId}${es() ? '.es' : ''}.json`));
     }
     requestRender();
   };
-  for (const [id, label] of TABS) {
-    const b = el('button', 'tab', label); b.dataset.tab = id;
+  for (const id of TABS) {
+    const b = el('button', 'tab', t('tabs')[id]); b.dataset.tab = id;
     const { own, shared } = content(id);
     if (!own.length && !shared.length) b.classList.add('none');
     b.onclick = () => { currentTab = id; draw(); };
@@ -415,20 +472,20 @@ async function showCard(opts) {
 
   const tags = [...new Set([...(topic?.tags || []), ...(part?.tags || [])])];
   if (tags.length) note.append(tagChips(tags));
-  if (part?.status === 'draft' || topic?.status === 'draft') note.append(el('div', 'draft', 'Draft notes: check against your textbook.'));
+  if (part?.status === 'draft' || topic?.status === 'draft') note.append(el('div', 'draft', t('draft')));
 }
 
 // ---- tags: shared labels that link topics -----------------------------------------------------
 let tagDefs = null;
 async function tagList() {
-  if (!tagDefs) { const t = await loadJSON('content/tags.json'); tagDefs = Object.fromEntries((t?.tags || []).map(x => [x.id, x])); }
+  if (!tagDefs) { const file = await loadJSON('content/tags.json'); tagDefs = Object.fromEntries((file?.tags || []).map(x => [x.id, x])); }
   return tagDefs;
 }
 function tagChips(ids) {
   const box = el('div', 'chips');
   tagList().then(defs => {
     for (const id of ids) {
-      const c = el('button', 'chip', '# ' + (defs[id]?.name || id));
+      const c = el('button', 'chip', '# ' + (tagName(defs[id]) || id));
       c.onclick = () => showTag(id); box.append(c);
     }
     requestRender();
@@ -439,53 +496,81 @@ async function allTopics() {
   const list = (await loadJSON('content/topics/topics.json'))?.topics || [];
   return (await Promise.all(list.map(async id => ({ id, doc: await loadTopic(id) })))).filter(t => t.doc);
 }
+const tagName = d => d && ((es() && d.name_es) || d.name);
 async function showTag(id) {
   select(null);
+  redraw = () => showTag(id);
   const defs = await tagList(), d = defs[id] || { name: id };
-  const token = cardHead({ name: '# ' + d.name, meta: 'Tag: topics that share it' });
-  const topics = (await allTopics()).filter(t => t.doc.tags?.includes(id));
+  const token = cardHead({ name: '# ' + tagName(d), meta: t('tagMeta') });
+  const topics = (await allTopics()).filter(x => x.doc.tags?.includes(id));
   if (token !== cardToken) return;
   const note = $('cardNote');
-  if (d.about) note.append(el('p', 'summary', d.about));
+  const about = (es() && d.about_es) || d.about;
+  if (about) note.append(el('p', 'summary', about));
   const ul = el('ul', 'topiclist');
-  for (const t of topics) {
-    const li = el('li'), a = el('a', 'tlink', t.doc.title); a.href = '#';
-    a.onclick = ev => { ev.preventDefault(); openTopic(t.id); };
-    li.append(a); if (t.doc.summary) li.append(el('span', 'sub', ' – ' + t.doc.summary)); ul.append(li);
+  for (const x of topics) {
+    const li = el('li'), a = el('a', 'tlink', x.doc.title); a.href = '#';
+    a.onclick = ev => { ev.preventDefault(); openTopic(x.id); };
+    li.append(a); if (x.doc.summary) li.append(el('span', 'sub', ' – ' + x.doc.summary)); ul.append(li);
   }
-  if (!topics.length) note.append(el('p', 'empty', 'No topics use this tag yet.'));
+  if (!topics.length) note.append(el('p', 'empty', t('noTopics')));
   note.append(ul);
-  if (d.related?.length) { note.append(el('div', 'topicline', 'Related tags:')); note.append(tagChips(d.related)); }
+  if (d.related?.length) { note.append(el('div', 'topicline', t('related'))); note.append(tagChips(d.related)); }
   requestRender();
 }
 
 // Open a topic where it lives in 3D: its "home" view (and part, if given); otherwise just show its notes here.
 async function openTopic(id) {
-  const t = await loadTopic(id);
-  if (!t) return;
-  const home = t.home || {};
+  const doc = await loadTopic(id);
+  if (!doc) return;
+  const home = doc.home || {};
   if (home.view && views[home.view] && current !== views[home.view]) await showView(home.view);
   const item = home.part && current.items.find(i => i.entry.id === home.part);
   if (item) select(item);
-  else { select(null); showCard({ name: t.title, meta: 'Study topic', topic: id }); }
+  else { select(null); showCard({ name: doc.title, meta: t('topicMeta'), topic: id }); redraw = () => openTopic(id); }
 }
 
 $('openView').onclick = () => { const id = selected?.entry.opens; if (id) showView(id); };
 $('hideSel').onclick = () => { if (selected?.mesh) { const m = selected.mesh; select(null); m.visible = false; requestRender(); } };
 $('showAll').onclick = () => { current?.items.forEach(i => { if (i.mesh) i.mesh.visible = true; }); requestRender(); };
-$('about').onclick = () => { select(null); showCard({ name: current.def.name, meta: 'About this view', content: current.def.content }); };
+function aboutView() { select(null); showCard({ name: viewName(current.id), meta: t('aboutMeta'), content: current.def.content }); redraw = aboutView; }
+$('about').onclick = aboutView;
 $('closeCard').onclick = () => { select(null); $('card').hidden = true; requestRender(); };
+
+// ---- language switch -------------------------------------------------------------------------
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  for (const s of $('lang').querySelectorAll('span')) s.classList.toggle('on', s.dataset.l === lang);
+  panelToggleText();
+  $('about').textContent = t('about'); $('resetView').textContent = t('reset');
+  $('hideSel').textContent = t('hide'); $('showAll').textContent = t('showAll');
+  $('hint').textContent = t('hint'); $('loadingWord').textContent = t('loading');
+  if (!current) return;
+  for (const v of Object.values(views)) for (const it of v.items) if (it.label) { it.label.text.textContent = partName(it.entry); it.label.w = 0; }
+  buildPanel();
+  if (!$('card').hidden && redraw) redraw();
+  requestRender();
+}
+$('lang').onclick = () => {
+  lang = es() ? 'en' : 'es';
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: just don't remember */ }
+  const u = new URL(location.href);
+  if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
+  applyLanguage();
+};
+applyLanguage();
 
 // ---- start -----------------------------------------------------------------------------------
 async function init() {
-  manifest = await (await fetch('./models/manifest.json')).json();
+  const [m, n] = await Promise.all([fetch('./models/manifest.json').then(r => r.json()), loadJSON('content/i18n/names.es.json')]);
+  manifest = m; if (n) namesEs = n;
   for (const [id, def] of Object.entries(manifest.views)) {
     const root = new THREE.Group(); root.visible = false; scene.add(root);
     const layers = {};
     for (const L of def.layers) { const g = new THREE.Group(); g.visible = L.on; layers[L.id] = g; root.add(g); }
-    views[id] = { def, root, layers, items: [], loaded: false };
+    views[id] = { id, def, root, layers, items: [], loaded: false };
   }
   const start = new URLSearchParams(location.search).get('view');
   await showView(views[start] ? start : 'body');
 }
-init().catch(err => { console.error(err); fail('Could not load the models: ' + err.message); });
+init().catch(err => { console.error(err); fail(t('noModels') + err.message); });

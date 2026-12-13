@@ -1,0 +1,100 @@
+{
+  "id": "mitral-valve",
+  "lang": "es",
+  "title": "Valva mitral",
+  "summary": "Valva de dos cúspides entre el atrio izquierdo y el ventrículo izquierdo.",
+  "_readme": "Spanish version of mitral-valve.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Valva atrioventricular izquierda (mitral)**: cierra el orificio AV izquierdo; **dos cúspides, anterior y posterior**.",
+            "Se sitúa detrás del esternón a nivel del **4.º cartílago costal**.",
+            "Cada cúspide recibe cuerdas tendinosas de **más de un músculo papilar**; músculos y cuerdas permiten a las cúspides resistir la presión de la contracción del VI.",
+            "Las cuerdas se tensan **justo antes y durante la sístole** e impiden que las cúspides sean empujadas al atrio izquierdo.",
+            "La sangre gira **180°** alrededor de la **cúspide anterior** al pasar del orificio mitral al vestíbulo de la aorta: la cúspide anterior separa la entrada de la salida.",
+            "Rodeada por uno de los **anillos fibrosos** del esqueleto fibroso.",
+            "**Foco mitral**: el **vértice** (5.º espacio intercostal izquierdo, línea medioclavicular); el sonido viaja en la dirección del flujo, hacia el ventrículo izquierdo."
+          ]
+        },
+        {
+          "h": "Anatomía clínica"
+        },
+        {
+          "note": "**Prolapso de la valva mitral**: una o ambas cúspides son demasiado grandes o «flexibles» y se abomban hacia el atrio izquierdo en sístole → regurgitación y un soplo característico. Muy frecuente (hasta **1 de cada 20 personas**, sobre todo mujeres jóvenes); suele ser un hallazgo casual y a veces causa dolor torácico y fatiga."
+        },
+        {
+          "note": "La valvulopatía produce **estenosis** (la valva no se abre del todo y sale menos sangre de la cavidad) o **insuficiencia / regurgitación** (no se cierra del todo y la sangre refluye). Ambas sobrecargan el corazón. El flujo turbulento produce **soplos** y a veces un **frémito** palpable en la piel. La estenosis casi siempre es un proceso crónico de la propia valva; la insuficiencia puede ser aguda (p. ej., rotura de cuerdas) o crónica (cicatrización)."
+        },
+        {
+          "p": "Las valvas dañadas se sustituyen quirúrgicamente por prótesis artificiales o **xenoinjertos** (p. ej., valvas de cerdo). La ecocardiografía Doppler muestra estenosis y regurgitación, sobre todo en el lado izquierdo."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo izquierdo (pág. PDF 696–697); Valvulopatía; Ecocardiografía (712–716); Focos de auscultación (748)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Matriz: colágeno I y III, elastina, proteoglucanos (versicano, decorina, hialuronano).",
+            "**Degeneración mixomatosa** (prolapso mitral): exceso de proteoglucanos en la esponjosa, colágeno y elastina fragmentados; más señalización de **TGF-β**.",
+            "**Síndrome de Marfan** (FBN1 / fibrilina-1) → ↑actividad de TGF-β → prolapso y dilatación de la raíz aórtica.",
+            "**Cardiopatía reumática**: los anticuerpos contra la **proteína M** estreptocócica reaccionan de forma cruzada con proteínas cardíacas (**mimetismo molecular**, hipersensibilidad tipo II). La mitral es la valva más afectada."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Se cierra al inicio de la contracción isovolumétrica → componente principal de **R1**.",
+            "Se abre cuando la presión del VI cae por debajo de la del AI → llenado rápido (onda E) y luego contracción auricular (onda A)."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Lesión",
+              "Soplo",
+              "Claves"
+            ],
+            [
+              "Estenosis mitral",
+              "Retumbo diastólico grave tras un **chasquido de apertura**",
+              "Casi siempre reumática; ↑presión del AI → FA, congestión pulmonar; empeora con frecuencias altas"
+            ],
+            [
+              "Insuficiencia mitral",
+              "**Holosistólico** en el vértice → axila",
+              "Sobrecarga de volumen del VI"
+            ],
+            [
+              "Prolapso de la valva mitral",
+              "**Clic mesosistólico** ± soplo telesistólico",
+              "Bipedestación/Valsalva (menos precarga) → clic más precoz"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Fiebre reumática**: penicilina para eliminar el estreptococo y después **profilaxis secundaria** (penicilina G benzatina) para evitar recurrencias.",
+            "Estenosis mitral con FA: **warfarina** (no se recomiendan ACOD en la EM reumática moderada–grave); los betabloqueantes alargan la diástole y mejoran el llenado; diuréticos para la congestión.",
+            "Insuficiencia mitral aguda: reducir la poscarga (nitroprusiato).",
+            "**Valvulopatía por fármacos**: agonistas 5-HT2B – fenfluramina, pergolida, cabergolina a dosis altas, ergotamina, MDMA."
+          ]
+        },
+        {
+          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
+        }
+      ]
+    }
+  }
+}

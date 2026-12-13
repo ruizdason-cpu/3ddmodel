@@ -1,0 +1,66 @@
+{
+  "id": "tricuspid-valve",
+  "lang": "es",
+  "title": "Valva tricúspide",
+  "summary": "Valva de tres cúspides entre el atrio derecho y el ventrículo derecho.",
+  "_readme": "Spanish version of tricuspid-valve.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Valva atrioventricular derecha (tricúspide)**: cierra el orificio AV derecho; **tres cúspides: anterior, posterior y septal**.",
+            "El orificio está detrás del cuerpo del esternón a nivel de los **espacios intercostales 4.º y 5.º**.",
+            "Un **anillo fibroso** mantiene su calibre constante (admite las puntas de **tres dedos**) y se opone a la dilatación, así las cúspides contactan igual en cada latido.",
+            "Las bases de las cúspides se unen al anillo fibroso; las cuerdas se insertan en sus **bordes libres y caras ventriculares**.",
+            "Músculos papilares y sus cúspides: anterior → anterior + posterior; posterior → posterior + septal; septal → anterior + septal. Ver [[papillary-muscles|músculos papilares]].",
+            "La **cúspide septal** se inserta en la parte media del **tabique membranoso**: la membrana por encima de ella es un tabique atrioventricular (atrio derecho / ventrículo izquierdo).",
+            "Cuando se contrae el atrio derecho, la sangre aparta las cúspides **como si fueran cortinas**.",
+            "**Foco tricuspídeo**: borde esternal izquierdo bajo."
+          ]
+        },
+        {
+          "note": "La valvulopatía produce **estenosis** (la valva no se abre del todo y sale menos sangre de la cavidad) o **insuficiencia / regurgitación** (no se cierra del todo y la sangre refluye). Ambas sobrecargan el corazón. El flujo turbulento produce **soplos** y a veces un **frémito** palpable en la piel. La estenosis casi siempre es un proceso crónico de la propia valva; la insuficiencia puede ser aguda (p. ej., rotura de cuerdas) o crónica (cicatrización)."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo derecho (pág. PDF 692–695); Valvulopatía (712–714); Focos de auscultación (748)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Cardiopatía carcinoide**: la serotonina de metástasis hepáticas de tumores neuroendocrinos llega al corazón derecho → placas fibrosas en las valvas **tricúspide y pulmonar**. Los pulmones (MAO) degradan la serotonina, así que el lado izquierdo suele librarse. Prueba: **5-HIAA** en orina.",
+            "La anomalía de Ebstein se ha relacionado con la exposición a **litio** en el embarazo (el riesgo es pequeño)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Se cierra con la mitral (componente tricuspídeo de R1).",
+            "**Insuficiencia tricuspídea**: soplo holosistólico en el borde esternal inferior izquierdo que **aumenta con la inspiración** (signo de Rivero-Carvallo: los soplos derechos aumentan al inspirar); ondas v grandes en el pulso yugular; hígado pulsátil.",
+            "La mayoría de las IT son **funcionales**: el anillo se distiende por un ventrículo derecho dilatado (hipertensión pulmonar, cardiopatía izquierda)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Drogas inyectadas** → endocarditis derecha, normalmente por *Staphylococcus aureus*: antibióticos antiestafilocócicos (p. ej., cloxacilina o cefazolina; vancomicina si SARM).",
+            "Diuréticos para la congestión en la IT grave.",
+            "Síndrome carcinoide: análogos de somatostatina (octreotida)."
+          ]
+        },
+        {
+          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
+        }
+      ]
+    }
+  }
+}

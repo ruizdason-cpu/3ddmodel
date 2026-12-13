@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Red subendocárdica que distribuye el impulso por los ventrículos. Solo se dibujan algunas ramas de ejemplo."
   }
 }

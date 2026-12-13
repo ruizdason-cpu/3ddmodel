@@ -1,0 +1,82 @@
+{
+  "id": "pulmonary-valve",
+  "lang": "es",
+  "title": "Valva pulmonar",
+  "summary": "Valva semilunar de tres valvas entre el ventrículo derecho y el tronco pulmonar.",
+  "_readme": "Spanish version of pulmonary-valve.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "En el **vértice del cono arterioso**, a nivel del **3.er cartílago costal izquierdo**.",
+            "Tres válvulas semilunares: **anterior, derecha e izquierda**.",
+            "Sobre cada válvula hay un **seno pulmonar**.",
+            "El **tronco pulmonar** que sigue mide unos **5 cm de largo y 3 cm de ancho**.",
+            "**Foco pulmonar**: 2.º espacio intercostal izquierdo junto al esternón (Moore cuenta dos focos pulmonares entre los cinco focos de auscultación)."
+          ]
+        },
+        {
+          "h": "Valvas semilunares en general"
+        },
+        {
+          "list": [
+            "Cada válvula es **cóncava vista desde arriba**; **no hay cuerdas tendinosas**.",
+            "Su área es menor que la de las cúspides AV y la fuerza que soportan es **menos de la mitad**.",
+            "Durante la eyección son empujadas **hacia la pared (no contra ella)**; en diástole, la retracción elástica de la arteria hace retroceder la sangre y se cierran bruscamente **como un paraguas plegado por el viento**.",
+            "El borde se engruesa en la zona de contacto (**lúnula**) y aún más en su vértice (**nódulo**).",
+            "Sobre cada válvula la pared del vaso se dilata en un **seno**; la sangre que contiene evita que la válvula se pegue a la pared, lo que impediría el cierre."
+          ]
+        },
+        {
+          "h": "Por qué las válvulas se llaman así"
+        },
+        {
+          "p": "El **tronco arterioso** embrionario tenía cuatro válvulas. Se dividió en aorta y tronco pulmonar (tres válvulas cada uno) y luego el corazón rotó parcialmente con el vértice hacia la izquierda. Las válvulas conservan su nombre **embrionario**, no su posición adulta: pulmonar = **derecha, izquierda y anterior**; aórtica = **derecha, izquierda y posterior**."
+        },
+        {
+          "note": "**Estenosis pulmonar**: o bien las válvulas se fusionan en una cúpula con una abertura central estrecha (**valvular**), o bien el cono arterioso está poco desarrollado (**infundibular**); ambas limitan la salida del VD y pueden coexistir. La hipertrofia del VD es variable."
+        },
+        {
+          "note": "**Insuficiencia pulmonar**: si los bordes libres (lúnulas) están engrosados, rígidos o lesionados, la valva no cierra → la sangre refluye a alta presión hacia el ventrículo derecho en diástole → soplo."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Ventrículo derecho; Valvas semilunares (pág. PDF 690, 695, 697–698); Denominación de las válvulas; Valvulopatía (712–715)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Síndrome de Noonan** (PTPN11 y otros genes RAS–MAPK): valva pulmonar gruesa y displásica → estenosis.",
+            "La cardiopatía carcinoide también la afecta (ver [[tricuspid-valve|valva tricúspide]])."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Su cierre → **P2**, normalmente justo después de A2.",
+            "La **inspiración** lleva más sangre al corazón derecho → P2 más tardío → **desdoblamiento fisiológico** de R2.",
+            "Desdoblamiento amplio **fijo**: CIA. Desdoblamiento **paradójico**: BRI, estenosis aórtica grave. **P2 intenso**: hipertensión pulmonar.",
+            "Insuficiencia pulmonar en la hipertensión pulmonar = **soplo de Graham Steell**.",
+            "La estenosis pulmonar forma parte de la **tetralogía de Fallot** (con CIV, aorta cabalgante e hipertrofia del VD)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Recién nacido con estenosis pulmonar crítica: la **prostaglandina E1 (alprostadil)** mantiene abierto el [[ductus-arteriosus|conducto arterioso]] hasta abrir la valva.",
+            "Fármacos para la hipertensión pulmonar: ver [[pulmonary-arteries|arterias pulmonares]]."
+          ]
+        }
+      ]
+    }
+  }
+}

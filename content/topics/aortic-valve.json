@@ -17,14 +17,41 @@
       "blocks": [
         {
           "list": [
-            "Three cusps: **right coronary, left coronary, non-coronary**; behind each is a **sinus of Valsalva**.",
-            "The [[coronary-arteries|coronary arteries]] arise from the right and left sinuses.",
-            "Each cusp has a **nodule (of Arantius)** in the middle of its free edge and thin **lunulae** either side; they seal the centre when closed.",
-            "Top of the sinuses = **sinotubular junction**.",
-            "The non-coronary and right cusps sit next to the membranous septum and the [[his-purkinje|His bundle]] – which is why valve replacement (e.g. TAVI) can cause heart block.",
-            "**Bicuspid aortic valve** in about 1–2% of people.",
-            "Listen at the **right 2nd intercostal space**."
+            "Between the left ventricle and the ascending aorta; set **obliquely**, behind the left side of the sternum at the **3rd intercostal space**.",
+            "The aortic orifice is in the right posterosuperior part of the left ventricle, surrounded by a **fibrous ring** that anchors the three cusps: **right, posterior and left** (Moore's names; clinically right coronary, non-coronary and left coronary).",
+            "The **right coronary artery** opens in the **right aortic sinus**, the **left coronary** in the **left sinus**; no artery arises from the **posterior (non-coronary)** sinus.",
+            "**Aortic area** for auscultation: right 2nd intercostal space at the sternal border."
           ]
+        },
+        {
+          "h": "Semilunar valves in general"
+        },
+        {
+          "list": [
+            "Each cusp is **concave when seen from above**; there are **no chordae**.",
+            "Their area is smaller than that of AV cusps, and the force on them is **less than half**.",
+            "During ejection they are pushed **toward (not against)** the arterial wall; in diastole the elastic recoil of the artery drives blood back and they snap shut **like an umbrella caught by the wind**.",
+            "The edge is thickened where cusps touch (**lunule**); its apex is thickened further (**nodule**).",
+            "Above each cusp the vessel wall bulges into a **sinus**; the blood in it keeps the cusp from sticking to the wall, which would stop it closing."
+          ]
+        },
+        {
+          "h": "Why the cusps have these names"
+        },
+        {
+          "p": "The embryonic **truncus arteriosus** had four cusps. It split into aorta and pulmonary trunk (three cusps each), then the heart rotated partly so the apex pointed left. Cusps keep their **embryonic** names, not their adult positions: pulmonary = **right, left, anterior**; aortic = **right, left, posterior**."
+        },
+        {
+          "note": "**Aortic stenosis** is the **most common valve abnormality**. Rheumatic fever now explains fewer than 10% of cases; most are due to **degenerative calcification**, presenting in the 6th decade or later. It makes the heart work harder → **left ventricular hypertrophy**."
+        },
+        {
+          "note": "**Aortic insufficiency** → aortic regurgitation into the left ventricle, a murmur and a **collapsing (bounding) pulse** that rises forcefully and falls quickly."
+        },
+        {
+          "note": "Variant: a right coronary artery arising from the **left** sinus can be compressed between the aorta and the pulmonary trunk."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Left ventricle; Semilunar valves (PDF p. 697–699); Naming of the cusps; Valvular heart disease (p. 712–715)."
         }
       ]
     },
@@ -113,5 +140,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

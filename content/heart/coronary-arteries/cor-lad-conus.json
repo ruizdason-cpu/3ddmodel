@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Pequeña rama de la DAI para el tracto de salida del VD (cono arterioso)."
   }
 }

@@ -1,0 +1,77 @@
+{
+  "id": "interatrial-septum",
+  "lang": "es",
+  "title": "Tabique interatrial y fosa oval",
+  "summary": "Pared entre los atrios; la fosa oval es la cicatriz del foramen oval fetal.",
+  "_readme": "Spanish version of interatrial-septum.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Desde el atrio derecho: una depresión oval poco profunda, la **fosa oval**, del tamaño de la huella de un pulgar; vestigio del **foramen oval** fetal y su válvula.",
+            "Su **borde (limbo)** rodea la fosa; su **suelo** es la antigua **válvula del foramen oval**.",
+            "Desde el atrio izquierdo: una depresión semilunar marca el suelo de la fosa; la cresta que la rodea es la válvula del foramen oval.",
+            "El nodo AV está en la parte **posteroinferior** del tabique, cerca del orificio del seno coronario."
+          ]
+        },
+        {
+          "h": "Antes y después del nacimiento (Moore)"
+        },
+        {
+          "list": [
+            "Antes de nacer, la válvula de la VCI envía la mayor parte de la sangre oxigenada de la placenta por el foramen oval al atrio izquierdo; su válvula en lengüeta solo permite el paso **derecha-izquierda**.",
+            "Con la primera respiración los pulmones se expanden, la presión del atrio derecho cae por debajo del izquierdo y el foramen se cierra definitivamente; la válvula suele fusionarse con el tabique."
+          ]
+        },
+        {
+          "note": "**Defectos de tabicación atrial (DTA)**: en el **15–25 % de los adultos** queda una abertura del tamaño de una sonda en la parte superior de la fosa oval; no produce alteraciones hemodinámicas y no se considera un DTA verdadero. Los DTA clínicamente significativos varían en tamaño y localización; la derivación izquierda-derecha sobrecarga la circulación pulmonar → hipertrofia del atrio y ventrículo derechos y dilatación del tronco pulmonar."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Corazón › Atrio derecho; Atrio izquierdo (pág. PDF 692, 696); Embriología del atrio derecho; Defectos de tabicación (708–710)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Síndrome de Holt–Oram** (mutación de TBX5): comunicación interauricular + defectos del miembro superior (pulgar/radio).",
+            "**Síndrome de Down**: defectos del tabique auriculoventricular."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Antes y después del nacimiento"
+        },
+        {
+          "list": [
+            "Feto: la válvula de Eustaquio dirige la sangre oxigenada de la VCI **a través del foramen oval hacia el atrio izquierdo**.",
+            "Al nacer baja la resistencia pulmonar y la presión del atrio izquierdo supera a la del derecho → la lámina (septum primum) se cierra (cierre funcional) y se fusiona después.",
+            "**Foramen oval permeable** en 1 de cada 4 adultos → posible **embolia paradójica** (coágulo venoso → ictus)."
+          ]
+        },
+        {
+          "h": "Comunicación interauricular (CIA)"
+        },
+        {
+          "list": [
+            "Cortocircuito izquierda-derecha → sobrecarga de volumen del corazón derecho.",
+            "**Desdoblamiento amplio y fijo de R2**; soplo de hiperflujo pulmonar.",
+            "Los cortocircuitos grandes no tratados causan hipertensión pulmonar e inversión del cortocircuito (**síndrome de Eisenmenger**)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "No hay fármaco específico. Tras un ictus por FOP se elige antiagregación, anticoagulación o cierre con dispositivo según el caso."
+        }
+      ]
+    }
+  }
+}

@@ -29,5 +29,16 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Venas que drenan el músculo cardíaco, sobre todo hacia el seno coronario.",
+    "facts": [
+      "Seno coronario: está en la parte posterior del surco coronario y desemboca en el atrio derecho.",
+      "Vena cardíaca magna: empieza como vena interventricular anterior junto a la DAI y luego sigue a la circunfleja hasta el seno coronario.",
+      "Vena cardíaca media: acompaña a la rama interventricular posterior.",
+      "Vena cardíaca menor: acompaña a la rama marginal derecha de la ACD.",
+      "Las venas cardíacas anteriores drenan la cara anterior del ventrículo derecho directamente en el atrio derecho.",
+      "No están en este modelo: las venas cardíacas mínimas (de Tebesio), que desembocan directamente en las cavidades."
+    ]
   }
 }

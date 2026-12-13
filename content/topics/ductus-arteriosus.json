@@ -17,9 +17,16 @@
       "blocks": [
         {
           "list": [
-            "Joins the start of the **left pulmonary artery** to the underside of the **aortic arch** (just past the left subclavian).",
-            "After closure: the **ligamentum arteriosum**. The **left recurrent laryngeal nerve** hooks around it."
+            "Fetal shunt that let blood **bypass the not-yet-working lungs**, from the pulmonary trunk/left pulmonary artery into the aorta.",
+            "After birth it becomes the **ligamentum arteriosum**, running from the **root of the left pulmonary artery** to the **underside of the aortic arch**.",
+            "The **left recurrent laryngeal nerve** passes under the arch **just lateral to it**, then climbs between trachea and oesophagus."
           ]
+        },
+        {
+          "note": "**Coarctation of the aorta** is most often close to the ligamentum arteriosum. The left recurrent laryngeal nerve here can be stretched by an arch aneurysm or involved by oesophageal or bronchial cancer or enlarged nodes → hoarseness."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Superior mediastinum (PDF p. 733–735); Coarctation; Recurrent laryngeal nerve injury (p. 753–754)."
         }
       ]
     },
@@ -81,5 +88,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Primera rama de la ACD, para el tracto de salida del VD."
   }
 }

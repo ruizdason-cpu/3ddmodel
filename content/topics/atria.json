@@ -19,11 +19,25 @@
         },
         {
           "list": [
-            "**Smooth part** (sinus venarum, from the embryonic sinus venosus) receives the SVC, IVC and coronary sinus.",
-            "**Rough part** with **pectinate muscles**, including the right auricle.",
-            "The two parts are divided by the **crista terminalis** inside (sulcus terminalis outside).",
-            "Valves at openings: Eustachian valve (IVC), Thebesian valve (coronary sinus).",
-            "Septal wall: **fossa ovalis** – see [[interatrial-septum|interatrial septum]]."
+            "Forms the **right border** of the heart; receives venous blood from the **SVC, IVC and coronary sinus**.",
+            "**Right auricle**: small conical muscular pouch that overlaps the ascending aorta and adds capacity.",
+            "Inside: a smooth, thin posterior part, the **sinus venarum** (where SVC, IVC and coronary sinus open); a rough wall of **pectinate muscles**; and the **right AV orifice** into the right ventricle.",
+            "Smooth and rough parts are separated outside by the **sulcus terminalis** and inside by the **crista terminalis**.",
+            "SVC opens at the level of the **right 3rd costal cartilage**; IVC opens below, almost in line with it, near the **5th costal cartilage**.",
+            "The **coronary sinus orifice** lies between the right AV orifice and the IVC orifice.",
+            "Interatrial septum: the thumbprint-sized **fossa ovalis** – see [[interatrial-septum|interatrial septum]].",
+            "Flow: SVC blood is directed toward the tricuspid orifice; IVC blood toward the fossa ovalis (as before birth)."
+          ]
+        },
+        {
+          "h": "Embryology of the right atrium"
+        },
+        {
+          "list": [
+            "Primitive atrium → **right auricle** (pectinate).",
+            "Right horn of the sinus venosus → **sinus venarum** (smooth); left horn → **coronary sinus**.",
+            "The fusion line is the **crista terminalis / sulcus terminalis**; the **SA node** sits at its upper end, in front of the SVC opening.",
+            "The **valve of the IVC** steered placental blood to the foramen ovale before birth; afterwards it is a useless crescent of variable size (may be absent)."
           ]
         },
         {
@@ -31,12 +45,19 @@
         },
         {
           "list": [
-            "Most **posterior** chamber; sits right in front of the **oesophagus**.",
-            "Receives four [[pulmonary-veins|pulmonary veins]]; smooth-walled except the **left atrial appendage** (pectinate muscles)."
+            "Forms most of the **base** of the heart.",
+            "Receives **four valveless pulmonary veins** (two superior, two inferior) through its smooth posterior wall.",
+            "Embryology: the single **common pulmonary vein** and four tributaries were absorbed into its wall → the large smooth part.",
+            "**Left auricle**: tubular, muscular, trabeculated with pectinate muscles; forms the upper part of the left border and overlaps the root of the pulmonary trunk. Remnant of the left part of the primitive atrium.",
+            "Wall **slightly thicker** than the right atrium; the interatrial septum slopes backward and to the right.",
+            "Relations: the **oesophagus** is the main posterior relation of the base (behind the pericardium and left atrium)."
           ]
         },
         {
-          "note": "Clinical: an enlarged left atrium can press on the oesophagus (dysphagia) and the left recurrent laryngeal nerve (hoarseness). In atrial fibrillation most clots form in the **left atrial appendage**; transoesophageal echo sees it best."
+          "note": "Clots can form on the walls of the left atrium (especially in atrial fibrillation). If they break off they travel in the systemic circulation; blocking a brain artery causes a **stroke**."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart › Right atrium (PDF p. 690–692); Left atrium (p. 696); Embryology of the right atrium; Stroke (p. 708–712); Oesophagus (p. 739–740)."
         }
       ]
     },
@@ -108,5 +129,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

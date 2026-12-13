@@ -29,5 +29,16 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Las dos cavidades receptoras situadas sobre los ventrículos.",
+    "facts": [
+      "El atrio derecho recibe la vena cava superior, la vena cava inferior y el seno coronario.",
+      "Dentro del atrio derecho, la cresta terminal separa el seno de las venas cavas (liso) de los músculos pectinados de la orejuela derecha.",
+      "La fosa oval del tabique interatrial es el vestigio del foramen oval fetal.",
+      "El atrio izquierdo recibe cuatro venas pulmonares; su pared es casi toda lisa; es la cavidad más posterior, delante del esófago.",
+      "La orejuela izquierda es el lugar más frecuente de trombos en la fibrilación atrial.",
+      "No están en este modelo: los músculos pectinados ni la fosa oval como tal. Las orejuelas, el tabique y la cresta terminal se marcan en posiciones aproximadas."
+    ]
   }
 }

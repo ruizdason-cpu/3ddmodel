@@ -16,10 +16,20 @@
       "blocks": [
         {
           "list": [
-            "**Pulmonary trunk** (about 5 cm) leaves the RV infundibulum and divides under the aortic arch, at about the level of the sternal angle.",
-            "**Right pulmonary artery**: longer; passes behind the ascending aorta and SVC.",
-            "**Left pulmonary artery**: shorter; tied to the arch by the [[ductus-arteriosus|ligamentum arteriosum]]."
+            "**Pulmonary trunk**: arterial continuation of the right ventricle, about **5 cm long and 3 cm wide**; begins at the pulmonary valve (left 3rd costal cartilage).",
+            "Partly **intrapericardial**; with the ascending aorta it forms the front wall of the transverse pericardial sinus.",
+            "Divides at the level of the **sternal angle** into right and left pulmonary arteries (an inverted Y on CT), directly in front of the tracheal bifurcation.",
+            "**Right pulmonary artery** passes **under the aortic arch** (between ascending and descending aorta) to the right lung; **left pulmonary artery** lies wholly to the left of the arch.",
+            "Each enters its lung root and divides into **lobar**, then **segmental** arteries that run with the bronchi; each segmental branch ends in capillaries around the alveoli.",
+            "In the **left** lung root the pulmonary artery is the **most superior** structure.",
+            "They carry **poorly oxygenated** blood; they receive all the blood returned by the caval system."
           ]
+        },
+        {
+          "note": "**Pulmonary embolism**: a clot from a leg vein passes through the right heart and lodges in a pulmonary artery or branch. A large embolus causes acute breathlessness (blood cannot be oxygenated) and can be fatal."
+        },
+        {
+          "src": "Moore, Clinically Oriented Anatomy 8th ed. (Spanish edition), ch. 4 Thorax › Heart (PDF p. 690); Lungs › Vasculature of the lungs (p. 640, 644–645); Pulmonary embolism (p. 662–663); CT of the thorax (p. 760–761)."
         }
       ]
     },
@@ -92,5 +102,8 @@
         }
       ]
     }
-  }
+  },
+  "sources": [
+    "moore-8"
+  ]
 }

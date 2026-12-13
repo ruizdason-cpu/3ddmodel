@@ -30,5 +30,17 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Músculo especializado que inicia y propaga cada latido. Todas las partes de esta vista son esquemáticas.",
+    "facts": [
+      "Nodo SA: el marcapasos normal (unos 60–100 latidos por minuto; Moore: unos 70), en la pared del atrio derecho donde entra la vena cava superior, en el extremo superior de la cresta terminal.",
+      "Nodo AV: en el triángulo de Koch (orificio del seno coronario, tendón de Todaro, inserción de la cúspide septal). Retrasa la conducción (gran parte del intervalo PR) para que los atrios se vacíen antes de que se contraigan los ventrículos.",
+      "Fascículo AV (haz de His): atraviesa el cuerpo fibroso central; es el único puente eléctrico normal entre atrios y ventrículos.",
+      "La rama derecha desciende por el lado derecho del tabique y por la trabécula septomarginal (banda moderadora) hasta el músculo papilar anterior.",
+      "La rama izquierda se divide en los fascículos anterior y posterior izquierdos (Moore: unos seis haces pequeños).",
+      "Las ramas subendocárdicas (fibras de Purkinje) se extienden bajo el endocardio y conducen más rápido (unos 2–4 m/s). Primero se activa el tabique (de izquierda a derecha), luego el vértice y por último la base.",
+      "BodyParts3D no tiene tejido de conducción: cada parte de esta vista la colocó este proyecto a partir de referencias anatómicas."
+    ]
   }
 }

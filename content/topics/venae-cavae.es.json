@@ -1,0 +1,77 @@
+{
+  "id": "venae-cavae",
+  "lang": "es",
+  "title": "Venas cavas",
+  "summary": "Las dos grandes venas que devuelven la sangre sistémica al atrio derecho.",
+  "_readme": "Spanish version of venae-cavae.json. A tab missing here is shown in English.",
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Venas braquiocefálicas y VCS"
+        },
+        {
+          "list": [
+            "Las **venas braquiocefálicas** derecha e izquierda se forman detrás de las articulaciones esternoclaviculares por la unión de las yugulares internas y las subclavias.",
+            "La **izquierda** mide más del doble que la derecha: cruza **por delante de las raíces de las tres ramas del arco**.",
+            "Se unen en el borde inferior del **1.er cartílago costal derecho** para formar la **VCS**.",
+            "**VCS**: devuelve la sangre de todo lo que está por encima del diafragma **excepto pulmones y corazón**; termina a nivel del **3.er cartílago costal** en el atrio derecho. Sin válvula.",
+            "Relaciones: lado derecho del mediastino superior, anterolateral a la tráquea y posterolateral a la aorta ascendente; el **nervio frénico derecho** está entre ella y la pleura mediastínica. Su mitad terminal está en el mediastino medio y forma el **límite posterior del seno transverso**.",
+            "Recibe por detrás el **arco de la vena ácigos**, justo encima de la raíz del pulmón derecho."
+          ]
+        },
+        {
+          "h": "VCI"
+        },
+        {
+          "list": [
+            "Tras atravesar el diafragma, toda su porción torácica (**unos 2 cm**) está dentro del pericardio: hay que abrir el saco para exponerla. Parte de la VCS también es intrapericárdica.",
+            "Entra en la parte inferior del atrio derecho, casi en línea con la VCS, cerca del **5.º cartílago costal**; su válvula rudimentaria dirigía la sangre fetal al foramen oval.",
+            "El **nervio frénico derecho** desciende por el lado derecho de la VCI hasta el diafragma, que atraviesa cerca del orificio de la vena cava."
+          ]
+        },
+        {
+          "h": "Sistema ácigos: una derivación entre las cavas"
+        },
+        {
+          "list": [
+            "La **vena ácigos** asciende a la derecha de las ocho vértebras torácicas inferiores y se arquea sobre la raíz del pulmón derecho hasta la VCS; drena las paredes posteriores del tórax y el abdomen, y venas mediastínicas, esofágicas y bronquiales.",
+            "Las venas **hemiácigos** y **hemiácigos accesoria**, a la izquierda, cruzan por detrás de la aorta (hacia T9 y T7–T8) para unirse a ella.",
+            "Si se obstruye la VCI, el sistema ácigos devuelve la sangre a la VCS; si se obstruye la VCS por encima de la ácigos, la sangre puede volver por las venas de la pared abdominal hasta la VCI."
+          ]
+        },
+        {
+          "note": "En la radiografía PA, el **borde derecho** de la silueta cardíaca lo forman la vena braquiocefálica derecha, la VCS, el atrio derecho y la VCI. Los desgarros de grandes vasos (p. ej., tras un choque frontal) sangran al mediastino y lo **ensanchan**."
+        },
+        {
+          "src": "Moore, Anatomía con orientación clínica 8.ª ed., cap. 4 Tórax › Mediastino superior › Grandes vasos (pág. PDF 729–730); Exposición de las venas cavas (678); Atrio derecho (692); Sistema ácigos (744–745, 754–755)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "La presión del atrio derecho (presión venosa central) es de unos 2–8 mmHg; el **pulso venoso yugular** la refleja porque no hay válvulas entre la yugular interna y el atrio derecho.",
+            "La **inspiración** baja la presión torácica → más retorno venoso. Un ascenso paradójico de la presión yugular al inspirar = **signo de Kussmaul** (pericarditis constrictiva).",
+            "El retorno venoso depende de la presión media de llenado sistémico menos la presión del atrio derecho (Guyton).",
+            "Feto: la sangre de la VCI (oxigenada, de la placenta) se dirige al foramen oval; la de la VCS va al ventrículo derecho."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Los **venodilatadores** (nitratos; diuréticos de asa al inicio) reducen la precarga; los agonistas α1 contraen las venas y aumentan el retorno venoso.",
+            "Los catéteres venosos centrales se colocan con la punta cerca de la unión VCS–atrio derecho para vasopresores, quimioterapia y nutrición parenteral."
+          ]
+        }
+      ]
+    }
+  }
+}

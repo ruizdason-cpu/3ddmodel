@@ -22,5 +22,8 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Donde la vena cava inferior entra en el atrio derecho; con la válvula rudimentaria de la VCI (de Eustaquio, no modelada)."
   }
 }

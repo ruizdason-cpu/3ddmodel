@@ -19,7 +19,10 @@
 
   <div id="panel">
     <button id="back" hidden></button>
-    <button id="panelToggle" aria-expanded="true">Layers ▾</button>
+    <div id="topRow">
+      <button id="panelToggle" aria-expanded="true">Layers ▾</button>
+      <button id="lang" aria-label="Language / Idioma"><span data-l="en">EN</span> | <span data-l="es">ES</span></button>
+    </div>
     <div id="panelBody">
       <div id="viewName"></div>
       <div id="viewCaption" hidden></div>
@@ -45,7 +48,7 @@
     </div>
   </div>
 
-  <div id="loading">Loading <span id="loadWhat">model</span>… <span id="loadCount"></span></div>
+  <div id="loading"><span id="loadingWord">Loading</span> <span id="loadWhat">model</span>… <span id="loadCount"></span></div>
   <div id="err" hidden></div>
   <div id="hint">Drag: rotate · Scroll / pinch: zoom · Tap a part</div>
 

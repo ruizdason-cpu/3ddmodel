@@ -28,5 +28,15 @@
     "pharmacology": {
       "blocks": []
     }
+  },
+  "es": {
+    "summary": "Valva semilunar entre el ventrículo derecho y el tronco pulmonar. Tres válvulas semilunares.",
+    "facts": [
+      "Válvulas: anterior, derecha e izquierda (Moore: nombradas según su origen embrionario). Aquí se nombran según la posición de cada una en el modelo.",
+      "La más anterior y superior de las cuatro valvas (a nivel del 3.er cartílago costal izquierdo).",
+      "Su cierre da el componente pulmonar del 2.º ruido (P2), que normalmente sigue a A2; el desdoblamiento aumenta en la inspiración.",
+      "Se ausculta mejor en el 2.º espacio intercostal izquierdo, junto al esternón.",
+      "Cada válvula tiene un nódulo en el centro de su borde libre, como las aórticas."
+    ]
   }
 }
