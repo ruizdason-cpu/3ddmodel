@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-svc",
+  "title": "Opening of superior vena cava",
+  "status": "draft",
+  "summary": "Where the superior vena cava enters the right atrium (no valve).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

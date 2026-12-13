@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-ripv",
+  "title": "Opening of right inferior pulmonary vein",
+  "status": "draft",
+  "summary": "",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

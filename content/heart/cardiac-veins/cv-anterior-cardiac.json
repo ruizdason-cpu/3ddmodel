@@ -1,0 +1,22 @@
+{
+  "id": "cv-anterior-cardiac",
+  "title": "Anterior cardiac veins",
+  "status": "draft",
+  "summary": "Small veins over the right ventricle that open directly into the right atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "av-left-main",
+  "title": "Left main coronary artery (start)",
+  "status": "draft",
+  "summary": "First part of the left main coronary artery, leaving the left aortic sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tv-annulus",
+  "title": "Annulus (approximate)",
+  "status": "draft",
+  "summary": "Ring where the tricuspid leaflets attach; larger and less fibrous than the mitral annulus. Approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

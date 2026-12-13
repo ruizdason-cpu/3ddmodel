@@ -1,12 +1,27 @@
 {
-  "_readme": "Template / placeholder. See sa-node.json.",
   "id": "heart",
   "title": "Heart",
+  "status": "draft",
+  "summary": "Four-chambered muscular pump: the right side sends blood to the lungs, the left side to the body.",
+  "facts": [
+    "Tap a part, then 'Open detailed view' to see it in more detail.",
+    "Right heart: right atrium and right ventricle (low-pressure pulmonary circulation). Left heart: left atrium and left ventricle (high-pressure systemic circulation).",
+    "Four valves keep flow one-way: tricuspid and mitral (atrioventricular), pulmonary and aortic (semilunar).",
+    "Supplied by the right and left coronary arteries; drained mainly by the coronary sinus into the right atrium."
+  ],
   "tags": [],
   "tabs": {
-    "histology": { "blocks": [] },
-    "physiology": { "blocks": [] },
-    "pharmacology": { "blocks": [] },
-    "biochemistry": { "blocks": [] }
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
   }
 }

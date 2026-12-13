@@ -1,0 +1,22 @@
+{
+  "id": "cv-coronary-sinus",
+  "title": "Coronary sinus",
+  "status": "draft",
+  "summary": "Wide venous channel in the posterior atrioventricular groove; collects most cardiac venous blood and empties into the right atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

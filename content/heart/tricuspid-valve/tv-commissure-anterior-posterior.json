@@ -1,0 +1,22 @@
+{
+  "id": "tv-commissure-anterior-posterior",
+  "title": "Anteroposterior commissure",
+  "status": "draft",
+  "summary": "Commissure: where two neighbouring leaflets (or cusps) meet at the annulus. Approximate position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

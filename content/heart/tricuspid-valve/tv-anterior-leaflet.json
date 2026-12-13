@@ -1,0 +1,22 @@
+{
+  "id": "tv-anterior-leaflet",
+  "title": "Anterior leaflet (with its chordae tendineae)",
+  "status": "draft",
+  "summary": "Usually the largest tricuspid leaflet, attached to the anterior part of the annulus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

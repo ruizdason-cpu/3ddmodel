@@ -1,0 +1,22 @@
+{
+  "id": "tv-septal-leaflet-chordae",
+  "title": "Chordae tendineae",
+  "status": "draft",
+  "summary": "Chordae tendineae: fibrous cords from the papillary muscles to the leaflet edges and undersurface; they stop the leaflets turning back into the atrium during systole.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

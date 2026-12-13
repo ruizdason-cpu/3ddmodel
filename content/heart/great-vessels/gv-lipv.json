@@ -1,0 +1,22 @@
+{
+  "id": "gv-lipv",
+  "title": "Left inferior pulmonary vein",
+  "status": "draft",
+  "summary": "Pulmonary vein from the left lower lobe.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

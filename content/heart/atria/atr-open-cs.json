@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-cs",
+  "title": "Opening of coronary sinus",
+  "status": "draft",
+  "summary": "Opening of the coronary sinus, between the IVC opening and the tricuspid orifice; guarded by the Thebesian valve (not modelled).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

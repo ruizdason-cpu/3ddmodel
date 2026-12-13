@@ -1,0 +1,22 @@
+{
+  "id": "pv-root",
+  "title": "Pulmonary trunk",
+  "status": "draft",
+  "summary": "Pulmonary trunk, shown see-through.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

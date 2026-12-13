@@ -1,0 +1,22 @@
+{
+  "id": "cor-circumflex",
+  "title": "Circumflex artery",
+  "status": "draft",
+  "summary": "Runs in the left atrioventricular groove; supplies the lateral and posterior LV wall via marginal branches.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

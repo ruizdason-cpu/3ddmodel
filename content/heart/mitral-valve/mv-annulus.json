@@ -1,0 +1,22 @@
+{
+  "id": "mv-annulus",
+  "title": "Annulus (approximate)",
+  "status": "draft",
+  "summary": "Fibrous ring where the mitral leaflets attach; saddle-shaped. Drawn here from the leaflet attachment points (approximate).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

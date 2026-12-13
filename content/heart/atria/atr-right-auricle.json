@@ -1,0 +1,22 @@
+{
+  "id": "atr-right-auricle",
+  "title": "Right auricle (appendage), approximate",
+  "status": "draft",
+  "summary": "Ear-shaped pouch of the right atrium, lined by pectinate muscles. Approximate position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

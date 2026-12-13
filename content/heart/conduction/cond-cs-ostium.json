@@ -1,0 +1,22 @@
+{
+  "id": "cond-cs-ostium",
+  "title": "Coronary sinus opening",
+  "status": "draft",
+  "summary": "Opening of the coronary sinus; the base of the triangle of Koch.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

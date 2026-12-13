@@ -1,0 +1,22 @@
+{
+  "id": "gv-ligamentum-arteriosum",
+  "title": "Ligamentum arteriosum (approximate)",
+  "status": "draft",
+  "summary": "Fibrous remnant of the ductus arteriosus. Approximate position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

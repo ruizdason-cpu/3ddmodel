@@ -1,0 +1,30 @@
+{
+  "id": "mitral-valve",
+  "title": "Mitral valve",
+  "status": "draft",
+  "summary": "Left atrioventricular valve, between the left atrium and the left ventricle. Two leaflets.",
+  "facts": [
+    "Leaflets: anterior (aortic) and posterior (mural). The anterior leaflet is in fibrous continuity with the aortic valve.",
+    "Commissures: anterolateral and posteromedial.",
+    "Chordae tendineae tie the leaflets to the anterolateral and posteromedial papillary muscles; each muscle sends chordae to both leaflets.",
+    "Opens in ventricular diastole; closes at the start of systole (mitral component of the first heart sound, S1).",
+    "Best heard at the cardiac apex (left 5th intercostal space, midclavicular line).",
+    "Normal orifice area about 4–6 cm².",
+    "In this model the chordae are part of each leaflet's mesh; labels point to them."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

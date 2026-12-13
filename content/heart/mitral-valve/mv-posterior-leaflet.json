@@ -1,0 +1,22 @@
+{
+  "id": "mv-posterior-leaflet",
+  "title": "Posterior (mural) leaflet (with its chordae tendineae)",
+  "status": "draft",
+  "summary": "Long, narrow leaflet attached to most of the annulus circumference; usually has three scallops (P1–P3).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

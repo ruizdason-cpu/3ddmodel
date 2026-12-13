@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-ivc",
+  "title": "Opening of inferior vena cava",
+  "status": "draft",
+  "summary": "Where the inferior vena cava enters the right atrium; guarded by the rudimentary Eustachian valve (not modelled).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "av-left-coronary-cusp-sinus",
+  "title": "Left coronary sinus (of Valsalva)",
+  "status": "draft",
+  "summary": "Sinus: the pocket of the vessel wall behind the cusp. Approximate label position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

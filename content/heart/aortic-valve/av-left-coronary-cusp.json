@@ -1,0 +1,22 @@
+{
+  "id": "av-left-coronary-cusp",
+  "title": "Left coronary cusp",
+  "status": "draft",
+  "summary": "Cusp below the opening of the left main coronary artery.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pv-anterior-cusp-nodule",
+  "title": "Nodule (centre of free edge) – anterior cusp",
+  "status": "draft",
+  "summary": "Nodule (of Arantius): small thickening at the middle of the cusp's free edge; helps seal the centre of the closed valve.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

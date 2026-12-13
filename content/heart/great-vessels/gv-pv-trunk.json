@@ -1,0 +1,22 @@
+{
+  "id": "gv-pv-trunk",
+  "title": "Pulmonary vein trunk (right side)",
+  "status": "draft",
+  "summary": "Part of the right pulmonary venous drainage (as modelled in BodyParts3D).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

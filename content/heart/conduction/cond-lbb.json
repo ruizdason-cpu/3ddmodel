@@ -1,0 +1,22 @@
+{
+  "id": "cond-lbb",
+  "title": "Left bundle branch (main stem)",
+  "status": "draft",
+  "summary": "Left bundle branch, fanning out on the left side of the septum. Schematic.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

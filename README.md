@@ -25,11 +25,20 @@ To add detail: add the model file, add one manifest entry, add one content file.
 - **Detailed heart** (tap the heart, then "Open detailed heart"; or open `?view=heart`): BodyParts3D v4.0, 28 parts,
   ~122k triangles, 2.4 MB, loaded only when opened. Walls (with a see-through slider), chamber cavities, all four
   valves, papillary muscles, coronary arteries, cardiac veins, great vessels.
+- **Ten detailed heart views**, each opened from the heart (tap a part, then "Open detailed view"):
+  mitral, tricuspid, aortic and pulmonary valves; ventricles; atria; coronary arteries; cardiac veins; great vessels;
+  conduction system. Every leaflet, cusp, papillary muscle, named coronary branch, cardiac vein and great vessel is
+  its own selectable part with a name label. Landmarks that BodyParts3D does not model (annulus, commissures, nodules,
+  sinuses, coronary ostia, chamber openings, auricles, crista terminalis, outflow tracts, triangle of Koch, tendon of
+  Todaro, ligamentum arteriosum) are computed from the geometry and marked approximate (yellow labels).
+  Each view has an "About this view" card; main parts have a short draft summary.
 - **Conduction system (schematic)**: SA node, AV node, bundle of His, right and left bundle branches. BodyParts3D has no
   conduction tissue, so these are drawn by this project from anatomical landmarks. Positions are approximate and are
   stored as editable numbers in `models/manifest.json`.
-- The study tabs (histology, physiology, pharmacology, biochemistry) are not built yet; every part already has an
-  empty notes file in `content/`.
+- The study tabs (histology, physiology, pharmacology, biochemistry) are not built yet. Every part has a notes file
+  in `content/` with empty tabs; many already have a draft `summary`/`facts` (status "draft": check against your textbook).
+- Not in the data, so not shown: pectinate muscles, trabeculae carneae, moderator band, fossa ovalis (as a shape),
+  SA/AV nodal arteries, Thebesian veins. Chordae tendineae are part of each leaflet's mesh and are pointed to by labels.
 
 ## Why v3.0 for the body and v4.0 for the heart
 v4.0's heart is the v3.0 heart cut into proper pieces (chambers, leaflets, named coronary branches) and moved 10.2 mm
@@ -41,11 +50,12 @@ Raw data goes in `raw/` (not committed). Then:
 
     pip install numpy scipy trimesh fast-simplification
     python3 tools/build_body.py  --data raw/<path to>/BodyParts3D_data
-    python3 tools/build_heart.py --zip raw/isa_BP3D_4.0_obj_99.zip --parts raw/isa_element_parts.txt
+    python3 tools/build_heart.py   --zip raw/isa_BP3D_4.0_obj_99.zip --parts raw/isa_element_parts.txt
+    python3 tools/build_details.py --zip raw/isa_BP3D_4.0_obj_99.zip --parts raw/isa_element_parts.txt
 
 v3.0 data: a GitHub mirror (Kevin-Mattheus-Moerman/BodyParts3D). v4.0 data: the official archive,
 https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/
-These rewrite `models/body/`, `models/heart/` and their entries in `models/manifest.json`. A conduction entry
+These rewrite `models/body/`, `models/heart/` (and its detail-view folders) and their entries in `models/manifest.json`. A conduction entry
 with `"locked": true` keeps your own hand-edited position.
 
 ## Run locally

@@ -9,7 +9,8 @@ button:hover { background: #2e3d52; }
 #panel.collapsed #panelBody { display: none; }
 #layers label { display: flex; align-items: center; gap: 8px; padding: 6px 4px; user-select: none; }
 #layers input { width: 18px; height: 18px; }
-#resetView { width: 100%; margin-top: 6px; }
+#resetView, #about { width: 100%; margin-top: 6px; }
+#about[hidden], #hideSel[hidden] { display: none; }
 #card { position: fixed; left: 10px; right: 10px; bottom: calc(34px + env(safe-area-inset-bottom)); max-width: 420px;
         background: rgba(10,14,20,.88); border-radius: 12px; padding: 12px 14px; }
 #card[hidden], #loading[hidden], #err[hidden] { display: none; }
@@ -28,3 +29,24 @@ button:hover { background: #2e3d52; }
 #sliderWrap { padding: 6px 4px; font-size: 13px; }
 #slider { width: 100%; }
 #openView { width: 100%; margin-bottom: 8px; background: #7a2a2a; border-color: #a04040; font-weight: 600; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#leaders { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lline { stroke: rgba(200,225,255,.55); stroke-width: 1; }
+.label { position: absolute; left: 0; top: 0; height: 20px; box-sizing: border-box; font-size: 12px; line-height: 16px;
+         white-space: nowrap; pointer-events: auto; cursor: pointer; padding: 2px 6px; background: rgba(10,14,20,.78);
+         border-radius: 6px; border-left: 2px solid #9fd3ff; color: #eef3f8; }
+.ldot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+        background: #9fd3ff; border: 1px solid #10151c; pointer-events: auto; cursor: pointer; }
+.label[hidden], .ldot[hidden] { display: none; }
+.label.approx { border-left-color: #ffd27a; }
+.ldot.approx { background: #ffd27a; }
+.label.hint { background: none; border: none; font-style: italic; opacity: .7; pointer-events: none; }
+.label.sel { background: #2a4a7a; }
+#cardNote p { margin: 4px 0 6px; }
+#cardNote ul { margin: 0 0 6px; padding-left: 18px; }
+#cardNote li { margin: 2px 0; }
+#cardNote .draft { font-size: 11px; opacity: .6; margin-top: 4px; }
+#card { max-height: 55vh; overflow-y: auto; }
+@media (max-width: 699px) { .label { font-size: 10px; line-height: 16px; } }
+#viewCaption { font-size: 12px; opacity: .7; padding: 0 4px 4px; max-width: 200px; }
+#viewCaption[hidden] { display: none; }

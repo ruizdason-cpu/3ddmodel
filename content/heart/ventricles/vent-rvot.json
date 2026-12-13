@@ -1,0 +1,22 @@
+{
+  "id": "vent-rvot",
+  "title": "Right ventricular outflow tract (infundibulum / conus arteriosus)",
+  "status": "draft",
+  "summary": "Smooth-walled outflow part of the right ventricle leading to the pulmonary valve.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

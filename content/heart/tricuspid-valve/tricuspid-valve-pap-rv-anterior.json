@@ -1,0 +1,22 @@
+{
+  "id": "tricuspid-valve-pap-rv-anterior",
+  "title": "Anterior papillary muscle (RV)",
+  "status": "draft",
+  "summary": "Largest RV papillary muscle; receives the moderator band and the right bundle branch.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "atr-septum",
+  "title": "Interatrial septum / fossa ovalis region (approximate)",
+  "status": "draft",
+  "summary": "Interatrial septum; the fossa ovalis is the thin central part. Approximate position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

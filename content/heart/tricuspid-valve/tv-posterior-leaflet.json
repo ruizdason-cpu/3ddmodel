@@ -1,0 +1,22 @@
+{
+  "id": "tv-posterior-leaflet",
+  "title": "Posterior leaflet (with its chordae tendineae)",
+  "status": "draft",
+  "summary": "Smallest tricuspid leaflet, along the inferior (posterior) part of the annulus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

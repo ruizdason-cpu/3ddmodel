@@ -1,0 +1,22 @@
+{
+  "id": "cond-av-node",
+  "title": "Atrioventricular (AV) node",
+  "status": "draft",
+  "summary": "Delays the impulse between atria and ventricles. Schematic position at the apex of the triangle of Koch.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

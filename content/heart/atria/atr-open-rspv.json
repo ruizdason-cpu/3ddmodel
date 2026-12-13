@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-rspv",
+  "title": "Opening of right superior pulmonary vein",
+  "status": "draft",
+  "summary": "",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

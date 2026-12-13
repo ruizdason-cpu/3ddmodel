@@ -1,0 +1,22 @@
+{
+  "id": "cor-right-conus",
+  "title": "Conus artery (of RCA)",
+  "status": "draft",
+  "summary": "First RCA branch, to the right-ventricular outflow tract.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

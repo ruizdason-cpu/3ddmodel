@@ -1,0 +1,22 @@
+{
+  "id": "av-ostium-right",
+  "title": "Right coronary artery ostium",
+  "status": "draft",
+  "summary": "Opening of the right coronary artery in the right aortic sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

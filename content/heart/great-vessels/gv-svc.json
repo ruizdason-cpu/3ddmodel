@@ -1,0 +1,22 @@
+{
+  "id": "gv-svc",
+  "title": "Superior vena cava",
+  "status": "draft",
+  "summary": "Formed by the two brachiocephalic veins; drains the upper body into the right atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

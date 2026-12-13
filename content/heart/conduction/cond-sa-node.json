@@ -1,0 +1,22 @@
+{
+  "id": "cond-sa-node",
+  "title": "Sinoatrial (SA) node",
+  "status": "draft",
+  "summary": "Normal pacemaker of the heart. Schematic position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

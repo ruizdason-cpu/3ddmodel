@@ -1,0 +1,22 @@
+{
+  "id": "cor-lad-right-anterior",
+  "title": "Right anterior branches (of LAD)",
+  "status": "draft",
+  "summary": "Small LAD branches to the anterior wall of the right ventricle.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

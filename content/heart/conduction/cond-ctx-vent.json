@@ -1,0 +1,22 @@
+{
+  "id": "cond-ctx-vent",
+  "title": "Ventricular wall",
+  "status": "draft",
+  "summary": "Shown for orientation.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

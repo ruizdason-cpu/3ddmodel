@@ -1,0 +1,22 @@
+{
+  "id": "gv-right-brachiocephalic-vein",
+  "title": "Right brachiocephalic vein",
+  "status": "draft",
+  "summary": "Short vertical vein that joins the left one to form the SVC.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

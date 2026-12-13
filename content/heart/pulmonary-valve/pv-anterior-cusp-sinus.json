@@ -1,0 +1,22 @@
+{
+  "id": "pv-anterior-cusp-sinus",
+  "title": "Anterior pulmonary sinus",
+  "status": "draft",
+  "summary": "Sinus: the pocket of the vessel wall behind the cusp. Approximate label position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

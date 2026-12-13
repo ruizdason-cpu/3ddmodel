@@ -1,0 +1,22 @@
+{
+  "id": "ventricles-pap-lv-posteromedial",
+  "title": "Posteromedial papillary muscle (LV)",
+  "status": "draft",
+  "summary": "LV papillary muscle usually supplied by one artery (PDA), so it is more prone to ischaemic rupture.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

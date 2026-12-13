@@ -1,0 +1,22 @@
+{
+  "id": "gv-ascending-aorta",
+  "title": "Ascending aorta",
+  "status": "draft",
+  "summary": "First part of the aorta, from the aortic valve to the arch; gives the coronary arteries.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

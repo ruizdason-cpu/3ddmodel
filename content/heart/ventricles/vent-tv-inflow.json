@@ -1,0 +1,22 @@
+{
+  "id": "vent-tv-inflow",
+  "title": "Inflow: tricuspid orifice",
+  "status": "draft",
+  "summary": "",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

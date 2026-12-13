@@ -1,0 +1,22 @@
+{
+  "id": "cond-his-bundle",
+  "title": "Bundle of His",
+  "status": "draft",
+  "summary": "Carries the impulse through the central fibrous body to the top of the muscular septum. Schematic.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

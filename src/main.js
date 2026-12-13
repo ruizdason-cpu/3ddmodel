@@ -1,6 +1,7 @@
 // 3D body map viewer. Everything it shows is described in models/manifest.json:
-//   views  -> the screens (whole body, heart) and their layer toggles
-//   parts  -> one entry per 3D part; a part belongs to the view whose root is its parent
+//   views  -> the screens (whole body, heart, heart detail views) and their layer toggles
+//   parts  -> one entry per 3D part or landmark; a part belongs to the view whose root is its parent
+// Study text lives in content/ (one JSON file per part or view).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -33,7 +34,12 @@ controls.addEventListener('change', requestRender);
 
 let needsRender = true;
 function requestRender() { needsRender = true; }
-renderer.setAnimationLoop(() => { if (needsRender) { needsRender = false; renderer.render(scene, camera); } });
+renderer.setAnimationLoop(() => {
+  if (!needsRender) return;
+  needsRender = false;
+  renderer.render(scene, camera);
+  placeLabels();
+});
 
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -49,7 +55,7 @@ const toViewer = ([x, y, z]) => new THREE.Vector3(x, z, -y).multiplyScalar(0.001
 
 // ---- views -----------------------------------------------------------------------------------
 let manifest;
-const views = {};          // id -> { def, root, layers: {id: Group}, parts: [{entry, mesh}], loaded, home }
+const views = {};   // id -> { def, root, layers: {id: Group}, items: [{entry, mesh|null, label|null}], loaded, home }
 let current = null;
 const loader = new GLTFLoader();
 
@@ -74,12 +80,12 @@ function schematicGeometry(shape) {
   }
   if (shape.type === 'tubes') {
     const parts = shape.paths_mm.map(path => {
-      const curve = new THREE.CatmullRomCurve3(path.map(toViewer));
-      return new THREE.TubeGeometry(curve, Math.max(8, path.length * 6), shape.radius_mm * 0.001, 8, false);
+      const curve = new THREE.CatmullRomCurve3(path.map(toViewer), !!shape.closed);
+      return new THREE.TubeGeometry(curve, Math.max(8, path.length * 6), shape.radius_mm * 0.001, 8, !!shape.closed);
     });
     return parts.length === 1 ? parts[0] : mergeGeometries(parts);
   }
-  throw new Error('unknown shape ' + shape.type);
+  return null;   // 'label': a name pinned to a point, no geometry
 }
 function mergeGeometries(list) {   // small local merge (non-indexed) to avoid another addon
   const geos = list.map(g => g.toNonIndexed());
@@ -97,21 +103,25 @@ async function loadView(id) {
   $('loading').hidden = false; $('loadWhat').textContent = v.def.name;
   let done = 0;
   await Promise.all(todo.map(async entry => {
-    let meshes = [];
+    let mesh = null;
     if (entry.file) {
       const gltf = await loader.loadAsync('./' + entry.file);
-      gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+      gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
     } else {
-      meshes.push(new THREE.Mesh(schematicGeometry(entry.shape)));
+      const g = schematicGeometry(entry.shape);
+      if (g) mesh = new THREE.Mesh(g);
     }
-    for (const o of meshes) {
-      o.geometry.computeVertexNormals();
-      o.material = makeMaterial(entry);
-      if ((entry.opacity ?? 1) < 1) o.renderOrder = 10;
-      o.userData.entry = entry;
-      (v.layers[entry.layer] || v.root).add(o);
-      v.parts.push({ entry, mesh: o });
+    const group = v.layers[entry.layer] || v.root;
+    if (mesh) {
+      mesh.geometry.computeVertexNormals();
+      mesh.material = makeMaterial(entry);
+      if ((entry.opacity ?? 1) < 1) mesh.renderOrder = 10;
+      mesh.userData.entry = entry;
+      group.add(mesh);
     }
+    const item = { entry, mesh, group, label: null };
+    if (entry.label_mm && v.def.labels) item.label = makeLabel(item);
+    v.items.push(item);
     $('loadCount').textContent = `${++done}/${todo.length}`;
   }));
   v.loaded = true;
@@ -125,12 +135,19 @@ function frame(v) {
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
   const dist = sphere.radius * 0.8 / Math.sin(Math.min(vfov, hfov) / 2);
-  v.home = { target: sphere.center.clone(), pos: sphere.center.clone().add(new THREE.Vector3(0, 0, dist)), r: sphere.radius };
+  // a view may say where to look from (e.g. down the axis of a valve); default: from the front
+  const cam = v.def.camera;
+  const dir = cam ? new THREE.Vector3(cam.dir_mm[0], cam.dir_mm[2], -cam.dir_mm[1]).normalize() : new THREE.Vector3(0, 0, 1);
+  const target = cam ? toViewer(cam.target_mm) : sphere.center.clone();
+  v.home = { target, pos: target.clone().addScaledVector(dir, dist), r: sphere.radius };
 }
 
 async function showView(id) {
   select(null);
-  for (const v of Object.values(views)) v.root.visible = false;
+  for (const v of Object.values(views)) {
+    v.root.visible = false;
+    v.items.forEach(i => { if (i.label) { i.label.text.hidden = i.label.dot.hidden = true; i.label.line.style.display = 'none'; } });
+  }
   current = views[id];
   await loadView(id);
   current.root.visible = true;
@@ -148,19 +165,90 @@ function resetView() {
 $('resetView').onclick = resetView;
 $('back').onclick = () => current?.def.back && showView(current.def.back);
 
+// ---- name labels -----------------------------------------------------------------------------
+// Each label is a dot pinned to its point plus a name box placed in a free spot nearby (with a thin
+// leader line when moved). If there is no free spot, only the dot stays; tap it to see the name.
+let labelsOn = true;
+const svgNS = 'http://www.w3.org/2000/svg';
+function makeLabel(item) {
+  const e = item.entry;
+  const text = document.createElement('div');
+  text.className = 'label' + (e.hint ? ' hint' : '') + (e.schematic ? ' approx' : '');
+  text.textContent = e.name; text.hidden = true;
+  const dot = document.createElement('div');
+  dot.className = 'ldot' + (e.schematic ? ' approx' : ''); dot.hidden = true;
+  const line = document.createElementNS(svgNS, 'line'); line.setAttribute('class', 'lline');
+  if (!e.hint) { text.onclick = dot.onclick = () => select(item); }
+  $('labels').append(text); if (!e.hint) $('labels').append(dot);
+  $('leaders').append(line);
+  return { text, dot, line, pos: toViewer(e.label_mm), w: 0 };
+}
+const tmp = new THREE.Vector3();
+const OFFSETS = [[0, 0], [0, -20], [0, 20], [0, -40], [0, 40], [-1, 0], [-1, -20], [-1, 20], [0, -60], [0, 60], [-1, -40], [-1, 40]];
+function placeLabels() {
+  if (!current) return;
+  const W = window.innerWidth, H = window.innerHeight;
+  const todo = [];
+  for (const it of current.items) {
+    if (!it.label) continue;
+    const L = it.label;
+    const visible = labelsOn && it.group.visible && (!it.mesh || it.mesh.visible);
+    tmp.copy(L.pos).project(camera);
+    const on = visible && tmp.z < 1 && Math.abs(tmp.x) < 1.02 && Math.abs(tmp.y) < 1.02;
+    L.text.hidden = L.dot.hidden = true; L.line.style.display = 'none';
+    if (!on) continue;
+    const x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H;
+    const prio = it === selected ? 0 : it.entry.hint ? 3 : it.entry.schematic ? 2 : 1;
+    todo.push({ it, x, y, prio });
+  }
+  todo.sort((a, b) => a.prio - b.prio);
+  const boxes = [];
+  // keep clear of the panel and the card
+  for (const id of ['panel', 'card']) {
+    const el = $(id); if (el.hidden) continue;
+    const r = el.getBoundingClientRect(); boxes.push([r.left, r.top, r.right, r.bottom]);
+  }
+  const free = b => b[0] >= 0 && b[2] <= W && b[1] >= 0 && b[3] <= H &&
+    !boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  for (const { it, x, y } of todo) {
+    const L = it.label;
+    if (!it.entry.hint) { L.dot.hidden = false; L.dot.style.transform = `translate(${x}px, ${y}px)`; boxes.push([x - 4, y - 4, x + 4, y + 4]); }
+    L.text.hidden = false;
+    if (!L.w) L.w = L.text.offsetWidth + 2;
+    const w = L.w, h = 20;
+    let placed = null;
+    for (const [side, dy] of OFFSETS) {
+      const bx = side ? x - 10 - w : x + 10, by = y - h / 2 + dy;
+      const b = [bx, by, bx + w, by + h];
+      if (free(b)) { placed = b; break; }
+    }
+    if (!placed) { L.text.hidden = true; continue; }
+    boxes.push(placed);
+    L.text.style.transform = `translate(${placed[0]}px, ${placed[1]}px)`;
+    if (Math.abs(placed[1] + h / 2 - y) > 1 || placed[0] < x) {
+      const ex = placed[0] < x ? placed[2] : placed[0];
+      L.line.setAttribute('x1', x); L.line.setAttribute('y1', y);
+      L.line.setAttribute('x2', ex); L.line.setAttribute('y2', placed[1] + h / 2);
+      L.line.style.display = '';
+    }
+  }
+}
+
 // ---- layer panel -----------------------------------------------------------------------------
+function checkbox(label, checked, onchange) {
+  const l = document.createElement('label'), cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.checked = checked; cb.onchange = () => { onchange(cb.checked); requestRender(); };
+  l.append(cb, label); return l;
+}
 function buildPanel() {
   const def = current.def;
   $('viewName').textContent = def.name;
+  $('viewCaption').textContent = def.caption || ''; $('viewCaption').hidden = !def.caption;
   $('back').hidden = !def.back;
   $('back').textContent = def.back ? '◂ ' + views[def.back].def.name : '';
   const box = $('layers'); box.textContent = '';
-  for (const L of def.layers) {
-    const l = document.createElement('label'), cb = document.createElement('input');
-    cb.type = 'checkbox'; cb.checked = current.layers[L.id].visible;
-    cb.onchange = () => { current.layers[L.id].visible = cb.checked; requestRender(); };
-    l.append(cb, L.label); box.append(l);
-  }
+  for (const L of def.layers) box.append(checkbox(L.label, current.layers[L.id].visible, on => { current.layers[L.id].visible = on; }));
+  if (def.labels) box.append(checkbox('Names (labels)', labelsOn, on => { labelsOn = on; }));
   const s = def.opacitySlider, wrap = $('sliderWrap');
   wrap.hidden = !s;
   if (s) {
@@ -169,12 +257,13 @@ function buildPanel() {
     input.value = current.sliderValue ?? s.value;
     input.oninput = () => {
       const op = Number(input.value); current.sliderValue = op;
-      for (const p of current.parts) if (p.entry.layer === s.layer) {
-        const m = p.mesh.material; m.opacity = op; m.transparent = op < 1; m.depthWrite = op >= 1; m.needsUpdate = true;
+      for (const it of current.items) if (it.mesh && it.entry.layer === s.layer) {
+        const m = it.mesh.material; m.opacity = op; m.transparent = op < 1; m.depthWrite = op >= 1; m.needsUpdate = true;
       }
       requestRender();
     };
   }
+  $('about').hidden = !def.content;
 }
 $('panelToggle').onclick = () => {
   const p = $('panel'); p.classList.toggle('collapsed');
@@ -198,32 +287,63 @@ function pick(x, y) {
   if (!current) return;
   ndc.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const cands = current.parts.map(p => p.mesh).filter(m => m.visible && m.parent.visible);
+  const cands = current.items.filter(i => i.mesh && i.mesh.visible && i.group.visible).map(i => i.mesh);
   const hits = ray.intersectObjects(cands, false);
   // tap through see-through parts (skin, transparent walls) to what is inside; the skin is never selected
   const hit = hits.find(h => !seeThrough(h.object)) || hits.find(h => h.object.userData.entry.layer !== 'skin');
-  select(hit ? hit.object : null);
+  select(hit ? current.items.find(i => i.mesh === hit.object) : null);
 }
 
 const EMISSIVE = new THREE.Color(0x2a4a7a);
-const SOURCES = { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0 (simplified)',
-                  'own-schematic': 'Schematic: drawn by this project, position approximate' };
-function select(mesh) {
-  if (selected) selected.material.emissive.setHex(0x000000);
-  selected = mesh;
-  if (!mesh) { $('card').hidden = true; requestRender(); return; }
-  mesh.material.emissive.copy(EMISSIVE);
-  const e = mesh.userData.entry;
-  $('cardName').textContent = e.name;
-  $('cardMeta').textContent = SOURCES[e.source] || e.source || '';
-  $('cardNote').textContent = 'Study tabs (histology, physiology, pharmacology, biochemistry): coming soon.';
-  $('openView').hidden = !e.opens;
-  if (e.opens) $('openView').textContent = 'Open detailed ' + views[e.opens].def.name.toLowerCase() + ' ▸';
-  $('card').hidden = false; requestRender();
+const SOURCES = { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
+                  'own-schematic': 'Approximate: drawn or placed by this project, not in the dataset' };
+const contentCache = {};
+async function loadContent(path) {
+  if (!path) return null;
+  if (!(path in contentCache)) {
+    contentCache[path] = fetch('./' + path).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  }
+  return contentCache[path];
 }
-$('openView').onclick = () => selected && showView(selected.userData.entry.opens);
-$('hideSel').onclick = () => { if (selected) { const m = selected; select(null); m.visible = false; requestRender(); } };
-$('showAll').onclick = () => { current?.parts.forEach(p => { p.mesh.visible = true; }); requestRender(); };
+
+function select(item) {
+  if (selected?.mesh) selected.mesh.material.emissive.setHex(0x000000);
+  if (selected?.label) selected.label.text.classList.remove('sel');
+  selected = item;
+  if (!item) { $('card').hidden = true; requestRender(); return; }
+  if (item.mesh) item.mesh.material.emissive.copy(EMISSIVE);
+  if (item.label) item.label.text.classList.add('sel');
+  showCard(item.entry.name, [SOURCES[item.entry.source] || item.entry.source || '', item.entry.aka].filter(Boolean).join(' · '),
+           item.entry.content, item.entry.opens, !!item.mesh);
+}
+
+async function showCard(name, meta, contentPath, opens, canHide) {
+  $('cardName').textContent = name;
+  $('cardMeta').textContent = meta;
+  $('openView').hidden = !opens;
+  if (opens) $('openView').textContent = 'Open detailed view: ' + views[opens].def.name + ' ▸';
+  $('hideSel').hidden = !canHide;
+  const note = $('cardNote'); note.textContent = '';
+  $('card').hidden = false; requestRender();
+  const c = await loadContent(contentPath);
+  requestRender();
+  if ($('cardName').textContent !== name) return;   // another part was selected meanwhile
+  if (c?.summary || c?.facts?.length) {
+    if (c.summary) { const p = document.createElement('p'); p.textContent = c.summary; note.append(p); }
+    if (c.facts?.length) {
+      const ul = document.createElement('ul');
+      for (const f of c.facts) { const li = document.createElement('li'); li.textContent = f; ul.append(li); }
+      note.append(ul);
+    }
+    if (c.status === 'draft') { const d = document.createElement('div'); d.className = 'draft'; d.textContent = 'Draft notes: check against your textbook.'; note.append(d); }
+  } else {
+    note.textContent = 'No notes written yet.';
+  }
+}
+$('openView').onclick = () => { const id = selected?.entry.opens; if (id) showView(id); };
+$('hideSel').onclick = () => { if (selected?.mesh) { const m = selected.mesh; select(null); m.visible = false; requestRender(); } };
+$('showAll').onclick = () => { current?.items.forEach(i => { if (i.mesh) i.mesh.visible = true; }); requestRender(); };
+$('about').onclick = () => { select(null); showCard(current.def.name, 'About this view', current.def.content, null, false); };
 
 // ---- start -----------------------------------------------------------------------------------
 async function init() {
@@ -232,7 +352,7 @@ async function init() {
     const root = new THREE.Group(); root.visible = false; scene.add(root);
     const layers = {};
     for (const L of def.layers) { const g = new THREE.Group(); g.visible = L.on; layers[L.id] = g; root.add(g); }
-    views[id] = { def, root, layers, parts: [], loaded: false };
+    views[id] = { def, root, layers, items: [], loaded: false };
   }
   const start = new URLSearchParams(location.search).get('view');
   await showView(views[start] ? start : 'body');

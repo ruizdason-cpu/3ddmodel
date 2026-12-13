@@ -1,0 +1,22 @@
+{
+  "id": "gv-right-pa",
+  "title": "Right pulmonary artery",
+  "status": "draft",
+  "summary": "Passes behind the ascending aorta and SVC to the right lung.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

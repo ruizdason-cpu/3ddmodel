@@ -1,0 +1,22 @@
+{
+  "id": "gv-left-common-carotid",
+  "title": "Left common carotid artery",
+  "status": "draft",
+  "summary": "Second arch branch.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

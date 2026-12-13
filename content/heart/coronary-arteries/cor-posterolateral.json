@@ -1,0 +1,22 @@
+{
+  "id": "cor-posterolateral",
+  "title": "Posterior ventricular (posterolateral) branches (of RCA)",
+  "status": "draft",
+  "summary": "RCA branches beyond the crux to the posterior (inferior) LV wall.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

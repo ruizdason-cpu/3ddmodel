@@ -1,0 +1,30 @@
+{
+  "id": "coronary-arteries",
+  "title": "Coronary arteries",
+  "status": "draft",
+  "summary": "Arteries that supply the heart muscle, arising from the aortic sinuses.",
+  "facts": [
+    "Left main coronary artery: from the left aortic sinus; divides into the LAD and the circumflex.",
+    "LAD runs in the anterior interventricular groove; diagonal branches supply the anterolateral LV wall; septal perforators supply the anterior two-thirds of the septum.",
+    "Circumflex runs in the left atrioventricular groove and gives obtuse marginal branches to the lateral LV wall.",
+    "RCA: from the right aortic sinus, runs in the right atrioventricular groove; gives the conus branch, the acute marginal branch and (in most people) the SA nodal artery.",
+    "Dominance is set by which artery gives the posterior descending artery (PDA). In this model the PDA comes from the RCA: right-dominant, the most common pattern.",
+    "Left-ventricular muscle is perfused mainly during diastole.",
+    "Not in this model: the SA nodal and AV nodal arteries."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

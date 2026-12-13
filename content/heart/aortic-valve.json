@@ -1,0 +1,30 @@
+{
+  "id": "aortic-valve",
+  "title": "Aortic valve",
+  "status": "draft",
+  "summary": "Semilunar valve between the left ventricle and the aorta. Three cusps, no chordae.",
+  "facts": [
+    "Cusps: right coronary, left coronary and non-coronary (posterior).",
+    "Behind each cusp is an aortic sinus (of Valsalva). The right and left coronary arteries arise from the right and left sinuses.",
+    "Each cusp has a nodule (of Arantius) at the middle of its free edge, with thin lunulae on either side.",
+    "Opens passively when left-ventricular pressure exceeds aortic pressure; closes when it falls (aortic component of S2, A2).",
+    "Best heard at the right 2nd intercostal space at the sternal border.",
+    "Normal orifice area about 3–4 cm².",
+    "Cusp names here were checked against the coronary ostia: the cusp under the right coronary opening is the right coronary cusp, and so on."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

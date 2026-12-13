@@ -1,0 +1,22 @@
+{
+  "id": "cor-lad",
+  "title": "Left anterior descending artery (anterior interventricular branch)",
+  "status": "draft",
+  "summary": "Runs down the anterior interventricular groove toward the apex; supplies the anterior LV wall and anterior septum.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

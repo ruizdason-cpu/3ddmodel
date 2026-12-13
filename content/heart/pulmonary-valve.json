@@ -1,0 +1,28 @@
+{
+  "id": "pulmonary-valve",
+  "title": "Pulmonary valve",
+  "status": "draft",
+  "summary": "Semilunar valve between the right ventricle and the pulmonary trunk. Three cusps.",
+  "facts": [
+    "Cusps (adult naming): anterior, right and left. Names here are given from each cusp's position in this model.",
+    "The most anterior and superior of the four valves.",
+    "Closure gives the pulmonary component of S2 (P2), which normally follows A2; the split widens on inspiration.",
+    "Best heard at the left 2nd intercostal space at the sternal border.",
+    "Each cusp has a nodule at the centre of its free edge, like the aortic cusps."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

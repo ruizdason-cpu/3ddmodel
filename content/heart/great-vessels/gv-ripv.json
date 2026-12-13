@@ -1,0 +1,22 @@
+{
+  "id": "gv-ripv",
+  "title": "Right inferior pulmonary vein",
+  "status": "draft",
+  "summary": "Pulmonary vein from the right lower lobe.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vent-rv-wall",
+  "title": "Right ventricular free wall",
+  "status": "draft",
+  "summary": "Thin muscular wall of the right ventricle (excluding the septum). Border with the septum is approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

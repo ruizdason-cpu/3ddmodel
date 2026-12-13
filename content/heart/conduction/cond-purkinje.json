@@ -1,0 +1,22 @@
+{
+  "id": "cond-purkinje",
+  "title": "Purkinje fibres (schematic)",
+  "status": "draft",
+  "summary": "Subendocardial network that spreads the impulse through the ventricles. Drawn as a few example branches only.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

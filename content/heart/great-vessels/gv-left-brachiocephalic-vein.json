@@ -1,0 +1,22 @@
+{
+  "id": "gv-left-brachiocephalic-vein",
+  "title": "Left brachiocephalic vein",
+  "status": "draft",
+  "summary": "Crosses in front of the arch branches to join the right brachiocephalic vein.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

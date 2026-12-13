@@ -1,0 +1,30 @@
+{
+  "id": "conduction",
+  "title": "Conduction system",
+  "status": "draft",
+  "summary": "Specialised muscle that starts and spreads each heartbeat. All parts here are schematic.",
+  "facts": [
+    "SA node: the normal pacemaker (about 60–100 beats per minute), in the right atrial wall where the superior vena cava joins, at the top of the crista terminalis.",
+    "AV node: in the triangle of Koch (coronary sinus opening, tendon of Todaro, septal leaflet attachment). It delays conduction (a large part of the PR interval) so the atria empty before the ventricles contract.",
+    "Bundle of His: passes through the central fibrous body, the only normal electrical path from atria to ventricles.",
+    "Right bundle branch runs down the right side of the septum and through the moderator band to the anterior papillary muscle.",
+    "Left bundle branch divides into the left anterior and left posterior fascicles.",
+    "Purkinje fibres spread under the endocardium and conduct fastest (about 2–4 m/s). The septum activates first (left to right), then the apex, then the base.",
+    "BodyParts3D has no conduction tissue: every part here is placed by this project from anatomical landmarks."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

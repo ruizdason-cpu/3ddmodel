@@ -1,0 +1,22 @@
+{
+  "id": "av-ostium-left",
+  "title": "Left coronary artery ostium",
+  "status": "draft",
+  "summary": "Opening of the left main coronary artery in the left aortic sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

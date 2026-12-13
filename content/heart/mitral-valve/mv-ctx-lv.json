@@ -1,0 +1,22 @@
+{
+  "id": "mv-ctx-lv",
+  "title": "Left ventricle cavity",
+  "status": "draft",
+  "summary": "Shown for orientation.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

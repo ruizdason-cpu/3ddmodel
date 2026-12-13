@@ -1,0 +1,22 @@
+{
+  "id": "vent-lv-cavity",
+  "title": "Left ventricle cavity",
+  "status": "draft",
+  "summary": "Blood-filled cavity of the left ventricle.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

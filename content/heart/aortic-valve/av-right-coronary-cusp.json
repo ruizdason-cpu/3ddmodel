@@ -1,0 +1,22 @@
+{
+  "id": "av-right-coronary-cusp",
+  "title": "Right coronary cusp",
+  "status": "draft",
+  "summary": "Cusp below the opening of the right coronary artery.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

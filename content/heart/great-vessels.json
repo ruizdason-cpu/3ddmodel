@@ -1,0 +1,29 @@
+{
+  "id": "great-vessels",
+  "title": "Great vessels",
+  "status": "draft",
+  "summary": "The large arteries and veins that enter and leave the heart.",
+  "facts": [
+    "Aorta: ascending part, arch (brachiocephalic trunk, left common carotid and left subclavian arteries) and descending part.",
+    "Pulmonary trunk: divides into the right and left pulmonary arteries.",
+    "Ligamentum arteriosum: remnant of the fetal ductus arteriosus, joining the start of the left pulmonary artery to the underside of the arch; the left recurrent laryngeal nerve hooks under it. Marked at an approximate position.",
+    "Superior vena cava: formed by the right and left brachiocephalic veins. Inferior vena cava enters the right atrium from below.",
+    "Four pulmonary veins (two right, two left) bring oxygenated blood to the left atrium.",
+    "Vessels are trimmed to a box around the heart."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

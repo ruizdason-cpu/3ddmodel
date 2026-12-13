@@ -1,0 +1,22 @@
+{
+  "id": "atr-ra-cavity",
+  "title": "Right atrium (cavity)",
+  "status": "draft",
+  "summary": "Blood-filled cavity of the right atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

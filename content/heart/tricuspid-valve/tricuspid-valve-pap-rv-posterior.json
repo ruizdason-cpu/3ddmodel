@@ -1,0 +1,22 @@
+{
+  "id": "tricuspid-valve-pap-rv-posterior",
+  "title": "Posterior papillary muscle (RV)",
+  "status": "draft",
+  "summary": "RV papillary muscle on the inferior wall.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

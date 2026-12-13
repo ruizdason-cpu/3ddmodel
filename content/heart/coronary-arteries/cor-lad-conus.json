@@ -1,0 +1,22 @@
+{
+  "id": "cor-lad-conus",
+  "title": "Conus branch (of LAD)",
+  "status": "draft",
+  "summary": "Small LAD branch to the right-ventricular outflow tract (conus).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

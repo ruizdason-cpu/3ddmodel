@@ -1,0 +1,22 @@
+{
+  "id": "cv-anterior-interventricular",
+  "title": "Anterior interventricular vein (start of the great cardiac vein)",
+  "status": "draft",
+  "summary": "Runs with the LAD; continues as the great cardiac vein.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cor-diagonals",
+  "title": "Diagonal branches (of LAD)",
+  "status": "draft",
+  "summary": "Branches of the LAD to the anterolateral wall of the left ventricle.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

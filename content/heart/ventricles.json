@@ -1,0 +1,28 @@
+{
+  "id": "ventricles",
+  "title": "Ventricles",
+  "status": "draft",
+  "summary": "The two pumping chambers, separated by the interventricular septum.",
+  "facts": [
+    "Right ventricle: thin free wall (about 3–5 mm), crescent-shaped around the septum; coarse trabeculations; smooth outflow tract (infundibulum / conus arteriosus) leading to the pulmonary valve.",
+    "Left ventricle: thick wall (about 8–11 mm), forms the apex; fine trabeculations; two papillary muscles; outflow through the aortic vestibule.",
+    "Interventricular septum: mostly muscular, with a small membranous part just below the aortic valve.",
+    "Not in this model: trabeculae carneae and the moderator band (septomarginal trabecula), which carries the right bundle branch.",
+    "The split into left wall, right wall and septum is computed from distance to each cavity, so the borders are approximate."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

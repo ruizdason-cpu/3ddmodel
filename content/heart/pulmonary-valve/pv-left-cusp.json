@@ -1,0 +1,22 @@
+{
+  "id": "pv-left-cusp",
+  "title": "Left cusp",
+  "status": "draft",
+  "summary": "Semilunar cusp: a thin pocket-shaped flap that fills with blood and closes the valve.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

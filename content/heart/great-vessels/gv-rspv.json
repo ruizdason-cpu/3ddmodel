@@ -1,0 +1,22 @@
+{
+  "id": "gv-rspv",
+  "title": "Right superior pulmonary vein",
+  "status": "draft",
+  "summary": "Pulmonary vein from the right upper (and middle) lobe to the left atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

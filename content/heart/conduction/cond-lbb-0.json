@@ -1,0 +1,22 @@
+{
+  "id": "cond-lbb-0",
+  "title": "Left anterior fascicle",
+  "status": "draft",
+  "summary": "Left anterior fascicle: toward the anterolateral papillary muscle. Schematic.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

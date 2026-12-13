@@ -1,0 +1,22 @@
+{
+  "id": "cv-cs-ostium",
+  "title": "Coronary sinus opening into the right atrium",
+  "status": "draft",
+  "summary": "Opening of the coronary sinus into the right atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

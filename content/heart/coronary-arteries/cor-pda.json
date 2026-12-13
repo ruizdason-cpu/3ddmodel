@@ -1,0 +1,22 @@
+{
+  "id": "cor-pda",
+  "title": "Posterior descending artery (posterior interventricular branch)",
+  "status": "draft",
+  "summary": "Runs in the posterior interventricular groove; supplies the posterior third of the septum. Here it arises from the RCA (right-dominant).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

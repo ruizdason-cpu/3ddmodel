@@ -1,0 +1,22 @@
+{
+  "id": "gv-aortic-arch",
+  "title": "Arch of the aorta",
+  "status": "draft",
+  "summary": "Curves over the left pulmonary artery and left main bronchus; gives the three arch branches.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

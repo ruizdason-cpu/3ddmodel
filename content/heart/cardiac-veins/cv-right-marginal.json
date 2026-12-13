@@ -1,0 +1,22 @@
+{
+  "id": "cv-right-marginal",
+  "title": "Right marginal vein",
+  "status": "draft",
+  "summary": "Runs along the right (acute) margin.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

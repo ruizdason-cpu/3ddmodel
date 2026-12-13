@@ -1,0 +1,22 @@
+{
+  "id": "av-ring",
+  "title": "Valve ring / base of the cusps (approximate)",
+  "status": "draft",
+  "summary": "Base of the cusps. The real 'annulus' of a semilunar valve is crown-shaped; this ring is approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vent-apex",
+  "title": "Apex of the heart (left ventricle)",
+  "status": "draft",
+  "summary": "Apex of the heart, formed by the left ventricle; normally under the left 5th intercostal space (apex beat).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

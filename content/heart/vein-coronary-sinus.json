@@ -1,7 +1,9 @@
 {
-  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
   "id": "vein-coronary-sinus",
   "title": "Coronary sinus",
+  "status": "draft",
+  "summary": "Sinus: the pocket of the vessel wall behind the cusp. Approximate label position.",
+  "facts": [],
   "tags": [
     "coronary-circulation"
   ],

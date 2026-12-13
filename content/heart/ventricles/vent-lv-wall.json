@@ -1,0 +1,22 @@
+{
+  "id": "vent-lv-wall",
+  "title": "Left ventricular free wall",
+  "status": "draft",
+  "summary": "Thick muscular wall of the left ventricle (excluding the septum). Border with the septum is approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

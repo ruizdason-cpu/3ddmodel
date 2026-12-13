@@ -1,0 +1,22 @@
+{
+  "id": "vent-lvot",
+  "title": "Left ventricular outflow tract (aortic vestibule)",
+  "status": "draft",
+  "summary": "Outflow part of the left ventricle below the aortic valve, bounded partly by the anterior mitral leaflet.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cond-right-bundle-branch",
+  "title": "Right bundle branch",
+  "status": "draft",
+  "summary": "Runs down the right side of the septum toward the anterior papillary muscle. Schematic.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "atria",
+  "title": "Atria",
+  "status": "draft",
+  "summary": "The two receiving chambers above the ventricles.",
+  "facts": [
+    "Right atrium receives the superior vena cava, inferior vena cava and coronary sinus.",
+    "Inside the right atrium, the crista terminalis separates the smooth sinus venarum from the pectinate muscles of the right auricle.",
+    "The fossa ovalis on the interatrial septum is the remnant of the fetal foramen ovale.",
+    "Left atrium receives four pulmonary veins; mostly smooth-walled; it is the most posterior chamber, in front of the oesophagus.",
+    "The left auricle (appendage) is the commonest site of thrombus in atrial fibrillation.",
+    "Not in this model: pectinate muscles and the fossa ovalis itself. The auricles, septum and crista terminalis are marked at approximate positions."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

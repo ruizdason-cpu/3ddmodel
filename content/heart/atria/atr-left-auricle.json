@@ -1,0 +1,22 @@
+{
+  "id": "atr-left-auricle",
+  "title": "Left auricle (appendage), approximate",
+  "status": "draft",
+  "summary": "Narrow, hooked pouch of the left atrium. Approximate position.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "atr-open-mitral",
+  "title": "Mitral orifice (to left ventricle)",
+  "status": "draft",
+  "summary": "",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

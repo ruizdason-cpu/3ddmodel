@@ -1,0 +1,22 @@
+{
+  "id": "atr-ctx-pv",
+  "title": "Pulmonary veins",
+  "status": "draft",
+  "summary": "Shown for orientation.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

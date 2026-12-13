@@ -1,0 +1,29 @@
+{
+  "id": "tricuspid-valve",
+  "title": "Tricuspid valve",
+  "status": "draft",
+  "summary": "Right atrioventricular valve, between the right atrium and the right ventricle. Three leaflets.",
+  "facts": [
+    "Leaflets: anterior (usually the largest), posterior and septal.",
+    "Papillary muscles: anterior (largest), posterior and septal (small, may be absent).",
+    "The septal leaflet is attached slightly closer to the apex than the anterior mitral leaflet (normal apical offset; greatly increased in Ebstein anomaly).",
+    "Closes at the start of systole (tricuspid component of S1).",
+    "Best heard at the left lower sternal border (4th–5th intercostal space).",
+    "In this model the chordae are part of each leaflet's mesh; labels point to them."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

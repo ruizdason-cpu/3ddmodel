@@ -1,0 +1,22 @@
+{
+  "id": "gv-descending-aorta",
+  "title": "Descending (thoracic) aorta",
+  "status": "draft",
+  "summary": "Continues down behind the heart (thoracic aorta). Trimmed here.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

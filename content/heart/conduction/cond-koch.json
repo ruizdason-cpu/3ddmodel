@@ -1,0 +1,22 @@
+{
+  "id": "cond-koch",
+  "title": "Triangle of Koch",
+  "status": "draft",
+  "summary": "Triangle bounded by the tendon of Todaro, the septal leaflet attachment and the coronary sinus opening; the AV node lies at its apex.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

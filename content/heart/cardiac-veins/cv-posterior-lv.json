@@ -1,0 +1,22 @@
+{
+  "id": "cv-posterior-lv",
+  "title": "Posterior vein of the left ventricle",
+  "status": "draft",
+  "summary": "Drains the posterior LV wall into the coronary sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

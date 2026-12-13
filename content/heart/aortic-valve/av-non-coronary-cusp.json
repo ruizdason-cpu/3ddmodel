@@ -1,0 +1,22 @@
+{
+  "id": "av-non-coronary-cusp",
+  "title": "Non-coronary cusp",
+  "status": "draft",
+  "summary": "Posterior cusp with no coronary opening above it; lies next to the interatrial septum and close to the AV node region.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vent-septum",
+  "title": "Interventricular septum (muscular part)",
+  "status": "draft",
+  "summary": "Muscular interventricular septum, shared by both ventricles; carries the bundle branches on each side. Borders are approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

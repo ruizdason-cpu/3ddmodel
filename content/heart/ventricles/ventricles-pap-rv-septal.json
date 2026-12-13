@@ -1,0 +1,22 @@
+{
+  "id": "ventricles-pap-rv-septal",
+  "title": "Septal papillary muscle (RV)",
+  "status": "draft",
+  "summary": "Small (sometimes absent) papillary muscle on the septum.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

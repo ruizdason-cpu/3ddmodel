@@ -1,0 +1,22 @@
+{
+  "id": "mitral-valve-pap-lv-anterolateral",
+  "title": "Anterolateral papillary muscle (LV)",
+  "status": "draft",
+  "summary": "LV papillary muscle with a double blood supply (LAD and circumflex), so it ruptures less often.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

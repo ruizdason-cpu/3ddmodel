@@ -1,0 +1,22 @@
+{
+  "id": "cond-septal-hinge",
+  "title": "Attachment of septal leaflet of tricuspid valve (approximate)",
+  "status": "draft",
+  "summary": "Where the septal tricuspid leaflet attaches; one side of the triangle of Koch. Approximate.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "av-root",
+  "title": "Aortic root / ascending aorta",
+  "status": "draft",
+  "summary": "Aortic root and ascending aorta, shown see-through.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

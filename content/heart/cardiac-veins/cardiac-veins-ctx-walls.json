@@ -1,0 +1,22 @@
+{
+  "id": "cardiac-veins-ctx-walls",
+  "title": "Heart walls (for orientation)",
+  "status": "draft",
+  "summary": "Shown for orientation.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

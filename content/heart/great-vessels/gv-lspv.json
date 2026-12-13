@@ -1,0 +1,22 @@
+{
+  "id": "gv-lspv",
+  "title": "Left superior pulmonary vein",
+  "status": "draft",
+  "summary": "Pulmonary vein from the left upper lobe.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

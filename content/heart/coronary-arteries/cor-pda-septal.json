@@ -1,0 +1,22 @@
+{
+  "id": "cor-pda-septal",
+  "title": "Septal branches (of PDA)",
+  "status": "draft",
+  "summary": "Branches of the PDA into the posterior septum.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "atr-la-cavity",
+  "title": "Left atrium (cavity)",
+  "status": "draft",
+  "summary": "Blood-filled cavity of the left atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cor-lad-septal",
+  "title": "Septal perforator branches (of LAD)",
+  "status": "draft",
+  "summary": "Branches of the LAD that dive into the septum (anterior two-thirds).",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

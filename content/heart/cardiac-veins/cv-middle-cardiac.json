@@ -1,0 +1,22 @@
+{
+  "id": "cv-middle-cardiac",
+  "title": "Middle cardiac vein (posterior interventricular vein)",
+  "status": "draft",
+  "summary": "Runs with the posterior descending artery and drains into the coronary sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "atr-la-wall",
+  "title": "Left atrial wall",
+  "status": "draft",
+  "summary": "Wall of the left atrium.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vent-mv-inflow",
+  "title": "Inflow: mitral orifice",
+  "status": "draft",
+  "summary": "",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

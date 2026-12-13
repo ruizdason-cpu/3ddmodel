@@ -1,0 +1,22 @@
+{
+  "id": "cv-left-marginal",
+  "title": "Left marginal vein",
+  "status": "draft",
+  "summary": "Runs along the left (obtuse) margin.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gv-left-subclavian",
+  "title": "Left subclavian artery",
+  "status": "draft",
+  "summary": "Third arch branch.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

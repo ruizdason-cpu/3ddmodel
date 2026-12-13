@@ -1,0 +1,22 @@
+{
+  "id": "cv-great-cardiac",
+  "title": "Great cardiac vein",
+  "status": "draft",
+  "summary": "Follows the circumflex artery to the coronary sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tv-septal-leaflet",
+  "title": "Septal leaflet (with its chordae tendineae)",
+  "status": "draft",
+  "summary": "Leaflet attached to the interventricular septum; close to the AV node and bundle of His.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

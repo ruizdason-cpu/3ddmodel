@@ -1,0 +1,22 @@
+{
+  "id": "gv-left-pa",
+  "title": "Left pulmonary artery",
+  "status": "draft",
+  "summary": "Carries deoxygenated blood to the left lung.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

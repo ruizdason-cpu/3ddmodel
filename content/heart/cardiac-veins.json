@@ -1,0 +1,29 @@
+{
+  "id": "cardiac-veins",
+  "title": "Cardiac veins",
+  "status": "draft",
+  "summary": "Veins that drain the heart muscle, mostly into the coronary sinus.",
+  "facts": [
+    "Coronary sinus: lies in the posterior atrioventricular groove and opens into the right atrium.",
+    "Great cardiac vein: starts as the anterior interventricular vein beside the LAD, then follows the circumflex to the coronary sinus.",
+    "Middle cardiac vein: runs with the posterior descending artery.",
+    "Small cardiac vein: runs with the right coronary artery / marginal branch.",
+    "Anterior cardiac veins drain the front of the right ventricle straight into the right atrium.",
+    "Not in this model: the smallest (Thebesian) veins, which open directly into the chambers."
+  ],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

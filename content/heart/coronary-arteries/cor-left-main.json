@@ -1,0 +1,22 @@
+{
+  "id": "cor-left-main",
+  "title": "Left main coronary artery",
+  "status": "draft",
+  "summary": "Short trunk from the left aortic sinus that divides into the LAD and circumflex.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "av-rca-start",
+  "title": "Right coronary artery (start)",
+  "status": "draft",
+  "summary": "First part of the right coronary artery, leaving the right aortic sinus.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

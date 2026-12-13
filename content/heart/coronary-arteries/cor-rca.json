@@ -1,0 +1,22 @@
+{
+  "id": "cor-rca",
+  "title": "Right coronary artery (main trunk)",
+  "status": "draft",
+  "summary": "Runs in the right atrioventricular groove; supplies the right atrium, right ventricle and (when dominant) the inferior LV wall.",
+  "facts": [],
+  "tags": [],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}
