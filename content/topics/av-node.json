@@ -42,9 +42,14 @@
       "blocks": [
         {
           "list": [
-            "Small interlacing nodal cells with few myofibrils and **few gap junctions** → very slow conduction.",
-            "Transitional cells connect it to atrial muscle; dense connective tissue around it."
+            "Made of the same kind of **small nodal cells** as the SA node: few myofibrils, no typical intercalated discs.",
+            "From the node the **AV bundle (of His)** is the only muscular path through the **fibrous skeleton**: it pierces the **membranous part of the interventricular septum** (dense connective tissue with no cardiac muscle, apart from this short segment of bundle).",
+            "Receives dense **sympathetic and parasympathetic** endings, like the SA node.",
+            "If the SA node fails, the AV node takes over at about **50 beats/min**."
           ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart (p. 434); Intrinsic regulation of heart rate (p. 438–439); Fig. 13-4 fibrous skeleton."
         }
       ]
     },
@@ -135,6 +140,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

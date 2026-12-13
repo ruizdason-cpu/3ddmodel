@@ -159,30 +159,60 @@
     "histology": {
       "blocks": [
         {
-          "h": "Three layers of the wall"
+          "h": "The three layers of the heart wall"
         },
         {
           "table": [
             [
               "Layer",
-              "Made of"
+              "Made of",
+              "Contains"
             ],
             [
-              "Endocardium",
-              "Endothelium, thin subendothelial connective tissue; the subendocardial layer holds Purkinje fibres"
+              "**Endocardium** (inner)",
+              "Endothelium + thin subendothelial connective tissue; a middle layer of connective tissue with **smooth muscle cells**; a deep **subendocardial layer** of connective tissue that blends with the myocardium",
+              "The **conduction system** (Purkinje fibres) runs in the subendocardial layer"
             ],
             [
-              "Myocardium",
-              "Cardiac muscle cells (thickest layer); see [[ventricles|ventricular myocardium]]"
+              "**Myocardium** (middle)",
+              "Cardiac muscle: the main bulk of the heart",
+              "Thin in the atria (low pressure), thick in the ventricles, thickest in the left ventricle"
             ],
             [
-              "Epicardium",
-              "Mesothelium (visceral serous pericardium) over fat, nerves and the coronary vessels"
+              "**Epicardium** (outer) = visceral serous pericardium",
+              "One layer of **mesothelial cells** on connective tissue and **fat**",
+              "The coronary arteries, cardiac veins and nerves, cushioned by fat"
             ]
           ]
         },
         {
-          "p": "Valves and the fibrous skeleton are dense connective tissue covered by endothelium."
+          "h": "Pericardium"
+        },
+        {
+          "list": [
+            "**Fibrous pericardium**: tough outer sac of dense connective tissue.",
+            "**Parietal serous layer** lines it; at the roots of the great vessels it turns back as the **visceral layer** (epicardium). Both are lined by mesothelium.",
+            "The **pericardial cavity** between them normally holds only **15–50 mL** of serous fluid."
+          ]
+        },
+        {
+          "note": "**Cardiac tamponade**: fluid or blood collects quickly in the pericardial cavity (trauma, myocardial rupture, pericarditis) and squeezes the heart so the chambers cannot fill. Relieved by **pericardiocentesis**."
+        },
+        {
+          "h": "Fibrous skeleton"
+        },
+        {
+          "list": [
+            "**Dense irregular connective tissue**: four **fibrous rings** around the valve openings, two **fibrous trigones** joining them, and the **membranous parts** of the interatrial and interventricular septa.",
+            "Gives separate anchoring points to atrial and ventricular muscle and to the valve leaflets.",
+            "Acts as an **electrical insulator**: impulses can cross from atria to ventricles only through the conduction system (the [[his-purkinje|AV bundle]] passes through the membranous septum)."
+          ]
+        },
+        {
+          "p": "The heart also has a **coronary circulation** (two coronary arteries, cardiac veins mostly into the coronary sinus) – see [[coronary-arteries|coronary arteries]] for their wall structure – and cardiac muscle itself is described under [[ventricles|ventricles]]."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart; Heart wall (p. 433–436); Plate 32 Heart (p. 464). Book page numbers."
         }
       ]
     },
@@ -298,6 +328,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

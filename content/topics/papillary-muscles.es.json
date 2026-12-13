@@ -64,6 +64,24 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Los **músculos papilares** son proyecciones de la pared ventricular: miocardio cubierto por endocardio.",
+            "Las **cuerdas tendinosas** son prolongaciones en forma de cuerda de la capa **fibrosa** de la valva (colágeno denso), cubiertas de **endotelio**.",
+            "Donde se inserta una cuerda, la fibrosa pasa de **lámina plana a cordón cilíndrico**, de modo que la tracción se transmite a la valva **sin deformarla**.",
+            "Las cuerdas van desde las **caras ventriculares** de las valvas mitral y tricúspide hasta los músculos papilares."
+          ]
+        },
+        {
+          "note": "En la **degeneración mixomatosa** la matriz de valvas y cuerdas se debilita (exceso de proteoglucanos, colágeno y fibras elásticas fragmentados): las cuerdas se alargan o se rompen → prolapso e insuficiencia. Ver [[mitral-valve|valva mitral]]."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Válvulas cardíacas (págs. 436–438), figs. 13-7 y 13-9."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

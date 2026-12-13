@@ -42,7 +42,14 @@
     "histology": {
       "blocks": [
         {
-          "p": "Fibromuscular; the floor of the fossa is thin and mainly fibrous."
+          "list": [
+            "Much **thinner** than the interventricular septum.",
+            "A central layer of **cardiac muscle** covered on each side by **endocardium**, except for small areas made of **fibrous tissue** (such as the thin floor of the fossa ovalis).",
+            "Compare: the **interventricular septum** is cardiac muscle lined by endocardium on both sides, except its **membranous part**, which is dense connective tissue (part of the fibrous skeleton) carrying a short segment of the AV bundle."
+          ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart wall (p. 436)."
         }
       ]
     },
@@ -89,6 +96,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

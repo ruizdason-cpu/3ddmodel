@@ -36,11 +36,29 @@
     "histology": {
       "blocks": [
         {
+          "h": "Purkinje fibres: how to recognise them"
+        },
+        {
           "list": [
-            "Purkinje cells: **larger and paler** than working cardiomyocytes, with few myofibrils pushed to the edge.",
-            "Rich in **glycogen** (PAS-positive), many gap junctions (connexin 40 and 43).",
-            "Found in the **subendocardium**, wrapped in connective tissue sheaths that insulate the bundles."
+            "Found in the **subendocardial layer** of the ventricles (deepest part of the endocardium), often as a thick band.",
+            "Cells **larger** than ordinary ventricular muscle cells.",
+            "**Myofibrils pushed to the periphery**; the centre looks **pale and homogeneous** in H&E because it is full of **glycogen** (strongly **PAS-positive**).",
+            "**Large round nuclei**, often with a pale halo; because the cells are so big, the nucleus is often not in the section.",
+            "**Intercalated discs** are present, but vary in look and number; most Purkinje fibres **lack T-tubules**.",
+            "**Autonomic nerve fibres** run between them."
           ]
+        },
+        {
+          "h": "Course"
+        },
+        {
+          "p": "The bundle of His leaves the AV node, crosses the fibrous skeleton, runs down **both sides of the interventricular septum** as right and (smaller) left branches, and ends as Purkinje fibres in the ventricular myocardium."
+        },
+        {
+          "note": "Thanks to their glycogen store, Purkinje cells **survive hypoxia better** than ordinary ventricular muscle cells. Their intrinsic rate is the slowest of the system (about 30–40/min: the escape rhythm in complete heart block)."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Terminal branches: Purkinje fibres (p. 439), Fig. 13-10 (Mallory–Azan); ch. 11 Muscle tissue › Cardiac muscle (p. 357); Plate 25 (p. 376)."
         }
       ]
     },
@@ -126,6 +144,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

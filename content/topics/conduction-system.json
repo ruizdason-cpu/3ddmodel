@@ -72,10 +72,36 @@
     "histology": {
       "blocks": [
         {
-          "list": [
-            "Nodal cells: small, pale, few myofibrils, few gap junctions, set in dense connective tissue.",
-            "Purkinje cells: large, pale, glycogen-rich, many gap junctions, under the endocardium."
+          "p": "The conduction system is made of **modified cardiac muscle cells**, not nerve tissue. It starts each beat and spreads it in order; its parts conduct about **four times faster** than ordinary cardiac muscle and are the **only** tissue that can carry the impulse across the fibrous skeleton."
+        },
+        {
+          "table": [
+            [
+              "Part",
+              "Cells look like",
+              "Where"
+            ],
+            [
+              "[[sa-node|SA node]], [[av-node|AV node]]",
+              "**Smaller** than surrounding atrial cells, **fewer myofibrils**, **no typical intercalated discs**",
+              "Right atrium (SA: near the SVC opening; AV: lower interatrial septum)"
+            ],
+            [
+              "[[his-purkinje|Bundle of His, bundle branches, Purkinje fibres]]",
+              "**Larger** than ventricular cells, pale glycogen-rich centre, myofibrils at the edge",
+              "Through the membranous septum, then down both sides of the septum in the **subendocardial layer**"
+            ]
           ]
+        },
+        {
+          "list": [
+            "Atrial impulses also travel along **internodal bundles** of modified muscle to the AV node.",
+            "Backup rates if a higher centre fails: AV node about **50/min**; Purkinje fibres (complete heart block) about **30–40/min**.",
+            "**Autonomic nerves** end in the nodes (and run between Purkinje fibres). They change the rate but do not start the beat."
+          ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Intrinsic regulation of heart rate (p. 438–439); ch. 11 Muscle tissue › Cardiac muscle (p. 357); Plate 25 Cardiac muscle and Purkinje fibres (p. 376)."
         }
       ]
     },
@@ -206,6 +232,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

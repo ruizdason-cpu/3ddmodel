@@ -32,6 +32,20 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Mucho más **delgado** que el tabique interventricular.",
+            "Una capa central de **músculo cardíaco** cubierta en cada cara por **endocardio**, salvo pequeñas zonas de **tejido fibroso** (como el delgado suelo de la fosa oval).",
+            "Compárese: el **tabique interventricular** es músculo cardíaco revestido de endocardio por ambos lados, excepto su **porción membranosa**, de tejido conjuntivo denso (parte del esqueleto fibroso) que lleva un corto segmento del fascículo AV."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Pared del corazón (pág. 436)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

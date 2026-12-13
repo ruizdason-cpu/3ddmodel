@@ -33,9 +33,13 @@
     "histology": {
       "blocks": [
         {
+          "note": "Not covered in Ross's cardiovascular chapter – general notes; check them in your embryology or pathology text."
+        },
+        {
           "list": [
-            "A **muscular** artery (unlike the elastic aorta and pulmonary trunk), with intimal cushions.",
-            "Closure: smooth muscle contracts, then the lumen fills with fibrous tissue."
+            "Unlike the elastic aorta and pulmonary trunk on either side, the ductus wall is mainly **smooth muscle** (a muscular-type artery) with little elastic tissue.",
+            "Closure in two steps: **functional** (smooth muscle contracts within hours to days after birth) and **anatomical** (intimal thickening – 'cushions' – then fibrosis over the following weeks).",
+            "The result is the **ligamentum arteriosum**: a cord of fibrous connective tissue."
           ]
         }
       ]
@@ -90,6 +94,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

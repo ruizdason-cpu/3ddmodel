@@ -50,6 +50,71 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "La célula muscular cardíaca (cardiomiocito)"
+        },
+        {
+          "list": [
+            "Estriado como el músculo esquelético (mismos filamentos y sarcómeros), pero cada fibra es una **cadena de células separadas** unidas por sus extremos mediante **discos intercalares**; las fibras se **ramifican**.",
+            "Células de unos **15 µm de ancho y 80 µm de largo**, con **un núcleo central** (son frecuentes las binucleadas). El núcleo central ayuda a distinguirlo del músculo esquelético (muchos núcleos periféricos).",
+            "Las miofibrillas se separan alrededor del núcleo y dejan una **región yuxtanuclear** con mitocondrias, aparato de Golgi, **lipofuscina** (aumenta con la edad) y glucógeno.",
+            "**Mitocondrias muy grandes** con crestas apretadas entre las miofibrillas, además de glucógeno: la energía se almacena y produce junto a donde se usa.",
+            "Las fibras están envueltas por **endomisio** con una densa red **capilar**."
+          ]
+        },
+        {
+          "h": "Disco intercalar"
+        },
+        {
+          "p": "Una unión escalonada: partes **transversales** (las «contrahuellas», visibles con H-E como líneas oscuras que cruzan la fibra) y partes **laterales** (las «huellas», paralelas a las miofibrillas, solo visibles con ME)."
+        },
+        {
+          "table": [
+            [
+              "Unión",
+              "Dónde en el disco",
+              "Función"
+            ],
+            [
+              "**Fascia adherente**",
+              "Transversal (componente principal)",
+              "Fija los **filamentos delgados (actina)** del último sarcómero a la membrana; une las células por sus extremos"
+            ],
+            [
+              "**Desmosomas** (máculas adherentes)",
+              "Transversal y lateral",
+              "Impiden que las células se separen con la contracción repetida"
+            ],
+            [
+              "**Uniones comunicantes** (de hendidura)",
+              "Lateral (protegidas de la tracción)",
+              "Acoplamiento iónico → las células funcionan como un **sincitio funcional**"
+            ]
+          ]
+        },
+        {
+          "h": "Túbulos T y retículo sarcoplasmático"
+        },
+        {
+          "list": [
+            "Los túbulos T entran a la altura de la **línea Z** (en el esquelético: en la unión A–I): **uno por sarcómero**. Son más grandes y numerosos en el músculo **ventricular** que en el esquelético, menos en el atrial, y llevan hacia dentro una cubierta de lámina basal.",
+            "El RS es una red sencilla; pequeñas cisternas terminales se unen a cada túbulo T para formar una **díada** (en el esquelético: tríada).",
+            "Acoplamiento: la despolarización → los sensores de voltaje (**receptores de DHP**) pasan a canales de Ca²⁺ → entra Ca²⁺ desde el túbulo T → abre **RyR2** del RS (**liberación de Ca²⁺ inducida por Ca²⁺**) → el Ca²⁺ se une a la **TnC** → ciclo de puentes cruzados. Después el Ca²⁺ se bombea de vuelta y lo fija la **calsecuestrina**. Hay un retraso de unos **200 ms** entre la despolarización y la contracción."
+          ]
+        },
+        {
+          "note": "**Lesión y reparación**: los cardiomiocitos muertos (p. ej., infarto de miocardio) se sustituyen por **cicatriz fibrosa**, que no se contrae. Las **troponinas I y T** cardíacas pasan a la sangre unas **3–12 h** después del infarto; la troponina I sigue alta hasta **2 semanas**."
+        },
+        {
+          "note": "**Hipertrofia ventricular izquierda hipertensiva**: las células crecen en **diámetro, no en longitud**, con **núcleos grandes y rectangulares**; la pared del VI se engrosa de forma concéntrica y se vuelve más rígida. Las **mutaciones de RyR2** causan taquicardia ventricular polimórfica inducida por el esfuerzo."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 11 Tejido muscular › Músculo cardíaco (págs. 354–358); Lámina 24 Músculo cardíaco (pág. 374); cap. 13 Sistema cardiovascular › Pared del corazón (pág. 435); Cuadro 13-2 Hipertensión (pág. 448)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

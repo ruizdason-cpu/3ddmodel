@@ -22,6 +22,24 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Un grupo de **células musculares cardíacas especializadas (nodales)** cerca de la unión de la VCS con el atrio derecho.",
+            "Las células nodales son **más pequeñas** que las del músculo atrial, tienen **pocas miofibrillas** y **carecen de discos intercalares típicos**.",
+            "Dos grupos funcionales: las **células P** (marcapasos, en grupos alargados en el centro del nodo) generan el impulso; las **células T** (transicionales) lo transmiten al músculo del atrio derecho.",
+            "Inervación autónoma abundante: fibras posganglionares **parasimpáticas** cortas (de neuronas intracardíacas, vago) y fibras **simpáticas** (segmentos T1–T6, por los ganglios simpáticos cervicales y torácicos) terminan sobre todo en los nodos SA y AV."
+          ]
+        },
+        {
+          "note": "**Enfermedad del nodo sinusal**: **degeneración de los miocitos nodales** asociada a la edad, sobre todo en ancianos; es la causa más frecuente en el mundo de implante de marcapasos. Fallo de las **células P** → pausas sinusales (3 s o más); fallo de las **células T** → **bloqueo sinoatrial**. La bradicardia puede alternar con taquicardia (bradi–taqui)."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Regulación intrínseca y sistémica de la frecuencia cardíaca (págs. 438–440)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

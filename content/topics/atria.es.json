@@ -54,6 +54,23 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Las mismas tres capas que los ventrículos, pero el **miocardio es mucho más delgado**: los atrios solo empujan la sangre a la cavidad siguiente a baja presión.",
+            "Las células del músculo atrial tienen **menos túbulos T** que las ventriculares.",
+            "Los **gránulos atriales** (0,3–0,4 µm) se agrupan en el citoplasma yuxtanuclear. Almacenan el **factor natriurético atrial (FNA/PNA)** y el **factor natriurético cerebral (BNP)**: ambos aumentan la pérdida urinaria de sodio y agua, inhiben la secreción de renina y aldosterona y relajan el músculo liso vascular. El BNP aumenta en la insuficiencia cardíaca congestiva.",
+            "El músculo atrial se prolonga una distancia variable en la pared de las grandes venas como **mangas miocárdicas** (venas cavas, venas pulmonares); ver [[pulmonary-veins|venas pulmonares]].",
+            "Las valvas AV contienen algunos cardiomiocitos en su cara atrial que proceden del músculo **atrial** (no ventricular).",
+            "Las paredes atriales tienen **receptores de baja presión (de volumen)** que detectan la presión venosa central y la distensión cardíaca."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 11 Tejido muscular › Músculo cardíaco (pág. 354, gránulos atriales; pág. 356, túbulos T); cap. 13 Sistema cardiovascular › Pared del corazón (pág. 435); Válvulas cardíacas (pág. 437); Regulación sistémica (pág. 440); Venas grandes (pág. 457)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

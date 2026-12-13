@@ -22,6 +22,20 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "note": "No aparece en el capítulo cardiovascular de Ross: notas generales; compruébalas en tu texto de embriología o patología."
+        },
+        {
+          "list": [
+            "A diferencia de la aorta y el tronco pulmonar elásticos de cada lado, la pared del conducto es sobre todo **músculo liso** (tipo arteria muscular) con poco tejido elástico.",
+            "Cierre en dos pasos: **funcional** (el músculo liso se contrae en horas o días tras el nacimiento) y **anatómico** (engrosamiento de la íntima – «almohadillas» – y fibrosis en las semanas siguientes).",
+            "El resultado es el **ligamento arterioso**: un cordón de tejido conjuntivo fibroso."
+          ]
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

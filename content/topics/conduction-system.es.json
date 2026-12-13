@@ -61,6 +61,42 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "El sistema de conducción está formado por **células musculares cardíacas modificadas**, no por tejido nervioso. Inicia cada latido y lo propaga en orden; conduce unas **cuatro veces más rápido** que el músculo cardíaco común y es el **único** tejido que lleva el impulso a través del esqueleto fibroso."
+        },
+        {
+          "table": [
+            [
+              "Parte",
+              "Aspecto de las células",
+              "Dónde"
+            ],
+            [
+              "[[sa-node|Nodo SA]], [[av-node|nodo AV]]",
+              "**Más pequeñas** que las células atriales vecinas, **menos miofibrillas**, **sin discos intercalares típicos**",
+              "Atrio derecho (SA: junto a la desembocadura de la VCS; AV: parte inferior del tabique interatrial)"
+            ],
+            [
+              "[[his-purkinje|Fascículo de His, ramas y fibras de Purkinje]]",
+              "**Más grandes** que las células ventriculares, centro pálido rico en glucógeno, miofibrillas en la periferia",
+              "Atraviesan el tabique membranoso y descienden por ambos lados del tabique en la **capa subendocárdica**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Los impulsos atriales también viajan por **haces internodales** de músculo modificado hasta el nodo AV.",
+            "Frecuencias de reserva si falla un centro superior: nodo AV unos **50/min**; fibras de Purkinje (bloqueo completo) unos **30–40/min**.",
+            "Los **nervios autónomos** terminan en los nodos (y discurren entre las fibras de Purkinje). Cambian la frecuencia, pero no inician el latido."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Regulación intrínseca de la frecuencia cardíaca (págs. 438–439); cap. 11 Tejido muscular › Músculo cardíaco (pág. 357); Lámina 25 Músculo cardíaco y fibras de Purkinje (pág. 376)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

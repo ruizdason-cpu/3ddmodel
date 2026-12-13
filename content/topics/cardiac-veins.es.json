@@ -39,6 +39,51 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Ross no describe las venas cardíacas por separado; siguen el patrón general de las venas pequeñas y medianas y discurren por la **grasa epicárdica** con las arterias coronarias."
+        },
+        {
+          "table": [
+            [
+              "Vaso",
+              "Calibre",
+              "Pared"
+            ],
+            [
+              "Vénula poscapilar",
+              "10–50 µm",
+              "Endotelio + **pericitos**"
+            ],
+            [
+              "Vénula muscular",
+              "50–100 µm",
+              "Endotelio; 1–2 capas de músculo liso; adventicia delgada"
+            ],
+            [
+              "Vena pequeña y mediana",
+              "hasta 10 mm",
+              "Íntima a veces con una fina membrana elástica interna; **media mucho más delgada que en las arterias**; **adventicia más gruesa que la media**"
+            ],
+            [
+              "Vena grande (cavas, porta, subclavia)",
+              "> 10 mm",
+              "Íntima y media delgadas; **la adventicia es la capa más gruesa**, con **haces longitudinales de músculo liso**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Comparada con la arteria vecina, la vena tiene una **pared más delgada y una luz más amplia y a menudo colapsada**, una media delgada y una adventicia relativamente gruesa.",
+            "La mayoría de las venas cardíacas drena en el **seno coronario**, en la cara posterior del corazón, que desemboca en el atrio derecho."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Corazón (pág. 434); Venas (págs. 455–457); Tabla 13-1 (pág. 441); Lámina 34 (pág. 468)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

@@ -65,9 +65,16 @@
       "blocks": [
         {
           "list": [
-            "Thinner myocardium than the ventricles.",
-            "Atrial cardiomyocytes contain **specific (secretory) granules** with **atrial natriuretic peptide (ANP)** – the heart is also an endocrine organ."
+            "Same three layers as the ventricles, but the **myocardium is much thinner**: the atria only push blood into the next chamber at low pressure.",
+            "Atrial muscle cells have **fewer T-tubules** than ventricular ones.",
+            "**Atrial granules** (0.3–0.4 µm) gather in the juxtanuclear cytoplasm. They store **atrial natriuretic factor (ANF/ANP)** and **brain natriuretic factor (BNF/BNP)**: both increase sodium and water loss in urine, inhibit renin and aldosterone secretion, and relax vascular smooth muscle. BNP rises in congestive heart failure.",
+            "Atrial muscle continues for a variable distance into the walls of the great veins as **myocardial sleeves** (venae cavae, pulmonary veins) – see [[pulmonary-veins|pulmonary veins]].",
+            "The AV valve leaflets contain a few cardiomyocytes on their atrial side that come from the **atrial** (not ventricular) muscle.",
+            "The atrial walls hold **low-pressure (volume) receptors** that sense central venous pressure and cardiac distension."
           ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 11 Muscle tissue › Cardiac muscle (p. 354, atrial granules; p. 356, T-tubules); ch. 13 Cardiovascular system › Heart wall (p. 435); Heart valves (p. 437); Systemic regulation (p. 440); Large veins (p. 457)."
         }
       ]
     },
@@ -131,6 +138,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

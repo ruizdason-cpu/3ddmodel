@@ -35,6 +35,91 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Toda valva cardíaca está formada por **tres capas de tejido conjuntivo cubiertas por endocardio**, fijadas a un **anillo fibroso** del esqueleto fibroso."
+        },
+        {
+          "h": "Capas de una valva AV"
+        },
+        {
+          "table": [
+            [
+              "Capa (de la cara atrial a la ventricular)",
+              "Formada por",
+              "Función"
+            ],
+            [
+              "Endotelio",
+              "Cubre ambas caras",
+              "Contacto con la sangre; por él difunden los nutrientes"
+            ],
+            [
+              "**Auricular (atrial)**",
+              "Tejido conjuntivo denso, colágeno ordenado, muchas **fibras y láminas elásticas**; algunos **cardiomiocitos de origen atrial** y pequeños haces de músculo liso",
+              "Permite que la valva se estire y retraiga; puede ajustar su rigidez al cerrarse"
+            ],
+            [
+              "**Esponjosa** (media)",
+              "Fibras de colágeno y elásticas laxas en abundante sustancia fundamental rica en **proteoglucanos y GAG**; delgada en la base y más gruesa hacia el borde libre",
+              "**Amortiguador** del cierre; flexibilidad; ayuda a que los bordes libres se aposicionen (coaptación)"
+            ],
+            [
+              "**Fibrosa** (cara ventricular)",
+              "**Colágeno tipo I (≈74 %) y III (≈24 %)** denso, fibras elásticas paralelas al borde libre; continua con el anillo fibroso y las **cuerdas**",
+              "**Resistencia y rigidez**"
+            ]
+          ]
+        },
+        {
+          "p": "La fibrosa se continúa con las [[papillary-muscles|cuerdas tendinosas]]; en cada inserción pasa de lámina plana a cordón cilíndrico y reparte la tracción sin deformar la valva."
+        },
+        {
+          "h": "Células e irrigación"
+        },
+        {
+          "list": [
+            "Las valvas son normalmente **avasculares**: tan delgadas que se nutren por difusión desde la sangre. Solo hay pequeños vasos, linfáticos, nervios y músculo liso en la **base** de las valvas mitral y tricúspide.",
+            "Las **células intersticiales valvulares (CIV)** mantienen la matriz durante toda la vida. Proceden del endotelio endocárdico pero parecen fibroblastos; expresan **vimentina** y **condromodulina 1** (que impide la formación de vasos).",
+            "Cuando se activan (desarrollo, enfermedad) las CIV pasan a ser **similares a miofibroblastos** y expresan colágeno, elastina, proteoglucanos, actina α de músculo liso, **metaloproteinasas de la matriz** y citocinas inflamatorias → remodelado rápido."
+          ]
+        },
+        {
+          "h": "Cómo enferman las valvas"
+        },
+        {
+          "table": [
+            [
+              "Tipo de daño",
+              "Qué ocurre en el tejido",
+              "Enfermedad típica → resultado"
+            ],
+            [
+              "**Degeneración de la matriz**",
+              "**Acumulación de proteoglucanos** dañinos, degeneración del colágeno, **fibras elásticas fragmentadas**",
+              "**Valvulopatía mitral mixomatosa** → valva laxa → **prolapso, insuficiencia**"
+            ],
+            [
+              "**Fibrosis**",
+              "Empieza como inflamación (valvulitis) con **vasos nuevos** en capas normalmente avasculares; el tejido elástico se sustituye por masas irregulares de **colágeno**; se pierden proteoglucanos",
+              "**Cardiopatía reumática** (mitral 65–70 %, aórtica 20–25 %) → valva gruesa y rígida → **estenosis**"
+            ],
+            [
+              "**Calcificación nodular**",
+              "Empieza **dentro de las CIV**; las valvas se engruesan y forman nódulos de calcio",
+              "**Estenosis aórtica calcificada degenerativa**; también tardía en la enfermedad renal crónica y la vejez"
+            ]
+          ]
+        },
+        {
+          "note": "La calcificación del anillo mitral es otro cambio degenerativo; todas estas enfermedades comparten la **activación de las CIV** y las enzimas de remodelado de la matriz."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Válvulas cardíacas (págs. 436–438), figs. 13-8 y 13-9; Lámina 32 Corazón (pág. 464)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

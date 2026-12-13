@@ -29,3 +29,8 @@ The Anatomy tabs are study notes written in our own words from:
 Moore KL, Dalley AF, Agur AMR. *Anatomía con orientación clínica*, 8.ª ed. Wolters Kluwer, 2018
 (Spanish edition of *Clinically Oriented Anatomy*), chapter 4 (Thorax). No text or figures from the
 book are copied; each tab ends with a "Source:" line giving the section and PDF page numbers.
+
+The Histology tabs are study notes written in our own words from:
+Ross MH, Pawlina W. *Histología: Texto y Atlas*, 8.ª ed. Wolters Kluwer (Spanish edition of *Histology: A Text
+and Atlas*), chapters 11 (cardiac muscle) and 13 (cardiovascular system). No text or figures are copied; each tab
+ends with a "Source:" line giving the section and the page numbers printed in the book.

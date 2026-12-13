@@ -89,6 +89,58 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Capas de todo vaso sanguíneo"
+        },
+        {
+          "table": [
+            [
+              "Túnica",
+              "Formada por"
+            ],
+            [
+              "**Íntima**",
+              "**Endotelio** (plano simple) sobre su lámina basal + una capa **subendotelial** de tejido conjuntivo laxo (a veces con músculo liso). Las arterias añaden una **membrana elástica interna** fenestrada."
+            ],
+            [
+              "**Media**",
+              "Capas circulares de **músculo liso** con elastina, fibras reticulares y proteoglucanos, todo producido por las células musculares lisas. Las arterias pueden tener una **membrana elástica externa** en su límite externo."
+            ],
+            [
+              "**Adventicia**",
+              "Sobre todo **colágeno** longitudinal con algunas fibras elásticas, que se continúa con el tejido vecino. En los vasos grandes lleva **vasa vasorum** y **nervi vasorum**."
+            ]
+          ]
+        },
+        {
+          "h": "La aorta: una gran arteria elástica"
+        },
+        {
+          "p": "Arterias elásticas: la aorta, las arterias pulmonares y sus ramas principales (braquiocefálica, carótida común, subclavia, ilíaca común). Se ven mejor con una tinción para elástico (resorcina-fucsina de Weigert), que muestra las láminas onduladas."
+        },
+        {
+          "list": [
+            "**Íntima** relativamente gruesa: endotelio (células alargadas en el sentido del flujo, unidas por uniones estrechas y comunicantes), tejido conjuntivo subendotelial cuya célula principal es el **músculo liso** y una membrana elástica interna difícil de ver porque es solo la más interna de muchas capas elásticas.",
+            "Las células endoteliales tienen **cuerpos de Weibel-Palade** (factor de von Willebrand y selectina P). Los anticuerpos anti-FvW se usan para identificar tumores de origen endotelial.",
+            "La **media** es la túnica más gruesa: **láminas elásticas fenestradas** concéntricas entre capas de músculo liso (en espiral de poca pendiente). La aorta casi no tiene al nacer y tiene **40–70 en el adulto**; la hipertensión aumenta su número y grosor. **Sin fibroblastos**: el músculo liso produce el colágeno, la elastina y la sustancia fundamental.",
+            "La **adventicia** mide menos de la mitad que la media: red laxa de fibras de colágeno y elásticas (no láminas), fibroblastos y macrófagos, **vasa vasorum** y **nervi vasorum** simpáticos (noradrenalina → vasoconstricción).",
+            "Cómo funciona la pared: se **distiende en sístole** (el colágeno de media y adventicia limita la distensión) y su **retracción elástica en diástole** mantiene la presión y el flujo y ayuda a cerrar las valvas semilunares.",
+            "Los **vasa vasorum** nutren la parte externa de la pared; la interna se nutre desde la luz. Los vasos de menos de unos **0,5 mm** no suelen tenerlos."
+          ]
+        },
+        {
+          "note": "**La ateroesclerosis empieza en la íntima de las grandes arterias elásticas**: lesión endotelial (LDL alta, diabetes, hipertensión, tabaco) → moléculas de adhesión (ICAM-1) y mayor permeabilidad a las LDL → oxidación de LDL por radicales libres → los monocitos entran y se convierten en macrófagos → **células espumosas** + linfocitos T = **estría grasa** → el músculo liso migra desde la media (PDGF) y fabrica colágeno → **cápsula fibrosa** sobre un núcleo lipídico (**placa fibroadiposa**) → ateroma con centro necrótico, **hendiduras de colesterol**, calcificación y media adelgazada → rotura de la placa → **trombosis**. Puede verse ya a los 20 años; en la mayoría hacia los 50–60."
+        },
+        {
+          "note": "En la hipertensión el músculo liso arterial se multiplica (media más gruesa) y algunas células acumulan lípidos; es una de las razones por las que la hipertensión favorece la ateroesclerosis."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Capas de la pared vascular (págs. 440–441); Cuadro 13-1 Ateroesclerosis (págs. 442–443); Arterias grandes (elásticas) (págs. 447–450); Cuadro 13-2 Hipertensión (pág. 448); Lámina 33 Aorta (pág. 466)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

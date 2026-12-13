@@ -45,6 +45,50 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Misma estructura que la [[aortic-valve|valva aórtica]]: tres válvulas semilunares con fibrosa (cara arterial), esponjosa y ventricular, cubiertas de endotelio y fijadas al anillo fibroso pulmonar."
+        },
+        {
+          "h": "Capas de una válvula semilunar"
+        },
+        {
+          "table": [
+            [
+              "Capa (de la cara arterial a la ventricular)",
+              "Formada por",
+              "Función"
+            ],
+            [
+              "**Fibrosa** (cara aórtica / pulmonar)",
+              "Colágeno I y III denso, fibras elásticas paralelas al borde libre; continua con el anillo fibroso",
+              "Resistencia: soporta la contrapresión de la valva cerrada en diástole"
+            ],
+            [
+              "**Esponjosa** (media)",
+              "Fibras laxas en sustancia fundamental rica en proteoglucanos/GAG, más gruesa hacia el borde libre",
+              "Amortiguador; flexibilidad"
+            ],
+            [
+              "**Ventricular** (cara ventricular)",
+              "Tejido conjuntivo denso con muchas **fibras y láminas elásticas**",
+              "Estiramiento y retracción en cada latido"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Las valvas son normalmente **avasculares**: tan delgadas que se nutren por difusión desde la sangre. Solo hay pequeños vasos, linfáticos, nervios y músculo liso en la **base** de las valvas mitral y tricúspide.",
+            "Las **células intersticiales valvulares (CIV)** mantienen la matriz durante toda la vida. Proceden del endotelio endocárdico pero parecen fibroblastos; expresan **vimentina** y **condromodulina 1** (que impide la formación de vasos).",
+            "Cuando se activan (desarrollo, enfermedad) las CIV pasan a ser **similares a miofibroblastos** y expresan colágeno, elastina, proteoglucanos, actina α de músculo liso, **metaloproteinasas de la matriz** y citocinas inflamatorias → remodelado rápido."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Válvulas cardíacas (págs. 436–438), figs. 13-8 y 13-9; Lámina 32 Corazón (pág. 464)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

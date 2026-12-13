@@ -47,7 +47,45 @@
     "histology": {
       "blocks": [
         {
-          "p": "Thin-walled veins; the coronary sinus has a partial sleeve of atrial muscle."
+          "p": "Ross does not describe the cardiac veins separately; they follow the general pattern of small and medium veins and run in the **epicardial fat** with the coronary arteries."
+        },
+        {
+          "table": [
+            [
+              "Vessel",
+              "Size",
+              "Wall"
+            ],
+            [
+              "Postcapillary venule",
+              "10–50 µm",
+              "Endothelium + **pericytes**"
+            ],
+            [
+              "Muscular venule",
+              "50–100 µm",
+              "Endothelium; 1–2 layers of smooth muscle; thin adventitia"
+            ],
+            [
+              "Small and medium vein",
+              "up to 10 mm",
+              "Intima sometimes with a thin internal elastic membrane; **media much thinner than in arteries**; **adventitia thicker than the media**"
+            ],
+            [
+              "Large vein (venae cavae, portal, subclavian)",
+              "> 10 mm",
+              "Thin intima and media; **adventitia is the thickest layer**, with **longitudinal smooth muscle bundles**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Compared with the artery beside it, a vein has a **thinner wall, a wider and often collapsed lumen**, a thin media and a relatively thick adventitia.",
+            "Most cardiac veins drain into the **coronary sinus**, on the back of the heart, which opens into the right atrium."
+          ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart (p. 434); Veins (p. 455–457); Table 13-1 (p. 441); Plate 34 (p. 468)."
         }
       ]
     },
@@ -80,6 +118,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

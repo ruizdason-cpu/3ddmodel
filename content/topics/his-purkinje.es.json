@@ -25,6 +25,35 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Fibras de Purkinje: cómo reconocerlas"
+        },
+        {
+          "list": [
+            "Se encuentran en la **capa subendocárdica** de los ventrículos (parte más profunda del endocardio), a menudo como una banda gruesa.",
+            "Células **más grandes** que las del músculo ventricular común.",
+            "**Miofibrillas desplazadas a la periferia**; el centro se ve **pálido y homogéneo** con H-E porque está lleno de **glucógeno** (muy **PAS positivo**).",
+            "**Núcleos redondos y grandes**, a menudo con un halo claro; como las células son tan grandes, el núcleo muchas veces no aparece en el corte.",
+            "Tienen **discos intercalares**, aunque variables en aspecto y número; la mayoría **carece de túbulos T**.",
+            "Entre ellas discurren **fibras nerviosas autónomas**."
+          ]
+        },
+        {
+          "h": "Recorrido"
+        },
+        {
+          "p": "El fascículo de His sale del nodo AV, cruza el esqueleto fibroso, desciende por **ambos lados del tabique interventricular** como rama derecha y rama izquierda (más pequeña) y termina como fibras de Purkinje en el miocardio ventricular."
+        },
+        {
+          "note": "Gracias a su reserva de glucógeno, las células de Purkinje **resisten la hipoxia mejor** que el músculo ventricular común. Su frecuencia intrínseca es la más lenta del sistema (unos 30–40/min: el ritmo de escape del bloqueo completo)."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Ramificaciones terminales: fibras de Purkinje (pág. 439), fig. 13-10 (Mallory-Azan); cap. 11 Tejido muscular › Músculo cardíaco (pág. 357); Lámina 25 (pág. 376)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

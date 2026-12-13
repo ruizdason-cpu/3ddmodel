@@ -47,6 +47,12 @@
     "histology": {
       "blocks": [
         {
+          "p": "Every heart valve is **three layers of connective tissue covered by endocardium**, attached to a **fibrous ring** of the fibrous skeleton."
+        },
+        {
+          "h": "Layers of an AV leaflet"
+        },
+        {
           "table": [
             [
               "Layer (atrial → ventricular side)",
@@ -54,28 +60,72 @@
               "Job"
             ],
             [
-              "Atrialis",
-              "Elastic fibres",
-              "Recoil"
+              "Endothelium",
+              "Covers both surfaces",
+              "Blood contact; nutrients diffuse in"
             ],
             [
-              "Spongiosa",
-              "Loose tissue rich in proteoglycans / GAGs",
-              "Cushion, absorbs shock"
+              "**Atrialis**",
+              "Dense connective tissue, organised collagen, many **elastic fibres and lamellae**; a few **atrial-derived cardiomyocytes** and small smooth muscle bundles",
+              "Lets the leaflet stretch and recoil; may adjust stiffness at closure"
             ],
             [
-              "Fibrosa",
-              "Dense collagen (type I), continuous with chordae",
-              "Strength, carries the load"
+              "**Spongiosa** (middle)",
+              "Loose collagen and elastic fibres in abundant ground substance rich in **proteoglycans and GAGs**; thin at the base, thicker toward the free edge",
+              "**Shock absorber** for closure; flexibility; helps the free edges meet (coaptation)"
+            ],
+            [
+              "**Fibrosa** (ventricular side)",
+              "Dense **collagen type I (≈74%) and III (≈24%)**, elastic fibres parallel to the free edge; continuous with the fibrous ring and the **chordae**",
+              "**Strength and stiffness**"
             ]
           ]
         },
         {
+          "p": "The fibrosa continues into the [[papillary-muscles|chordae tendineae]]; at each insertion it changes from a flat sheet to a round cord, spreading the pull without deforming the leaflet."
+        },
+        {
+          "h": "Cells and blood supply"
+        },
+        {
           "list": [
-            "Covered by **endothelium** on both faces.",
-            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
-            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
+            "Leaflets are normally **avascular**: thin enough to be fed by diffusion from the blood. Small vessels, lymphatics, nerves and smooth muscle occur only at the **base** of the mitral and tricuspid leaflets.",
+            "**Valvular interstitial cells (VICs)** keep the matrix healthy for life. They come from the endocardial endothelium but look like fibroblasts; they express **vimentin** and **chondromodulin-1** (which blocks vessel growth).",
+            "When activated (development, disease) VICs become **myofibroblast-like** and switch on collagen, elastin, proteoglycan, α-smooth-muscle actin, **matrix metalloproteinases** and inflammatory cytokines → rapid remodelling."
           ]
+        },
+        {
+          "h": "How valves get diseased"
+        },
+        {
+          "table": [
+            [
+              "Type of damage",
+              "What happens in the tissue",
+              "Typical disease → result"
+            ],
+            [
+              "**Matrix degeneration**",
+              "Harmful **proteoglycan build-up**, collagen degeneration, **fragmented elastic fibres**",
+              "**Myxomatous mitral valve** → floppy leaflet → **prolapse, regurgitation**"
+            ],
+            [
+              "**Fibrosis**",
+              "Starts as inflammation (valvulitis) with **new vessels** in the normally avascular layers; elastic tissue replaced by irregular **collagen** masses; proteoglycans lost",
+              "**Rheumatic heart disease** (mitral 65–70%, aortic 20–25%) → thick, rigid leaflet → **stenosis**"
+            ],
+            [
+              "**Nodular calcification**",
+              "Begins **inside the VICs**; leaflets thicken and form calcium nodules",
+              "**Degenerative calcific aortic stenosis**; also late in chronic kidney disease and old age"
+            ]
+          ]
+        },
+        {
+          "note": "Mitral annular calcification is another degenerative change; all these diseases share **VIC activation** and matrix-remodelling enzymes."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart valves (p. 436–438), Fig. 13-8 and 13-9; Plate 32 Heart (p. 464)."
         }
       ]
     },
@@ -142,6 +192,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

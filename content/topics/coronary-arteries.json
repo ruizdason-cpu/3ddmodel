@@ -120,23 +120,35 @@
     "histology": {
       "blocks": [
         {
-          "h": "Wall of a muscular artery"
+          "h": "A medium-sized (muscular) artery – with a few differences"
         },
         {
           "list": [
-            "**Intima**: endothelium, thin subendothelial layer, **internal elastic lamina**.",
-            "**Media**: smooth muscle.",
-            "**Adventitia**: connective tissue, nerves."
+            "Typical muscular artery: thin intima with a **prominent, wavy internal elastic membrane**; a media of mostly **circular smooth muscle** with little elastin; an adventitia about as thick as the media, often separated by an **external elastic membrane**.",
+            "Coronary arteries run in the **epicardial fat**. Their walls are **thicker** than comparable limb arteries because the media has **more layers of circular smooth muscle**.",
+            "The subendothelial layer is barely visible in the young but **thickens with age** (more smooth muscle and fibroelastic tissue).",
+            "Internal elastic membrane well developed, but may be **fragmented, duplicated or missing** in places in older people.",
+            "Loose adventitia reinforced by **longitudinal collagen bundles**, which allow constant changes in diameter."
           ]
         },
         {
-          "h": "Atherosclerosis"
+          "h": "Coronary artery disease under the microscope"
+        },
+        {
+          "note": "**Atherosclerosis starts in the intima of large elastic arteries**: endothelial injury (high LDL, diabetes, hypertension, smoking) → adhesion molecules (ICAM-1), leaky to LDL → LDL oxidised by free radicals → monocytes enter and become macrophages → **foam cells** + T cells = **fatty streak** → smooth muscle migrates from the media (PDGF) and makes collagen → **fibrous cap** over a lipid core (**fibrofatty plaque**) → atheroma with necrotic core, **cholesterol clefts**, calcification and a thinned media → plaque rupture → **thrombosis**. Seen as early as age 20; in most people by 50–60."
         },
         {
           "list": [
-            "Fatty streak (lipid-laden **foam cells**) → **fibroatheroma** (lipid/necrotic core under a fibrous cap).",
-            "**Vulnerable plaque**: thin cap, many macrophages, large core → ruptures → thrombus → acute coronary syndrome."
+            "The intima fills with lipid (inside and outside cells), proliferating smooth muscle, proteoglycans and collagen; flow becomes **critical when the lumen is narrowed by about 90%**.",
+            "A **thrombus** on a damaged plaque (mural thrombus) suddenly blocks the lumen → acute ischaemia (angina) or **infarction**. The infarct heals as a **scar** that does not contract.",
+            "Walls with more **vasa vasorum** tend to have more severe plaques."
           ]
+        },
+        {
+          "note": "**Bypass grafts**: the **internal thoracic artery** is preferred; the **great saphenous vein** is used when more graft is needed. That vein is unusually muscular: longitudinal smooth muscle bundles in the intima and adventitia as well as a thick circular media."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Medium (muscular) arteries (p. 450–451); Atypical vessels: coronary arteries, great saphenous vein (p. 458–459); Box 13-1 Atherosclerosis (p. 442–443); Box 13-3 Coronary artery disease (p. 460); Plate 34 (p. 468)."
         }
       ]
     },
@@ -215,6 +227,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

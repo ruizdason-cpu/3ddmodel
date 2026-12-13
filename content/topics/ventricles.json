@@ -62,51 +62,65 @@
     "histology": {
       "blocks": [
         {
-          "h": "Cardiomyocytes"
+          "h": "The cardiac muscle cell (cardiomyocyte)"
         },
         {
           "list": [
-            "Branched, striated cells with **one or two central nuclei**.",
-            "Joined end-to-end by **intercalated discs**: fascia adherens (anchor actin), desmosomes (hold cells together), **gap junctions** (connexin 43, electrical coupling).",
-            "T-tubules at the Z-lines form **dyads** with the sarcoplasmic reticulum.",
-            "Many mitochondria; perinuclear **lipofuscin** with age.",
-            "Adult cells barely divide: they respond to load by **hypertrophy**, not hyperplasia."
+            "Striated like skeletal muscle (same filaments and sarcomeres), but each fibre is a **chain of separate cells** joined end to end by **intercalated discs**; fibres **branch**.",
+            "Cells about **15 µm wide and 80 µm long**, with **one central nucleus** (binucleate cells are common). Central nuclei help tell it from skeletal muscle (many peripheral nuclei).",
+            "Myofibrils part around the nucleus, leaving a **juxtanuclear region** with mitochondria, Golgi, **lipofuscin** (increases with age) and glycogen.",
+            "Very **large mitochondria** with dense cristae, packed between the myofibrils, plus glycogen: energy is stored and made right next to where it is used.",
+            "Fibres are wrapped in **endomysium** with a dense **capillary** network."
           ]
         },
         {
-          "h": "Infarct timeline (typical)"
+          "h": "Intercalated disc"
+        },
+        {
+          "p": "A step-like junction: **transverse** parts (the 'risers', visible in H&E as dark lines across the fibre) and **lateral** parts (the 'treads', parallel to the myofibrils, seen only by EM)."
         },
         {
           "table": [
             [
-              "Time",
-              "What you see"
+              "Junction",
+              "Where in the disc",
+              "Job"
             ],
             [
-              "0–4 h",
-              "Little by light microscopy (wavy fibres at the edge)"
+              "**Fascia adherens**",
+              "Transverse (main component)",
+              "Anchors the **thin (actin) filaments** of the last sarcomere to the membrane; holds cells end to end"
             ],
             [
-              "4–24 h",
-              "Coagulative necrosis begins"
+              "**Desmosomes** (maculae adherentes)",
+              "Transverse and lateral",
+              "Stop cells pulling apart during repeated contraction"
             ],
             [
-              "1–3 days",
-              "Neutrophils"
-            ],
-            [
-              "3–10 days",
-              "Macrophages clear dead tissue – wall weakest (**rupture risk**)"
-            ],
-            [
-              "1–2 weeks",
-              "Granulation tissue"
-            ],
-            [
-              "≥ 2 months",
-              "Dense collagen scar"
+              "**Gap junctions**",
+              "Lateral (protected from pulling forces)",
+              "Ionic coupling → the cells work as a **functional syncytium**"
             ]
           ]
+        },
+        {
+          "h": "T-tubules and sarcoplasmic reticulum"
+        },
+        {
+          "list": [
+            "T-tubules enter at the **Z line** (skeletal muscle: at the A–I junction): **one per sarcomere**. They are larger and more numerous in **ventricular** than skeletal muscle, fewer in atrial muscle, and carry a coat of basal lamina inside.",
+            "The SR is a simple network; small terminal cisterns meet each T-tubule to form a **diad** (skeletal muscle: triad).",
+            "Coupling: depolarisation → voltage sensors (**DHP receptors**) become Ca²⁺ channels → Ca²⁺ enters from the T-tubule → opens **RyR2** in the SR (**Ca²⁺-induced Ca²⁺ release**) → Ca²⁺ binds **TnC** → cross-bridge cycling. Ca²⁺ is then pumped back and held by **calsequestrin**. There is a delay of about **200 ms** from depolarisation to contraction."
+          ]
+        },
+        {
+          "note": "**Injury and repair**: dead cardiomyocytes (e.g. myocardial infarction) are replaced by **fibrous scar**, which does not contract. Cardiac **troponin I and T** leak into the blood about **3–12 h** after an infarct; troponin I stays high for up to **2 weeks**."
+        },
+        {
+          "note": "**Hypertensive left ventricular hypertrophy**: cells grow in **diameter, not length**, with **enlarged, rectangular ('boxcar') nuclei**; the LV wall thickens concentrically and becomes stiffer. **RyR2 mutations** cause exercise-induced polymorphic ventricular tachycardia."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 11 Muscle tissue › Cardiac muscle (p. 354–358); Plate 24 Cardiac muscle (p. 374); ch. 13 Cardiovascular system › Heart wall (p. 435); Box 13-2 Hypertension (p. 448)."
         }
       ]
     },
@@ -225,6 +239,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

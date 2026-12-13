@@ -110,6 +110,41 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Una arteria mediana (muscular), con algunas diferencias"
+        },
+        {
+          "list": [
+            "Arteria muscular típica: íntima delgada con una **membrana elástica interna prominente y ondulada**; media sobre todo de **músculo liso circular** con poca elastina; adventicia de grosor parecido a la media, a menudo separada por una **membrana elástica externa**.",
+            "Las coronarias discurren por la **grasa epicárdica**. Sus paredes son **más gruesas** que las de arterias comparables de los miembros porque la media tiene **más capas de músculo liso circular**.",
+            "La capa subendotelial apenas se ve en jóvenes, pero **se engruesa con la edad** (más músculo liso y tejido fibroelástico).",
+            "Membrana elástica interna bien desarrollada, aunque puede estar **fragmentada, duplicada o ausente** en algunos puntos en los ancianos.",
+            "Adventicia laxa reforzada por **haces longitudinales de colágeno**, que permiten cambios continuos de calibre."
+          ]
+        },
+        {
+          "h": "La coronariopatía al microscopio"
+        },
+        {
+          "note": "**La ateroesclerosis empieza en la íntima de las grandes arterias elásticas**: lesión endotelial (LDL alta, diabetes, hipertensión, tabaco) → moléculas de adhesión (ICAM-1) y mayor permeabilidad a las LDL → oxidación de LDL por radicales libres → los monocitos entran y se convierten en macrófagos → **células espumosas** + linfocitos T = **estría grasa** → el músculo liso migra desde la media (PDGF) y fabrica colágeno → **cápsula fibrosa** sobre un núcleo lipídico (**placa fibroadiposa**) → ateroma con centro necrótico, **hendiduras de colesterol**, calcificación y media adelgazada → rotura de la placa → **trombosis**. Puede verse ya a los 20 años; en la mayoría hacia los 50–60."
+        },
+        {
+          "list": [
+            "La íntima se llena de lípidos (dentro y fuera de las células), músculo liso proliferado, proteoglucanos y colágeno; el flujo se vuelve **crítico cuando la luz se reduce en un 90 % aproximadamente**.",
+            "Un **trombo** sobre una placa dañada (trombo mural) obstruye bruscamente la luz → isquemia aguda (angina) o **infarto**. El infarto cura como una **cicatriz** que no se contrae.",
+            "Las paredes con más **vasa vasorum** tienden a tener placas más graves."
+          ]
+        },
+        {
+          "note": "**Injertos de derivación**: se prefiere la **arteria torácica interna**; la **vena safena magna** se usa cuando hace falta más injerto. Esa vena es inusualmente muscular: haces longitudinales de músculo liso en la íntima y la adventicia además de una media circular gruesa."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Arterias medianas (musculares) (págs. 450–451); Vasos atípicos: arterias coronarias, vena safena magna (págs. 458–459); Cuadro 13-1 Ateroesclerosis (págs. 442–443); Cuadro 13-3 Coronariopatía (pág. 460); Lámina 34 (pág. 468)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

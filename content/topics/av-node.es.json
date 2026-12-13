@@ -29,6 +29,21 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Formado por el mismo tipo de **células nodales pequeñas** que el nodo SA: pocas miofibrillas, sin discos intercalares típicos.",
+            "Desde el nodo, el **fascículo AV (de His)** es el único camino muscular a través del **esqueleto fibroso**: atraviesa la **porción membranosa del tabique interventricular** (tejido conjuntivo denso sin músculo cardíaco, salvo este corto segmento del fascículo).",
+            "Recibe abundantes terminaciones **simpáticas y parasimpáticas**, como el nodo SA.",
+            "Si falla el nodo SA, el nodo AV toma el mando a unos **50 latidos/min**."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Corazón (pág. 434); Regulación intrínseca de la frecuencia cardíaca (págs. 438–439); fig. 13-4 esqueleto fibroso."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

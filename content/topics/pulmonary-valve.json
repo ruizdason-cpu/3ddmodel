@@ -56,6 +56,12 @@
     "histology": {
       "blocks": [
         {
+          "p": "Same structure as the [[aortic-valve|aortic valve]]: three semilunar cusps with fibrosa (arterial side), spongiosa and ventricularis, covered by endothelium and attached to the pulmonary fibrous ring."
+        },
+        {
+          "h": "Layers of a semilunar cusp"
+        },
+        {
           "table": [
             [
               "Layer (arterial → ventricular side)",
@@ -63,31 +69,31 @@
               "Job"
             ],
             [
-              "Fibrosa",
-              "Dense collagen",
-              "Strength in diastole"
+              "**Fibrosa** (aortic / pulmonary side)",
+              "Dense collagen I and III, elastic fibres parallel to the free edge; continuous with the fibrous ring",
+              "Strength: bears the back-pressure of the closed valve in diastole"
             ],
             [
-              "Spongiosa",
-              "Proteoglycans / GAGs",
-              "Cushion"
+              "**Spongiosa** (middle)",
+              "Loose fibres in proteoglycan/GAG-rich ground substance, thicker toward the free edge",
+              "Shock absorber; flexibility"
             ],
             [
-              "Ventricularis",
-              "Elastin",
-              "Recoil during opening/closing"
+              "**Ventricularis** (ventricular side)",
+              "Dense connective tissue with many **elastic fibres and lamellae**",
+              "Stretch and recoil with each beat"
             ]
           ]
         },
         {
-          "p": "Thinner than the aortic valve (lower pressures)."
+          "list": [
+            "Leaflets are normally **avascular**: thin enough to be fed by diffusion from the blood. Small vessels, lymphatics, nerves and smooth muscle occur only at the **base** of the mitral and tricuspid leaflets.",
+            "**Valvular interstitial cells (VICs)** keep the matrix healthy for life. They come from the endocardial endothelium but look like fibroblasts; they express **vimentin** and **chondromodulin-1** (which blocks vessel growth).",
+            "When activated (development, disease) VICs become **myofibroblast-like** and switch on collagen, elastin, proteoglycan, α-smooth-muscle actin, **matrix metalloproteinases** and inflammatory cytokines → rapid remodelling."
+          ]
         },
         {
-          "list": [
-            "Covered by **endothelium** on both faces.",
-            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
-            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
-          ]
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Heart valves (p. 436–438), Fig. 13-8 and 13-9; Plate 32 Heart (p. 464)."
         }
       ]
     },
@@ -126,6 +132,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

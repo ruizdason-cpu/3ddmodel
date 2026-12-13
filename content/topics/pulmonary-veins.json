@@ -37,7 +37,16 @@
     "histology": {
       "blocks": [
         {
-          "p": "Thin-walled veins; near the atrium they are wrapped in **myocardial sleeves** (cardiomyocytes)."
+          "list": [
+            "Built like other large veins: thin intima and media, relatively thick adventitia.",
+            "**Myocardial sleeves**: extensions of **atrial cardiac muscle** reach into the walls of the great veins next to the heart. Their length, thickness and orientation vary from person to person."
+          ]
+        },
+        {
+          "note": "These sleeves of cardiomyocytes can start **atrial fibrillation**; post-mortem studies of pulmonary veins in AF patients often find sleeves with **abnormal cardiomyocytes**. This is the basis of **pulmonary vein isolation** by catheter ablation."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Large veins: myocardial sleeves (p. 457); Table 13-1 (p. 441)."
         }
       ]
     },
@@ -72,6 +81,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

@@ -27,6 +27,58 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Misma estructura que la [[mitral-valve|valva mitral]]: tres capas de tejido conjuntivo cubiertas de endocardio, ancladas al anillo fibroso derecho, con cuerdas tendinosas en la cara ventricular."
+        },
+        {
+          "h": "Capas de una valva AV"
+        },
+        {
+          "table": [
+            [
+              "Capa (de la cara atrial a la ventricular)",
+              "Formada por",
+              "Función"
+            ],
+            [
+              "Endotelio",
+              "Cubre ambas caras",
+              "Contacto con la sangre; por él difunden los nutrientes"
+            ],
+            [
+              "**Auricular (atrial)**",
+              "Tejido conjuntivo denso, colágeno ordenado, muchas **fibras y láminas elásticas**; algunos **cardiomiocitos de origen atrial** y pequeños haces de músculo liso",
+              "Permite que la valva se estire y retraiga; puede ajustar su rigidez al cerrarse"
+            ],
+            [
+              "**Esponjosa** (media)",
+              "Fibras de colágeno y elásticas laxas en abundante sustancia fundamental rica en **proteoglucanos y GAG**; delgada en la base y más gruesa hacia el borde libre",
+              "**Amortiguador** del cierre; flexibilidad; ayuda a que los bordes libres se aposicionen (coaptación)"
+            ],
+            [
+              "**Fibrosa** (cara ventricular)",
+              "**Colágeno tipo I (≈74 %) y III (≈24 %)** denso, fibras elásticas paralelas al borde libre; continua con el anillo fibroso y las **cuerdas**",
+              "**Resistencia y rigidez**"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Las valvas son normalmente **avasculares**: tan delgadas que se nutren por difusión desde la sangre. Solo hay pequeños vasos, linfáticos, nervios y músculo liso en la **base** de las valvas mitral y tricúspide.",
+            "Las **células intersticiales valvulares (CIV)** mantienen la matriz durante toda la vida. Proceden del endotelio endocárdico pero parecen fibroblastos; expresan **vimentina** y **condromodulina 1** (que impide la formación de vasos).",
+            "Cuando se activan (desarrollo, enfermedad) las CIV pasan a ser **similares a miofibroblastos** y expresan colágeno, elastina, proteoglucanos, actina α de músculo liso, **metaloproteinasas de la matriz** y citocinas inflamatorias → remodelado rápido."
+          ]
+        },
+        {
+          "note": "La fibrosis reumática y el cambio mixomatoso también pueden afectarla, aunque mucho menos que a la mitral. En la inflamación, la valva normalmente avascular adquiere vasos nuevos."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Válvulas cardíacas (págs. 436–438), figs. 13-8 y 13-9; Lámina 32 Corazón (pág. 464)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

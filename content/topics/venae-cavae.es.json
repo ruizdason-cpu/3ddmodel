@@ -48,6 +48,54 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Venas grandes"
+        },
+        {
+          "list": [
+            "Las venas de más de **10 mm** (cavas, porta, subclavia) se consideran «grandes».",
+            "**Íntima**: endotelio sobre lámina basal, poco tejido conjuntivo subendotelial y algunas células de músculo liso; el límite con la media suele ser poco claro.",
+            "**Media**: relativamente **delgada**: músculo liso circular, colágeno y algunos fibroblastos.",
+            "**Adventicia**: la capa **más gruesa**: colágeno, fibras elásticas, fibroblastos y muchos **haces longitudinales de músculo liso**; vasa vasorum.",
+            "**Mangas miocárdicas**: el músculo cardíaco atrial se prolonga en la adventicia de las **venas cavas superior e inferior** una longitud variable."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Vaso",
+              "Calibre",
+              "Pared"
+            ],
+            [
+              "Vénula poscapilar",
+              "10–50 µm",
+              "Endotelio + **pericitos**"
+            ],
+            [
+              "Vénula muscular",
+              "50–100 µm",
+              "Endotelio; 1–2 capas de músculo liso; adventicia delgada"
+            ],
+            [
+              "Vena pequeña y mediana",
+              "hasta 10 mm",
+              "Íntima a veces con una fina membrana elástica interna; **media mucho más delgada que en las arterias**; **adventicia más gruesa que la media**"
+            ],
+            [
+              "Vena grande (cavas, porta, subclavia)",
+              "> 10 mm",
+              "Íntima y media delgadas; **la adventicia es la capa más gruesa**, con **haces longitudinales de músculo liso**"
+            ]
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Venas grandes (pág. 457); Tabla 13-1 (pág. 441); Lámina 34 (pág. 468)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": []
     },

@@ -58,7 +58,48 @@
     "histology": {
       "blocks": [
         {
-          "p": "Large veins: thin media, **thick adventitia** with long bundles of smooth muscle. Atrial muscle extends a little into the SVC."
+          "h": "Large veins"
+        },
+        {
+          "list": [
+            "Veins wider than **10 mm** (venae cavae, portal, subclavian) are 'large'.",
+            "**Intima**: endothelium on basal lamina, a little subendothelial connective tissue and a few smooth muscle cells; the border with the media is often unclear.",
+            "**Media**: relatively **thin** – circular smooth muscle, collagen and some fibroblasts.",
+            "**Adventitia**: the **thickest** layer – collagen, elastic fibres, fibroblasts and many **longitudinal smooth muscle bundles**; vasa vasorum.",
+            "**Myocardial sleeves**: atrial cardiac muscle extends into the adventitia of the **superior and inferior venae cavae** for a variable length."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Vessel",
+              "Size",
+              "Wall"
+            ],
+            [
+              "Postcapillary venule",
+              "10–50 µm",
+              "Endothelium + **pericytes**"
+            ],
+            [
+              "Muscular venule",
+              "50–100 µm",
+              "Endothelium; 1–2 layers of smooth muscle; thin adventitia"
+            ],
+            [
+              "Small and medium vein",
+              "up to 10 mm",
+              "Intima sometimes with a thin internal elastic membrane; **media much thinner than in arteries**; **adventitia thicker than the media**"
+            ],
+            [
+              "Large vein (venae cavae, portal, subclavian)",
+              "> 10 mm",
+              "Thin intima and media; **adventitia is the thickest layer**, with **longitudinal smooth muscle bundles**"
+            ]
+          ]
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Large veins (p. 457); Table 13-1 (p. 441); Plate 34 (p. 468)."
         }
       ]
     },
@@ -89,6 +130,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

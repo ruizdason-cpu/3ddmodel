@@ -26,6 +26,29 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "El tronco pulmonar y las arterias pulmonares derecha e izquierda son **arterias elásticas**, con la misma estructura que la [[aorta|aorta]]: íntima con endotelio, media de láminas elásticas fenestradas alternando con músculo liso y una adventicia más delgada con vasa vasorum y nervios."
+        },
+        {
+          "list": [
+            "**Íntima** relativamente gruesa: endotelio (células alargadas en el sentido del flujo, unidas por uniones estrechas y comunicantes), tejido conjuntivo subendotelial cuya célula principal es el **músculo liso** y una membrana elástica interna difícil de ver porque es solo la más interna de muchas capas elásticas.",
+            "Las células endoteliales tienen **cuerpos de Weibel-Palade** (factor de von Willebrand y selectina P). Los anticuerpos anti-FvW se usan para identificar tumores de origen endotelial.",
+            "La **media** es la túnica más gruesa: **láminas elásticas fenestradas** concéntricas entre capas de músculo liso (en espiral de poca pendiente). La aorta casi no tiene al nacer y tiene **40–70 en el adulto**; la hipertensión aumenta su número y grosor. **Sin fibroblastos**: el músculo liso produce el colágeno, la elastina y la sustancia fundamental.",
+            "La **adventicia** mide menos de la mitad que la media: red laxa de fibras de colágeno y elásticas (no láminas), fibroblastos y macrófagos, **vasa vasorum** y **nervi vasorum** simpáticos (noradrenalina → vasoconstricción).",
+            "Cómo funciona la pared: se **distiende en sístole** (el colágeno de media y adventicia limita la distensión) y su **retracción elástica en diástole** mantiene la presión y el flujo y ayuda a cerrar las valvas semilunares.",
+            "Los **vasa vasorum** nutren la parte externa de la pared; la interna se nutre desde la luz. Los vasos de menos de unos **0,5 mm** no suelen tenerlos."
+          ]
+        },
+        {
+          "note": "Como la presión pulmonar es mucho menor que la sistémica, la pared del tronco pulmonar es más delgada que la de la aorta (conocimiento general, no una cifra de Ross)."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Arterias; Arterias grandes (elásticas) (págs. 447–450)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

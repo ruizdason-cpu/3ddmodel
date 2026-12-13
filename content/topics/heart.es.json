@@ -148,6 +148,66 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Las tres capas de la pared cardíaca"
+        },
+        {
+          "table": [
+            [
+              "Capa",
+              "Formada por",
+              "Contiene"
+            ],
+            [
+              "**Endocardio** (interna)",
+              "Endotelio + fino tejido conjuntivo subendotelial; una capa media de tejido conjuntivo con **células de músculo liso**; una capa profunda **subendocárdica** de tejido conjuntivo que se continúa con el miocardio",
+              "El **sistema de conducción** (fibras de Purkinje) discurre por la capa subendocárdica"
+            ],
+            [
+              "**Miocardio** (media)",
+              "Músculo cardíaco: la mayor parte del corazón",
+              "Delgado en los atrios (baja presión), grueso en los ventrículos, máximo en el ventrículo izquierdo"
+            ],
+            [
+              "**Epicardio** (externa) = lámina visceral del pericardio seroso",
+              "Una capa de **células mesoteliales** sobre tejido conjuntivo y **adiposo**",
+              "Las arterias coronarias, las venas cardíacas y los nervios, protegidos por la grasa"
+            ]
+          ]
+        },
+        {
+          "h": "Pericardio"
+        },
+        {
+          "list": [
+            "**Pericardio fibroso**: saco externo resistente de tejido conjuntivo denso.",
+            "La **lámina parietal serosa** lo tapiza; en la raíz de los grandes vasos se refleja como **lámina visceral** (epicardio). Ambas están revestidas por mesotelio.",
+            "La **cavidad pericárdica** entre ambas contiene normalmente solo **15–50 mL** de líquido seroso."
+          ]
+        },
+        {
+          "note": "**Taponamiento cardíaco**: se acumula rápidamente líquido o sangre en la cavidad pericárdica (traumatismo, rotura miocárdica, pericarditis) y comprime el corazón, que no puede llenarse. Se alivia con **pericardiocentesis**."
+        },
+        {
+          "h": "Esqueleto fibroso"
+        },
+        {
+          "list": [
+            "**Tejido conjuntivo denso irregular**: cuatro **anillos fibrosos** alrededor de los orificios valvulares, dos **trígonos fibrosos** que los unen y las **porciones membranosas** de los tabiques interatrial e interventricular.",
+            "Da puntos de fijación independientes al músculo atrial y ventricular y a las valvas.",
+            "Actúa como **aislante eléctrico**: los impulsos solo pasan de atrios a ventrículos por el sistema de conducción (el [[his-purkinje|fascículo AV]] atraviesa el tabique membranoso)."
+          ]
+        },
+        {
+          "p": "El corazón tiene además una **circulación coronaria** (dos arterias coronarias y venas cardíacas que van sobre todo al seno coronario); ver [[coronary-arteries|arterias coronarias]] para su pared. El músculo cardíaco se describe en [[ventricles|ventrículos]]."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Corazón; Pared del corazón (págs. 433–436); Lámina 32 Corazón (pág. 464). Números de página del libro."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

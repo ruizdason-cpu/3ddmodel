@@ -36,10 +36,23 @@
     "histology": {
       "blocks": [
         {
+          "p": "The pulmonary trunk and the right and left pulmonary arteries are **elastic arteries**, built like the [[aorta|aorta]]: endothelium-lined intima, a media of fenestrated elastic lamellae alternating with smooth muscle, and a thinner adventitia with vasa vasorum and nerves."
+        },
+        {
           "list": [
-            "Trunk and main branches are elastic arteries with thinner walls than the aorta; smaller branches are muscular.",
-            "Pulmonary hypertension: medial thickening, intimal fibrosis, **plexiform lesions**."
+            "**Intima** relatively thick: endothelium (cells elongated along the flow, joined by tight and gap junctions), subendothelial connective tissue whose main cell is **smooth muscle**, and an internal elastic membrane that is hard to see because it is just the innermost of many elastic layers.",
+            "Endothelial cells contain **Weibel–Palade bodies** (von Willebrand factor and P-selectin). Anti-vWF antibodies are used to identify tumours of endothelial origin.",
+            "**Media** is the thickest tunic: **fenestrated elastic lamellae** in concentric layers between layers of smooth muscle (in a low spiral). The aorta has almost none at birth and **40–70 in the adult**; hypertension increases their number and thickness. **No fibroblasts**: smooth muscle makes the collagen, elastin and ground substance.",
+            "**Adventitia** less than half as thick as the media: loose network of collagen and elastic fibres (not sheets), fibroblasts and macrophages, **vasa vasorum** and sympathetic **nervi vasorum** (noradrenaline → vasoconstriction).",
+            "How the wall works: it **stretches in systole** (collagen in media and adventitia limits the stretch) and its **elastic recoil in diastole** keeps pressure and flow going and helps close the semilunar valves.",
+            "**Vasa vasorum** feed the outer wall; the inner wall is fed from the lumen. Vessels under about **0.5 mm** usually have none."
           ]
+        },
+        {
+          "note": "Because pulmonary pressure is much lower than systemic pressure, the pulmonary trunk's wall is thinner than the aorta's (general knowledge, not a Ross figure)."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Arteries; Large (elastic) arteries (p. 447–450)."
         }
       ]
     },
@@ -104,6 +117,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

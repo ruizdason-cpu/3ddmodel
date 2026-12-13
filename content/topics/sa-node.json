@@ -35,10 +35,17 @@
       "blocks": [
         {
           "list": [
-            "Small, pale, spindle-shaped **nodal (P) cells** with few, disorganised myofibrils.",
-            "Few gap junctions (mostly connexin 45, little connexin 43) → slow conduction inside the node.",
-            "Cells sit in a **dense collagen matrix**; fibrous tissue increases with age (one cause of sick sinus syndrome)."
+            "A cluster of **specialised (nodal) cardiac muscle cells** near the junction of the SVC and the right atrium.",
+            "Nodal cells are **smaller** than atrial muscle cells, have **few myofibrils** and **lack typical intercalated discs**.",
+            "Two functional groups: **P cells** (pacemaker cells, in elongated clusters in the middle of the node) generate the impulse; **T cells** (transitional cells) pass it on to the right atrial muscle.",
+            "Rich autonomic innervation: short **parasympathetic** postganglionic fibres (from neurons inside the heart, vagus) and **sympathetic** fibres (cord segments T1–T6, via cervical and thoracic sympathetic ganglia) end mainly in the SA and AV nodes."
           ]
+        },
+        {
+          "note": "**Sick sinus syndrome**: age-related **degeneration of nodal myocytes**, mostly in older people; the commonest reason worldwide for implanting a pacemaker. Failure of **P cells** → sinus pauses (3 s or more); failure of **T cells** → **SA exit block**. Slow rates may alternate with fast ones (brady–tachy)."
+        },
+        {
+          "src": "Ross & Pawlina, Histology: A Text and Atlas 8th ed. (Spanish edition), ch. 13 Cardiovascular system › Intrinsic and systemic regulation of heart rate (p. 438–440)."
         }
       ]
     },
@@ -118,6 +125,7 @@
     }
   },
   "sources": [
-    "moore-8"
+    "moore-8",
+    "ross-8"
   ]
 }

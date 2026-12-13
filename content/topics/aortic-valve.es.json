@@ -47,6 +47,60 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Valva **semilunar**: tres válvulas de tejido conjuntivo cubiertas de endotelio, sin cuerdas. El orden de las capas se invierte respecto a las valvas AV: la **fibrosa mira hacia la arteria**."
+        },
+        {
+          "h": "Capas de una válvula semilunar"
+        },
+        {
+          "table": [
+            [
+              "Capa (de la cara arterial a la ventricular)",
+              "Formada por",
+              "Función"
+            ],
+            [
+              "**Fibrosa** (cara aórtica / pulmonar)",
+              "Colágeno I y III denso, fibras elásticas paralelas al borde libre; continua con el anillo fibroso",
+              "Resistencia: soporta la contrapresión de la valva cerrada en diástole"
+            ],
+            [
+              "**Esponjosa** (media)",
+              "Fibras laxas en sustancia fundamental rica en proteoglucanos/GAG, más gruesa hacia el borde libre",
+              "Amortiguador; flexibilidad"
+            ],
+            [
+              "**Ventricular** (cara ventricular)",
+              "Tejido conjuntivo denso con muchas **fibras y láminas elásticas**",
+              "Estiramiento y retracción en cada latido"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Las valvas son normalmente **avasculares**: tan delgadas que se nutren por difusión desde la sangre. Solo hay pequeños vasos, linfáticos, nervios y músculo liso en la **base** de las valvas mitral y tricúspide.",
+            "Las **células intersticiales valvulares (CIV)** mantienen la matriz durante toda la vida. Proceden del endotelio endocárdico pero parecen fibroblastos; expresan **vimentina** y **condromodulina 1** (que impide la formación de vasos).",
+            "Cuando se activan (desarrollo, enfermedad) las CIV pasan a ser **similares a miofibroblastos** y expresan colágeno, elastina, proteoglucanos, actina α de músculo liso, **metaloproteinasas de la matriz** y citocinas inflamatorias → remodelado rápido."
+          ]
+        },
+        {
+          "h": "Enfermedad"
+        },
+        {
+          "list": [
+            "**Estenosis aórtica calcificada degenerativa**: la calcificación empieza **dentro de las células intersticiales valvulares**; las válvulas se engruesan y forman nódulos de calcio.",
+            "La **cardiopatía reumática** afecta a la valva aórtica en un **20–25 %** de los casos (fibrosis, vasos nuevos, válvulas gruesas y rígidas).",
+            "La calcificación también es un hallazgo tardío en la enfermedad renal crónica y en los ancianos."
+          ]
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Válvulas cardíacas (págs. 436–438), figs. 13-8 y 13-9; Lámina 32 Corazón (pág. 464)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {

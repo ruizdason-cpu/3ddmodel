@@ -26,6 +26,22 @@
         }
       ]
     },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Estructura de vena grande: íntima y media delgadas, adventicia relativamente gruesa.",
+            "**Mangas miocárdicas**: prolongaciones del **músculo cardíaco atrial** penetran en la pared de las grandes venas próximas al corazón. Su longitud, grosor y orientación varían entre personas."
+          ]
+        },
+        {
+          "note": "Estas mangas de cardiomiocitos pueden desencadenar **fibrilación auricular**; los estudios post mortem de las venas pulmonares de pacientes con FA encuentran a menudo mangas con **cardiomiocitos alterados**. Es la base del **aislamiento de venas pulmonares** mediante ablación con catéter."
+        },
+        {
+          "src": "Ross y Pawlina, Histología: Texto y Atlas, 8.ª ed., cap. 13 Sistema cardiovascular › Venas grandes: mangas miocárdicas (pág. 457); Tabla 13-1 (pág. 441)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
