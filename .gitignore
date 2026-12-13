@@ -1,0 +1,6 @@
+# Original big downloads (BodyParts3D etc.) stay on your computer, never in git.
+raw/*
+!raw/.gitkeep
+!raw/README.md
+node_modules/
+.DS_Store

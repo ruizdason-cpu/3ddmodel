@@ -1,0 +1,12 @@
+{
+  "_readme": "Template / placeholder. See sa-node.json.",
+  "id": "heart",
+  "title": "Heart",
+  "tags": [],
+  "tabs": {
+    "histology": { "blocks": [] },
+    "physiology": { "blocks": [] },
+    "pharmacology": { "blocks": [] },
+    "biochemistry": { "blocks": [] }
+  }
+}

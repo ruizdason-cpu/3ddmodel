@@ -1,0 +1,59 @@
+{
+  "_readme": "One entry per 3D part. 'id' is the shared key used by content files. 'parent' makes the nesting (body > heart > conduction-system > sa-node). Parts load only when their parent is opened. Add detail by adding a file + an entry here + a content file: no code changes.",
+  "version": 1,
+  "units": "millimetres, BodyParts3D coordinate system (see CREDITS.md)",
+  "parts": [
+    {
+      "id": "body",
+      "name": "Whole body (simplified)",
+      "parent": null,
+      "file": null,
+      "source": "bodyparts3d-3.0",
+      "content": "content/body/body.json",
+      "status": "planned"
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "parent": "body",
+      "file": null,
+      "source": "bodyparts3d-3.0+4.0",
+      "content": "content/heart/heart.json",
+      "status": "planned"
+    },
+    {
+      "id": "sa-node",
+      "name": "Sinoatrial (SA) node",
+      "parent": "heart",
+      "file": null,
+      "source": "own-schematic",
+      "schematic": true,
+      "position_mm": null,
+      "content": "content/heart/sa-node.json",
+      "status": "planned"
+    },
+    {
+      "id": "av-node",
+      "name": "Atrioventricular (AV) node",
+      "parent": "heart",
+      "file": null,
+      "source": "own-schematic",
+      "schematic": true,
+      "position_mm": null,
+      "content": "content/heart/av-node.json",
+      "status": "planned"
+    }
+  ],
+  "_fields": {
+    "id": "unique short name, lowercase-with-dashes",
+    "parent": "id of the part this sits inside, or null for the top",
+    "file": "path to the .glb model, or null while not made yet",
+    "source": "where the shape came from: bodyparts3d-3.0, bodyparts3d-4.0, own-schematic",
+    "fma": "optional anatomy catalogue ID, e.g. FMA7096 (right atrium)",
+    "schematic": "true when the position/shape is drawn by us, not from the dataset",
+    "position_mm": "[x, y, z] for own parts; null until placed",
+    "content": "path to the study-notes JSON for this part",
+    "tags": "optional list; shared tags live in content/tags.json",
+    "status": "planned | draft | done"
+  }
+}

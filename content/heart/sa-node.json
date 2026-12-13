@@ -1,0 +1,12 @@
+{
+  "_readme": "Template / placeholder. Replace the text with your own notes. Four tabs, each a list of short blocks. 'tags' link this item to others.",
+  "id": "sa-node",
+  "title": "Sinoatrial (SA) node",
+  "tags": ["conduction", "pacemaker", "autonomic"],
+  "tabs": {
+    "histology": { "blocks": [] },
+    "physiology": { "blocks": [] },
+    "pharmacology": { "blocks": [] },
+    "biochemistry": { "blocks": [] }
+  }
+}

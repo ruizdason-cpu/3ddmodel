@@ -1,0 +1,12 @@
+{
+  "_readme": "Template / placeholder. See sa-node.json.",
+  "id": "av-node",
+  "title": "Atrioventricular (AV) node",
+  "tags": ["conduction"],
+  "tabs": {
+    "histology": { "blocks": [] },
+    "physiology": { "blocks": [] },
+    "pharmacology": { "blocks": [] },
+    "biochemistry": { "blocks": [] }
+  }
+}

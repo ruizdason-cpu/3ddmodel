@@ -1,0 +1,8 @@
+{
+  "_readme": "Shared tags link related items across parts and across the four tabs. A tag is defined once here; parts and content files refer to it by id.",
+  "tags": [
+    { "id": "conduction", "name": "Cardiac conduction system", "related": ["pacemaker"] },
+    { "id": "pacemaker", "name": "Pacemaker activity", "related": ["conduction", "autonomic"] },
+    { "id": "autonomic", "name": "Autonomic control of the heart", "related": ["pacemaker"] }
+  ]
+}
