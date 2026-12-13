@@ -1,0 +1,22 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "cavity-right-atrium",
+  "title": "Right atrium (cavity)",
+  "tags": [
+    "cardiac-cycle"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "wall-ventricles",
+  "title": "Ventricular wall (both ventricles and septum)",
+  "tags": [
+    "myocardium"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

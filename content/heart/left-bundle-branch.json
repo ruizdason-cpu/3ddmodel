@@ -1,0 +1,22 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "left-bundle-branch",
+  "title": "Left bundle branch (anterior and posterior fascicles)",
+  "tags": [
+    "conduction"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

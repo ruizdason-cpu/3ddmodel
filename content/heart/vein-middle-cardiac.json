@@ -1,0 +1,22 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "vein-middle-cardiac",
+  "title": "Middle cardiac vein",
+  "tags": [
+    "coronary-circulation"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

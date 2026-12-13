@@ -1,0 +1,22 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "coronary-lad",
+  "title": "Left anterior descending artery (with diagonal and septal branches)",
+  "tags": [
+    "coronary-circulation"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

@@ -22,3 +22,9 @@ button:hover { background: #2e3d52; }
 #hint { position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px;
         opacity: .55; text-align: center; pointer-events: none; }
 @media (min-width: 700px) { #card { left: auto; right: 14px; bottom: 40px; width: 340px; } }
+#back { display: block; width: 100%; margin-bottom: 6px; background: #3a5070; }
+#back[hidden], #openView[hidden], #sliderWrap[hidden] { display: none; }
+#viewName { font-weight: 600; padding: 6px 4px 2px; }
+#sliderWrap { padding: 6px 4px; font-size: 13px; }
+#slider { width: 100%; }
+#openView { width: 100%; margin-bottom: 8px; background: #7a2a2a; border-color: #a04040; font-weight: 600; }

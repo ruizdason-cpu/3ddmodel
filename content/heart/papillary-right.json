@@ -1,0 +1,23 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "papillary-right",
+  "title": "Papillary muscles of right ventricle",
+  "tags": [
+    "cardiac-valves",
+    "cardiac-cycle"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

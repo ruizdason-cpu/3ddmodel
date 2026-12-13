@@ -1,7 +1,87 @@
 {
-  "_readme": "One entry per 3D part. 'id' is the shared key used by content files. 'parent' makes the nesting (body > heart > conduction-system > sa-node). Parts load only when their parent is opened. Add detail by adding a file + an entry here + a content file: no code changes.",
+  "_readme": "One entry per 3D part. 'id' is the shared key used by content files. 'parent' makes the nesting (body > heart > sa-node). 'views' lists the screens and their layer toggles; a part appears in the view whose root is its parent. Parts load only when their view is opened. Add detail by adding a file + an entry here + a content file: no code changes.",
   "version": 1,
-  "units": "millimetres, BodyParts3D coordinate system (see CREDITS.md)",
+  "units": "millimetres in BodyParts3D v3.0 coordinates (x = patient's left, y = posterior, z = up) for every *_mm value; .glb files are already converted to viewer axes in metres",
+  "views": {
+    "body": {
+      "name": "Whole body",
+      "root": "body",
+      "layers": [
+        {
+          "id": "skin",
+          "label": "Skin (see-through)",
+          "on": true
+        },
+        {
+          "id": "skeleton",
+          "label": "Skeleton",
+          "on": false
+        },
+        {
+          "id": "organs",
+          "label": "Organs",
+          "on": true
+        },
+        {
+          "id": "vessels",
+          "label": "Major vessels",
+          "on": true
+        },
+        {
+          "id": "nervous",
+          "label": "Brain & spinal cord",
+          "on": true
+        }
+      ]
+    },
+    "heart": {
+      "name": "Heart",
+      "root": "heart",
+      "back": "body",
+      "opacitySlider": {
+        "layer": "walls",
+        "label": "Walls: see-through \u2194 solid",
+        "value": 0.35
+      },
+      "layers": [
+        {
+          "id": "walls",
+          "label": "Heart walls",
+          "on": true
+        },
+        {
+          "id": "chambers",
+          "label": "Chambers (blood inside)",
+          "on": false
+        },
+        {
+          "id": "valves",
+          "label": "Valves & papillary muscles",
+          "on": true
+        },
+        {
+          "id": "conduction",
+          "label": "Conduction system (schematic)",
+          "on": true
+        },
+        {
+          "id": "coronary",
+          "label": "Coronary arteries",
+          "on": true
+        },
+        {
+          "id": "veins",
+          "label": "Cardiac veins",
+          "on": true
+        },
+        {
+          "id": "great",
+          "label": "Great vessels",
+          "on": true
+        }
+      ]
+    }
+  },
   "parts": [
     {
       "id": "body",
@@ -25,7 +105,8 @@
       "opacity": 1.0,
       "fma": [
         "FMA7274"
-      ]
+      ],
+      "opens": "heart"
     },
     {
       "id": "sa-node",
@@ -34,9 +115,29 @@
       "file": null,
       "source": "own-schematic",
       "schematic": true,
-      "position_mm": null,
       "content": "content/heart/sa-node.json",
-      "status": "planned"
+      "status": "draft",
+      "layer": "conduction",
+      "color": "#ffd23f",
+      "opacity": 1.0,
+      "shape": {
+        "type": "ellipsoid",
+        "center_mm": [
+          -27.0,
+          -120.5,
+          1286.0
+        ],
+        "axis_mm": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "radii_mm": [
+          2.5,
+          2.5,
+          7.0
+        ]
+      }
     },
     {
       "id": "av-node",
@@ -45,9 +146,29 @@
       "file": null,
       "source": "own-schematic",
       "schematic": true,
-      "position_mm": null,
       "content": "content/heart/av-node.json",
-      "status": "planned"
+      "status": "draft",
+      "layer": "conduction",
+      "color": "#ff9f1c",
+      "opacity": 1.0,
+      "shape": {
+        "type": "ellipsoid",
+        "center_mm": [
+          3.4,
+          -109.4,
+          1240.6
+        ],
+        "axis_mm": [
+          0.5,
+          -0.1,
+          0.9
+        ],
+        "radii_mm": [
+          2.0,
+          2.0,
+          4.0
+        ]
+      }
     },
     {
       "id": "skin",
@@ -603,6 +724,759 @@
       ],
       "content": null,
       "status": "draft"
+    },
+    {
+      "id": "wall-ventricles",
+      "name": "Ventricular wall (both ventricles and septum)",
+      "parent": "heart",
+      "file": "models/heart/wall-ventricles.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "walls",
+      "color": "#b8574f",
+      "opacity": 0.35,
+      "content": "content/heart/wall-ventricles.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2428"
+      ]
+    },
+    {
+      "id": "wall-right-atrium",
+      "name": "Right atrial wall",
+      "parent": "heart",
+      "file": "models/heart/wall-right-atrium.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "walls",
+      "color": "#b8574f",
+      "opacity": 0.35,
+      "content": "content/heart/wall-right-atrium.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2439"
+      ]
+    },
+    {
+      "id": "wall-left-atrium",
+      "name": "Left atrial wall",
+      "parent": "heart",
+      "file": "models/heart/wall-left-atrium.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "walls",
+      "color": "#b8574f",
+      "opacity": 0.35,
+      "content": "content/heart/wall-left-atrium.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2438"
+      ]
+    },
+    {
+      "id": "cavity-right-atrium",
+      "name": "Right atrium (cavity)",
+      "parent": "heart",
+      "file": "models/heart/cavity-right-atrium.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "chambers",
+      "color": "#4a6fc2",
+      "opacity": 1.0,
+      "content": "content/heart/cavity-right-atrium.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2424"
+      ]
+    },
+    {
+      "id": "cavity-right-ventricle",
+      "name": "Right ventricle (cavity)",
+      "parent": "heart",
+      "file": "models/heart/cavity-right-ventricle.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "chambers",
+      "color": "#3d5db0",
+      "opacity": 1.0,
+      "content": "content/heart/cavity-right-ventricle.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2423"
+      ]
+    },
+    {
+      "id": "cavity-left-atrium",
+      "name": "Left atrium (cavity)",
+      "parent": "heart",
+      "file": "models/heart/cavity-left-atrium.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "chambers",
+      "color": "#d0453c",
+      "opacity": 1.0,
+      "content": "content/heart/cavity-left-atrium.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2425"
+      ]
+    },
+    {
+      "id": "cavity-left-ventricle",
+      "name": "Left ventricle (cavity)",
+      "parent": "heart",
+      "file": "models/heart/cavity-left-ventricle.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "chambers",
+      "color": "#c0392b",
+      "opacity": 1.0,
+      "content": "content/heart/cavity-left-ventricle.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2422"
+      ]
+    },
+    {
+      "id": "valve-tricuspid",
+      "name": "Tricuspid valve (anterior, posterior, septal leaflets)",
+      "parent": "heart",
+      "file": "models/heart/valve-tricuspid.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#f2e6c9",
+      "opacity": 1.0,
+      "content": "content/heart/valve-tricuspid.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2421",
+        "FJ2433",
+        "FJ2436"
+      ]
+    },
+    {
+      "id": "valve-pulmonary",
+      "name": "Pulmonary valve (three cusps)",
+      "parent": "heart",
+      "file": "models/heart/valve-pulmonary.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#f2e6c9",
+      "opacity": 1.0,
+      "content": "content/heart/valve-pulmonary.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2417",
+        "FJ2427",
+        "FJ2434"
+      ]
+    },
+    {
+      "id": "valve-mitral",
+      "name": "Mitral valve (anterior and posterior leaflets)",
+      "parent": "heart",
+      "file": "models/heart/valve-mitral.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#f2e6c9",
+      "opacity": 1.0,
+      "content": "content/heart/valve-mitral.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2420",
+        "FJ2432"
+      ]
+    },
+    {
+      "id": "valve-aortic",
+      "name": "Aortic valve (right, left and non-coronary cusps)",
+      "parent": "heart",
+      "file": "models/heart/valve-aortic.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#f2e6c9",
+      "opacity": 1.0,
+      "content": "content/heart/valve-aortic.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2435",
+        "FJ2426",
+        "FJ2431"
+      ]
+    },
+    {
+      "id": "papillary-right",
+      "name": "Papillary muscles of right ventricle",
+      "parent": "heart",
+      "file": "models/heart/papillary-right.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#a0453c",
+      "opacity": 1.0,
+      "content": "content/heart/papillary-right.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2419",
+        "FJ2430",
+        "FJ2437"
+      ]
+    },
+    {
+      "id": "papillary-left",
+      "name": "Papillary muscles of left ventricle",
+      "parent": "heart",
+      "file": "models/heart/papillary-left.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "valves",
+      "color": "#a0453c",
+      "opacity": 1.0,
+      "content": "content/heart/papillary-left.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2418",
+        "FJ2429"
+      ]
+    },
+    {
+      "id": "coronary-left-main",
+      "name": "Left main coronary artery",
+      "parent": "heart",
+      "file": "models/heart/coronary-left-main.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "coronary",
+      "color": "#e8433a",
+      "opacity": 1.0,
+      "content": "content/heart/coronary-left-main.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2737"
+      ]
+    },
+    {
+      "id": "coronary-lad",
+      "name": "Left anterior descending artery (with diagonal and septal branches)",
+      "parent": "heart",
+      "file": "models/heart/coronary-lad.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "coronary",
+      "color": "#e8433a",
+      "opacity": 1.0,
+      "content": "content/heart/coronary-lad.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2631",
+        "FJ2633",
+        "FJ2634",
+        "FJ2635",
+        "FJ2636",
+        "FJ2637",
+        "FJ2638",
+        "FJ2639",
+        "FJ2640",
+        "FJ2642",
+        "FJ2648",
+        "FJ2643",
+        "FJ2644",
+        "FJ2632",
+        "FJ2645",
+        "FJ2646",
+        "FJ2647",
+        "FJ2641",
+        "FJ2732",
+        "FJ2733",
+        "FJ2734"
+      ]
+    },
+    {
+      "id": "coronary-circumflex",
+      "name": "Circumflex artery",
+      "parent": "heart",
+      "file": "models/heart/coronary-circumflex.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "coronary",
+      "color": "#e8433a",
+      "opacity": 1.0,
+      "content": "content/heart/coronary-circumflex.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2649",
+        "FJ2650",
+        "FJ2651",
+        "FJ2652",
+        "FJ2653",
+        "FJ2654"
+      ]
+    },
+    {
+      "id": "coronary-rca",
+      "name": "Right coronary artery (with marginal, conus and ventricular branches)",
+      "parent": "heart",
+      "file": "models/heart/coronary-rca.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "coronary",
+      "color": "#e8433a",
+      "opacity": 1.0,
+      "content": "content/heart/coronary-rca.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2723",
+        "FJ2667",
+        "FJ2668",
+        "FJ2672",
+        "FJ2674",
+        "FJ2675",
+        "FJ2670",
+        "FJ2676",
+        "FJ2671",
+        "FJ2673",
+        "FJ2677",
+        "FJ2714",
+        "FJ2716",
+        "FJ2717",
+        "FJ2718",
+        "FJ2719",
+        "FJ2720",
+        "FJ2721",
+        "FJ2722"
+      ]
+    },
+    {
+      "id": "coronary-pda",
+      "name": "Posterior descending (interventricular) artery",
+      "parent": "heart",
+      "file": "models/heart/coronary-pda.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "coronary",
+      "color": "#e8433a",
+      "opacity": 1.0,
+      "content": "content/heart/coronary-pda.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2692",
+        "FJ2693",
+        "FJ2694",
+        "FJ2695",
+        "FJ2696",
+        "FJ2697",
+        "FJ2698",
+        "FJ2699",
+        "FJ2700",
+        "FJ2735",
+        "FJ2736"
+      ]
+    },
+    {
+      "id": "vein-coronary-sinus",
+      "name": "Coronary sinus",
+      "parent": "heart",
+      "file": "models/heart/vein-coronary-sinus.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "veins",
+      "color": "#4b6fd1",
+      "opacity": 1.0,
+      "content": "content/heart/vein-coronary-sinus.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2655"
+      ]
+    },
+    {
+      "id": "vein-great-cardiac",
+      "name": "Great cardiac vein (with anterior interventricular vein)",
+      "parent": "heart",
+      "file": "models/heart/vein-great-cardiac.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "veins",
+      "color": "#4b6fd1",
+      "opacity": 1.0,
+      "content": "content/heart/vein-great-cardiac.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2656",
+        "FJ2657",
+        "FJ2658",
+        "FJ2659",
+        "FJ2660",
+        "FJ2661",
+        "FJ2662",
+        "FJ2663",
+        "FJ2664",
+        "FJ2665"
+      ]
+    },
+    {
+      "id": "vein-middle-cardiac",
+      "name": "Middle cardiac vein",
+      "parent": "heart",
+      "file": "models/heart/vein-middle-cardiac.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "veins",
+      "color": "#4b6fd1",
+      "opacity": 1.0,
+      "content": "content/heart/vein-middle-cardiac.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2678",
+        "FJ2679",
+        "FJ2680",
+        "FJ2681",
+        "FJ2682",
+        "FJ2683",
+        "FJ2684",
+        "FJ2685",
+        "FJ2686",
+        "FJ2687",
+        "FJ2688",
+        "FJ2689",
+        "FJ2690",
+        "FJ2691"
+      ]
+    },
+    {
+      "id": "vein-small-cardiac",
+      "name": "Small cardiac vein",
+      "parent": "heart",
+      "file": "models/heart/vein-small-cardiac.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "veins",
+      "color": "#4b6fd1",
+      "opacity": 1.0,
+      "content": "content/heart/vein-small-cardiac.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2724",
+        "FJ2731"
+      ]
+    },
+    {
+      "id": "vein-other-cardiac",
+      "name": "Other cardiac veins (posterior LV, marginal, anterior cardiac)",
+      "parent": "heart",
+      "file": "models/heart/vein-other-cardiac.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "veins",
+      "color": "#4b6fd1",
+      "opacity": 1.0,
+      "content": "content/heart/vein-other-cardiac.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2701",
+        "FJ2706",
+        "FJ2707",
+        "FJ2708",
+        "FJ2709",
+        "FJ2710",
+        "FJ2711",
+        "FJ2712",
+        "FJ2713",
+        "FJ2703",
+        "FJ2704",
+        "FJ2705",
+        "FJ2727",
+        "FJ2728",
+        "FJ2729",
+        "FJ2725",
+        "FJ2730"
+      ]
+    },
+    {
+      "id": "great-aorta",
+      "name": "Aorta (ascending part and arch)",
+      "parent": "heart",
+      "file": "models/heart/great-aorta.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "great",
+      "color": "#d9534f",
+      "opacity": 1.0,
+      "content": "content/heart/great-aorta.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ3413",
+        "FJ3411"
+      ]
+    },
+    {
+      "id": "great-pulmonary-arteries",
+      "name": "Pulmonary trunk and pulmonary arteries",
+      "parent": "heart",
+      "file": "models/heart/great-pulmonary-arteries.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "great",
+      "color": "#8e6bbf",
+      "opacity": 1.0,
+      "content": "content/heart/great-pulmonary-arteries.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2966",
+        "FJ2924",
+        "FJ3019"
+      ]
+    },
+    {
+      "id": "great-svc",
+      "name": "Superior vena cava",
+      "parent": "heart",
+      "file": "models/heart/great-svc.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "great",
+      "color": "#5b7bd5",
+      "opacity": 1.0,
+      "content": "content/heart/great-svc.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ3645"
+      ]
+    },
+    {
+      "id": "great-ivc",
+      "name": "Inferior vena cava (end near the heart)",
+      "parent": "heart",
+      "file": "models/heart/great-ivc.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "great",
+      "color": "#5b7bd5",
+      "opacity": 1.0,
+      "content": "content/heart/great-ivc.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ3441",
+        "FJ3659"
+      ]
+    },
+    {
+      "id": "great-pulmonary-veins",
+      "name": "Pulmonary veins",
+      "parent": "heart",
+      "file": "models/heart/great-pulmonary-veins.glb",
+      "source": "bodyparts3d-4.0",
+      "layer": "great",
+      "color": "#b07ad6",
+      "opacity": 1.0,
+      "content": "content/heart/great-pulmonary-veins.json",
+      "status": "draft",
+      "v4_elements": [
+        "FJ2944",
+        "FJ2950",
+        "FJ2955",
+        "FJ2925",
+        "FJ2933",
+        "FJ3040",
+        "FJ3020",
+        "FJ3031"
+      ]
+    },
+    {
+      "id": "his-bundle",
+      "name": "Bundle of His",
+      "parent": "heart",
+      "file": null,
+      "source": "own-schematic",
+      "schematic": true,
+      "layer": "conduction",
+      "color": "#ffb347",
+      "opacity": 1.0,
+      "content": "content/heart/his-bundle.json",
+      "status": "draft",
+      "shape": {
+        "type": "tubes",
+        "radius_mm": 1.2,
+        "paths_mm": [
+          [
+            [
+              3.4,
+              -109.4,
+              1240.6
+            ],
+            [
+              3.2,
+              -114.2,
+              1241.7
+            ],
+            [
+              2.9,
+              -118.9,
+              1242.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "right-bundle-branch",
+      "name": "Right bundle branch",
+      "parent": "heart",
+      "file": null,
+      "source": "own-schematic",
+      "schematic": true,
+      "layer": "conduction",
+      "color": "#ffc46b",
+      "opacity": 1.0,
+      "content": "content/heart/right-bundle-branch.json",
+      "status": "draft",
+      "shape": {
+        "type": "tubes",
+        "radius_mm": 0.9,
+        "paths_mm": [
+          [
+            [
+              2.9,
+              -118.9,
+              1242.7
+            ],
+            [
+              9.7,
+              -125.5,
+              1236.5
+            ],
+            [
+              15.2,
+              -130.1,
+              1232.2
+            ],
+            [
+              20.3,
+              -134.5,
+              1228.4
+            ],
+            [
+              26.8,
+              -140.9,
+              1223.4
+            ],
+            [
+              33.2,
+              -147.6,
+              1219.5
+            ],
+            [
+              39.2,
+              -153.3,
+              1216.0
+            ],
+            [
+              43.0,
+              -158.7,
+              1211.3
+            ],
+            [
+              44.7,
+              -163.9,
+              1206.3
+            ],
+            [
+              47.1,
+              -166.9,
+              1203.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "left-bundle-branch",
+      "name": "Left bundle branch (anterior and posterior fascicles)",
+      "parent": "heart",
+      "file": null,
+      "source": "own-schematic",
+      "schematic": true,
+      "layer": "conduction",
+      "color": "#ffc46b",
+      "opacity": 1.0,
+      "content": "content/heart/left-bundle-branch.json",
+      "status": "draft",
+      "shape": {
+        "type": "tubes",
+        "radius_mm": 0.9,
+        "paths_mm": [
+          [
+            [
+              2.9,
+              -118.9,
+              1242.7
+            ],
+            [
+              16.7,
+              -121.9,
+              1239.0
+            ],
+            [
+              23.3,
+              -127.2,
+              1234.6
+            ],
+            [
+              29.2,
+              -131.9,
+              1230.5
+            ],
+            [
+              34.7,
+              -136.8,
+              1226.5
+            ],
+            [
+              39.5,
+              -141.1,
+              1221.0
+            ],
+            [
+              44.8,
+              -145.0,
+              1213.9
+            ],
+            [
+              51.4,
+              -150.0,
+              1208.2
+            ],
+            [
+              56.5,
+              -154.7,
+              1205.4
+            ]
+          ],
+          [
+            [
+              2.9,
+              -118.9,
+              1242.7
+            ],
+            [
+              16.7,
+              -121.9,
+              1239.0
+            ],
+            [
+              23.3,
+              -127.2,
+              1234.6
+            ],
+            [
+              29.2,
+              -131.9,
+              1230.5
+            ],
+            [
+              35.2,
+              -136.9,
+              1225.8
+            ],
+            [
+              42.0,
+              -142.3,
+              1217.9
+            ],
+            [
+              51.9,
+              -145.1,
+              1209.0
+            ],
+            [
+              64.0,
+              -145.0,
+              1205.1
+            ],
+            [
+              72.0,
+              -144.5,
+              1205.7
+            ]
+          ]
+        ]
+      }
     }
   ],
   "_fields": {
@@ -612,9 +1486,15 @@
     "source": "where the shape came from: bodyparts3d-3.0, bodyparts3d-4.0, own-schematic",
     "fma": "optional anatomy catalogue ID, e.g. FMA7096 (right atrium)",
     "schematic": "true when the position/shape is drawn by us, not from the dataset",
-    "position_mm": "[x, y, z] for own parts; null until placed",
     "content": "path to the study-notes JSON for this part",
     "tags": "optional list; shared tags live in content/tags.json",
-    "status": "planned | draft | done"
+    "status": "planned | draft | done",
+    "layer": "which layer toggle in its view controls it",
+    "color": "display colour",
+    "opacity": "1 = solid; lower = see-through (see-through parts are tapped through)",
+    "opens": "id of a view that opens from this part (e.g. the body's heart opens the heart view)",
+    "shape": "for schematic parts without a .glb: ellipsoid {center_mm, axis_mm, radii_mm} or tubes {paths_mm, radius_mm}",
+    "locked": "true = build scripts never overwrite this entry's shape (use after hand-editing positions)",
+    "v4_elements": "BodyParts3D v4.0 element files merged into this part"
   }
 }

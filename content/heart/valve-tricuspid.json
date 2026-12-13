@@ -1,0 +1,23 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "valve-tricuspid",
+  "title": "Tricuspid valve (anterior, posterior, septal leaflets)",
+  "tags": [
+    "cardiac-valves",
+    "cardiac-cycle"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}

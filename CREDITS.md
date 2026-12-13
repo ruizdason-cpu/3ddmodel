@@ -9,9 +9,12 @@ Please cite: Mitsuhashi N, et al. BodyParts3D: 3D structure database for anatomi
 concepts. Nucleic Acids Res. 2009;37:D782-5. https://doi.org/10.1093/nar/gkn613
 Data archive DOI: https://doi.org/10.18908/lsdba.nbdc00837-000
 
+Versions used: v3.0 (2011-09-15 release) for the whole body; v4.0 (2013 release, official
+archive https://dbarchive.biosciencedbc.jp/data/bodyparts3d/) for the detailed heart.
+
 Files in `models/` are shrunk/converted/aligned copies of that data and stay under
 CC BY-SA 2.1 Japan. Parts marked `"schematic": true` in `models/manifest.json`
-(for example the SA and AV nodes) are drawn by this project, not by BodyParts3D,
+(the SA node, AV node, bundle of His and bundle branches) are drawn by this project, not by BodyParts3D,
 and show approximate positions only.
 
 ## Code

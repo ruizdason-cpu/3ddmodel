@@ -1,0 +1,23 @@
+{
+  "_readme": "Template / placeholder. See content/heart/sa-node.json.",
+  "id": "valve-mitral",
+  "title": "Mitral valve (anterior and posterior leaflets)",
+  "tags": [
+    "cardiac-valves",
+    "cardiac-cycle"
+  ],
+  "tabs": {
+    "histology": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": []
+    },
+    "pharmacology": {
+      "blocks": []
+    },
+    "biochemistry": {
+      "blocks": []
+    }
+  }
+}
