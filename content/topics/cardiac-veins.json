@@ -1,0 +1,65 @@
+{
+  "id": "cardiac-veins",
+  "title": "Cardiac veins and coronary sinus",
+  "status": "draft",
+  "summary": "Veins that drain the heart muscle, mostly into the coronary sinus.",
+  "tags": [
+    "coronary-circulation"
+  ],
+  "home": {
+    "view": "cardiac-veins"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Coronary sinus**: in the posterior AV groove; opens into the right atrium between the IVC opening and the tricuspid valve (Thebesian valve).",
+            "**Great cardiac vein**: starts as the anterior interventricular vein beside the LAD, then follows the circumflex.",
+            "**Middle cardiac vein**: beside the PDA. **Small cardiac vein**: beside the right marginal artery / RCA.",
+            "Also: posterior vein of the LV, left marginal vein, oblique vein of the left atrium (Marshall – remnant of the left SVC).",
+            "**Anterior cardiac veins** drain straight into the right atrium; **smallest (Thebesian) veins** open directly into the chambers.",
+            "The coronary sinus opening is the base of the [[av-node|triangle of Koch]]."
+          ]
+        },
+        {
+          "note": "A **persistent left SVC** drains into the coronary sinus, which then looks dilated on echo."
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Thin-walled veins; the coronary sinus has a partial sleeve of atrial muscle."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "Coronary sinus blood has a very **low oxygen saturation** (about 30%) because the heart extracts so much oxygen."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Most left ventricular venous blood returns through the coronary sinus.",
+            "Thebesian veins emptying into the left heart are a tiny normal right-to-left shunt (part of the normal A–a gradient)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Cardioplegia** in heart surgery (high-potassium solution → the heart stops in diastole) can be given **retrograde** through the coronary sinus.",
+            "Cardiac resynchronisation therapy places its left ventricular lead through the coronary sinus into a lateral vein."
+          ]
+        }
+      ]
+    }
+  }
+}

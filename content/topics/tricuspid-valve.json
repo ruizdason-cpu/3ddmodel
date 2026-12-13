@@ -1,0 +1,101 @@
+{
+  "id": "tricuspid-valve",
+  "title": "Tricuspid valve",
+  "status": "draft",
+  "summary": "Three-leaflet valve between the right atrium and right ventricle.",
+  "tags": [
+    "cardiac-valves",
+    "valvular-disease",
+    "endocarditis",
+    "congenital-heart-disease"
+  ],
+  "home": {
+    "view": "tricuspid-valve"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Leaflets: **anterior** (largest), **septal**, **posterior**.",
+            "Papillary muscles: anterior (largest), posterior, septal (small) – see [[papillary-muscles|papillary muscles]].",
+            "Largest valve opening of the heart.",
+            "The septal leaflet attaches slightly **lower (more apical)** than the mitral valve; this offset is exaggerated in **Ebstein anomaly**.",
+            "The septal leaflet's attachment is one border of the [[av-node|triangle of Koch]].",
+            "Listen at the **left lower sternal border**."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Layer (atrial → ventricular side)",
+              "Made of",
+              "Job"
+            ],
+            [
+              "Atrialis",
+              "Elastic fibres",
+              "Recoil"
+            ],
+            [
+              "Spongiosa",
+              "Loose tissue rich in proteoglycans / GAGs",
+              "Cushion, absorbs shock"
+            ],
+            [
+              "Fibrosa",
+              "Dense collagen (type I), continuous with chordae",
+              "Strength, carries the load"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Covered by **endothelium** on both faces.",
+            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
+            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Carcinoid heart disease**: serotonin from liver metastases of neuroendocrine tumours reaches the right heart → fibrous plaques on the **tricuspid and pulmonary** valves. The lungs (MAO) break down serotonin, so the left side is usually spared. Test: urinary **5-HIAA**.",
+            "Ebstein anomaly has been linked to **lithium** exposure in pregnancy (the risk is small)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Closes with the mitral valve (tricuspid part of S1).",
+            "**Tricuspid regurgitation**: holosystolic murmur at the left lower sternal border that **gets louder on inspiration** (Carvallo sign – right-sided murmurs increase with inspiration); large v waves in the JVP; pulsatile liver.",
+            "Most TR is **functional**: the annulus is stretched by a dilated right ventricle (pulmonary hypertension, left heart disease)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Injection drug use** → right-sided endocarditis, usually *Staphylococcus aureus*: anti-staphylococcal antibiotics (e.g. flucloxacillin or cefazolin; vancomycin if MRSA).",
+            "Diuretics for congestion in severe TR.",
+            "Carcinoid syndrome: somatostatin analogues (octreotide)."
+          ]
+        },
+        {
+          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+        }
+      ]
+    }
+  }
+}

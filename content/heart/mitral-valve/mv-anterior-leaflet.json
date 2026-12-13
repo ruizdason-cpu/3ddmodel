@@ -2,20 +2,24 @@
   "id": "mv-anterior-leaflet",
   "title": "Anterior (aortic) leaflet (with its chordae tendineae)",
   "status": "draft",
+  "topic": "mitral-valve",
   "summary": "Larger, roughly semicircular leaflet next to the aortic valve; it forms part of the left-ventricular outflow tract.",
   "facts": [],
   "tags": [],
   "tabs": {
+    "anatomy": {
+      "blocks": []
+    },
     "histology": {
+      "blocks": []
+    },
+    "biochemistry": {
       "blocks": []
     },
     "physiology": {
       "blocks": []
     },
     "pharmacology": {
-      "blocks": []
-    },
-    "biochemistry": {
       "blocks": []
     }
   }

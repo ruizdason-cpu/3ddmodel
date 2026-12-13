@@ -1,0 +1,99 @@
+{
+  "id": "pulmonary-valve",
+  "title": "Pulmonary valve",
+  "status": "draft",
+  "summary": "Three-cusp semilunar valve between the right ventricle and the pulmonary trunk.",
+  "tags": [
+    "cardiac-valves",
+    "valvular-disease",
+    "congenital-heart-disease",
+    "pulmonary-circulation"
+  ],
+  "home": {
+    "view": "pulmonary-valve"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Cusps: **anterior, right, left**, each with a sinus behind it.",
+            "The most **anterior and highest** valve, on top of the muscular infundibulum (no fibrous link to the tricuspid valve).",
+            "Behind the left 3rd costal cartilage; listen at the **left 2nd intercostal space**."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Layer (arterial → ventricular side)",
+              "Made of",
+              "Job"
+            ],
+            [
+              "Fibrosa",
+              "Dense collagen",
+              "Strength in diastole"
+            ],
+            [
+              "Spongiosa",
+              "Proteoglycans / GAGs",
+              "Cushion"
+            ],
+            [
+              "Ventricularis",
+              "Elastin",
+              "Recoil during opening/closing"
+            ]
+          ]
+        },
+        {
+          "p": "Thinner than the aortic valve (lower pressures)."
+        },
+        {
+          "list": [
+            "Covered by **endothelium** on both faces.",
+            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
+            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Noonan syndrome** (PTPN11 and other RAS–MAPK genes): thick, dysplastic pulmonary valve → stenosis.",
+            "Carcinoid heart disease also affects it (see [[tricuspid-valve|tricuspid valve]])."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Closes → **P2**, normally just after A2.",
+            "**Inspiration** brings more blood to the right heart → P2 later → **physiological splitting** of S2.",
+            "Wide **fixed** splitting: ASD. **Paradoxical** splitting: LBBB, severe aortic stenosis. **Loud P2**: pulmonary hypertension.",
+            "Pulmonary regurgitation in pulmonary hypertension = **Graham Steell murmur**.",
+            "Pulmonary stenosis is part of **tetralogy of Fallot** (with VSD, overriding aorta, RV hypertrophy)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Newborn with critical pulmonary stenosis: **prostaglandin E1 (alprostadil)** keeps the [[ductus-arteriosus|ductus arteriosus]] open until the valve is opened.",
+            "Pulmonary hypertension drugs: see [[pulmonary-arteries|pulmonary arteries]]."
+          ]
+        }
+      ]
+    }
+  }
+}

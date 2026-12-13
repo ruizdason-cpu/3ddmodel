@@ -2,20 +2,24 @@
   "id": "cond-lbb-0",
   "title": "Left anterior fascicle",
   "status": "draft",
+  "topic": "his-purkinje",
   "summary": "Left anterior fascicle: toward the anterolateral papillary muscle. Schematic.",
   "facts": [],
   "tags": [],
   "tabs": {
+    "anatomy": {
+      "blocks": []
+    },
     "histology": {
+      "blocks": []
+    },
+    "biochemistry": {
       "blocks": []
     },
     "physiology": {
       "blocks": []
     },
     "pharmacology": {
-      "blocks": []
-    },
-    "biochemistry": {
       "blocks": []
     }
   }

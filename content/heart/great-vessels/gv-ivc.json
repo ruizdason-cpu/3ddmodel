@@ -2,20 +2,24 @@
   "id": "gv-ivc",
   "title": "Inferior vena cava",
   "status": "draft",
+  "topic": "venae-cavae",
   "summary": "Drains the lower body into the right atrium. Trimmed here.",
   "facts": [],
   "tags": [],
   "tabs": {
+    "anatomy": {
+      "blocks": []
+    },
     "histology": {
+      "blocks": []
+    },
+    "biochemistry": {
       "blocks": []
     },
     "physiology": {
       "blocks": []
     },
     "pharmacology": {
-      "blocks": []
-    },
-    "biochemistry": {
       "blocks": []
     }
   }

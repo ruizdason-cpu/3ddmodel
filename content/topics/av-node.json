@@ -1,0 +1,131 @@
+{
+  "id": "av-node",
+  "title": "Atrioventricular (AV) node",
+  "status": "draft",
+  "summary": "Delays the impulse so the atria finish emptying, and filters fast atrial rhythms.",
+  "tags": [
+    "conduction",
+    "autonomic",
+    "arrhythmia",
+    "ion-channels"
+  ],
+  "home": {
+    "view": "conduction",
+    "part": "cond-av-node"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Triangle of Koch (where the AV node lies)"
+        },
+        {
+          "list": [
+            "Borders: **tendon of Todaro** · attachment of the **septal leaflet of the tricuspid valve** · **coronary sinus opening** (base).",
+            "The compact AV node lies near the **apex** of the triangle; from there the [[his-purkinje|His bundle]] pierces the central fibrous body.",
+            "Two inputs from the atria: a **fast pathway** (anterior/superior) and a **slow pathway** (posterior, near the coronary sinus) – the basis of AV nodal re-entry (AVNRT).",
+            "Blood: **AV nodal artery** from the dominant artery – the RCA in most people (right dominance)."
+          ]
+        },
+        {
+          "note": "Surgeons and ablation operators use the triangle of Koch as a 'danger zone' to avoid causing complete heart block."
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Small interlacing nodal cells with few myofibrils and **few gap junctions** → very slow conduction.",
+            "Transitional cells connect it to atrial muscle; dense connective tissue around it."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Action potential upstroke depends on **L-type Ca²⁺ channels** (not fast Na⁺) – that is why Ca²⁺-channel blockers slow it.",
+            "Rich in **adenosine A1 receptors**: Gi → ↓cAMP and opening of K⁺ channels → hyperpolarisation and transient block.",
+            "Strong vagal (M2) and sympathetic (β1) control, as in the [[sa-node|SA node]]."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Conduction is slow (≈ 0.05 m/s): the **AV delay** (~0.1 s) is the largest part of the PR interval and lets the atria top up ventricular filling.",
+            "**Decremental conduction**: the faster it is stimulated, the slower it conducts → protects the ventricles in atrial fibrillation/flutter.",
+            "Backup pacemaker: junctional escape rhythm 40–60/min."
+          ]
+        },
+        {
+          "h": "AV block"
+        },
+        {
+          "table": [
+            [
+              "Type",
+              "ECG",
+              "Usual site"
+            ],
+            [
+              "1st degree",
+              "PR > 200 ms, every P conducted",
+              "AV node"
+            ],
+            [
+              "2nd degree Mobitz I (Wenckebach)",
+              "PR lengthens until a beat drops",
+              "AV node"
+            ],
+            [
+              "2nd degree Mobitz II",
+              "Sudden dropped beat, fixed PR",
+              "His–Purkinje (needs pacing)"
+            ],
+            [
+              "3rd degree (complete)",
+              "P waves and QRS independent",
+              "Either"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Drug",
+              "Use / point"
+            ],
+            [
+              "**Adenosine** (IV, very short half-life)",
+              "Terminates AVNRT/AVRT; reveals flutter waves. Effect ↑ by dipyridamole, ↓ by caffeine/theophylline. Causes brief flushing and chest tightness."
+            ],
+            [
+              "β-blockers, verapamil, diltiazem",
+              "Rate control in AF/flutter"
+            ],
+            [
+              "Digoxin",
+              "Rate control via vagal effect (weak during exercise)"
+            ],
+            [
+              "Atropine",
+              "Speeds AV conduction in vagally mediated block"
+            ]
+          ]
+        },
+        {
+          "note": "**Do not give AV-nodal blockers in pre-excited AF (WPW)**: they push conduction down the accessory pathway → risk of VF. Use procainamide or cardioversion."
+        }
+      ]
+    }
+  }
+}

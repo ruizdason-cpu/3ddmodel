@@ -1,16 +1,20 @@
 {
-  "_readme": "Shared tags link related items across parts and across the four tabs. A tag is defined once here; parts and content files refer to it by id.",
+  "_readme": "Shared tags link related study topics. A tag is defined once here; topics (and parts) refer to it by id. Tap a tag in the app to list every topic that has it.",
   "tags": [
     {
       "id": "conduction",
       "name": "Cardiac conduction system",
+      "about": "How each beat starts and spreads.",
       "related": [
-        "pacemaker"
+        "pacemaker",
+        "arrhythmia",
+        "ion-channels"
       ]
     },
     {
       "id": "pacemaker",
       "name": "Pacemaker activity",
+      "about": "Cells that depolarise by themselves.",
       "related": [
         "conduction",
         "autonomic"
@@ -19,44 +23,182 @@
     {
       "id": "autonomic",
       "name": "Autonomic control of the heart",
+      "about": "Sympathetic (β1) and vagal (M2) effects on rate and conduction.",
       "related": [
         "pacemaker"
       ]
     },
     {
+      "id": "ion-channels",
+      "name": "Ion channels and action potentials",
+      "about": "The currents behind nodal and fast action potentials.",
+      "related": [
+        "conduction",
+        "antiarrhythmics"
+      ]
+    },
+    {
+      "id": "arrhythmia",
+      "name": "Arrhythmias",
+      "about": "Abnormal rate or rhythm, and where in the heart it comes from.",
+      "related": [
+        "conduction",
+        "antiarrhythmics"
+      ]
+    },
+    {
+      "id": "antiarrhythmics",
+      "name": "Antiarrhythmic drugs",
+      "about": "Vaughan Williams classes and other rhythm drugs.",
+      "related": [
+        "arrhythmia",
+        "ion-channels"
+      ]
+    },
+    {
       "id": "myocardium",
       "name": "Myocardium",
+      "about": "Heart muscle: structure and contraction.",
       "related": [
+        "excitation-contraction",
         "cardiac-cycle"
+      ]
+    },
+    {
+      "id": "excitation-contraction",
+      "name": "Excitation–contraction coupling",
+      "about": "From the action potential to Ca²⁺ and cross-bridges.",
+      "related": [
+        "myocardium"
       ]
     },
     {
       "id": "cardiac-cycle",
       "name": "Cardiac cycle",
+      "about": "Pressures, volumes, valve timing and heart sounds.",
       "related": [
         "cardiac-valves",
         "conduction"
       ]
     },
     {
+      "id": "heart-failure",
+      "name": "Heart failure",
+      "about": "When the heart cannot pump enough at normal filling pressures.",
+      "related": [
+        "myocardium",
+        "cardiac-cycle"
+      ]
+    },
+    {
       "id": "cardiac-valves",
       "name": "Heart valves",
+      "about": "Structure and function of the four valves.",
       "related": [
+        "valvular-disease",
         "cardiac-cycle"
+      ]
+    },
+    {
+      "id": "valvular-disease",
+      "name": "Valve disease",
+      "about": "Stenosis, regurgitation, prolapse and their murmurs.",
+      "related": [
+        "cardiac-valves",
+        "endocarditis"
+      ]
+    },
+    {
+      "id": "endocarditis",
+      "name": "Infective endocarditis",
+      "about": "Infection of the valves and endocardium.",
+      "related": [
+        "valvular-disease"
+      ]
+    },
+    {
+      "id": "collagen-ecm",
+      "name": "Collagen and extracellular matrix",
+      "about": "Connective-tissue proteins of valves and vessels, and their diseases.",
+      "related": [
+        "cardiac-valves",
+        "great-vessels"
       ]
     },
     {
       "id": "coronary-circulation",
       "name": "Coronary circulation",
+      "about": "Blood supply and drainage of the heart itself.",
       "related": [
+        "ischemic-heart-disease",
         "myocardium"
+      ]
+    },
+    {
+      "id": "ischemic-heart-disease",
+      "name": "Ischaemic heart disease",
+      "about": "Angina and myocardial infarction.",
+      "related": [
+        "coronary-circulation",
+        "atherosclerosis"
+      ]
+    },
+    {
+      "id": "atherosclerosis",
+      "name": "Atherosclerosis",
+      "about": "Plaque formation, lipids and plaque rupture.",
+      "related": [
+        "ischemic-heart-disease"
       ]
     },
     {
       "id": "great-vessels",
       "name": "Great vessels",
+      "about": "Aorta, pulmonary arteries and veins, venae cavae.",
       "related": [
         "cardiac-cycle"
+      ]
+    },
+    {
+      "id": "pulmonary-circulation",
+      "name": "Pulmonary circulation",
+      "about": "The low-pressure circuit through the lungs.",
+      "related": [
+        "great-vessels"
+      ]
+    },
+    {
+      "id": "venous-return",
+      "name": "Venous return",
+      "about": "How blood gets back to the heart.",
+      "related": [
+        "great-vessels",
+        "cardiac-cycle"
+      ]
+    },
+    {
+      "id": "hypertension",
+      "name": "Hypertension",
+      "about": "High blood pressure and its effects on vessels and heart.",
+      "related": [
+        "great-vessels",
+        "heart-failure"
+      ]
+    },
+    {
+      "id": "embryology",
+      "name": "Heart development",
+      "about": "Fetal circulation and how it changes at birth.",
+      "related": [
+        "congenital-heart-disease"
+      ]
+    },
+    {
+      "id": "congenital-heart-disease",
+      "name": "Congenital heart disease",
+      "about": "Defects present from birth.",
+      "related": [
+        "embryology"
       ]
     }
   ]

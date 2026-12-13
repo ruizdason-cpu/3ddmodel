@@ -1,0 +1,168 @@
+{
+  "id": "coronary-arteries",
+  "title": "Coronary arteries",
+  "status": "draft",
+  "summary": "The heart's own arteries, branching from the aortic sinuses.",
+  "tags": [
+    "coronary-circulation",
+    "ischemic-heart-disease",
+    "atherosclerosis"
+  ],
+  "home": {
+    "view": "coronary-arteries"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Left coronary artery"
+        },
+        {
+          "list": [
+            "**Left main** (from the left aortic sinus, behind the pulmonary trunk) → splits into:",
+            "**LAD** (anterior interventricular artery): diagonals (to the anterior LV wall) and septal perforators (anterior two-thirds of the septum). Supplies the anterior LV, apex and most of the septum.",
+            "**Circumflex**: runs in the left AV groove; obtuse marginal branches to the lateral LV."
+          ]
+        },
+        {
+          "h": "Right coronary artery"
+        },
+        {
+          "list": [
+            "From the right aortic sinus, along the right AV groove.",
+            "Branches: conus artery, **SA nodal artery** (~60%), acute marginal, **AV nodal artery** and **PDA** (in right-dominant hearts), posterolateral branches."
+          ]
+        },
+        {
+          "h": "Dominance"
+        },
+        {
+          "p": "The artery that gives the **PDA** is 'dominant': **right in most people** (roughly 70–85%), left (circumflex) in about 10%, the rest co-dominant."
+        },
+        {
+          "h": "Infarct territories on the ECG"
+        },
+        {
+          "table": [
+            [
+              "Artery",
+              "Wall",
+              "ECG leads"
+            ],
+            [
+              "LAD",
+              "Anterior / septal",
+              "V1–V4"
+            ],
+            [
+              "Circumflex",
+              "Lateral",
+              "I, aVL, V5–V6"
+            ],
+            [
+              "RCA",
+              "Inferior (± right ventricle, posterior)",
+              "II, III, aVF – watch for bradycardia / AV block"
+            ]
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Wall of a muscular artery"
+        },
+        {
+          "list": [
+            "**Intima**: endothelium, thin subendothelial layer, **internal elastic lamina**.",
+            "**Media**: smooth muscle.",
+            "**Adventitia**: connective tissue, nerves."
+          ]
+        },
+        {
+          "h": "Atherosclerosis"
+        },
+        {
+          "list": [
+            "Fatty streak (lipid-laden **foam cells**) → **fibroatheroma** (lipid/necrotic core under a fibrous cap).",
+            "**Vulnerable plaque**: thin cap, many macrophages, large core → ruptures → thrombus → acute coronary syndrome."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "LDL is trapped in the intima and **oxidised**; macrophages take it up through **scavenger receptors** (CD36, SR-A) and become foam cells.",
+            "Cholesterol synthesis is controlled by **HMG-CoA reductase** (statin target). **PCSK9** destroys LDL receptors (PCSK9 inhibitor target). Lipoprotein(a) is an independent risk factor.",
+            "**Nitric oxide**: endothelial NO synthase makes NO from L-arginine → soluble guanylyl cyclase → cGMP → smooth muscle relaxes.",
+            "**Troponin** rises within a few hours of infarction and stays high for about 1–2 weeks; **CK-MB** normalises in 2–3 days (useful for re-infarction)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Resting coronary flow ≈ 250 mL/min (about 5% of cardiac output).",
+            "Left ventricular flow occurs mainly in **diastole** – systole squeezes the vessels. Fast heart rates shorten diastole.",
+            "The **subendocardium** is the most vulnerable layer.",
+            "Oxygen extraction is already high, so more demand is met by **more flow**: metabolic vasodilators (adenosine, NO, K⁺, H⁺, CO₂, low O₂).",
+            "**Coronary steal**: dilating normal vessels can divert flow away from narrowed ones."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Group",
+              "Drugs",
+              "Key points"
+            ],
+            [
+              "Nitrates",
+              "GTN, isosorbide mononitrate",
+              "NO donors; mainly **venodilation** (↓preload). Tolerance. **Never with PDE5 inhibitors** (sildenafil)"
+            ],
+            [
+              "β-blockers, Ca²⁺-channel blockers",
+              "metoprolol; amlodipine, diltiazem",
+              "↓O₂ demand"
+            ],
+            [
+              "Others",
+              "ranolazine (late Na⁺ current), ivabradine, nicorandil",
+              "Add-on for angina"
+            ],
+            [
+              "Antiplatelets",
+              "aspirin (irreversible COX-1); P2Y12: clopidogrel (prodrug, CYP2C19), prasugrel, ticagrelor (reversible)",
+              "ACS, stents"
+            ],
+            [
+              "Anticoagulants",
+              "heparin, enoxaparin, fondaparinux",
+              "ACS"
+            ],
+            [
+              "Lipid lowering",
+              "statins; ezetimibe (NPC1L1); PCSK9 inhibitors (evolocumab, alirocumab, inclisiran)",
+              "Plaque stabilisation"
+            ],
+            [
+              "Fibrinolytics",
+              "alteplase, tenecteplase",
+              "STEMI when PCI is not available in time"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

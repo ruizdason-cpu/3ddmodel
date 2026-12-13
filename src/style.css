@@ -12,7 +12,7 @@ button:hover { background: #2e3d52; }
 #resetView, #about { width: 100%; margin-top: 6px; }
 #about[hidden], #hideSel[hidden] { display: none; }
 #card { position: fixed; left: 10px; right: 10px; bottom: calc(34px + env(safe-area-inset-bottom)); max-width: 420px;
-        background: rgba(10,14,20,.88); border-radius: 12px; padding: 12px 14px; }
+        background: rgba(10,14,20,.95); border-radius: 12px; padding: 12px 14px; }
 #card[hidden], #loading[hidden], #err[hidden] { display: none; }
 #cardName { font-size: 18px; font-weight: 600; }
 #cardMeta { font-size: 12px; opacity: .7; margin: 2px 0 6px; }
@@ -22,7 +22,6 @@ button:hover { background: #2e3d52; }
 #err { position: fixed; inset: 0; padding: 24px; background: #10151c; }
 #hint { position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px;
         opacity: .55; text-align: center; pointer-events: none; }
-@media (min-width: 700px) { #card { left: auto; right: 14px; bottom: 40px; width: 340px; } }
 #back { display: block; width: 100%; margin-bottom: 6px; background: #3a5070; }
 #back[hidden], #openView[hidden], #sliderWrap[hidden] { display: none; }
 #viewName { font-weight: 600; padding: 6px 4px 2px; }
@@ -46,7 +45,35 @@ button:hover { background: #2e3d52; }
 #cardNote ul { margin: 0 0 6px; padding-left: 18px; }
 #cardNote li { margin: 2px 0; }
 #cardNote .draft { font-size: 11px; opacity: .6; margin-top: 4px; }
-#card { max-height: 55vh; overflow-y: auto; }
+#card { max-height: 58vh; overflow-y: auto; box-sizing: border-box; }
+@media (min-width: 700px) { #card { left: auto; right: 14px; top: 14px; bottom: auto; width: 400px; max-width: 400px; max-height: calc(100vh - 54px); } }
+#card .row[hidden] { display: none; }
 @media (max-width: 699px) { .label { font-size: 10px; line-height: 16px; } }
 #viewCaption { font-size: 12px; opacity: .7; padding: 0 4px 4px; max-width: 200px; }
 #viewCaption[hidden] { display: none; }
+/* study card */
+#closeCard { float: right; padding: 2px 8px; margin: -4px -6px 0 6px; background: none; border: none; font-size: 16px; opacity: .7; }
+#cardName { padding-right: 24px; }
+#cardNote .summary { font-size: 14px; }
+.topicline { font-size: 12px; opacity: .8; margin: 2px 0 6px; }
+a.tlink { color: #9fd3ff; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tabs { display: flex; gap: 2px; margin: 8px -4px 0; position: sticky; top: -12px; background: rgba(10,14,20,.96);
+        padding-top: 4px; z-index: 1; border-bottom: 1px solid #3a4a60; overflow-x: auto; }
+.tab { flex: 1 0 auto; border: none; border-radius: 8px 8px 0 0; background: #1b2532; padding: 7px 8px; font-size: 13px; }
+.tab.on { background: #2e4a70; font-weight: 600; }
+.tab.none { opacity: .45; }
+.tabbody { padding: 6px 2px 2px; font-size: 14px; line-height: 1.4; }
+.tabbody h4 { margin: 10px 0 2px; font-size: 13px; color: #9fd3ff; text-transform: uppercase; letter-spacing: .03em; }
+.tabbody hr { border: none; border-top: 1px dashed #3a4a60; margin: 8px 0; }
+.tabbody .empty { opacity: .6; font-style: italic; }
+.tabbody .where { font-size: 11px; opacity: .5; }
+.clin { background: #3a2a12; border-left: 3px solid #ffb347; padding: 6px 8px; margin: 6px 0; border-radius: 4px; font-size: 13px; }
+.twrap { overflow-x: auto; margin: 6px 0; }
+.tabbody table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.tabbody th, .tabbody td { border: 1px solid #3a4a60; padding: 3px 5px; text-align: left; vertical-align: top; }
+.tabbody th { background: #1b2532; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 2px; }
+.chip { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #1d3040; border-color: #2f5070; color: #bfe0ff; }
+.topiclist { padding-left: 18px; }
+.topiclist li { margin: 6px 0; }
+.topiclist .sub { font-size: 12px; opacity: .7; }

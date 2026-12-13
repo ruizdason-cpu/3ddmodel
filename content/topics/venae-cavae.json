@@ -1,0 +1,62 @@
+{
+  "id": "venae-cavae",
+  "title": "Venae cavae",
+  "status": "draft",
+  "summary": "The two great veins returning systemic blood to the right atrium.",
+  "tags": [
+    "great-vessels",
+    "venous-return"
+  ],
+  "home": {
+    "view": "great-vessels",
+    "part": "gv-svc"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**SVC**: formed by the right and left brachiocephalic veins behind the right 1st costal cartilage; receives the **azygos vein**; enters the right atrium at the 3rd costal cartilage. **No valve.**",
+            "The **left brachiocephalic vein** crosses in front of the arch branches.",
+            "**IVC**: passes through the diaphragm at **T8** (with the right phrenic nerve); a short segment in the thorax; enters the right atrium guarded by the rudimentary **Eustachian valve**."
+          ]
+        },
+        {
+          "note": "**SVC syndrome** (often lung cancer or lymphoma): swollen face and arms, distended neck and chest veins."
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Large veins: thin media, **thick adventitia** with long bundles of smooth muscle. Atrial muscle extends a little into the SVC."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": []
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Right atrial (central venous) pressure is about 2–8 mmHg; the **JVP** shows it because there are no valves between the internal jugular and the right atrium.",
+            "**Inspiration** lowers chest pressure → more venous return. A paradoxical rise in JVP on inspiration = **Kussmaul sign** (constrictive pericarditis).",
+            "Venous return depends on mean systemic filling pressure minus right atrial pressure (Guyton).",
+            "Fetus: IVC blood (oxygen-rich, from the placenta) is directed through the foramen ovale; SVC blood goes to the right ventricle."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Venodilators** (nitrates; loop diuretics early) reduce preload; α1 agonists constrict veins and raise venous return.",
+            "Central venous catheters sit with the tip near the SVC–right atrial junction for vasopressors, chemotherapy and parenteral nutrition."
+          ]
+        }
+      ]
+    }
+  }
+}

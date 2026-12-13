@@ -1,0 +1,120 @@
+{
+  "id": "his-purkinje",
+  "title": "Bundle of His, bundle branches and Purkinje fibres",
+  "status": "draft",
+  "summary": "Fast-conducting network that activates both ventricles almost at once.",
+  "tags": [
+    "conduction",
+    "arrhythmia",
+    "ion-channels"
+  ],
+  "home": {
+    "view": "conduction",
+    "part": "cond-his-bundle"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Bundle of His**: from the AV node through the **central fibrous body**, along the top of the muscular septum just below the membranous septum.",
+            "**Right bundle branch**: thin cord down the right side of the septum, into the **moderator band** (septomarginal trabecula) to the anterior papillary muscle.",
+            "**Left bundle branch**: broad sheet on the left septum that splits into the **left anterior fascicle** (thin, to the anterolateral papillary muscle) and the **left posterior fascicle** (broad, to the posteromedial papillary muscle). Some describe a septal fascicle too.",
+            "**Purkinje fibres**: network under the endocardium of both ventricles."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Purkinje cells: **larger and paler** than working cardiomyocytes, with few myofibrils pushed to the edge.",
+            "Rich in **glycogen** (PAS-positive), many gap junctions (connexin 40 and 43).",
+            "Found in the **subendocardium**, wrapped in connective tissue sheaths that insulate the bundles."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Fast **Na⁺ channels (Nav1.5, gene SCN5A)** give a very rapid phase 0.",
+            "Many large gap junctions → low resistance between cells → fast conduction.",
+            "Glycogen store supports function during ischaemia."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Tissue",
+              "Conduction speed (approx.)"
+            ],
+            [
+              "AV node",
+              "0.05 m/s"
+            ],
+            [
+              "Atrial / ventricular muscle",
+              "0.3–1 m/s"
+            ],
+            [
+              "His–Purkinje",
+              "2–4 m/s (fastest)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Order of activation: **septum (left → right)** first, then apex, then the free walls from **endocardium to epicardium**, base last.",
+            "Normal QRS < 120 ms. **Bundle branch block** → QRS ≥ 120 ms (RBBB: rSR′ in V1; LBBB: broad notched R in V6).",
+            "Left anterior fascicular block → left axis deviation.",
+            "Escape rhythm 20–40/min (broad QRS)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Na⁺ channel blockers (Class I) slow this tissue → wider QRS"
+        },
+        {
+          "table": [
+            [
+              "Class",
+              "Drugs",
+              "Points"
+            ],
+            [
+              "Ia",
+              "procainamide, quinidine, disopyramide",
+              "Also prolong QT"
+            ],
+            [
+              "Ib",
+              "lidocaine, mexiletine",
+              "Bind in depolarised/ischaemic tissue; ventricular arrhythmias"
+            ],
+            [
+              "Ic",
+              "flecainide, propafenone",
+              "Strong; **avoid in structural heart disease / after MI** (CAST trial)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "**Use-dependence**: Na⁺-channel blockers work more at fast heart rates.",
+            "Hyperkalaemia and **tricyclic overdose** also widen the QRS (TCA: treat with sodium bicarbonate)."
+          ]
+        }
+      ]
+    }
+  }
+}

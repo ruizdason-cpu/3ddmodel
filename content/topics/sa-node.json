@@ -1,0 +1,115 @@
+{
+  "id": "sa-node",
+  "title": "Sinoatrial (SA) node",
+  "status": "draft",
+  "summary": "The heart's natural pacemaker.",
+  "tags": [
+    "conduction",
+    "pacemaker",
+    "autonomic",
+    "ion-channels"
+  ],
+  "home": {
+    "view": "conduction",
+    "part": "cond-sa-node"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Under the epicardium at the **junction of the superior vena cava and right atrium**, at the top of the crista terminalis / sulcus terminalis.",
+            "Crescent-shaped, about 1–2 cm long.",
+            "Blood: **SA nodal artery**, from the RCA in about 60% and the circumflex in about 40%.",
+            "Nerves: rich vagal (mainly right vagus) and sympathetic supply."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Small, pale, spindle-shaped **nodal (P) cells** with few, disorganised myofibrils.",
+            "Few gap junctions (mostly connexin 45, little connexin 43) → slow conduction inside the node.",
+            "Cells sit in a **dense collagen matrix**; fibrous tissue increases with age (one cause of sick sinus syndrome)."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Why it fires by itself"
+        },
+        {
+          "list": [
+            "**HCN4 channels** carry the **'funny' current (If)**: inward Na⁺/K⁺ current that opens on hyperpolarisation and is boosted by cAMP binding directly to the channel.",
+            "**Calcium clock**: spontaneous Ca²⁺ release from the SR (RyR2) drives inward Na⁺/Ca²⁺ exchanger current late in phase 4.",
+            "T-type and L-type (Cav1.3) Ca²⁺ channels finish phase 4; L-type Ca²⁺ current makes the slow upstroke.",
+            "Almost no IK1 → no stable resting potential (most negative ≈ −60 mV)."
+          ]
+        },
+        {
+          "h": "Autonomic signalling"
+        },
+        {
+          "list": [
+            "Sympathetic: noradrenaline → **β1** → Gs → ↑cAMP → more If and ICa-L → faster phase 4 → **faster rate**.",
+            "Vagal: ACh → **M2** → Gi (↓cAMP) and Gβγ opens **IK-ACh (GIRK)** → hyperpolarisation, slower phase 4 → **slower rate**."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Phase 4 slow depolarisation → threshold → phase 0 (Ca²⁺) → phase 3 repolarisation (K⁺).",
+            "Normal sinus rate 60–100/min. With no autonomic input (e.g. transplanted heart) the intrinsic rate is about 100/min: at rest **vagal tone dominates**.",
+            "Rate changes mostly by changing the **slope of phase 4**."
+          ]
+        },
+        {
+          "note": "**Sick sinus syndrome**: sinus bradycardia, pauses, sometimes alternating with atrial tachycardias (tachy-brady). Treated with a pacemaker if symptomatic."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Drug",
+              "Effect on the SA node"
+            ],
+            [
+              "**Ivabradine**",
+              "Blocks If (HCN) → lowers heart rate without reducing contractility (HFrEF in sinus rhythm with HR ≥ 70; angina)"
+            ],
+            [
+              "β-blockers",
+              "Block β1 → slower phase 4"
+            ],
+            [
+              "Verapamil, diltiazem",
+              "Block L-type Ca²⁺ channels → slower rate"
+            ],
+            [
+              "**Atropine**",
+              "Muscarinic antagonist → removes vagal brake → faster rate (symptomatic bradycardia)"
+            ],
+            [
+              "Digoxin",
+              "Increases vagal tone → slows sinus and AV node"
+            ],
+            [
+              "Isoprenaline / adrenaline",
+              "β agonists → faster rate"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

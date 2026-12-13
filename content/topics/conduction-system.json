@@ -1,0 +1,185 @@
+{
+  "id": "conduction-system",
+  "title": "Cardiac conduction system",
+  "status": "draft",
+  "summary": "Specialised muscle that starts each beat and spreads it in order: SA node → atria → AV node → His–Purkinje → ventricles.",
+  "tags": [
+    "conduction",
+    "arrhythmia",
+    "antiarrhythmics",
+    "ion-channels"
+  ],
+  "home": {
+    "view": "conduction"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "[[sa-node|SA node]] (junction of SVC and right atrium) → atrial muscle → [[av-node|AV node]] (triangle of Koch) → [[his-purkinje|bundle of His]] → right and left bundle branches → Purkinje fibres.",
+            "The fibrous skeleton blocks every other route between atria and ventricles. An extra muscular route = **accessory pathway** (e.g. Wolff–Parkinson–White)."
+          ]
+        },
+        {
+          "h": "Blood supply"
+        },
+        {
+          "table": [
+            [
+              "Structure",
+              "Usual artery"
+            ],
+            [
+              "SA node",
+              "SA nodal artery: from RCA (~60%) or circumflex (~40%)"
+            ],
+            [
+              "AV node",
+              "AV nodal artery: from the dominant artery, usually RCA"
+            ],
+            [
+              "His bundle / proximal branches",
+              "AV nodal artery + septal branches of LAD"
+            ]
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Nodal cells: small, pale, few myofibrils, few gap junctions, set in dense connective tissue.",
+            "Purkinje cells: large, pale, glycogen-rich, many gap junctions, under the endocardium."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Two kinds of action potential"
+        },
+        {
+          "table": [
+            [
+              "",
+              "Nodal (SA, AV)",
+              "Fast (atria, Purkinje, ventricles)"
+            ],
+            [
+              "Resting / diastolic potential",
+              "about −60 mV, drifts up (phase 4)",
+              "about −90 mV, stable (IK1)"
+            ],
+            [
+              "Upstroke (phase 0)",
+              "L-type Ca²⁺ current – slow",
+              "Na⁺ current (Nav1.5) – fast"
+            ],
+            [
+              "Conduction",
+              "Slow",
+              "Fast"
+            ],
+            [
+              "Main drug targets",
+              "Ca²⁺ channels, If, autonomic receptors",
+              "Na⁺ and K⁺ channels"
+            ]
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Timing and the ECG"
+        },
+        {
+          "table": [
+            [
+              "ECG part",
+              "What it shows",
+              "Normal"
+            ],
+            [
+              "P wave",
+              "Atrial depolarisation",
+              "< 120 ms"
+            ],
+            [
+              "PR interval",
+              "Atria + AV node delay + His–Purkinje",
+              "120–200 ms"
+            ],
+            [
+              "QRS",
+              "Ventricular depolarisation",
+              "< 120 ms"
+            ],
+            [
+              "QT",
+              "Ventricular depolarisation + repolarisation",
+              "≈ < 440 ms men, < 460 ms women (corrected)"
+            ]
+          ]
+        },
+        {
+          "h": "Pacemaker hierarchy"
+        },
+        {
+          "list": [
+            "SA node 60–100/min → AV junction 40–60/min → ventricular (Purkinje) 20–40/min.",
+            "The fastest pacemaker suppresses the others (**overdrive suppression**)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Vaughan Williams classes (simplified)"
+        },
+        {
+          "table": [
+            [
+              "Class",
+              "Action",
+              "Examples"
+            ],
+            [
+              "I a / b / c",
+              "Na⁺ channel block",
+              "procainamide; lidocaine; flecainide"
+            ],
+            [
+              "II",
+              "β-blockade",
+              "metoprolol, bisoprolol, esmolol"
+            ],
+            [
+              "III",
+              "K⁺ channel block (longer AP / QT)",
+              "amiodarone, sotalol, dofetilide"
+            ],
+            [
+              "IV",
+              "L-type Ca²⁺ channel block",
+              "verapamil, diltiazem"
+            ],
+            [
+              "Others",
+              "",
+              "adenosine, digoxin, ivabradine, atropine, magnesium"
+            ]
+          ]
+        },
+        {
+          "note": "Class III and Ia drugs prolong QT → risk of **torsades de pointes**. Treat with IV magnesium."
+        }
+      ]
+    }
+  }
+}

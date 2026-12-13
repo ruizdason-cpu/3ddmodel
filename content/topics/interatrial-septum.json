@@ -1,0 +1,75 @@
+{
+  "id": "interatrial-septum",
+  "title": "Interatrial septum and fossa ovalis",
+  "status": "draft",
+  "summary": "Wall between the atria; the fossa ovalis is the scar of the fetal foramen ovale.",
+  "tags": [
+    "congenital-heart-disease",
+    "embryology"
+  ],
+  "home": {
+    "view": "atria",
+    "part": "atr-septum"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Seen from the right atrium: the **fossa ovalis** (an oval dip) with its raised rim, the **limbus**.",
+            "Floor of the fossa = embryonic **septum primum**; rim = **septum secundum**.",
+            "The true septum is small: much of what looks like septum is folded atrial wall."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Fibromuscular; the floor of the fossa is thin and mainly fibrous."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Holt–Oram syndrome** (TBX5 mutation): atrial septal defect + upper-limb (thumb/radius) defects.",
+            "**Down syndrome**: atrioventricular septal defects."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Before and after birth"
+        },
+        {
+          "list": [
+            "Fetus: oxygen-rich blood from the IVC is steered by the Eustachian valve **through the foramen ovale into the left atrium**.",
+            "At birth lung resistance falls and left atrial pressure rises above right → the flap (septum primum) is pushed shut (functional closure); it fuses later.",
+            "**Patent foramen ovale** in about 1 in 4 adults → possible **paradoxical embolism** (venous clot → stroke)."
+          ]
+        },
+        {
+          "h": "Atrial septal defect (ASD)"
+        },
+        {
+          "list": [
+            "Left-to-right shunt → right heart volume overload.",
+            "**Wide, fixed splitting of S2**; pulmonary flow murmur.",
+            "Untreated large shunts can cause pulmonary hypertension and shunt reversal (**Eisenmenger syndrome**)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "No specific drug. After a PFO-related stroke the choice is antiplatelet therapy, anticoagulation or device closure, depending on the case."
+        }
+      ]
+    }
+  }
+}

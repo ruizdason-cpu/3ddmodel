@@ -1,0 +1,80 @@
+{
+  "id": "papillary-muscles",
+  "title": "Papillary muscles and chordae tendineae",
+  "status": "draft",
+  "summary": "The subvalvular apparatus: muscles and cords that stop the AV valve leaflets from flipping into the atria.",
+  "tags": [
+    "cardiac-valves",
+    "ischemic-heart-disease",
+    "collagen-ecm"
+  ],
+  "home": {
+    "view": "mitral-valve"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Ventricle",
+              "Papillary muscles",
+              "Notes"
+            ],
+            [
+              "Left",
+              "**Anterolateral** and **posteromedial**",
+              "Anterolateral: often a dual blood supply (LAD diagonal + circumflex). Posteromedial: usually a single supply (PDA) → ruptures more often"
+            ],
+            [
+              "Right",
+              "**Anterior** (largest), **posterior**, **septal** (small, variable)",
+              "The moderator band (carrying the right bundle branch) reaches the anterior one"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Each papillary muscle sends chordae to the **adjacent halves of both leaflets**.",
+            "Chordae: **primary** (to the free edge), **secondary** (to the underside), **tertiary** (to the base, from the wall)."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Papillary muscles: ordinary myocardium, deep in the subendocardium (a region vulnerable to ischaemia).",
+            "Chordae: a core of dense **collagen** with some elastin, covered by endocardium."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "Connective-tissue disorders (Marfan, Ehlers–Danlos) and myxomatous degeneration weaken and lengthen chordae → prolapse or rupture."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "They contract during systole to **keep the leaflets from prolapsing**; they do not open or close the valve.",
+            "**Papillary muscle rupture** after MI (usually days 2–7, typically posteromedial) → sudden severe mitral regurgitation, pulmonary oedema, shock.",
+            "Ischaemic dysfunction or LV dilation pulls the leaflets apart → functional regurgitation."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Acute severe mitral regurgitation: lower afterload (IV nitroprusside), diuretics, intra-aortic balloon pump as a bridge to urgent surgery."
+        }
+      ]
+    }
+  }
+}

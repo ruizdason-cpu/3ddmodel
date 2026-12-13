@@ -1,0 +1,112 @@
+{
+  "id": "atria",
+  "title": "Atria",
+  "status": "draft",
+  "summary": "Thin-walled receiving chambers that also make a hormone (ANP).",
+  "tags": [
+    "cardiac-cycle",
+    "arrhythmia",
+    "myocardium"
+  ],
+  "home": {
+    "view": "atria"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Right atrium"
+        },
+        {
+          "list": [
+            "**Smooth part** (sinus venarum, from the embryonic sinus venosus) receives the SVC, IVC and coronary sinus.",
+            "**Rough part** with **pectinate muscles**, including the right auricle.",
+            "The two parts are divided by the **crista terminalis** inside (sulcus terminalis outside).",
+            "Valves at openings: Eustachian valve (IVC), Thebesian valve (coronary sinus).",
+            "Septal wall: **fossa ovalis** – see [[interatrial-septum|interatrial septum]]."
+          ]
+        },
+        {
+          "h": "Left atrium"
+        },
+        {
+          "list": [
+            "Most **posterior** chamber; sits right in front of the **oesophagus**.",
+            "Receives four [[pulmonary-veins|pulmonary veins]]; smooth-walled except the **left atrial appendage** (pectinate muscles)."
+          ]
+        },
+        {
+          "note": "Clinical: an enlarged left atrium can press on the oesophagus (dysphagia) and the left recurrent laryngeal nerve (hoarseness). In atrial fibrillation most clots form in the **left atrial appendage**; transoesophageal echo sees it best."
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Thinner myocardium than the ventricles.",
+            "Atrial cardiomyocytes contain **specific (secretory) granules** with **atrial natriuretic peptide (ANP)** – the heart is also an endocrine organ."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Natriuretic peptides"
+        },
+        {
+          "list": [
+            "**ANP** is released when the atria are **stretched**; **BNP** mainly from stretched ventricles (NT-proBNP is the heart-failure blood test).",
+            "Receptor **NPR-A** is a guanylyl cyclase → **↑cGMP** → sodium excretion, vasodilation, less renin and aldosterone.",
+            "Broken down by **neprilysin** – the target of **sacubitril**."
+          ]
+        },
+        {
+          "list": [
+            "Atrial-specific channels: Kv1.5 (IKur), and a larger IK-ACh – targets for atrial-selective drugs."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Three jobs: **reservoir** (ventricular systole), **conduit** (early diastole), **booster pump** (late diastole).",
+            "The atrial 'kick' adds roughly 20–30% of ventricular filling; more important with stiff ventricles and fast rates; **lost in atrial fibrillation**.",
+            "Atrial pressure waves (seen in the JVP): **a** (atrial contraction), **c** (tricuspid bulging), **v** (atrial filling); x and y descents.",
+            "ECG: P wave = atrial depolarisation; atrial repolarisation is hidden in the QRS."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Atrial fibrillation"
+        },
+        {
+          "table": [
+            [
+              "Goal",
+              "Options"
+            ],
+            [
+              "Rate control",
+              "β-blockers, diltiazem/verapamil, digoxin"
+            ],
+            [
+              "Rhythm control",
+              "Cardioversion; amiodarone, flecainide (no structural disease), sotalol, dronedarone; catheter [[pulmonary-veins|pulmonary vein isolation]]"
+            ],
+            [
+              "Stroke prevention",
+              "Anticoagulation by CHA₂DS₂-VASc: **DOACs** (apixaban, rivaroxaban, edoxaban, dabigatran); **warfarin** for mechanical valves or moderate–severe mitral stenosis"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "aortic-valve",
+  "title": "Aortic valve",
+  "status": "draft",
+  "summary": "Three-cusp semilunar valve between the left ventricle and the aorta.",
+  "tags": [
+    "cardiac-valves",
+    "valvular-disease",
+    "coronary-circulation",
+    "endocarditis"
+  ],
+  "home": {
+    "view": "aortic-valve"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Three cusps: **right coronary, left coronary, non-coronary**; behind each is a **sinus of Valsalva**.",
+            "The [[coronary-arteries|coronary arteries]] arise from the right and left sinuses.",
+            "Each cusp has a **nodule (of Arantius)** in the middle of its free edge and thin **lunulae** either side; they seal the centre when closed.",
+            "Top of the sinuses = **sinotubular junction**.",
+            "The non-coronary and right cusps sit next to the membranous septum and the [[his-purkinje|His bundle]] – which is why valve replacement (e.g. TAVI) can cause heart block.",
+            "**Bicuspid aortic valve** in about 1–2% of people.",
+            "Listen at the **right 2nd intercostal space**."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Layer (arterial → ventricular side)",
+              "Made of",
+              "Job"
+            ],
+            [
+              "Fibrosa",
+              "Dense collagen",
+              "Strength in diastole"
+            ],
+            [
+              "Spongiosa",
+              "Proteoglycans / GAGs",
+              "Cushion"
+            ],
+            [
+              "Ventricularis",
+              "Elastin",
+              "Recoil during opening/closing"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Covered by **endothelium** on both faces.",
+            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
+            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Calcific aortic stenosis** is an active process, a bit like atherosclerosis: lipid (LDL, **lipoprotein(a)**) gets in, inflammation follows, and interstitial cells switch to a **bone-forming** programme (RUNX2, BMP-2) and lay down calcium.",
+            "Bicuspid valve: some families carry **NOTCH1** mutations; more common in **Turner syndrome**; often comes with dilation of the aorta."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Opens when LV pressure exceeds aortic pressure; closes → **A2**.",
+            "Coronary flow to the LV happens mainly in **diastole**, when the valve is closed."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Lesion",
+              "Signs"
+            ],
+            [
+              "Aortic stenosis",
+              "Crescendo–decrescendo **ejection murmur** at the right upper sternal border → carotids; slow-rising small pulse; soft A2. Symptoms: **angina, syncope, breathlessness** – poor outlook once they appear"
+            ],
+            [
+              "Aortic regurgitation",
+              "Early **diastolic decrescendo** murmur at the left sternal border; **wide pulse pressure**, collapsing (water-hammer) pulse"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "No drug slows aortic stenosis (statin trials were negative); treatment is valve replacement (surgical or TAVI).",
+            "In severe AS, be careful with **vasodilators and nitrates**: output is fixed, so they can cause sudden hypotension.",
+            "Aortic regurgitation: vasodilators (e.g. ACE inhibitor, dihydropyridine) to treat high blood pressure."
+          ]
+        },
+        {
+          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+        }
+      ]
+    }
+  }
+}

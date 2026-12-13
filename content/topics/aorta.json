@@ -1,0 +1,76 @@
+{
+  "id": "aorta",
+  "title": "Aorta and arch branches",
+  "status": "draft",
+  "summary": "The main systemic artery: ascending aorta, arch and descending thoracic aorta.",
+  "tags": [
+    "great-vessels",
+    "hypertension",
+    "collagen-ecm"
+  ],
+  "home": {
+    "view": "great-vessels",
+    "part": "gv-aortic-arch"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Ascending aorta**: from the aortic valve (root with sinuses), inside the pericardium.",
+            "**Arch**: starts and ends at the level of the **sternal angle (T4)**. Branches: **brachiocephalic trunk** (→ right subclavian + right common carotid), **left common carotid**, **left subclavian**.",
+            "**Descending thoracic aorta**: from T4 to the aortic hiatus of the diaphragm at **T12**.",
+            "The [[ductus-arteriosus|ligamentum arteriosum]] joins the underside of the arch to the left pulmonary artery; the **left recurrent laryngeal nerve** hooks under the arch here (hoarseness with an arch aneurysm)."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "**Elastic artery**: thick media with many (about 40–70) fenestrated **elastic lamellae** plus smooth muscle.",
+            "Its own small vessels (**vasa vasorum**) supply the outer wall.",
+            "**Cystic medial degeneration** (loss of elastic tissue, pooled proteoglycans) – Marfan syndrome, ageing – predisposes to dissection."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Elastin** is cross-linked (desmosine) by **lysyl oxidase**, a copper enzyme (copper deficiency / Menkes disease weaken vessels).",
+            "**Fibrillin-1** (FBN1) – Marfan; **TGF-β receptors** – Loeys–Dietz; **collagen III** – vascular Ehlers–Danlos.",
+            "Collagen synthesis needs **vitamin C** (prolyl and lysyl hydroxylases) – scurvy."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "**Windkessel effect**: the elastic wall stretches in systole and recoils in diastole, keeping blood flowing between beats.",
+            "Stiffening with age → higher systolic pressure and wider pulse pressure (isolated systolic hypertension).",
+            "**Baroreceptors** in the arch (afferents in the vagus) and carotid sinus (glossopharyngeal) control blood pressure."
+          ]
+        },
+        {
+          "note": "**Aortic dissection**: tearing pain to the back, different blood pressures in the two arms. Stanford **A** (ascending) → surgery; **B** (descending only) → usually medical."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Dissection: first an IV **β-blocker** (esmolol, labetalol) to lower heart rate and the force of ejection, then a vasodilator (e.g. nitroprusside) if needed.",
+            "Marfan syndrome: β-blockers or **losartan** to slow aortic root dilation.",
+            "**Fluoroquinolones** are linked to a higher risk of aortic aneurysm and dissection."
+          ]
+        }
+      ]
+    }
+  }
+}

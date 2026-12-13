@@ -1,0 +1,128 @@
+{
+  "id": "mitral-valve",
+  "title": "Mitral valve",
+  "status": "draft",
+  "summary": "Two-leaflet valve between the left atrium and left ventricle.",
+  "tags": [
+    "cardiac-valves",
+    "valvular-disease",
+    "cardiac-cycle",
+    "collagen-ecm",
+    "endocarditis"
+  ],
+  "home": {
+    "view": "mitral-valve"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Anterior (aortic) leaflet**: larger area, attached to about one-third of the annulus, in fibrous continuity with the aortic valve.",
+            "**Posterior (mural) leaflet**: attached to about two-thirds of the annulus; has three scallops (**P1, P2, P3**; the facing parts of the anterior leaflet are A1–A3).",
+            "**Saddle-shaped annulus**; two commissures (anterolateral, posteromedial).",
+            "Opening area about **4–6 cm²**.",
+            "Chordae from both [[papillary-muscles|papillary muscles]] go to both leaflets.",
+            "Listen at the **apex** (5th intercostal space, mid-clavicular line)."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Layer (atrial → ventricular side)",
+              "Made of",
+              "Job"
+            ],
+            [
+              "Atrialis",
+              "Elastic fibres",
+              "Recoil"
+            ],
+            [
+              "Spongiosa",
+              "Loose tissue rich in proteoglycans / GAGs",
+              "Cushion, absorbs shock"
+            ],
+            [
+              "Fibrosa",
+              "Dense collagen (type I), continuous with chordae",
+              "Strength, carries the load"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Covered by **endothelium** on both faces.",
+            "**Valvular interstitial cells** (fibroblast / myofibroblast-like) maintain the matrix; they can turn bone-forming in calcific disease.",
+            "Mostly **avascular** – fed by diffusion; this is one reason infections (vegetations) settle on them."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Matrix: collagen I and III, elastin, proteoglycans (versican, decorin, hyaluronan).",
+            "**Myxomatous degeneration** (mitral valve prolapse): too much proteoglycan in the spongiosa, broken-up collagen and elastin; more **TGF-β** signalling.",
+            "**Marfan syndrome** (FBN1 / fibrillin-1) → ↑TGF-β activity → prolapse and aortic root dilation.",
+            "**Rheumatic heart disease**: antibodies against streptococcal **M protein** cross-react with heart proteins (**molecular mimicry**, type II hypersensitivity). The mitral valve is the one most often affected."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Closes at the start of isovolumetric contraction → main part of **S1**.",
+            "Opens when LV pressure falls below LA pressure → rapid filling (E wave), then atrial contraction (A wave)."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Lesion",
+              "Murmur",
+              "Key points"
+            ],
+            [
+              "Mitral stenosis",
+              "Low diastolic rumble after an **opening snap**",
+              "Usually rheumatic; ↑LA pressure → AF, pulmonary congestion; worse with fast heart rates"
+            ],
+            [
+              "Mitral regurgitation",
+              "**Holosystolic** at apex → axilla",
+              "LV volume overload"
+            ],
+            [
+              "Mitral valve prolapse",
+              "**Mid-systolic click** ± late systolic murmur",
+              "Standing/Valsalva (less preload) → earlier click"
+            ]
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Rheumatic fever**: penicillin to clear the streptococcus, then **secondary prophylaxis** (benzathine penicillin G) to stop recurrences.",
+            "Mitral stenosis with AF: **warfarin** (DOACs are not recommended for moderate–severe rheumatic MS); β-blockers lengthen diastole and help filling; diuretics for congestion.",
+            "Acute mitral regurgitation: afterload reduction (nitroprusside).",
+            "**Drug-induced valve disease**: 5-HT2B agonists – fenfluramine, pergolide, high-dose cabergoline, ergotamine, MDMA."
+          ]
+        },
+        {
+          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+        }
+      ]
+    }
+  }
+}

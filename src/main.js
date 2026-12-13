@@ -298,13 +298,12 @@ const EMISSIVE = new THREE.Color(0x2a4a7a);
 const SOURCES = { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
                   'own-schematic': 'Approximate: drawn or placed by this project, not in the dataset' };
 const contentCache = {};
-async function loadContent(path) {
-  if (!path) return null;
-  if (!(path in contentCache)) {
-    contentCache[path] = fetch('./' + path).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  }
+function loadJSON(path) {
+  if (!path) return Promise.resolve(null);
+  if (!(path in contentCache)) contentCache[path] = fetch('./' + path).then(r => (r.ok ? r.json() : null)).catch(() => null);
   return contentCache[path];
 }
+const loadTopic = id => loadJSON(`content/topics/${id}.json`);
 
 function select(item) {
   if (selected?.mesh) selected.mesh.material.emissive.setHex(0x000000);
@@ -313,37 +312,169 @@ function select(item) {
   if (!item) { $('card').hidden = true; requestRender(); return; }
   if (item.mesh) item.mesh.material.emissive.copy(EMISSIVE);
   if (item.label) item.label.text.classList.add('sel');
-  showCard(item.entry.name, [SOURCES[item.entry.source] || item.entry.source || '', item.entry.aka].filter(Boolean).join(' · '),
-           item.entry.content, item.entry.opens, !!item.mesh);
+  showCard({ name: item.entry.name, meta: [SOURCES[item.entry.source] || item.entry.source || '', item.entry.aka].filter(Boolean).join(' · '),
+             content: item.entry.content, opens: item.entry.opens, canHide: !!item.mesh, isPart: true });
 }
 
-async function showCard(name, meta, contentPath, opens, canHide) {
-  $('cardName').textContent = name;
-  $('cardMeta').textContent = meta;
-  $('openView').hidden = !opens;
-  if (opens) $('openView').textContent = 'Open detailed view: ' + views[opens].def.name + ' ▸';
-  $('hideSel').hidden = !canHide;
-  const note = $('cardNote'); note.textContent = '';
-  $('card').hidden = false; requestRender();
-  const c = await loadContent(contentPath);
-  requestRender();
-  if ($('cardName').textContent !== name) return;   // another part was selected meanwhile
-  if (c?.summary || c?.facts?.length) {
-    if (c.summary) { const p = document.createElement('p'); p.textContent = c.summary; note.append(p); }
-    if (c.facts?.length) {
-      const ul = document.createElement('ul');
-      for (const f of c.facts) { const li = document.createElement('li'); li.textContent = f; ul.append(li); }
-      note.append(ul);
+// ---- study card: summary + five tabs + tags ---------------------------------------------------
+// A part's own file (content/...) has a short summary and may name a shared study "topic"
+// (content/topics/<id>.json); the tabs show the part's own notes first, then the topic's.
+const TABS = [['anatomy', 'Anatomy'], ['histology', 'Histology'], ['biochemistry', 'Biochem'],
+              ['physiology', 'Physiology'], ['pharmacology', 'Pharm']];
+let currentTab = 'anatomy';     // stays the same when you tap another part (study one subject across parts)
+let cardToken = 0;              // ignore slow loads for a card that is no longer shown
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// Inline text: **bold** and [[topic-id|link text]] (opens that topic). Built as DOM nodes, never as HTML.
+function inline(text) {
+  const frag = document.createDocumentFragment();
+  const re = /\*\*(.+?)\*\*|\[\[([a-z0-9-]+)\|(.+?)\]\]/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    frag.append(text.slice(last, m.index));
+    if (m[1] != null) frag.append(el('b', null, m[1]));
+    else { const a = el('a', 'tlink', m[3]); a.href = '#'; a.onclick = ev => { ev.preventDefault(); openTopic(m[2]); }; frag.append(a); }
+    last = re.lastIndex;
+  }
+  frag.append(text.slice(last));
+  return frag;
+}
+// Blocks: {h: heading} {p: text} {list: [..]} {note: clinical / high-yield box} {table: [[header..], [row..]..]}
+function renderBlocks(blocks, into) {
+  for (const b of blocks || []) {
+    if (b.h) { const h = el('h4'); h.append(inline(b.h)); into.append(h); }
+    if (b.p) { const p = el('p'); p.append(inline(b.p)); into.append(p); }
+    if (b.note) { const d = el('div', 'clin'); d.append(inline(b.note)); into.append(d); }
+    if (b.list) { const ul = el('ul'); for (const t of b.list) { const li = el('li'); li.append(inline(t)); ul.append(li); } into.append(ul); }
+    if (b.table) {
+      const wrap = el('div', 'twrap'), t = el('table');
+      b.table.forEach((row, i) => { const tr = el('tr'); for (const c of row) { const td = el(i ? 'td' : 'th'); td.append(inline(String(c))); tr.append(td); } t.append(tr); });
+      wrap.append(t); into.append(wrap);
     }
-    if (c.status === 'draft') { const d = document.createElement('div'); d.className = 'draft'; d.textContent = 'Draft notes: check against your textbook.'; note.append(d); }
-  } else {
-    note.textContent = 'No notes written yet.';
   }
 }
+const blocksOf = (doc, tab) => doc?.tabs?.[tab]?.blocks || [];
+
+function cardHead({ name, meta, opens, canHide, isPart }) {
+  $('cardName').textContent = name;
+  $('cardMeta').textContent = meta || '';
+  $('openView').hidden = !opens;
+  if (opens) $('openView').textContent = 'Open detailed view: ' + views[opens].def.name + ' ▸';
+  $('hideSel').hidden = !canHide; $('cardRow').hidden = !isPart;
+  $('cardNote').textContent = '';
+  $('card').hidden = false; $('card').scrollTop = 0; requestRender();
+  return ++cardToken;
+}
+
+async function showCard(opts) {
+  const token = cardHead(opts);
+  const part = await loadJSON(opts.content);
+  const topicId = opts.topic || part?.topic;
+  const topic = topicId ? await loadTopic(topicId) : null;
+  if (token !== cardToken) return;
+  requestRender();
+  const note = $('cardNote');
+  if (part?.summary) note.append(el('p', 'summary', part.summary));
+  else if (!part && topic?.summary) note.append(el('p', 'summary', topic.summary));
+  if (topic && topic.title !== opts.name) {
+    const t = el('div', 'topicline', 'Study notes from: ');
+    const a = el('a', 'tlink', topic.title); a.href = '#'; a.onclick = ev => { ev.preventDefault(); openTopic(topicId); };
+    t.append(a); note.append(t);
+  }
+  if (!part && !topic) { note.append(el('p', null, 'No notes written yet.')); return; }
+
+  // the tab bar; a tab with nothing written is dimmed but still opens (to say so)
+  const bar = el('div', 'tabs'), body = el('div', 'tabbody');
+  const content = tab => {
+    const own = [...blocksOf(part, tab)];
+    if (tab === 'anatomy' && part?.facts?.length) own.unshift({ list: part.facts });
+    return { own, shared: blocksOf(topic, tab) };
+  };
+  const draw = () => {
+    for (const b of bar.children) b.classList.toggle('on', b.dataset.tab === currentTab);
+    body.textContent = '';
+    const { own, shared } = content(currentTab);
+    renderBlocks(own, body);
+    if (own.length && shared.length) body.append(el('hr'));
+    renderBlocks(shared, body);
+    if (!own.length && !shared.length) {
+      body.append(el('p', 'empty', 'Nothing written yet for this tab.'));
+      if (topicId) body.append(el('p', 'where', `Add notes in content/topics/${topicId}.json`));
+    }
+    requestRender();
+  };
+  for (const [id, label] of TABS) {
+    const b = el('button', 'tab', label); b.dataset.tab = id;
+    const { own, shared } = content(id);
+    if (!own.length && !shared.length) b.classList.add('none');
+    b.onclick = () => { currentTab = id; draw(); };
+    bar.append(b);
+  }
+  note.append(bar, body);
+  draw();
+
+  const tags = [...new Set([...(topic?.tags || []), ...(part?.tags || [])])];
+  if (tags.length) note.append(tagChips(tags));
+  if (part?.status === 'draft' || topic?.status === 'draft') note.append(el('div', 'draft', 'Draft notes: check against your textbook.'));
+}
+
+// ---- tags: shared labels that link topics -----------------------------------------------------
+let tagDefs = null;
+async function tagList() {
+  if (!tagDefs) { const t = await loadJSON('content/tags.json'); tagDefs = Object.fromEntries((t?.tags || []).map(x => [x.id, x])); }
+  return tagDefs;
+}
+function tagChips(ids) {
+  const box = el('div', 'chips');
+  tagList().then(defs => {
+    for (const id of ids) {
+      const c = el('button', 'chip', '# ' + (defs[id]?.name || id));
+      c.onclick = () => showTag(id); box.append(c);
+    }
+    requestRender();
+  });
+  return box;
+}
+async function allTopics() {
+  const list = (await loadJSON('content/topics/topics.json'))?.topics || [];
+  return (await Promise.all(list.map(async id => ({ id, doc: await loadTopic(id) })))).filter(t => t.doc);
+}
+async function showTag(id) {
+  select(null);
+  const defs = await tagList(), d = defs[id] || { name: id };
+  const token = cardHead({ name: '# ' + d.name, meta: 'Tag: topics that share it' });
+  const topics = (await allTopics()).filter(t => t.doc.tags?.includes(id));
+  if (token !== cardToken) return;
+  const note = $('cardNote');
+  if (d.about) note.append(el('p', 'summary', d.about));
+  const ul = el('ul', 'topiclist');
+  for (const t of topics) {
+    const li = el('li'), a = el('a', 'tlink', t.doc.title); a.href = '#';
+    a.onclick = ev => { ev.preventDefault(); openTopic(t.id); };
+    li.append(a); if (t.doc.summary) li.append(el('span', 'sub', ' – ' + t.doc.summary)); ul.append(li);
+  }
+  if (!topics.length) note.append(el('p', 'empty', 'No topics use this tag yet.'));
+  note.append(ul);
+  if (d.related?.length) { note.append(el('div', 'topicline', 'Related tags:')); note.append(tagChips(d.related)); }
+  requestRender();
+}
+
+// Open a topic where it lives in 3D: its "home" view (and part, if given); otherwise just show its notes here.
+async function openTopic(id) {
+  const t = await loadTopic(id);
+  if (!t) return;
+  const home = t.home || {};
+  if (home.view && views[home.view] && current !== views[home.view]) await showView(home.view);
+  const item = home.part && current.items.find(i => i.entry.id === home.part);
+  if (item) select(item);
+  else { select(null); showCard({ name: t.title, meta: 'Study topic', topic: id }); }
+}
+
 $('openView').onclick = () => { const id = selected?.entry.opens; if (id) showView(id); };
 $('hideSel').onclick = () => { if (selected?.mesh) { const m = selected.mesh; select(null); m.visible = false; requestRender(); } };
 $('showAll').onclick = () => { current?.items.forEach(i => { if (i.mesh) i.mesh.visible = true; }); requestRender(); };
-$('about').onclick = () => { select(null); showCard(current.def.name, 'About this view', current.def.content, null, false); };
+$('about').onclick = () => { select(null); showCard({ name: current.def.name, meta: 'About this view', content: current.def.content }); };
+$('closeCard').onclick = () => { select(null); $('card').hidden = true; requestRender(); };
 
 // ---- start -----------------------------------------------------------------------------------
 async function init() {

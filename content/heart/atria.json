@@ -2,6 +2,7 @@
   "id": "atria",
   "title": "Atria",
   "status": "draft",
+  "topic": "atria",
   "summary": "The two receiving chambers above the ventricles.",
   "facts": [
     "Right atrium receives the superior vena cava, inferior vena cava and coronary sinus.",
@@ -13,16 +14,19 @@
   ],
   "tags": [],
   "tabs": {
+    "anatomy": {
+      "blocks": []
+    },
     "histology": {
+      "blocks": []
+    },
+    "biochemistry": {
       "blocks": []
     },
     "physiology": {
       "blocks": []
     },
     "pharmacology": {
-      "blocks": []
-    },
-    "biochemistry": {
       "blocks": []
     }
   }

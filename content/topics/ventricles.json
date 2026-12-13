@@ -1,0 +1,230 @@
+{
+  "id": "ventricles",
+  "title": "Ventricles and ventricular myocardium",
+  "status": "draft",
+  "summary": "The two pumping chambers: a thick, high-pressure left ventricle and a thin, crescent-shaped right ventricle.",
+  "tags": [
+    "myocardium",
+    "cardiac-cycle",
+    "heart-failure",
+    "excitation-contraction",
+    "ischemic-heart-disease"
+  ],
+  "home": {
+    "view": "ventricles"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "",
+              "Left ventricle",
+              "Right ventricle"
+            ],
+            [
+              "Shape",
+              "Cone; circular in cross-section",
+              "Crescent wrapped around the septum"
+            ],
+            [
+              "Wall",
+              "Thick (about 8–11 mm)",
+              "Thin (about 3–5 mm)"
+            ],
+            [
+              "Inside",
+              "Fine trabeculae; two papillary muscles",
+              "Coarse trabeculae; **moderator band**; three papillary muscles"
+            ],
+            [
+              "Inflow → outflow",
+              "Mitral and aortic valves touch (**aortic–mitral fibrous continuity**)",
+              "Tricuspid and pulmonary valves separated by a muscular **infundibulum (conus)**"
+            ],
+            [
+              "Forms",
+              "Apex, left border, most of the diaphragmatic surface",
+              "Most of the sternocostal surface"
+            ]
+          ]
+        },
+        {
+          "h": "Interventricular septum"
+        },
+        {
+          "list": [
+            "Mostly **muscular**; a small **membranous** part at the top, just under the aortic valve.",
+            "**Perimembranous VSD** is the most common type of ventricular septal defect.",
+            "Blood: anterior two-thirds from **LAD septal branches**, posterior third from **PDA septal branches**."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Cardiomyocytes"
+        },
+        {
+          "list": [
+            "Branched, striated cells with **one or two central nuclei**.",
+            "Joined end-to-end by **intercalated discs**: fascia adherens (anchor actin), desmosomes (hold cells together), **gap junctions** (connexin 43, electrical coupling).",
+            "T-tubules at the Z-lines form **dyads** with the sarcoplasmic reticulum.",
+            "Many mitochondria; perinuclear **lipofuscin** with age.",
+            "Adult cells barely divide: they respond to load by **hypertrophy**, not hyperplasia."
+          ]
+        },
+        {
+          "h": "Infarct timeline (typical)"
+        },
+        {
+          "table": [
+            [
+              "Time",
+              "What you see"
+            ],
+            [
+              "0–4 h",
+              "Little by light microscopy (wavy fibres at the edge)"
+            ],
+            [
+              "4–24 h",
+              "Coagulative necrosis begins"
+            ],
+            [
+              "1–3 days",
+              "Neutrophils"
+            ],
+            [
+              "3–10 days",
+              "Macrophages clear dead tissue – wall weakest (**rupture risk**)"
+            ],
+            [
+              "1–2 weeks",
+              "Granulation tissue"
+            ],
+            [
+              "≥ 2 months",
+              "Dense collagen scar"
+            ]
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Excitation–contraction coupling"
+        },
+        {
+          "list": [
+            "Depolarisation opens **L-type Ca²⁺ channels** in the T-tubules.",
+            "That Ca²⁺ triggers more release from the SR through **RyR2** (**Ca²⁺-induced Ca²⁺ release**).",
+            "Ca²⁺ binds **troponin C** → tropomyosin moves → myosin heads bind actin → contraction (uses ATP).",
+            "Relaxation: Ca²⁺ pumped back into the SR by **SERCA2a** (held back by **phospholamban**; PKA phosphorylation of phospholamban speeds relaxation) and out of the cell by the **Na⁺/Ca²⁺ exchanger**.",
+            "Detaching myosin from actin needs ATP as well."
+          ]
+        },
+        {
+          "h": "Proteins worth knowing"
+        },
+        {
+          "list": [
+            "Cardiac **troponin I and T** isoforms → blood tests for myocardial injury.",
+            "**β-myosin heavy chain (MYH7)** and **myosin-binding protein C (MYBPC3)** mutations → hypertrophic cardiomyopathy.",
+            "**Titin** sets passive stiffness (diastolic filling); truncating titin mutations → dilated cardiomyopathy."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Ventricular action potential"
+        },
+        {
+          "table": [
+            [
+              "Phase",
+              "Main current"
+            ],
+            [
+              "0 upstroke",
+              "Fast Na⁺ in"
+            ],
+            [
+              "1 notch",
+              "Transient K⁺ out (Ito)"
+            ],
+            [
+              "2 plateau",
+              "Ca²⁺ in (L-type) balanced by K⁺ out"
+            ],
+            [
+              "3 repolarisation",
+              "K⁺ out (IKr, IKs)"
+            ],
+            [
+              "4 rest (≈ −90 mV)",
+              "K⁺ (IK1)"
+            ]
+          ]
+        },
+        {
+          "p": "The long plateau gives a **long refractory period**, so heart muscle cannot be tetanised."
+        },
+        {
+          "h": "Pump numbers (approx., left ventricle)"
+        },
+        {
+          "list": [
+            "End-diastolic volume ~120 mL, end-systolic ~50 mL → stroke volume ~70 mL; **ejection fraction 55–70%**.",
+            "**Frank–Starling**: more stretch (preload) → stronger contraction.",
+            "**Laplace**: wall stress ∝ pressure × radius / wall thickness. Pressure overload → **concentric** hypertrophy; volume overload → **eccentric** hypertrophy (dilatation)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Heart failure with reduced EF – drugs that lower mortality"
+        },
+        {
+          "table": [
+            [
+              "Group",
+              "Examples"
+            ],
+            [
+              "ACE inhibitor / ARB, or ARNI",
+              "ramipril, losartan; **sacubitril–valsartan**"
+            ],
+            [
+              "β-blocker",
+              "bisoprolol, carvedilol, metoprolol succinate"
+            ],
+            [
+              "Mineralocorticoid receptor antagonist",
+              "spironolactone, eplerenone"
+            ],
+            [
+              "SGLT2 inhibitor",
+              "dapagliflozin, empagliflozin"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Loop diuretics (furosemide) relieve congestion but do not lower mortality.",
+            "**Digoxin**: blocks Na⁺/K⁺-ATPase → more Na⁺ inside → less Ca²⁺ removed by the Na⁺/Ca²⁺ exchanger → more Ca²⁺ → stronger contraction. Toxicity is worse with **hypokalaemia**.",
+            "Inotropes: dobutamine (β1 agonist), milrinone (PDE3 inhibitor), levosimendan (Ca²⁺ sensitiser).",
+            "Hypertrophic cardiomyopathy: β-blockers, verapamil, **mavacamten** (cardiac myosin inhibitor); avoid vasodilators and dehydration."
+          ]
+        }
+      ]
+    }
+  }
+}

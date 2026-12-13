@@ -1,0 +1,96 @@
+{
+  "id": "pulmonary-arteries",
+  "title": "Pulmonary trunk and arteries",
+  "status": "draft",
+  "summary": "Carry deoxygenated blood from the right ventricle to the lungs at low pressure.",
+  "tags": [
+    "great-vessels",
+    "pulmonary-circulation"
+  ],
+  "home": {
+    "view": "great-vessels",
+    "part": "gv-pulmonary-trunk"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "**Pulmonary trunk** (about 5 cm) leaves the RV infundibulum and divides under the aortic arch, at about the level of the sternal angle.",
+            "**Right pulmonary artery**: longer; passes behind the ascending aorta and SVC.",
+            "**Left pulmonary artery**: shorter; tied to the arch by the [[ductus-arteriosus|ligamentum arteriosum]]."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "Trunk and main branches are elastic arteries with thinner walls than the aorta; smaller branches are muscular.",
+            "Pulmonary hypertension: medial thickening, intimal fibrosis, **plexiform lesions**."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "**Hypoxic pulmonary vasoconstriction**: low O₂ closes K⁺ channels in smooth muscle → depolarisation → Ca²⁺ entry → constriction (opposite to systemic arteries).",
+            "Three pathways targeted by drugs: **endothelin-1** (constricts), **NO → cGMP** (relaxes), **prostacyclin → cAMP** (relaxes).",
+            "**BMPR2** mutations cause most heritable pulmonary arterial hypertension.",
+            "Lung endothelium is rich in **ACE**: angiotensin I → II, and bradykinin breakdown (why ACE inhibitors can cause cough)."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Pressures about **25/10 mmHg** (mean ~15). Pulmonary hypertension: mean pressure **> 20 mmHg** (current definition).",
+            "Low resistance, high compliance; extra flow is handled by **recruiting and distending** vessels.",
+            "Hypoxic vasoconstriction matches perfusion to ventilation; if the whole lung is hypoxic (altitude, COPD) it causes pulmonary hypertension.",
+            "Fetus: resistance is high, so most blood bypasses the lungs through the [[ductus-arteriosus|ductus arteriosus]]."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Pathway",
+              "Drugs"
+            ],
+            [
+              "Endothelin receptor antagonists",
+              "bosentan, ambrisentan, macitentan (teratogenic; check liver)"
+            ],
+            [
+              "NO / cGMP",
+              "PDE5 inhibitors (sildenafil, tadalafil); riociguat (sGC stimulator – never with a PDE5 inhibitor); inhaled NO"
+            ],
+            [
+              "Prostacyclin",
+              "epoprostenol, iloprost, treprostinil; selexipag (IP receptor agonist)"
+            ],
+            [
+              "Activin signalling",
+              "sotatercept"
+            ],
+            [
+              "Ca²⁺-channel blockers",
+              "only for patients who respond on vasoreactivity testing"
+            ]
+          ]
+        },
+        {
+          "p": "Pulmonary embolism: anticoagulation; thrombolysis if there is shock."
+        }
+      ]
+    }
+  }
+}

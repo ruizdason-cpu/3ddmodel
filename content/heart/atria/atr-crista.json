@@ -2,20 +2,24 @@
   "id": "atr-crista",
   "title": "Crista terminalis (approximate)",
   "status": "draft",
+  "topic": "atria",
   "summary": "Muscular ridge from the SVC to the IVC opening, separating the smooth and pectinate parts of the right atrium. Approximate.",
   "facts": [],
   "tags": [],
   "tabs": {
+    "anatomy": {
+      "blocks": []
+    },
     "histology": {
+      "blocks": []
+    },
+    "biochemistry": {
       "blocks": []
     },
     "physiology": {
       "blocks": []
     },
     "pharmacology": {
-      "blocks": []
-    },
-    "biochemistry": {
       "blocks": []
     }
   }

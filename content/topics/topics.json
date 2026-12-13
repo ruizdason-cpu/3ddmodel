@@ -1,0 +1,25 @@
+{
+  "_readme": "List of study topics. Each one is content/topics/<id>.json. Add a new topic's id here so tags can find it.",
+  "topics": [
+    "heart",
+    "conduction-system",
+    "sa-node",
+    "av-node",
+    "his-purkinje",
+    "ventricles",
+    "atria",
+    "interatrial-septum",
+    "papillary-muscles",
+    "mitral-valve",
+    "tricuspid-valve",
+    "aortic-valve",
+    "pulmonary-valve",
+    "coronary-arteries",
+    "cardiac-veins",
+    "aorta",
+    "pulmonary-arteries",
+    "pulmonary-veins",
+    "venae-cavae",
+    "ductus-arteriosus"
+  ]
+}

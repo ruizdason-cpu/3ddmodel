@@ -1,0 +1,221 @@
+{
+  "id": "heart",
+  "title": "Heart",
+  "status": "draft",
+  "summary": "Four-chambered muscular pump in the middle mediastinum.",
+  "tags": [
+    "myocardium",
+    "cardiac-cycle",
+    "heart-failure",
+    "embryology"
+  ],
+  "home": {
+    "view": "heart"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "h": "Position"
+        },
+        {
+          "list": [
+            "In the **middle mediastinum**, inside the pericardium, about two-thirds to the left of the midline.",
+            "Apex: left **5th intercostal space, mid-clavicular line** (apex beat).",
+            "Base (posterior surface) is mostly the **left atrium**; it faces the vertebrae and oesophagus."
+          ]
+        },
+        {
+          "h": "Surfaces and borders"
+        },
+        {
+          "table": [
+            [
+              "Surface / border",
+              "Formed mainly by"
+            ],
+            [
+              "Sternocostal (anterior) surface",
+              "Right ventricle"
+            ],
+            [
+              "Diaphragmatic (inferior) surface",
+              "Left ventricle (and some right ventricle)"
+            ],
+            [
+              "Right border",
+              "Right atrium"
+            ],
+            [
+              "Left border",
+              "Left ventricle (and left auricle)"
+            ],
+            [
+              "Base",
+              "Left atrium"
+            ]
+          ]
+        },
+        {
+          "h": "Coverings"
+        },
+        {
+          "list": [
+            "**Fibrous pericardium** (tough, fused to the diaphragm's central tendon).",
+            "**Serous pericardium**: parietal layer lines the fibrous layer; visceral layer = epicardium. Between them is the pericardial cavity.",
+            "Transverse sinus: behind the aorta and pulmonary trunk. Oblique sinus: behind the left atrium."
+          ]
+        },
+        {
+          "h": "Fibrous skeleton"
+        },
+        {
+          "p": "Four rings of dense connective tissue around the valves. They anchor the valves and **electrically insulate** the atria from the ventricles, so the only normal path for the impulse is the [[his-purkinje|bundle of His]]."
+        },
+        {
+          "note": "Clinical: a **pericardial effusion / tamponade** compresses the low-pressure right heart first (Beck's triad: hypotension, raised JVP, muffled heart sounds)."
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "h": "Three layers of the wall"
+        },
+        {
+          "table": [
+            [
+              "Layer",
+              "Made of"
+            ],
+            [
+              "Endocardium",
+              "Endothelium, thin subendothelial connective tissue; the subendocardial layer holds Purkinje fibres"
+            ],
+            [
+              "Myocardium",
+              "Cardiac muscle cells (thickest layer); see [[ventricles|ventricular myocardium]]"
+            ],
+            [
+              "Epicardium",
+              "Mesothelium (visceral serous pericardium) over fat, nerves and the coronary vessels"
+            ]
+          ]
+        },
+        {
+          "p": "Valves and the fibrous skeleton are dense connective tissue covered by endothelium."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "h": "Energy supply"
+        },
+        {
+          "list": [
+            "At rest most ATP comes from **fatty-acid β-oxidation** (roughly 60–90%); the rest from glucose, lactate and ketones. The heart is 'metabolically flexible'.",
+            "Mitochondria take up about a third of cardiomyocyte volume: the heart depends on oxidative phosphorylation.",
+            "**Phosphocreatine / creatine kinase** shuttle buffers ATP between mitochondria and myofibrils.",
+            "Oxygen extraction is already high at rest (~70–75%), so more work needs more [[coronary-arteries|coronary blood flow]]."
+          ]
+        },
+        {
+          "note": "Injury markers: cardiac **troponin I and T** (very specific); CK-MB (falls back faster, so useful for re-infarction)."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "h": "Output"
+        },
+        {
+          "list": [
+            "**Cardiac output = heart rate × stroke volume** (about 5 L/min at rest).",
+            "Stroke volume depends on **preload**, **afterload** and **contractility**."
+          ]
+        },
+        {
+          "h": "Typical resting pressures (mmHg)"
+        },
+        {
+          "table": [
+            [
+              "Chamber / vessel",
+              "Pressure"
+            ],
+            [
+              "Right atrium",
+              "about 2–6 (mean)"
+            ],
+            [
+              "Right ventricle",
+              "about 25 / 4"
+            ],
+            [
+              "Pulmonary artery",
+              "about 25 / 10"
+            ],
+            [
+              "Left atrium (≈ wedge pressure)",
+              "about 6–12 (mean)"
+            ],
+            [
+              "Left ventricle",
+              "about 120 / 10"
+            ],
+            [
+              "Aorta",
+              "about 120 / 80"
+            ]
+          ]
+        },
+        {
+          "p": "Cycle: atrial contraction → isovolumetric contraction (S1) → ejection → isovolumetric relaxation (S2) → filling. See [[ventricles|ventricles]]."
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Main drug groups acting on the heart"
+        },
+        {
+          "table": [
+            [
+              "Group",
+              "Examples",
+              "Main use"
+            ],
+            [
+              "Rate / rhythm",
+              "β-blockers, verapamil, amiodarone, adenosine, digoxin",
+              "[[conduction-system|Arrhythmias]]"
+            ],
+            [
+              "Heart failure",
+              "ACE inhibitor / ARB / ARNI, β-blocker, MRA, SGLT2 inhibitor, diuretics",
+              "[[ventricles|HFrEF]]"
+            ],
+            [
+              "Anti-anginal",
+              "Nitrates, β-blockers, calcium-channel blockers, ranolazine",
+              "[[coronary-arteries|Angina]]"
+            ],
+            [
+              "Antithrombotic",
+              "Aspirin, P2Y12 inhibitors, heparins, DOACs, warfarin",
+              "ACS, AF, valves"
+            ],
+            [
+              "Inotropes",
+              "Dobutamine, milrinone, levosimendan, digoxin",
+              "Low-output states"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

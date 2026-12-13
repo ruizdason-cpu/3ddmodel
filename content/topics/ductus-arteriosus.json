@@ -1,0 +1,85 @@
+{
+  "id": "ductus-arteriosus",
+  "title": "Ductus arteriosus / ligamentum arteriosum",
+  "status": "draft",
+  "summary": "Fetal shunt from the pulmonary artery to the aorta; after birth it closes and becomes a ligament.",
+  "tags": [
+    "great-vessels",
+    "congenital-heart-disease",
+    "embryology"
+  ],
+  "home": {
+    "view": "great-vessels",
+    "part": "gv-ligamentum-arteriosum"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Joins the start of the **left pulmonary artery** to the underside of the **aortic arch** (just past the left subclavian).",
+            "After closure: the **ligamentum arteriosum**. The **left recurrent laryngeal nerve** hooks around it."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "list": [
+            "A **muscular** artery (unlike the elastic aorta and pulmonary trunk), with intimal cushions.",
+            "Closure: smooth muscle contracts, then the lumen fills with fibrous tissue."
+          ]
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "list": [
+            "Kept open in the fetus by **prostaglandin E2** (from the placenta, via EP4 receptors) and **low oxygen**.",
+            "After birth: oxygen rises and PGE2 falls (placenta gone, lungs break it down) → the ductus constricts, usually within a few days."
+          ]
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Fetus: lung resistance is high, so blood flows **pulmonary artery → aorta**, bypassing the lungs.",
+            "After birth: lung resistance falls; if the duct stays open (**PDA**) blood flows aorta → pulmonary artery.",
+            "PDA: **continuous 'machinery' murmur** under the left clavicle; more common in **prematurity** and congenital rubella.",
+            "Reversed shunt (Eisenmenger) → **differential cyanosis** (blue toes, pink fingers)."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Aim",
+              "Drug",
+              "Why"
+            ],
+            [
+              "Close it (premature baby)",
+              "**Indomethacin, ibuprofen**, or **paracetamol**",
+              "Lower PGE2"
+            ],
+            [
+              "Keep it open",
+              "**Alprostadil (PGE1)**",
+              "Duct-dependent defects: transposition, hypoplastic left heart, critical pulmonary stenosis, coarctation. Side effect: apnoea"
+            ]
+          ]
+        },
+        {
+          "note": "NSAIDs late in pregnancy can close the fetal ductus too early."
+        }
+      ]
+    }
+  }
+}

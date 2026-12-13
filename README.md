@@ -10,7 +10,7 @@ Target: Windows laptop (mouse/trackpad), also iPhone Safari. Light graphics.
 | `index.html`, `src/` | The app code only (Three.js scene, tabs, tag linking). `src/ui/` for screens. |
 | `vendor/three/` | Three.js copied in, so no build step and no outside servers. |
 | `models/` | Small optimised 3D files the browser loads (`body/`, `heart/`) and `manifest.json`, the list of every part. |
-| `content/` | Your study notes as JSON: one file per part with four tabs (histology, physiology, pharmacology, biochemistry) and `tags.json` for shared tags. |
+| `content/` | Your study notes as JSON: shared study topics with five tabs (`topics/`), one small file per part, and `tags.json`. See `content/README.md`. |
 | `tools/` | Scripts that shrink raw meshes into `models/`. Run on your computer; not part of the site. |
 | `raw/` | Original big downloads. Ignored by git. Never published. |
 | `CREDITS.md` | Required attribution for BodyParts3D, plus other credits. |
@@ -35,8 +35,11 @@ To add detail: add the model file, add one manifest entry, add one content file.
 - **Conduction system (schematic)**: SA node, AV node, bundle of His, right and left bundle branches. BodyParts3D has no
   conduction tissue, so these are drawn by this project from anatomical landmarks. Positions are approximate and are
   stored as editable numbers in `models/manifest.json`.
-- The study tabs (histology, physiology, pharmacology, biochemistry) are not built yet. Every part has a notes file
-  in `content/` with empty tabs; many already have a draft `summary`/`facts` (status "draft": check against your textbook).
+- **Study tabs**: every part's card has five tabs – Anatomy, Histology, Biochem, Physiology, Pharm – filled from a
+  shared study topic (21 draft topics in `content/topics/`, e.g. *Mitral valve*, *AV node*, *Coronary arteries*).
+  The chosen tab stays open as you tap other parts. **Tags** (chips at the bottom) list every topic that shares them,
+  and underlined links jump to another topic in its 3D view. All notes are drafts: check against your textbook.
+  How to edit them: `content/README.md`.
 - Not in the data, so not shown: pectinate muscles, trabeculae carneae, moderator band, fossa ovalis (as a shape),
   SA/AV nodal arteries, Thebesian veins. Chordae tendineae are part of each leaflet's mesh and are pointed to by labels.
 

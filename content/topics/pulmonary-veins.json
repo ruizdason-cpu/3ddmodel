@@ -1,0 +1,64 @@
+{
+  "id": "pulmonary-veins",
+  "title": "Pulmonary veins",
+  "status": "draft",
+  "summary": "Usually four veins carrying oxygenated blood from the lungs to the left atrium.",
+  "tags": [
+    "great-vessels",
+    "pulmonary-circulation",
+    "arrhythmia"
+  ],
+  "home": {
+    "view": "great-vessels",
+    "part": "gv-rspv"
+  },
+  "tabs": {
+    "anatomy": {
+      "blocks": [
+        {
+          "list": [
+            "Usually **four**: right superior and inferior, left superior and inferior. Variations are common (e.g. a common left trunk).",
+            "**No valves.** They enter the back of the [[atria|left atrium]].",
+            "Sleeves of atrial muscle extend a short way into each vein."
+          ]
+        }
+      ]
+    },
+    "histology": {
+      "blocks": [
+        {
+          "p": "Thin-walled veins; near the atrium they are wrapped in **myocardial sleeves** (cardiomyocytes)."
+        }
+      ]
+    },
+    "biochemistry": {
+      "blocks": [
+        {
+          "p": "Cells in the myocardial sleeves have short action potentials and can fire extra beats (triggered activity from Ca²⁺ overload) – the usual trigger of atrial fibrillation."
+        }
+      ]
+    },
+    "physiology": {
+      "blocks": [
+        {
+          "list": [
+            "Carry the most oxygenated blood in the body; a little deoxygenated blood (bronchial and Thebesian veins) mixes in → arterial saturation slightly below 100%.",
+            "**Wedge pressure** estimates left atrial pressure.",
+            "High pulmonary venous pressure (left heart failure, mitral stenosis) → fluid leaves capillaries → **pulmonary oedema**.",
+            "Congenital: total or partial anomalous pulmonary venous return."
+          ]
+        }
+      ]
+    },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "**Pulmonary vein isolation** (catheter ablation) treats atrial fibrillation by isolating these triggers.",
+            "Pulmonary oedema: loop diuretics (furosemide) and nitrates lower the pressure."
+          ]
+        }
+      ]
+    }
+  }
+}
