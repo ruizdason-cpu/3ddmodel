@@ -36,7 +36,7 @@ To add detail: add the model file, add one manifest entry, add one content file.
   conduction tissue, so these are drawn by this project from anatomical landmarks. Positions are approximate and are
   stored as editable numbers in `models/manifest.json`.
 - **Study tabs**: every part's card has five tabs – Anatomy, Histology, Biochem, Physiology, Pharm – filled from a
-  shared study topic (21 draft topics in `content/topics/`, e.g. *Mitral valve*, *AV node*, *Coronary arteries*).
+  shared study topic (20 draft topics in `content/topics/`, e.g. *Mitral valve*, *AV node*, *Coronary arteries*).
   The chosen tab stays open as you tap other parts. **Tags** (chips at the bottom) list every topic that shares them,
   and underlined links jump to another topic in its 3D view. All notes are drafts: check against your textbook.
   How to edit them: `content/README.md`.
