@@ -100,26 +100,35 @@
     "pharmacology": {
       "blocks": [
         {
+          "p": "The fetal ductus stays open because of **prostaglandin E₂ (PGE₂)**, made by **COX-2** and acting on **EP4** receptors in its wall. At birth PGE₂ falls (more oxygen, loss of the placenta) and the ductus closes. Drugs push this either way."
+        },
+        {
           "table": [
             [
               "Aim",
               "Drug",
-              "Why"
+              "Why / when"
             ],
             [
-              "Close it (premature baby)",
-              "**Indomethacin, ibuprofen**, or **paracetamol**",
-              "Lower PGE2"
+              "**Close it** (premature baby with PDA)",
+              "**Indomethacin** or **ibuprofen** (oral or IV)",
+              "Block COX → less PGE₂. Ibuprofen is about as effective and safe as indomethacin but can raise bilirubin"
             ],
             [
-              "Keep it open",
-              "**Alprostadil (PGE1)**",
-              "Duct-dependent defects: transposition, hypoplastic left heart, critical pulmonary stenosis, coarctation. Side effect: apnoea"
+              "**Keep it open**",
+              "**Alprostadil (PGE₁)** infusion",
+              "Newborns whose circulation depends on the ductus (e.g. critical pulmonary stenosis or atresia, transposition, severe coarctation) until surgery. Apnoea is a known side effect"
             ]
           ]
         },
         {
-          "note": "NSAIDs late in pregnancy can close the fetal ductus too early."
+          "note": "**NSAIDs late in pregnancy** can close the fetal ductus too early (the fetus then develops pulmonary hypertension), so they are avoided in the third trimester (standard obstetric practice)."
+        },
+        {
+          "p": "If drugs fail or are contraindicated, a PDA is closed by catheter device or surgical ligation. Some maturation-dependent drug targets, like the ductus, change rapidly around birth, which is one reason newborn pharmacology differs from that of older children."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 18 Eicosanoids › Alprostadil; patent ductus arteriosus (PDF p. 528–529, 546); ch. 36 NSAIDs › Ibuprofen (p. 1054); ch. 59 Perinatal and paediatric pharmacology (p. 1711)."
         }
       ]
     }
@@ -127,6 +136,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

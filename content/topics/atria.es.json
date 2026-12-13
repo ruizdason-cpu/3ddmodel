@@ -153,6 +153,79 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Fibrilación atrial: tres objetivos"
+        },
+        {
+          "table": [
+            [
+              "Objetivo",
+              "Fármacos",
+              "Puntos"
+            ],
+            [
+              "**Control de la frecuencia**",
+              "betabloqueantes, verapamilo/diltiazem, digoxina",
+              "Enlentecen el [[av-node|nodo AV]] para que lleguen menos impulsos a los ventrículos"
+            ],
+            [
+              "**Control del ritmo**",
+              "amiodarona, dofetilida, sotalol, flecainida/propafenona (solo corazones sanos), dronedarona, ibutilida (cardioversión IV)",
+              "Recuperar y mantener el ritmo sinusal; muchos alargan el QT. La dofetilida se inicia en el hospital con monitorización"
+            ],
+            [
+              "**Prevención del ictus**",
+              "warfarina o anticoagulantes orales directos (dabigatrán, rivaroxabán, apixabán, edoxabán)",
+              "La estasis en los atrios (sobre todo en la orejuela) forma coágulos que emboliza al cerebro"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "La **dronedarona** (pariente de la amiodarona) recupera el ritmo sinusal en menos del 15 % de los pacientes, baja la frecuencia ventricular 10–15 lpm y ha demostrado reducir la mortalidad en la fibrilación atrial.",
+            "En el aleteo o la fibrilación atrial, el efecto vagal de la digoxina frena los ventrículos; pueden necesitarse niveles plasmáticos más altos que en la insuficiencia cardíaca.",
+            "La fibrilación atrial suele empezar en las [[pulmonary-veins|venas pulmonares]] y puede curarse aislándolas con **ablación con catéter**, hoy un tratamiento muy común."
+          ]
+        },
+        {
+          "h": "Anticoagulantes en resumen"
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Diana",
+              "Notas"
+            ],
+            [
+              "**Warfarina**",
+              "Bloquea el reciclaje de la vitamina K → menos factores II, VII, IX, X (y proteínas C, S)",
+              "Oral; controlar el **INR** (objetivo **2–3**; algunas válvulas mecánicas 2,5–3,5); muchas interacciones; **nunca en el embarazo**; se revierte con vitamina K"
+            ],
+            [
+              "**Dabigatrán**",
+              "Inhibidor directo de la trombina (IIa)",
+              "Se revierte con **idarucizumab**"
+            ],
+            [
+              "**Rivaroxabán, apixabán, edoxabán**",
+              "Inhibidores directos del factor Xa",
+              "Aprobados en la FA **sin valvulopatía**"
+            ],
+            [
+              "**Heparina**, HBPM",
+              "Potencian la antitrombina → inactivan trombina y Xa",
+              "Inyectables; terapia puente y coágulos agudos"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Antiarrítmicos › Clase 3; adenosina; ablación; farmacología clínica (pág. PDF 386–394); cap. 13 Digitálicos (347); cap. 34 Trastornos de la coagulación (990, 995–1006, 1010)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -168,33 +241,6 @@
         {
           "list": [
             "Canales propios del atrio: Kv1.5 (IKur) y una IK-ACh mayor; dianas de fármacos selectivos auriculares."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "h": "Fibrilación auricular"
-        },
-        {
-          "table": [
-            [
-              "Objetivo",
-              "Opciones"
-            ],
-            [
-              "Control de frecuencia",
-              "Betabloqueantes, diltiazem/verapamilo, digoxina"
-            ],
-            [
-              "Control del ritmo",
-              "Cardioversión; amiodarona, flecainida (sin cardiopatía estructural), sotalol, dronedarona; [[pulmonary-veins|aislamiento de venas pulmonares]] con catéter"
-            ],
-            [
-              "Prevención del ictus",
-              "Anticoagulación según CHA₂DS₂-VASc: **ACOD** (apixabán, rivaroxabán, edoxabán, dabigatrán); **warfarina** en prótesis mecánicas o estenosis mitral moderada–grave"
-            ]
           ]
         }
       ]

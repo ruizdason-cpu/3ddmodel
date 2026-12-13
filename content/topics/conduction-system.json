@@ -243,44 +243,73 @@
     "pharmacology": {
       "blocks": [
         {
-          "h": "Vaughan Williams classes (simplified)"
+          "p": "Antiarrhythmic drugs work by changing the **ion channels** that make the cardiac action potential. They are grouped by their main action (Vaughan Williams classes); many drugs have more than one."
         },
         {
           "table": [
             [
               "Class",
-              "Action",
-              "Examples"
+              "Main action",
+              "Examples",
+              "Key points"
             ],
             [
-              "I a / b / c",
-              "Na⁺ channel block",
-              "procainamide; lidocaine; flecainide"
+              "**1A**",
+              "Block Na⁺ (and K⁺) channels",
+              "procainamide, quinidine, disopyramide",
+              "Slow conduction and prolong the AP/QT. Procainamide: lupus-like syndrome with long use"
             ],
             [
-              "II",
-              "β-blockade",
-              "metoprolol, bisoprolol, esmolol"
+              "**1B**",
+              "Block Na⁺ channels, fast on/off",
+              "lidocaine (IV), mexiletine",
+              "Act mainly on depolarised (ischaemic) tissue; ventricular arrhythmias. Toxicity: neurological"
             ],
             [
-              "III",
-              "K⁺ channel block (longer AP / QT)",
-              "amiodarone, sotalol, dofetilide"
+              "**1C**",
+              "Block Na⁺ channels, slow off",
+              "flecainide, propafenone",
+              "Supraventricular arrhythmias in **normal hearts** only; proarrhythmic after infarction"
             ],
             [
-              "IV",
-              "L-type Ca²⁺ channel block",
-              "verapamil, diltiazem"
+              "**2**",
+              "Block β receptors",
+              "propranolol, metoprolol, esmolol (IV)",
+              "Slow the SA node and AV conduction; prevent sudden death after infarction"
+            ],
+            [
+              "**3**",
+              "Block K⁺ channels (I_Kr) → longer AP and QT",
+              "amiodarone, sotalol, dofetilide, ibutilide, dronedarone",
+              "Risk of **torsades de pointes** (least with amiodarone)"
+            ],
+            [
+              "**4**",
+              "Block L-type Ca²⁺ channels",
+              "verapamil, diltiazem",
+              "Slow the SA and AV nodes; supraventricular tachycardias"
             ],
             [
               "Others",
-              "",
-              "adenosine, digoxin, ivabradine, atropine, magnesium"
+              "—",
+              "adenosine, magnesium, potassium, digoxin, ivabradine",
+              "See [[av-node|AV node]] and [[sa-node|SA node]]"
             ]
           ]
         },
         {
-          "note": "Class III and Ia drugs prolong QT → risk of **torsades de pointes**. Treat with IV magnesium."
+          "h": "Ideas to remember"
+        },
+        {
+          "list": [
+            "**Use dependence**: Na⁺ channel blockers bind best to channels that are open or inactivated, so they hit fast-firing or depolarised (diseased) cells more than normal ones.",
+            "**Every antiarrhythmic can cause arrhythmias.** In the **CAST** trial, flecainide (and encainide) given after myocardial infarction to suppress extra beats **raised mortality about 2.5-fold**.",
+            "**Long QT**: many drugs (antiarrhythmics and others) block I_Kr; with low K⁺, slow heart rates or congenital long QT this can trigger **torsades de pointes**. Treatment: IV **magnesium**, correct K⁺.",
+            "Non-drug options are now central: **catheter ablation** of re-entry circuits and **implantable cardioverter-defibrillators** (ICDs) for life-threatening ventricular arrhythmias."
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Agents used in cardiac arrhythmias › Mechanisms; classes 1–4; clinical pharmacology; summary table (PDF p. 365–369, 375–394, 396)."
         }
       ]
     }
@@ -288,6 +317,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

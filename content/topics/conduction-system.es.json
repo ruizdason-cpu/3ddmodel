@@ -196,6 +196,79 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Los antiarrítmicos actúan modificando los **canales iónicos** que generan el potencial de acción cardíaco. Se agrupan por su acción principal (clases de Vaughan Williams); muchos tienen más de una."
+        },
+        {
+          "table": [
+            [
+              "Clase",
+              "Acción principal",
+              "Ejemplos",
+              "Puntos clave"
+            ],
+            [
+              "**1A**",
+              "Bloquean canales de Na⁺ (y K⁺)",
+              "procainamida, quinidina, disopiramida",
+              "Enlentecen la conducción y alargan el PA/QT. Procainamida: síndrome tipo lupus con el uso prolongado"
+            ],
+            [
+              "**1B**",
+              "Bloquean canales de Na⁺, entrada y salida rápidas",
+              "lidocaína (IV), mexiletina",
+              "Actúan sobre todo en tejido despolarizado (isquémico); arritmias ventriculares. Toxicidad: neurológica"
+            ],
+            [
+              "**1C**",
+              "Bloquean canales de Na⁺, salida lenta",
+              "flecainida, propafenona",
+              "Arritmias supraventriculares solo en **corazones sanos**; proarrítmicos tras un infarto"
+            ],
+            [
+              "**2**",
+              "Bloquean receptores β",
+              "propranolol, metoprolol, esmolol (IV)",
+              "Enlentecen el nodo SA y la conducción AV; previenen la muerte súbita tras un infarto"
+            ],
+            [
+              "**3**",
+              "Bloquean canales de K⁺ (I_Kr) → PA y QT más largos",
+              "amiodarona, sotalol, dofetilida, ibutilida, dronedarona",
+              "Riesgo de **torsades de pointes** (menor con amiodarona)"
+            ],
+            [
+              "**4**",
+              "Bloquean canales de Ca²⁺ tipo L",
+              "verapamilo, diltiazem",
+              "Enlentecen los nodos SA y AV; taquicardias supraventriculares"
+            ],
+            [
+              "Otros",
+              "—",
+              "adenosina, magnesio, potasio, digoxina, ivabradina",
+              "Ver [[av-node|nodo AV]] y [[sa-node|nodo SA]]"
+            ]
+          ]
+        },
+        {
+          "h": "Ideas para recordar"
+        },
+        {
+          "list": [
+            "**Dependencia del uso**: los bloqueadores de Na⁺ se unen mejor a los canales abiertos o inactivados, por eso afectan más a las células que descargan rápido o están despolarizadas (enfermas) que a las normales.",
+            "**Todo antiarrítmico puede causar arritmias.** En el ensayo **CAST**, la flecainida (y la encainida) dadas tras un infarto para suprimir extrasístoles **multiplicaron la mortalidad por unas 2,5**.",
+            "**QT largo**: muchos fármacos (antiarrítmicos y otros) bloquean I_Kr; con K⁺ bajo, frecuencias lentas o QT largo congénito pueden desencadenar **torsades de pointes**. Tratamiento: **magnesio** IV, corregir el K⁺.",
+            "Las opciones no farmacológicas son hoy centrales: **ablación con catéter** de los circuitos de reentrada y **desfibriladores automáticos implantables** (DAI) para las arritmias ventriculares graves."
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Agentes utilizados en arritmias cardíacas › Mecanismos; clases 1–4; farmacología clínica; cuadro resumen (pág. PDF 365–369, 375–394, 396)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -229,50 +302,6 @@
               "Canales de Na⁺ y K⁺"
             ]
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "h": "Clases de Vaughan Williams (simplificado)"
-        },
-        {
-          "table": [
-            [
-              "Clase",
-              "Acción",
-              "Ejemplos"
-            ],
-            [
-              "I a / b / c",
-              "Bloqueo de canales de Na⁺",
-              "procainamida; lidocaína; flecainida"
-            ],
-            [
-              "II",
-              "Bloqueo β",
-              "metoprolol, bisoprolol, esmolol"
-            ],
-            [
-              "III",
-              "Bloqueo de canales de K⁺ (PA / QT más largos)",
-              "amiodarona, sotalol, dofetilida"
-            ],
-            [
-              "IV",
-              "Bloqueo de canales de Ca²⁺ tipo L",
-              "verapamilo, diltiazem"
-            ],
-            [
-              "Otros",
-              "",
-              "adenosina, digoxina, ivabradina, atropina, magnesio"
-            ]
-          ]
-        },
-        {
-          "note": "Los fármacos de clase III y Ia alargan el QT → riesgo de **torsades de pointes**. Se trata con magnesio IV."
         }
       ]
     }

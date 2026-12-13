@@ -76,20 +76,59 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Edema pulmonar"
+        },
+        {
+          "p": "Cuando sube la presión en las venas pulmonares y el atrio izquierdo (insuficiencia izquierda, valvulopatía mitral), el líquido inunda los pulmones. Los fármacos bajan esa presión."
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Cómo ayuda"
+            ],
+            [
+              "**Furosemida** IV (diurético de asa)",
+              "Bloquea el transportador Na⁺/K⁺/2Cl⁻ de la rama ascendente gruesa: gran pérdida de sal y agua; baja la precarga y la congestión pulmonar. Actúa en minutos IV y dura 2–4 h"
+            ],
+            [
+              "**Nitroglicerina**",
+              "Venodilatación: menos sangre vuelve al corazón y los pulmones"
+            ],
+            [
+              "**Nitroprusiato**",
+              "Baja a la vez la precarga y la poscarga (casos graves, emergencias hipertensivas)"
+            ],
+            [
+              "**Inotrópicos** (dobutamina, milrinona)",
+              "Si el gasto es bajo (shock cardiogénico)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Efectos adversos de los diuréticos de asa: **K⁺** y Mg²⁺ bajos, hipovolemia, hipotensión postural, **ototoxicidad** (más con dosis IV altas o aminoglucósidos), alergia a sulfamidas (salvo el ácido etacrínico).",
+            "**Edema pulmonar de altura**: la acetazolamida (inhibidor de la anhidrasa carbónica) ayuda a prevenir el mal de altura al contrarrestar la alcalosis respiratoria del ascenso rápido."
+          ]
+        },
+        {
+          "h": "La fibrilación atrial empieza aquí"
+        },
+        {
+          "p": "La fibrilación atrial paroxística y persistente suele originarse en las vainas musculares de una o más venas pulmonares. **Aislar eléctricamente las venas pulmonares** con radiofrecuencia o crioablación puede curarla sin efectos adversos de fármacos, por eso se ha vuelto un tratamiento muy común. Los fármacos para la FA están en [[atria|atrios]]."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 15 Diuréticos › De asa; inhibidores de la anhidrasa carbónica; resumen (pág. PDF 414, 436–437); cap. 13 Insuficiencia cardíaca (348–350); cap. 14 Ablación de las venas pulmonares (390)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "Las células de las vainas miocárdicas tienen potenciales de acción cortos y pueden disparar latidos extra (actividad desencadenada por sobrecarga de Ca²⁺); es el desencadenante habitual de la fibrilación auricular."
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "El **aislamiento de venas pulmonares** (ablación con catéter) trata la fibrilación auricular aislando estos focos.",
-            "Edema pulmonar: los diuréticos de asa (furosemida) y los nitratos bajan la presión."
-          ]
         }
       ]
     }

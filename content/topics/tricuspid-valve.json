@@ -160,13 +160,40 @@
       "blocks": [
         {
           "list": [
-            "**Injection drug use** → right-sided endocarditis, usually *Staphylococcus aureus*: anti-staphylococcal antibiotics (e.g. flucloxacillin or cefazolin; vancomycin if MRSA).",
-            "Diuretics for congestion in severe TR.",
-            "Carcinoid syndrome: somatostatin analogues (octreotide)."
+            "**Infective endocarditis of the tricuspid valve** is typical of **injection drug use** and is usually caused by *Staphylococcus aureus*: acute endocarditis is treated empirically with **vancomycin + ceftriaxone**, then adjusted to culture results.",
+            "Severe tricuspid regurgitation with right heart failure: **loop diuretics** (furosemide) relieve venous congestion, liver swelling and leg oedema; watch K⁺ and volume.",
+            "Raising pulmonary pressure loads the right ventricle and widens the tricuspid ring: treating the cause (left heart failure, pulmonary hypertension) helps the valve; see [[pulmonary-arteries|pulmonary arteries]]."
           ]
         },
         {
-          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+          "table": [
+            [
+              "Endocarditis",
+              "Usual germs",
+              "First-choice empirical treatment"
+            ],
+            [
+              "**Acute**",
+              "*Staphylococcus aureus*",
+              "Vancomycin + ceftriaxone"
+            ],
+            [
+              "**Subacute**",
+              "Viridans streptococci, enterococci",
+              "Penicillin + gentamicin"
+            ],
+            [
+              "**Prophylaxis**",
+              "Mouth flora",
+              "Amoxicillin (or clindamycin) before dental, oral or upper-airway procedures, **only in at-risk patients** (e.g. prosthetic valves, previous endocarditis)"
+            ]
+          ]
+        },
+        {
+          "note": "Drugs and valve damage: long-term exposure to drugs that stimulate **5-HT₂B** serotonin receptors (for example some ergot derivatives) is linked to fibrotic valve disease. Carcinoid tumours, which release large amounts of serotonin, classically scar the right-sided valves (standard clinical fact)."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 51 Clinical use of antimicrobials › Empirical therapy; prophylaxis (PDF p. 1476, 1489); ch. 15 Loop diuretics (p. 436); ch. 16 Serotonin › 5-HT₂B and valve disease (p. 459–460)."
         }
       ]
     }
@@ -174,6 +201,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

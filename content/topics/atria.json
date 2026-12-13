@@ -182,27 +182,73 @@
     "pharmacology": {
       "blocks": [
         {
-          "h": "Atrial fibrillation"
+          "h": "Atrial fibrillation: three goals"
         },
         {
           "table": [
             [
               "Goal",
-              "Options"
+              "Drugs",
+              "Points"
             ],
             [
-              "Rate control",
-              "β-blockers, diltiazem/verapamil, digoxin"
+              "**Rate control**",
+              "β-blockers, verapamil/diltiazem, digoxin",
+              "Slow the [[av-node|AV node]] so fewer impulses reach the ventricles"
             ],
             [
-              "Rhythm control",
-              "Cardioversion; amiodarone, flecainide (no structural disease), sotalol, dronedarone; catheter [[pulmonary-veins|pulmonary vein isolation]]"
+              "**Rhythm control**",
+              "amiodarone, dofetilide, sotalol, flecainide/propafenone (normal hearts only), dronedarone, ibutilide (IV conversion)",
+              "Restore and keep sinus rhythm; many prolong the QT. Dofetilide is started in hospital with monitoring"
             ],
             [
-              "Stroke prevention",
-              "Anticoagulation by CHA₂DS₂-VASc: **DOACs** (apixaban, rivaroxaban, edoxaban, dabigatran); **warfarin** for mechanical valves or moderate–severe mitral stenosis"
+              "**Stroke prevention**",
+              "warfarin or direct oral anticoagulants (dabigatran, rivaroxaban, apixaban, edoxaban)",
+              "Stasis in the atria (especially the appendage) forms clots that embolise to the brain"
             ]
           ]
+        },
+        {
+          "list": [
+            "**Dronedarone** (amiodarone relative) restores sinus rhythm in under 15% of patients, lowers ventricular rate by 10–15 beats/min and has been shown to reduce mortality in atrial fibrillation.",
+            "In atrial flutter or fibrillation, digoxin's vagal effect slows the ventricles; higher plasma levels may be needed than in heart failure.",
+            "Atrial fibrillation often starts in the [[pulmonary-veins|pulmonary veins]] and can be cured by isolating them with **catheter ablation**, now a very common treatment."
+          ]
+        },
+        {
+          "h": "Anticoagulants in brief"
+        },
+        {
+          "table": [
+            [
+              "Drug",
+              "Target",
+              "Notes"
+            ],
+            [
+              "**Warfarin**",
+              "Blocks vitamin K recycling → less factors II, VII, IX, X (and proteins C, S)",
+              "Oral; monitor **INR** (target **2–3**; some mechanical valves 2.5–3.5); many interactions; **never in pregnancy**; reversed by vitamin K"
+            ],
+            [
+              "**Dabigatran**",
+              "Direct thrombin (IIa) inhibitor",
+              "Reversed by **idarucizumab**"
+            ],
+            [
+              "**Rivaroxaban, apixaban, edoxaban**",
+              "Direct factor Xa inhibitors",
+              "Approved for AF **without valvular heart disease**"
+            ],
+            [
+              "**Heparin**, LMW heparin",
+              "Boost antithrombin → inactivate thrombin and Xa",
+              "Injected; bridging and acute clots"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Antiarrhythmics › Class 3; adenosine; ablation; clinical pharmacology (PDF p. 386–394); ch. 13 Digitalis (p. 347); ch. 34 Coagulation disorders (p. 990, 995–1006, 1010)."
         }
       ]
     }
@@ -210,6 +256,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

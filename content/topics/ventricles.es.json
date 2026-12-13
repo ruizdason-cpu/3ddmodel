@@ -222,6 +222,96 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Insuficiencia cardíaca crónica con FE reducida"
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Ejemplos",
+              "Por qué ayuda",
+              "Vigilar"
+            ],
+            [
+              "**IECA**",
+              "captopril, enalapril",
+              "Menos angiotensina II y aldosterona: dilatan arteriolas y venas, reducen el remodelado; **bajan la mortalidad**",
+              "Tos, **K⁺ alto**, angioedema"
+            ],
+            [
+              "**ARA II** / **ARNI**",
+              "losartán, valsartán; **sacubitrilo–valsartán**",
+              "ARA II si hay tos con IECA. El sacubitrilo bloquea la neprilisina y prolonga los péptidos natriuréticos; la combinación supera al enalapril",
+              "K⁺ alto, angioedema, hipotensión"
+            ],
+            [
+              "**Betabloqueantes**",
+              "carvedilol, metoprolol, bisoprolol, nebivolol",
+              "Bloquean el impulso simpático dañino; **bajan la mortalidad**. Empezar bajo e ir despacio",
+              "Bradicardia, bloqueo, empeoramiento si se inician en la insuficiencia aguda"
+            ],
+            [
+              "**Antagonistas de la aldosterona**",
+              "espironolactona, eplerenona",
+              "Pérdida de sal, menos fibrosis y remodelado; **bajan la mortalidad**",
+              "K⁺ alto; la espironolactona causa ginecomastia"
+            ],
+            [
+              "**Diuréticos de asa**",
+              "furosemida",
+              "Eliminan sal y agua: alivian edemas y congestión pulmonar; sin beneficio probado en mortalidad",
+              "K⁺ bajo, hipovolemia, ototoxicidad"
+            ],
+            [
+              "**Digoxina**",
+              "—",
+              "Síntomas, menos ingresos; sin beneficio en mortalidad",
+              "Margen estrecho (ver abajo)"
+            ],
+            [
+              "**Hidralazina + nitrato**, **ivabradina**",
+              "—",
+              "Hidralazina–isosorbida puede bajar la mortalidad en pacientes afroamericanos; ivabradina si la frecuencia sinusal sigue alta",
+              "—"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Los **bloqueadores de los canales de calcio** no tienen papel en la insuficiencia cardíaca; su efecto depresor puede empeorarla.",
+            "Más reciente que esta edición: los **inhibidores de SGLT2** (dapagliflozina, empagliflozina), que Katzung describe como reductores de ingresos por insuficiencia en la diabetes tipo 2, son hoy un fármaco estándar de la ICFEr con o sin diabetes."
+          ]
+        },
+        {
+          "h": "Digoxina"
+        },
+        {
+          "list": [
+            "Inhibe la **Na⁺/K⁺-ATPasa** → más Na⁺ intracelular → el intercambiador Na⁺/Ca²⁺ saca menos Ca²⁺ → más Ca²⁺ almacenado y liberado: **contracción más fuerte**. Además, un efecto vagal que enlentece el nodo AV.",
+            "Objetivo: nivel plasmático de alrededor de **1 ng/mL o menos**: la mortalidad fue menor por debajo de 0,9 ng/mL y mayor por encima de 1,5 ng/mL.",
+            "**Toxicidad**: náuseas, vómitos, diarrea, alteraciones visuales y **cualquier arritmia**. El **K⁺ bajo** y el Ca²⁺ alto la empeoran (K⁺ y digoxina compiten por la bomba); un K⁺ algo alto protege. Intoxicación grave: **anticuerpos Fab antidigoxina**, marcapasos temporal."
+          ]
+        },
+        {
+          "h": "Insuficiencia cardíaca aguda"
+        },
+        {
+          "list": [
+            "**Furosemida** IV (diurético de asa) y **vasodilatadores**: nitroglicerina (sobre todo venas, ↓ precarga), **nitroprusiato** (arterias y venas; acción de segundos; toxicidad por cianuro/tiocianato).",
+            "Inotrópicos para el gasto bajo: **dobutamina** (agonista β₁) y **milrinona** (inhibidor de la PDE3: más AMPc, contracción más fuerte y vasodilatación; solo IV, arritmias). Útiles en la insuficiencia sistólica aguda, pero a menudo perjudiciales a largo plazo."
+          ]
+        },
+        {
+          "note": "Trampa de traducción: la edición española de Katzung escribe 'hipercalcemia' en varios sitios donde el original inglés dice **hiperpotasemia** (K⁺ alto), p. ej., como efecto adverso de IECA y ARA II. Estos fármacos elevan el **potasio**, no el calcio."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 13 Fármacos utilizados en la insuficiencia cardíaca (pág. PDF 330–351, resumen 348); cap. 15 Diuréticos (436)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -244,45 +334,6 @@
             "Isoformas cardíacas de **troponina I y T** → análisis de daño miocárdico.",
             "Mutaciones de la **cadena pesada de β-miosina (MYH7)** y de la **proteína C de unión a miosina (MYBPC3)** → miocardiopatía hipertrófica.",
             "La **titina** determina la rigidez pasiva (llenado diastólico); las mutaciones truncantes de titina → miocardiopatía dilatada."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "h": "Insuficiencia cardíaca con FE reducida: fármacos que reducen la mortalidad"
-        },
-        {
-          "table": [
-            [
-              "Grupo",
-              "Ejemplos"
-            ],
-            [
-              "IECA / ARA-II, o INRA",
-              "ramipril, losartán; **sacubitrilo–valsartán**"
-            ],
-            [
-              "Betabloqueante",
-              "bisoprolol, carvedilol, succinato de metoprolol"
-            ],
-            [
-              "Antagonista del receptor de mineralocorticoides",
-              "espironolactona, eplerenona"
-            ],
-            [
-              "Inhibidor de SGLT2",
-              "dapagliflozina, empagliflozina"
-            ]
-          ]
-        },
-        {
-          "list": [
-            "Los diuréticos de asa (furosemida) alivian la congestión pero no reducen la mortalidad.",
-            "**Digoxina**: bloquea la Na⁺/K⁺-ATPasa → más Na⁺ dentro → el intercambiador Na⁺/Ca²⁺ saca menos Ca²⁺ → más Ca²⁺ → contracción más fuerte. La toxicidad empeora con **hipopotasemia**.",
-            "Inotrópicos: dobutamina (agonista β1), milrinona (inhibidor de la PDE3), levosimendán (sensibilizador al Ca²⁺).",
-            "Miocardiopatía hipertrófica: betabloqueantes, verapamilo, **mavacamten** (inhibidor de la miosina cardíaca); evitar vasodilatadores y deshidratación."
           ]
         }
       ]

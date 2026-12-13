@@ -70,8 +70,9 @@ a.tlink { color: #9fd3ff; text-decoration: underline; text-underline-offset: 2px
 .clin { background: #3a2a12; border-left: 3px solid #ffb347; padding: 6px 8px; margin: 6px 0; border-radius: 4px; font-size: 13px; }
 .twrap { overflow-x: auto; margin: 6px 0; }
 .tabbody table { border-collapse: collapse; font-size: 12px; width: 100%; }
-.tabbody th, .tabbody td { border: 1px solid #3a4a60; padding: 3px 5px; text-align: left; vertical-align: top; }
+.tabbody th, .tabbody td { border: 1px solid #3a4a60; padding: 3px 5px; text-align: left; vertical-align: top; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 .tabbody th { background: #1b2532; }
+.tabbody td:first-child { min-width: 6.5em; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 2px; }
 .chip { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #1d3040; border-color: #2f5070; color: #bfe0ff; }
 .topiclist { padding-left: 18px; }

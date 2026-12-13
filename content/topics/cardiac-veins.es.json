@@ -128,20 +128,28 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Las venas cardíacas no son una diana farmacológica por sí mismas, pero importan en procedimientos y en la acción de algunos fármacos."
+        },
+        {
+          "list": [
+            "**Cardioplejía** en cirugía cardíaca: una solución fría y rica en potasio detiene el corazón en diástole. Puede administrarse de forma **retrógrada** por el seno coronario, alcanzando músculo más allá de arterias obstruidas. (Práctica quirúrgica habitual; no está en Katzung.)",
+            "El K⁺ alto detiene el corazón porque despolariza las células e inactiva los canales rápidos de Na⁺, de modo que no pueden generarse potenciales de acción; por la misma razón la hiperpotasemia grave es peligrosa.",
+            "La **adenosina**, que pasa a la sangre venosa coronaria en la isquemia, es un vasodilatador coronario natural; el fármaco **dipiridamol** bloquea su recaptación y potencia su efecto.",
+            "La terapia de resincronización coloca su electrodo ventricular izquierdo a través del seno coronario en una vena cardíaca lateral."
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Antiarrítmicos › Potasio; adenosina y dipiridamol (pág. PDF 369, 389–390, 397); cap. 13 Resincronización cardíaca (347)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "La sangre del seno coronario tiene una **saturación de oxígeno muy baja** (en torno al 30 %) porque el corazón extrae mucho oxígeno."
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "La **cardioplejía** en cirugía cardíaca (solución rica en potasio → el corazón se detiene en diástole) puede darse de forma **retrógrada** por el seno coronario.",
-            "La terapia de resincronización cardíaca coloca su electrodo ventricular izquierdo a través del seno coronario en una vena lateral."
-          ]
         }
       ]
     }

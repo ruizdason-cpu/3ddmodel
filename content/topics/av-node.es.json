@@ -82,6 +82,62 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "El nodo AV depende de los **canales de Ca²⁺** y está bajo un fuerte control **vagal**, así que lo enlentecen los fármacos que bloquean canales de Ca²⁺, bloquean receptores β o imitan al vago. Esto se usa para cortar taquicardias por reentrada que pasan por el nodo y para frenar los ventrículos en la fibrilación atrial."
+        },
+        {
+          "h": "Adenosina"
+        },
+        {
+          "list": [
+            "Abre canales de K⁺ y bloquea la corriente de Ca²⁺: bloqueo AV breve, normalmente **completo**. Vida media en sangre **menor de 10 segundos**.",
+            "**Fármaco de elección** para revertir la taquicardia supraventricular paroxística (90–95 % de éxito): bolo IV de **6 mg** y, si hace falta, **12 mg**.",
+            "Menos eficaz con **teofilina o cafeína** (bloquean sus receptores); más potente con **dipiridamol** (bloquea su recaptación).",
+            "Los efectos adversos duran segundos: **rubefacción**, opresión torácica, disnea, mareo; bloqueo AV breve de alto grado o fibrilación atrial."
+          ]
+        },
+        {
+          "h": "Otros fármacos"
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Cómo enlentece el nodo",
+              "Puntos"
+            ],
+            [
+              "**Verapamilo, diltiazem**",
+              "Bloquean canales de Ca²⁺ tipo L",
+              "Control de frecuencia en la FA, TSV. Evitar con un ventrículo débil (reducen la contractilidad)"
+            ],
+            [
+              "**Betabloqueantes**",
+              "Bloquean la aceleración simpática del nodo",
+              "Control de frecuencia; el esmolol IV es de acción muy corta"
+            ],
+            [
+              "**Digoxina**",
+              "Efecto vagal: periodo refractario AV más largo",
+              "Control de frecuencia en la FA con insuficiencia cardíaca; poco eficaz en el ejercicio"
+            ],
+            [
+              "**Atropina**",
+              "Quita el tono vagal",
+              "Puede aliviar un bloqueo AV de origen vagal y acortar el PR"
+            ]
+          ]
+        },
+        {
+          "note": "**WPW con fibrilación atrial**: los fármacos que solo bloquean el nodo AV (verapamilo, digoxina, adenosina) pueden desviar más impulsos por la vía accesoria y causar una frecuencia ventricular muy rápida o fibrilación."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Antiarrítmicos › Clases 2 y 4; adenosina; cuadro resumen (pág. PDF 369, 377, 386–390, 396–397); cap. 13 Digitálicos (347)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -90,37 +146,6 @@
             "Rico en **receptores A1 de adenosina**: Gi → ↓AMPc y apertura de canales de K⁺ → hiperpolarización y bloqueo transitorio.",
             "Fuerte control vagal (M2) y simpático (β1), como el [[sa-node|nodo SA]]."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Fármaco",
-              "Uso / clave"
-            ],
-            [
-              "**Adenosina** (IV, semivida muy corta)",
-              "Termina la TRNAV/TRAV; desenmascara ondas de flúter. Efecto ↑ con dipiridamol, ↓ con cafeína/teofilina. Produce rubor y opresión torácica breves."
-            ],
-            [
-              "Betabloqueantes, verapamilo, diltiazem",
-              "Control de frecuencia en FA/flúter"
-            ],
-            [
-              "Digoxina",
-              "Control de frecuencia por efecto vagal (débil durante el ejercicio)"
-            ],
-            [
-              "Atropina",
-              "Acelera la conducción AV en el bloqueo de origen vagal"
-            ]
-          ]
-        },
-        {
-          "note": "**No dar bloqueantes del nodo AV en la FA preexcitada (WPW)**: favorecen la conducción por la vía accesoria → riesgo de FV. Usar procainamida o cardioversión."
         }
       ]
     }

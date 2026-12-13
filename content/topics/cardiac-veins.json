@@ -143,10 +143,18 @@
     "pharmacology": {
       "blocks": [
         {
+          "p": "The cardiac veins are not a drug target themselves, but they matter in procedures and in how some drugs act."
+        },
+        {
           "list": [
-            "**Cardioplegia** in heart surgery (high-potassium solution → the heart stops in diastole) can be given **retrograde** through the coronary sinus.",
-            "Cardiac resynchronisation therapy places its left ventricular lead through the coronary sinus into a lateral vein."
+            "**Cardioplegia** in heart surgery: a cold, high-potassium solution stops the heart in diastole. It can be given **retrograde** through the coronary sinus, reaching muscle beyond blocked arteries. (Standard surgical practice; not in Katzung.)",
+            "High K⁺ stops the heart because it depolarises the cells and inactivates the fast Na⁺ channels, so no action potentials can fire, the same reason severe hyperkalaemia is dangerous.",
+            "**Adenosine**, released into coronary venous blood in ischaemia, is a natural coronary vasodilator; the drug **dipyridamole** blocks its uptake and boosts its effect.",
+            "Cardiac resynchronisation pacing places its left ventricular lead through the coronary sinus into a lateral cardiac vein."
           ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Antiarrhythmics › Potassium; adenosine and dipyridamole (PDF p. 369, 389–390, 397); ch. 13 Cardiac resynchronisation (p. 347)."
         }
       ]
     }
@@ -154,6 +162,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

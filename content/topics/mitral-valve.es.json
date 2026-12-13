@@ -177,6 +177,75 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Ningún fármaco repara una válvula mitral dañada; los fármacos tratan la **carga** del corazón, el **ritmo**, los **coágulos** y la **infección**."
+        },
+        {
+          "table": [
+            [
+              "Situación",
+              "Fármacos",
+              "Motivo"
+            ],
+            [
+              "Estenosis mitral",
+              "**Betabloqueantes** (o verapamilo/diltiazem); **diuréticos**",
+              "Una frecuencia más lenta alarga la diástole y da más tiempo para llenar a través de la válvula estrecha; los diuréticos alivian la congestión pulmonar"
+            ],
+            [
+              "Fibrilación atrial con valvulopatía mitral",
+              "Control de frecuencia + **warfarina**",
+              "Alto riesgo de coágulos; los anticoagulantes orales directos solo están aprobados en la FA sin valvulopatía"
+            ],
+            [
+              "Insuficiencia mitral aguda",
+              "**Nitroprusiato** IV, furosemida",
+              "Bajar la poscarga para que más sangre vaya hacia delante; ver [[papillary-muscles|músculos papilares]]"
+            ],
+            [
+              "Insuficiencia crónica con ventrículo que falla",
+              "Fármacos estándar de la insuficiencia cardíaca",
+              "Ver [[ventricles|ventrículos]]"
+            ]
+          ]
+        },
+        {
+          "note": "**Las válvulas mecánicas necesitan warfarina**, con un INR objetivo más alto (unos **2,5–3,5** para algunos tipos) que para la mayoría de los trombos (2–3). Los anticoagulantes orales directos están aprobados para la fibrilación atrial solo **sin** valvulopatía. La warfarina **nunca debe usarse en el embarazo** (causa malformaciones óseas y hemorragia fetal)."
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Gérmenes habituales",
+              "Tratamiento empírico de primera elección"
+            ],
+            [
+              "**Aguda**",
+              "*Staphylococcus aureus*",
+              "Vancomicina + ceftriaxona"
+            ],
+            [
+              "**Subaguda**",
+              "Estreptococos del grupo viridans, enterococos",
+              "Penicilina + gentamicina"
+            ],
+            [
+              "**Profilaxis**",
+              "Flora oral",
+              "Amoxicilina (o clindamicina) antes de procedimientos dentales, orales o de vía aérea superior, **solo en pacientes de riesgo** (p. ej., válvulas protésicas, endocarditis previa)"
+            ]
+          ]
+        },
+        {
+          "p": "La fiebre reumática, causa clásica de la estenosis mitral, sigue a una faringitis por estreptococo del grupo A; tratar esa infección con **penicilina** (y, tras un brote, penicilina a largo plazo para evitar recaídas) protege las válvulas. Esta profilaxis secundaria es práctica habitual, pero Katzung no la detalla."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 34 Warfarina; anticoagulantes orales directos (pág. PDF 1000–1005, 1010); cap. 13 Insuficiencia cardíaca (348–350); cap. 51 Uso clínico de antimicrobianos › Tratamiento empírico; profilaxis (1476, 1489)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -186,21 +255,6 @@
             "**Síndrome de Marfan** (FBN1 / fibrilina-1) → ↑actividad de TGF-β → prolapso y dilatación de la raíz aórtica.",
             "**Cardiopatía reumática**: los anticuerpos contra la **proteína M** estreptocócica reaccionan de forma cruzada con proteínas cardíacas (**mimetismo molecular**, hipersensibilidad tipo II). La mitral es la valva más afectada."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "**Fiebre reumática**: penicilina para eliminar el estreptococo y después **profilaxis secundaria** (penicilina G benzatina) para evitar recurrencias.",
-            "Estenosis mitral con FA: **warfarina** (no se recomiendan ACOD en la EM reumática moderada–grave); los betabloqueantes alargan la diástole y mejoran el llenado; diuréticos para la congestión.",
-            "Insuficiencia mitral aguda: reducir la poscarga (nitroprusiato).",
-            "**Valvulopatía por fármacos**: agonistas 5-HT2B – fenfluramina, pergolida, cabergolina a dosis altas, ergotamina, MDMA."
-          ]
-        },
-        {
-          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
         }
       ]
     }

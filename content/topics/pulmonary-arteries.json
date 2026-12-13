@@ -115,35 +115,49 @@
     "pharmacology": {
       "blocks": [
         {
+          "h": "Pulmonary arterial hypertension"
+        },
+        {
           "table": [
             [
               "Pathway",
-              "Drugs"
+              "Drugs",
+              "Points"
             ],
             [
-              "Endothelin receptor antagonists",
-              "bosentan, ambrisentan, macitentan (teratogenic; check liver)"
+              "**Prostacyclin (PGI₂)**",
+              "epoprostenol (continuous IV), iloprost (inhaled), treprostinil",
+              "Potent vasodilator and platelet inhibitor"
             ],
             [
-              "NO / cGMP",
-              "PDE5 inhibitors (sildenafil, tadalafil); riociguat (sGC stimulator – never with a PDE5 inhibitor); inhaled NO"
+              "**Endothelin**",
+              "bosentan (ETA + ETB), ambrisentan, macitentan",
+              "Block the vasoconstrictor endothelin-1; oral. **Teratogenic**; check the liver"
             ],
             [
-              "Prostacyclin",
-              "epoprostenol, iloprost, treprostinil; selexipag (IP receptor agonist)"
-            ],
-            [
-              "Activin signalling",
-              "sotatercept"
-            ],
-            [
-              "Ca²⁺-channel blockers",
-              "only for patients who respond on vasoreactivity testing"
+              "**NO / cGMP**",
+              "**sildenafil**, tadalafil (PDE5 inhibitors); inhaled **nitric oxide**",
+              "Raise cGMP in pulmonary smooth muscle. **Never with nitrates** (severe hypotension)"
             ]
           ]
         },
         {
-          "p": "Pulmonary embolism: anticoagulation; thrombolysis if there is shock."
+          "list": [
+            "**Inhaled NO** reaches only ventilated alveoli, so it dilates the vessels there and improves matching of blood flow to air; used in **newborns** with hypoxic respiratory failure and pulmonary hypertension, and short term in adults.",
+            "Sildenafil is sold under one brand for erectile dysfunction and another for pulmonary hypertension: same drug, same nitrate interaction."
+          ]
+        },
+        {
+          "h": "Pulmonary embolism"
+        },
+        {
+          "list": [
+            "Anticoagulation: **heparin** (unfractionated or LMW) then **warfarin**, or a direct oral anticoagulant (rivaroxaban, apixaban, dabigatran) for treatment of DVT/PE.",
+            "Massive embolism with shock: a **thrombolytic** (alteplase, a recombinant tissue plasminogen activator) dissolves the clot, at the cost of bleeding risk."
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 18 Eicosanoids › Prostacyclin (PDF p. 529, 545–546); ch. 17 Endothelin antagonists (p. 502–503, 516–517); ch. 19 Nitric oxide (p. 559–560); ch. 12 PDE5 inhibitors (p. 308, 323); ch. 34 Anticoagulants; thrombolytics (p. 995–1007)."
         }
       ]
     }
@@ -151,6 +165,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

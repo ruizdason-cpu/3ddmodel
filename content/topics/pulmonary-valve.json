@@ -169,9 +169,37 @@
       "blocks": [
         {
           "list": [
-            "Newborn with critical pulmonary stenosis: **prostaglandin E1 (alprostadil)** keeps the [[ductus-arteriosus|ductus arteriosus]] open until the valve is opened.",
-            "Pulmonary hypertension drugs: see [[pulmonary-arteries|pulmonary arteries]]."
+            "Newborn with **critical pulmonary stenosis** or pulmonary atresia: lung blood flow depends on the [[ductus-arteriosus|ductus arteriosus]], so **alprostadil (PGE₁)** is infused to keep it open until the valve is opened by balloon or surgery.",
+            "**Tetralogy of Fallot** 'tet spells' (sudden cyanosis): measures that raise systemic resistance or slow the heart and relax the outflow tract, such as a **β-blocker** (propranolol), reduce right-to-left shunting (standard practice; not detailed in Katzung).",
+            "Pulmonary regurgitation is usually caused by pulmonary hypertension; drugs for that are under [[pulmonary-arteries|pulmonary arteries]]."
           ]
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Usual germs",
+              "First-choice empirical treatment"
+            ],
+            [
+              "**Acute**",
+              "*Staphylococcus aureus*",
+              "Vancomycin + ceftriaxone"
+            ],
+            [
+              "**Subacute**",
+              "Viridans streptococci, enterococci",
+              "Penicillin + gentamicin"
+            ],
+            [
+              "**Prophylaxis**",
+              "Mouth flora",
+              "Amoxicillin (or clindamycin) before dental, oral or upper-airway procedures, **only in at-risk patients** (e.g. prosthetic valves, previous endocarditis)"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 18 Eicosanoids › Alprostadil; patent ductus (PDF p. 528–529, 546); ch. 10 β-blockers (p. 243–266); ch. 51 Endocarditis (p. 1476, 1489)."
         }
       ]
     }
@@ -179,6 +207,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

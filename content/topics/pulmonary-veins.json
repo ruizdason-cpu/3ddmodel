@@ -94,10 +94,49 @@
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "**Pulmonary vein isolation** (catheter ablation) treats atrial fibrillation by isolating these triggers.",
-            "Pulmonary oedema: loop diuretics (furosemide) and nitrates lower the pressure."
+          "h": "Pulmonary oedema"
+        },
+        {
+          "p": "When pressure in the pulmonary veins and left atrium rises (left heart failure, mitral disease), fluid floods the lungs. Drugs lower that pressure."
+        },
+        {
+          "table": [
+            [
+              "Drug",
+              "How it helps"
+            ],
+            [
+              "**Furosemide** IV (loop diuretic)",
+              "Blocks the Na⁺/K⁺/2Cl⁻ transporter in the thick ascending limb: large salt and water loss; lowers preload and pulmonary congestion. Acts in minutes IV, lasts 2–4 h"
+            ],
+            [
+              "**Nitroglycerin**",
+              "Venodilation: less blood returning to the heart and lungs"
+            ],
+            [
+              "**Nitroprusside**",
+              "Lowers preload and afterload together (severe cases, hypertensive emergencies)"
+            ],
+            [
+              "**Inotropes** (dobutamine, milrinone)",
+              "If output is low (cardiogenic shock)"
+            ]
           ]
+        },
+        {
+          "list": [
+            "Loop diuretic side effects: **low K⁺** and Mg²⁺, low volume, postural hypotension, **ototoxicity** (more with high IV doses or aminoglycosides), sulfonamide allergy (except ethacrynic acid).",
+            "**High-altitude pulmonary oedema**: acetazolamide (carbonic anhydrase inhibitor) helps prevent altitude sickness by countering the respiratory alkalosis of rapid ascent."
+          ]
+        },
+        {
+          "h": "Atrial fibrillation starts here"
+        },
+        {
+          "p": "Paroxysmal and persistent atrial fibrillation often arise from muscle sleeves in one or more pulmonary veins. **Electrically isolating the pulmonary veins** by radiofrequency or cryo-ablation can cure it without drug side effects, so it has become a very common treatment. Drugs for AF are under [[atria|atria]]."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 15 Diuretics › Loop diuretics; carbonic anhydrase inhibitors; summary (PDF p. 414, 436–437); ch. 13 Heart failure (p. 348–350); ch. 14 Ablation of pulmonary veins (p. 390)."
         }
       ]
     }
@@ -105,6 +144,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

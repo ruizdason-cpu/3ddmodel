@@ -105,31 +105,56 @@
     "pharmacology": {
       "blocks": [
         {
+          "p": "The AV node depends on **Ca²⁺ channels** and is under strong **vagal** control, so drugs that block Ca²⁺ channels, block β receptors, or mimic the vagus all slow it. This is used to stop re-entrant tachycardias that pass through the node and to slow the ventricles in atrial fibrillation."
+        },
+        {
+          "h": "Adenosine"
+        },
+        {
+          "list": [
+            "Opens K⁺ channels and blocks Ca²⁺ current: brief, usually **complete AV block**. Half-life in blood **under 10 seconds**.",
+            "**Drug of choice** to convert paroxysmal supraventricular tachycardia (90–95% success): IV bolus **6 mg**, then **12 mg** if needed.",
+            "Less effective with **theophylline or caffeine** (adenosine receptor blockers); stronger with **dipyridamole** (blocks adenosine uptake).",
+            "Side effects last seconds: **flushing**, chest tightness, shortness of breath, dizziness; brief high-grade AV block or atrial fibrillation."
+          ]
+        },
+        {
+          "h": "Other drugs"
+        },
+        {
           "table": [
             [
               "Drug",
-              "Use / point"
+              "How it slows the node",
+              "Points"
             ],
             [
-              "**Adenosine** (IV, very short half-life)",
-              "Terminates AVNRT/AVRT; reveals flutter waves. Effect ↑ by dipyridamole, ↓ by caffeine/theophylline. Causes brief flushing and chest tightness."
+              "**Verapamil, diltiazem**",
+              "Block L-type Ca²⁺ channels",
+              "Rate control in AF, SVT. Avoid with a weak ventricle (they reduce contractility)"
             ],
             [
-              "β-blockers, verapamil, diltiazem",
-              "Rate control in AF/flutter"
+              "**β-blockers**",
+              "Block sympathetic speeding of the node",
+              "Rate control; esmolol IV is very short-acting"
             ],
             [
-              "Digoxin",
-              "Rate control via vagal effect (weak during exercise)"
+              "**Digoxin**",
+              "Vagal effect: longer AV refractory period",
+              "Rate control in AF with heart failure; weak during exercise"
             ],
             [
-              "Atropine",
-              "Speeds AV conduction in vagally mediated block"
+              "**Atropine**",
+              "Removes vagal tone",
+              "Can relieve vagally mediated AV block and shorten the PR"
             ]
           ]
         },
         {
-          "note": "**Do not give AV-nodal blockers in pre-excited AF (WPW)**: they push conduction down the accessory pathway → risk of VF. Use procainamide or cardioversion."
+          "note": "**WPW with atrial fibrillation**: drugs that block only the AV node (verapamil, digoxin, adenosine) can push more impulses down the accessory pathway and cause a very fast ventricular rate or fibrillation."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Antiarrhythmics › Classes 2 and 4; adenosine; summary table (PDF p. 369, 377, 386–390, 396–397); ch. 13 Digitalis (p. 347)."
         }
       ]
     }
@@ -137,6 +162,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

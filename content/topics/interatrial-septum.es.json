@@ -86,6 +86,46 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "No hay ningún fármaco que cierre una comunicación interatrial o un foramen oval permeable en el adulto; el cierre se hace con un dispositivo por catéter o con cirugía. Los fármacos se usan para las **consecuencias**."
+        },
+        {
+          "table": [
+            [
+              "Problema",
+              "Fármacos",
+              "Por qué"
+            ],
+            [
+              "Coágulo que cruza un FOP al cerebro (embolia paradójica)",
+              "**Antiagregantes** (ácido acetilsalicílico, clopidogrel) o **anticoagulantes**, según el caso (a menudo con cierre por dispositivo)",
+              "Prevenir nuevos coágulos venosos o atriales"
+            ],
+            [
+              "Arritmias atriales por un atrio derecho distendido",
+              "Fármacos de frecuencia/ritmo y anticoagulación como en la [[atria|fibrilación atrial]]",
+              "Los cortocircuitos izquierda-derecha grandes dilatan el atrio derecho"
+            ],
+            [
+              "**Síndrome de Eisenmenger** (cortocircuito invertido por presión pulmonar alta)",
+              "Vasodilatadores pulmonares: **antagonistas de la endotelina** (bosentán, ambrisentán, macitentán), inhibidores de la PDE5, análogos de prostaciclina",
+              "Bajar la resistencia vascular pulmonar; ver [[pulmonary-arteries|arterias pulmonares]]"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "El **ácido acetilsalicílico** bloquea de forma irreversible la COX plaquetaria y reduce el tromboxano A₂; el **clopidogrel** (profármaco) bloquea el receptor plaquetario de ADP (P2Y12).",
+            "Los antagonistas de la endotelina son **teratógenos** y pueden dañar el hígado."
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 34 Antiagregantes y anticoagulantes (pág. PDF 999–1009); cap. 17 Antagonistas de la endotelina (502–503, 516–517)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -93,13 +133,6 @@
             "**Síndrome de Holt–Oram** (mutación de TBX5): comunicación interauricular + defectos del miembro superior (pulgar/radio).",
             "**Síndrome de Down**: defectos del tabique auriculoventricular."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "p": "No hay fármaco específico. Tras un ictus por FOP se elige antiagregación, anticoagulación o cierre con dispositivo según el caso."
         }
       ]
     }

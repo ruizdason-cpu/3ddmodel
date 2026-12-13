@@ -127,7 +127,41 @@
     "pharmacology": {
       "blocks": [
         {
-          "p": "Acute severe mitral regurgitation: lower afterload (IV nitroprusside), diuretics, intra-aortic balloon pump as a bridge to urgent surgery."
+          "p": "Papillary muscle rupture or dysfunction (usually after infarction) causes **acute mitral regurgitation**. Drugs are a bridge to urgent surgery; they work by making it easier for blood to go forward into the aorta than back into the atrium."
+        },
+        {
+          "table": [
+            [
+              "Drug",
+              "Action",
+              "Effect here"
+            ],
+            [
+              "**Nitroprusside** (IV)",
+              "Releases NO: dilates arterioles and veins; acts in seconds",
+              "Lower afterload → less regurgitant flow, more forward output"
+            ],
+            [
+              "**Furosemide** (IV)",
+              "Loop diuretic",
+              "Relieves pulmonary oedema"
+            ],
+            [
+              "**Dobutamine** or **milrinone**",
+              "Inotropes",
+              "Support output if blood pressure is low"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Nitroprusside: watch for excessive hypotension and, with long infusions, **cyanide and thiocyanate toxicity** (hydroxocobalamin binds cyanide).",
+            "**Functional (ischaemic) mitral regurgitation** from a dilated left ventricle can shrink with the standard heart-failure drugs that reverse remodelling (ACE inhibitor/ARB/ARNI, β-blocker, aldosterone antagonist); see [[ventricles|ventricles]].",
+            "Preventing the infarct that damages a papillary muscle: antiplatelets, statins and reperfusion; see [[coronary-arteries|coronary arteries]]."
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 13 Heart failure › Vasodilators; inotropes; summary table (PDF p. 340–341, 348–350); ch. 11 Nitroprusside (p. 278–281); ch. 12 Cyanide antidote (p. 307)."
         }
       ]
     }
@@ -135,6 +169,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

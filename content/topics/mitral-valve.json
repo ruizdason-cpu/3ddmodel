@@ -201,15 +201,69 @@
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "**Rheumatic fever**: penicillin to clear the streptococcus, then **secondary prophylaxis** (benzathine penicillin G) to stop recurrences.",
-            "Mitral stenosis with AF: **warfarin** (DOACs are not recommended for moderate–severe rheumatic MS); β-blockers lengthen diastole and help filling; diuretics for congestion.",
-            "Acute mitral regurgitation: afterload reduction (nitroprusside).",
-            "**Drug-induced valve disease**: 5-HT2B agonists – fenfluramine, pergolide, high-dose cabergoline, ergotamine, MDMA."
+          "p": "No drug repairs a damaged mitral valve; drugs treat the **load** on the heart, the **rhythm**, **clots** and **infection**."
+        },
+        {
+          "table": [
+            [
+              "Situation",
+              "Drugs",
+              "Reason"
+            ],
+            [
+              "Mitral stenosis",
+              "**β-blockers** (or verapamil/diltiazem); **diuretics**",
+              "A slower rate lengthens diastole, giving more time to fill through the narrow valve; diuretics relieve lung congestion"
+            ],
+            [
+              "Atrial fibrillation with mitral disease",
+              "Rate control + **warfarin**",
+              "High clot risk; direct oral anticoagulants are approved only for AF without valvular disease"
+            ],
+            [
+              "Acute mitral regurgitation",
+              "IV **nitroprusside**, furosemide",
+              "Lower afterload so more blood goes forward; see [[papillary-muscles|papillary muscles]]"
+            ],
+            [
+              "Chronic regurgitation with a failing ventricle",
+              "Standard heart-failure drugs",
+              "See [[ventricles|ventricles]]"
+            ]
           ]
         },
         {
-          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+          "note": "**Mechanical valves need warfarin**, with a higher INR target (about **2.5–3.5** for some types) than for most clots (2–3). The direct oral anticoagulants are approved for atrial fibrillation only **without** valvular heart disease. Warfarin must **never be used in pregnancy** (it causes bone malformations and fetal bleeding)."
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Usual germs",
+              "First-choice empirical treatment"
+            ],
+            [
+              "**Acute**",
+              "*Staphylococcus aureus*",
+              "Vancomycin + ceftriaxone"
+            ],
+            [
+              "**Subacute**",
+              "Viridans streptococci, enterococci",
+              "Penicillin + gentamicin"
+            ],
+            [
+              "**Prophylaxis**",
+              "Mouth flora",
+              "Amoxicillin (or clindamycin) before dental, oral or upper-airway procedures, **only in at-risk patients** (e.g. prosthetic valves, previous endocarditis)"
+            ]
+          ]
+        },
+        {
+          "p": "Rheumatic fever, the classic cause of mitral stenosis, follows group A streptococcal throat infection; treating that infection with **penicillin** (and, after an attack, long-term penicillin to prevent recurrences) protects the valves. This secondary prophylaxis is standard practice but is not detailed in Katzung."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 34 Warfarin; direct oral anticoagulants (PDF p. 1000–1005, 1010); ch. 13 Heart failure (p. 348–350); ch. 51 Clinical use of antimicrobials › Empirical therapy; prophylaxis (p. 1476, 1489)."
         }
       ]
     }
@@ -217,6 +271,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

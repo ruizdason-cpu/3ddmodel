@@ -106,7 +106,40 @@
     "pharmacology": {
       "blocks": [
         {
-          "p": "No specific drug. After a PFO-related stroke the choice is antiplatelet therapy, anticoagulation or device closure, depending on the case."
+          "p": "There is no drug that closes an atrial septal defect or a patent foramen ovale in adults; closure is by catheter device or surgery. Drugs are used for the **consequences**."
+        },
+        {
+          "table": [
+            [
+              "Problem",
+              "Drugs",
+              "Why"
+            ],
+            [
+              "Clot crossing a PFO to the brain (paradoxical embolism)",
+              "**Antiplatelets** (aspirin, clopidogrel) or **anticoagulants**, chosen case by case (often with device closure)",
+              "Prevent new venous or atrial clots"
+            ],
+            [
+              "Atrial arrhythmias from a stretched right atrium",
+              "Rate/rhythm drugs and anticoagulation as in [[atria|atrial fibrillation]]",
+              "Large left-to-right shunts enlarge the right atrium"
+            ],
+            [
+              "**Eisenmenger syndrome** (shunt reversed by high pulmonary pressure)",
+              "Pulmonary vasodilators: **endothelin antagonists** (bosentan, ambrisentan, macitentan), PDE5 inhibitors, prostacyclin analogues",
+              "Lower pulmonary vascular resistance; see [[pulmonary-arteries|pulmonary arteries]]"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "**Aspirin** irreversibly blocks platelet COX, so less thromboxane A₂; **clopidogrel** (a prodrug) blocks the platelet ADP (P2Y12) receptor.",
+            "Endothelin antagonists are **teratogenic** and can injure the liver."
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 34 Antiplatelet and anticoagulant drugs (PDF p. 999–1009); ch. 17 Endothelin antagonists (p. 502–503, 516–517)."
         }
       ]
     }
@@ -114,6 +147,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

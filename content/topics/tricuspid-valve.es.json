@@ -138,6 +138,47 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "La **endocarditis infecciosa tricuspídea** es típica del **uso de drogas inyectadas** y suele deberse a *Staphylococcus aureus*: la endocarditis aguda se trata empíricamente con **vancomicina + ceftriaxona** y después se ajusta al cultivo.",
+            "Insuficiencia tricuspídea grave con insuficiencia derecha: los **diuréticos de asa** (furosemida) alivian la congestión venosa, la hepatomegalia y los edemas; vigilar el K⁺ y la volemia.",
+            "La presión pulmonar alta sobrecarga el ventrículo derecho y dilata el anillo tricuspídeo: tratar la causa (insuficiencia izquierda, hipertensión pulmonar) ayuda a la válvula; ver [[pulmonary-arteries|arterias pulmonares]]."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Gérmenes habituales",
+              "Tratamiento empírico de primera elección"
+            ],
+            [
+              "**Aguda**",
+              "*Staphylococcus aureus*",
+              "Vancomicina + ceftriaxona"
+            ],
+            [
+              "**Subaguda**",
+              "Estreptococos del grupo viridans, enterococos",
+              "Penicilina + gentamicina"
+            ],
+            [
+              "**Profilaxis**",
+              "Flora oral",
+              "Amoxicilina (o clindamicina) antes de procedimientos dentales, orales o de vía aérea superior, **solo en pacientes de riesgo** (p. ej., válvulas protésicas, endocarditis previa)"
+            ]
+          ]
+        },
+        {
+          "note": "Fármacos y daño valvular: la exposición prolongada a fármacos que estimulan los receptores de serotonina **5-HT₂B** (por ejemplo, algunos derivados del cornezuelo) se asocia con valvulopatía fibrótica. Los tumores carcinoides, que liberan mucha serotonina, dañan típicamente las válvulas derechas (dato clínico habitual)."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 51 Uso clínico de antimicrobianos › Tratamiento empírico; profilaxis (pág. PDF 1476, 1489); cap. 15 Diuréticos de asa (436); cap. 16 Serotonina › 5-HT₂B y valvulopatía (459–460)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -145,20 +186,6 @@
             "**Cardiopatía carcinoide**: la serotonina de metástasis hepáticas de tumores neuroendocrinos llega al corazón derecho → placas fibrosas en las valvas **tricúspide y pulmonar**. Los pulmones (MAO) degradan la serotonina, así que el lado izquierdo suele librarse. Prueba: **5-HIAA** en orina.",
             "La anomalía de Ebstein se ha relacionado con la exposición a **litio** en el embarazo (el riesgo es pequeño)."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "**Drogas inyectadas** → endocarditis derecha, normalmente por *Staphylococcus aureus*: antibióticos antiestafilocócicos (p. ej., cloxacilina o cefazolina; vancomicina si SARM).",
-            "Diuréticos para la congestión en la IT grave.",
-            "Síndrome carcinoide: análogos de somatostatina (octreotida)."
-          ]
-        },
-        {
-          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
         }
       ]
     }

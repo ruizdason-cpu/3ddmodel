@@ -205,6 +205,60 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Hipertensión arterial (el principal enemigo de la aorta)"
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Ejemplos",
+              "Cómo baja la presión"
+            ],
+            [
+              "**Diuréticos**",
+              "hidroclorotiazida, clortalidona",
+              "Primero menos volemia y después menor resistencia vascular"
+            ],
+            [
+              "**IECA / ARA II**",
+              "enalapril, lisinopril; losartán, valsartán",
+              "Bloquean la formación de angiotensina II o su receptor AT₁"
+            ],
+            [
+              "**Bloqueadores de Ca²⁺**",
+              "amlodipino, nifedipino (dihidropiridinas); verapamilo, diltiazem",
+              "Relajan el músculo liso arteriolar"
+            ],
+            [
+              "**Betabloqueantes**",
+              "metoprolol, atenolol; labetalol, carvedilol (también bloqueo α)",
+              "Reducen el gasto y la liberación de renina"
+            ],
+            [
+              "**Otros**",
+              "hidralazina, minoxidil; bloqueadores α₁; clonidina, metildopa",
+              "Vasodilatadores directos; simpaticolíticos"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Las **emergencias hipertensivas** usan fármacos IV que actúan en minutos: **nitroprusiato** (arterias y venas; riesgo de cianuro/tiocianato), **labetalol** (bolo IV de 20–80 mg), nicardipino/clevidipino, fenoldopam.",
+            "**Disección aórtica** (práctica habitual): bajar **primero** la frecuencia y la fuerza de eyección con un betabloqueante IV (esmolol, labetalol) y después añadir un vasodilatador si la presión sigue alta; un vasodilatador solo causa taquicardia refleja que tira del desgarro.",
+            "**Aterosclerosis** aórtica: las **estatinas** (inhibidores de la HMG-CoA reductasa) bajan el LDL; la toxicidad muscular (miopatía) aumenta con dosis altas (p. ej., simvastatina 80 mg)."
+          ]
+        },
+        {
+          "note": "Las **fluoroquinolonas** (ciprofloxacino, levofloxacino…) se han relacionado rara vez con **disección o rotura aórtica**, sobre todo en personas con aterosclerosis extensa o hipertensión."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 11 Fármacos antihipertensivos (pág. PDF 267–299; labetalol 288; nitroprusiato 278–281); cap. 35 Estatinas (1029–1032); cap. 46 Fluoroquinolonas (1364)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -212,17 +266,6 @@
             "La **elastina** se entrecruza (desmosina) gracias a la **lisil oxidasa**, una enzima con cobre (el déficit de cobre / enfermedad de Menkes debilita los vasos).",
             "**Fibrilina-1** (FBN1) – Marfan; **receptores de TGF-β** – Loeys–Dietz; **colágeno III** – Ehlers–Danlos vascular.",
             "La síntesis de colágeno necesita **vitamina C** (prolil y lisil hidroxilasas) – escorbuto."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "Disección: primero un **betabloqueante** IV (esmolol, labetalol) para bajar la frecuencia y la fuerza de eyección, y después un vasodilatador (p. ej., nitroprusiato) si hace falta.",
-            "Síndrome de Marfan: betabloqueantes o **losartán** para frenar la dilatación de la raíz aórtica.",
-            "Las **fluoroquinolonas** se asocian a mayor riesgo de aneurisma y disección aórticos."
           ]
         }
       ]

@@ -328,41 +328,84 @@
     "pharmacology": {
       "blocks": [
         {
-          "h": "Main drug groups acting on the heart"
+          "p": "Most cardiac drugs act on one of four things: the **rhythm** (ion channels in the conduction system), the **force** of contraction, the **load** on the heart (blood volume, arterial and venous tone), or **clotting**. The detailed tabs are under each part."
         },
         {
           "table": [
             [
-              "Group",
-              "Examples",
-              "Main use"
+              "Problem",
+              "Main drug groups",
+              "See"
             ],
             [
-              "Rate / rhythm",
-              "β-blockers, verapamil, amiodarone, adenosine, digoxin",
-              "[[conduction-system|Arrhythmias]]"
+              "Arrhythmias",
+              "Na⁺ channel blockers, β-blockers, K⁺ channel blockers (amiodarone, sotalol), Ca²⁺ channel blockers, adenosine, digoxin",
+              "[[conduction-system|Conduction system]]"
             ],
             [
-              "Heart failure",
-              "ACE inhibitor / ARB / ARNI, β-blocker, MRA, SGLT2 inhibitor, diuretics",
-              "[[ventricles|HFrEF]]"
+              "Chronic heart failure",
+              "ACE inhibitor or ARB (or ARNI), β-blocker, aldosterone antagonist, diuretics; digoxin for symptoms",
+              "[[ventricles|Ventricles]]"
             ],
             [
-              "Anti-anginal",
-              "Nitrates, β-blockers, calcium-channel blockers, ranolazine",
-              "[[coronary-arteries|Angina]]"
+              "Angina",
+              "Nitrates, β-blockers, Ca²⁺ channel blockers, ranolazine, ivabradine",
+              "[[coronary-arteries|Coronary arteries]]"
             ],
             [
-              "Antithrombotic",
-              "Aspirin, P2Y12 inhibitors, heparins, DOACs, warfarin",
-              "ACS, AF, valves"
+              "Clots",
+              "Antiplatelets, heparins, warfarin, direct oral anticoagulants, thrombolytics",
+              "[[atria|Atria]], [[coronary-arteries|coronary arteries]]"
             ],
             [
-              "Inotropes",
-              "Dobutamine, milrinone, levosimendan, digoxin",
-              "Low-output states"
+              "High blood pressure",
+              "Diuretics, ACE inhibitors/ARBs, Ca²⁺ channel blockers, β-blockers",
+              "[[aorta|Aorta]]"
+            ],
+            [
+              "Pulmonary hypertension",
+              "Prostacyclin analogues, endothelin antagonists, PDE5 inhibitors, inhaled NO",
+              "[[pulmonary-arteries|Pulmonary arteries]]"
             ]
           ]
+        },
+        {
+          "h": "Autonomic drugs and the heart"
+        },
+        {
+          "table": [
+            [
+              "Drug",
+              "Receptor",
+              "Effect on the heart"
+            ],
+            [
+              "**Atropine**",
+              "Blocks muscarinic (M₂)",
+              "Removes the vagal brake: faster SA node, shorter PR. Low doses may first slow the heart briefly"
+            ],
+            [
+              "**β-blockers** (propranolol, metoprolol…)",
+              "Block β₁",
+              "Slower rate, slower AV conduction, less force and less O₂ demand"
+            ],
+            [
+              "**Dobutamine**",
+              "β₁ agonist",
+              "More force (IV, acute failure); can cause tachycardia and arrhythmias"
+            ],
+            [
+              "**Isoproterenol**, **epinephrine**",
+              "β (and α for epinephrine)",
+              "Faster, stronger heart; epinephrine in cardiac arrest and anaphylaxis"
+            ]
+          ]
+        },
+        {
+          "note": "Electrolytes matter: **low K⁺** makes digoxin toxicity and torsades de pointes (with QT-prolonging drugs) more likely; **Mg²⁺** IV treats torsades and digitalis arrhythmias."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 8 Cholinoceptor blockers (PDF p. 198, 202); ch. 9–10 Adrenoceptor drugs (p. 213–266); ch. 13 Heart failure (p. 329–355); ch. 14 Antiarrhythmics (p. 356–401)."
         }
       ]
     }
@@ -370,6 +413,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

@@ -253,48 +253,78 @@
     "pharmacology": {
       "blocks": [
         {
+          "p": "Angina means the heart's **oxygen demand** exceeds coronary **supply**. Most anti-anginal drugs work by **lowering demand** (heart rate, wall tension, contractility); only in vasospastic (variant) angina is increasing supply the main goal."
+        },
+        {
           "table": [
             [
               "Group",
               "Drugs",
-              "Key points"
+              "How they help",
+              "Watch for"
             ],
             [
-              "Nitrates",
-              "GTN, isosorbide mononitrate",
-              "NO donors; mainly **venodilation** (↓preload). Tolerance. **Never with PDE5 inhibitors** (sildenafil)"
+              "**Nitrates**",
+              "nitroglycerin (sublingual for attacks), isosorbide dinitrate/mononitrate",
+              "Release NO → cGMP → smooth muscle relaxation, mostly **veins**: less venous return, smaller heart, lower wall tension. Relieve coronary spasm",
+              "Headache, postural hypotension, reflex tachycardia, **tolerance**. **Never with PDE5 inhibitors**"
             ],
             [
-              "β-blockers, Ca²⁺-channel blockers",
-              "metoprolol; amlodipine, diltiazem",
-              "↓O₂ demand"
+              "**β-blockers**",
+              "propranolol, metoprolol, atenolol",
+              "Slower rate, less force: lower O₂ demand; prevent attacks",
+              "Asthma, AV block, acute heart failure. Not for variant angina alone"
             ],
             [
-              "Others",
-              "ranolazine (late Na⁺ current), ivabradine, nicorandil",
-              "Add-on for angina"
+              "**Ca²⁺ channel blockers**",
+              "verapamil, diltiazem; amlodipine, nifedipine",
+              "Lower vascular resistance (and rate/force with verapamil, diltiazem); the drugs of choice for **vasospasm**",
+              "AV block (verapamil/diltiazem); oedema; **rapid-release nifedipine is contraindicated**"
             ],
             [
-              "Antiplatelets",
-              "aspirin (irreversible COX-1); P2Y12: clopidogrel (prodrug, CYP2C19), prasugrel, ticagrelor (reversible)",
-              "ACS, stents"
-            ],
-            [
-              "Anticoagulants",
-              "heparin, enoxaparin, fondaparinux",
-              "ACS"
-            ],
-            [
-              "Lipid lowering",
-              "statins; ezetimibe (NPC1L1); PCSK9 inhibitors (evolocumab, alirocumab, inclisiran)",
-              "Plaque stabilisation"
-            ],
-            [
-              "Fibrinolytics",
-              "alteplase, tenecteplase",
-              "STEMI when PCI is not available in time"
+              "**Others**",
+              "ranolazine; ivabradine",
+              "Ranolazine blocks the late Na⁺ current; ivabradine slows the sinus rate",
+              "Ranolazine: QT prolongation (without more torsades); CYP3A interactions"
             ]
           ]
+        },
+        {
+          "list": [
+            "**Nitrate tolerance** develops when long-acting forms (oral, patches, IV) are used for more than a few hours without a break; a daily **nitrate-free interval** (usually overnight) keeps them working.",
+            "Sublingual nitroglycerin acts in minutes because it avoids the liver's large first-pass effect; tablets lose potency if not kept in tightly closed glass bottles.",
+            "Remove nitroglycerin **patches** before external defibrillation (burns)."
+          ]
+        },
+        {
+          "h": "Clots and plaques"
+        },
+        {
+          "table": [
+            [
+              "Group",
+              "Drugs",
+              "Points"
+            ],
+            [
+              "**Antiplatelets**",
+              "aspirin; clopidogrel, prasugrel (ADP receptor blockers); abciximab, eptifibatide, tirofiban (GP IIb/IIIa)",
+              "Aspirin irreversibly acetylates COX → less thromboxane A₂. Prasugrel beats clopidogrel after PCI but bleeds more; contraindicated after stroke/TIA"
+            ],
+            [
+              "**Thrombolytics**",
+              "alteplase, reteplase, tenecteplase; streptokinase",
+              "For acute MI with **ST elevation** when PCI is not available; most benefit within **6 h**; about 20% lower mortality"
+            ],
+            [
+              "**Statins**",
+              "atorvastatin, rosuvastatin, simvastatin…",
+              "Lower LDL cholesterol and coronary events; watch for myopathy"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 12 Vasodilators and angina (PDF p. 300–323, summary p. 323); ch. 34 Thrombolytics; antiplatelets (p. 1006–1009); ch. 35 Statins (p. 1029–1032)."
         }
       ]
     }
@@ -302,6 +332,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

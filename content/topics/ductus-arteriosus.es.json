@@ -79,6 +79,41 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "El conducto fetal se mantiene abierto por la **prostaglandina E₂ (PGE₂)**, producida por la **COX-2** y que actúa sobre receptores **EP4** de su pared. Al nacer, la PGE₂ cae (más oxígeno, pérdida de la placenta) y el conducto se cierra. Los fármacos empujan en uno u otro sentido."
+        },
+        {
+          "table": [
+            [
+              "Objetivo",
+              "Fármaco",
+              "Por qué / cuándo"
+            ],
+            [
+              "**Cerrarlo** (prematuro con CAP)",
+              "**Indometacina** o **ibuprofeno** (oral o IV)",
+              "Bloquean la COX → menos PGE₂. El ibuprofeno es casi igual de eficaz y seguro que la indometacina, pero puede elevar la bilirrubina"
+            ],
+            [
+              "**Mantenerlo abierto**",
+              "Infusión de **alprostadil (PGE₁)**",
+              "Recién nacidos cuya circulación depende del conducto (p. ej., estenosis o atresia pulmonar crítica, transposición, coartación grave) hasta la cirugía. La apnea es un efecto adverso conocido"
+            ]
+          ]
+        },
+        {
+          "note": "Los **AINE al final del embarazo** pueden cerrar el conducto fetal antes de tiempo (el feto desarrolla entonces hipertensión pulmonar), por eso se evitan en el tercer trimestre (práctica obstétrica habitual)."
+        },
+        {
+          "p": "Si los fármacos fallan o están contraindicados, el CAP se cierra con un dispositivo por catéter o ligadura quirúrgica. Algunas dianas farmacológicas que dependen de la maduración, como el conducto, cambian rápidamente alrededor del nacimiento, una de las razones por las que la farmacología neonatal difiere de la de niños mayores."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 18 Eicosanoides › Alprostadil; conducto arterioso persistente (pág. PDF 528–529, 546); cap. 36 AINE › Ibuprofeno (1054); cap. 59 Farmacología perinatal y pediátrica (1711)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -86,32 +121,6 @@
             "En el feto lo mantienen abierto la **prostaglandina E2** (de la placenta, por receptores EP4) y el **oxígeno bajo**.",
             "Tras el nacimiento: sube el oxígeno y baja la PGE2 (no hay placenta y los pulmones la degradan) → el conducto se contrae, normalmente en pocos días."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Objetivo",
-              "Fármaco",
-              "Por qué"
-            ],
-            [
-              "Cerrarlo (prematuro)",
-              "**Indometacina, ibuprofeno** o **paracetamol**",
-              "Bajan la PGE2"
-            ],
-            [
-              "Mantenerlo abierto",
-              "**Alprostadil (PGE1)**",
-              "Cardiopatías ductus-dependientes: transposición, corazón izquierdo hipoplásico, estenosis pulmonar crítica, coartación. Efecto adverso: apnea"
-            ]
-          ]
-        },
-        {
-          "note": "Los AINE al final del embarazo pueden cerrar antes de tiempo el conducto fetal."
         }
       ]
     }

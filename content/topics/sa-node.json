@@ -132,33 +132,49 @@
           "table": [
             [
               "Drug",
-              "Effect on the SA node"
+              "Effect on the SA node",
+              "Use"
             ],
             [
               "**Ivabradine**",
-              "Blocks If (HCN) → lowers heart rate without reducing contractility (HFrEF in sinus rhythm with HR ≥ 70; angina)"
+              "Blocks the 'funny' current I_f (HCN channels): slows the pacemaker rise, so the rate falls **without weakening contraction**",
+              "Stable angina; heart failure with a persistently fast sinus rate despite β-blockers"
             ],
             [
-              "β-blockers",
-              "Block β1 → slower phase 4"
+              "**β-blockers**",
+              "Block β₁: less I_f and Ca²⁺ current, slower rate",
+              "Sinus tachycardia, angina, heart failure, arrhythmias"
             ],
             [
-              "Verapamil, diltiazem",
-              "Block L-type Ca²⁺ channels → slower rate"
+              "**Verapamil, diltiazem**",
+              "Block L-type Ca²⁺ channels, which make the nodal upstroke",
+              "Supraventricular tachycardias, angina"
+            ],
+            [
+              "**Digoxin**",
+              "Vagal (parasympathomimetic) effect: slower sinus rate",
+              "—"
             ],
             [
               "**Atropine**",
-              "Muscarinic antagonist → removes vagal brake → faster rate (symptomatic bradycardia)"
-            ],
-            [
-              "Digoxin",
-              "Increases vagal tone → slows sinus and AV node"
-            ],
-            [
-              "Isoprenaline / adrenaline",
-              "β agonists → faster rate"
+              "Blocks muscarinic receptors: removes the vagal brake",
+              "Symptomatic sinus bradycardia"
             ]
           ]
+        },
+        {
+          "list": [
+            "Ivabradine is a use-dependent open-channel blocker. At normal doses the I_f block is **incomplete**, so the autonomic nerves can still change the rate; it does not affect contractility, ventricular repolarisation or conduction.",
+            "In trials it controlled angina as well as β-blockers, and in left ventricular dysfunction with a rate above 70/min it reduced heart-failure hospitalisations.",
+            "Because ivabradine works only on the sinus node, it does nothing in atrial fibrillation.",
+            "Combining β-blockers with verapamil or diltiazem adds up their slowing effects: risk of severe bradycardia or AV block."
+          ]
+        },
+        {
+          "note": "Sick sinus syndrome: drugs that slow the node (β-blockers, Ca²⁺ blockers, digoxin, amiodarone) can unmask severe bradycardia; a pacemaker is the definitive treatment."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Antiarrhythmics › Ivabradine; classes 2 and 4 (PDF p. 386–391); ch. 12 Angina (p. 323); ch. 13 Heart failure (p. 346); ch. 8 Atropine (p. 198)."
         }
       ]
     }
@@ -166,6 +182,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

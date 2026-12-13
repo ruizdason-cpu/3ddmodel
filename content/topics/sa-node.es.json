@@ -93,6 +93,58 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Efecto en el nodo SA",
+              "Uso"
+            ],
+            [
+              "**Ivabradina**",
+              "Bloquea la corriente 'funny' I_f (canales HCN): enlentece el ascenso marcapasos y baja la frecuencia **sin debilitar la contracción**",
+              "Angina estable; insuficiencia cardíaca con frecuencia sinusal persistentemente alta pese a betabloqueantes"
+            ],
+            [
+              "**Betabloqueantes**",
+              "Bloquean β₁: menos corriente I_f y de Ca²⁺, frecuencia más lenta",
+              "Taquicardia sinusal, angina, insuficiencia cardíaca, arritmias"
+            ],
+            [
+              "**Verapamilo, diltiazem**",
+              "Bloquean los canales de Ca²⁺ tipo L, que generan el ascenso nodal",
+              "Taquicardias supraventriculares, angina"
+            ],
+            [
+              "**Digoxina**",
+              "Efecto vagal (parasimpaticomimético): frecuencia sinusal más lenta",
+              "—"
+            ],
+            [
+              "**Atropina**",
+              "Bloquea los receptores muscarínicos: quita el freno vagal",
+              "Bradicardia sinusal sintomática"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "La ivabradina es un bloqueador de canal abierto, dependiente del uso. A dosis normales el bloqueo de I_f es **incompleto**, así que los nervios autónomos aún pueden cambiar la frecuencia; no afecta a la contractilidad, la repolarización ventricular ni la conducción.",
+            "En ensayos controló la angina igual que los betabloqueantes y, en la disfunción ventricular izquierda con frecuencia superior a 70/min, redujo los ingresos por insuficiencia cardíaca.",
+            "Como la ivabradina solo actúa sobre el nodo sinusal, no sirve en la fibrilación atrial.",
+            "Combinar betabloqueantes con verapamilo o diltiazem suma sus efectos de enlentecimiento: riesgo de bradicardia grave o bloqueo AV."
+          ]
+        },
+        {
+          "note": "Enfermedad del nodo sinusal: los fármacos que enlentecen el nodo (betabloqueantes, bloqueadores de Ca²⁺, digoxina, amiodarona) pueden desenmascarar una bradicardia grave; el tratamiento definitivo es un marcapasos."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Antiarrítmicos › Ivabradina; clases 2 y 4 (pág. PDF 386–391); cap. 12 Angina (323); cap. 13 Insuficiencia cardíaca (346); cap. 8 Atropina (198)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -113,42 +165,6 @@
           "list": [
             "Simpático: noradrenalina → **β1** → Gs → ↑AMPc → más If e ICa-L → fase 4 más rápida → **más frecuencia**.",
             "Vagal: ACh → **M2** → Gi (↓AMPc) y Gβγ abre **IK-ACh (GIRK)** → hiperpolarización, fase 4 más lenta → **menos frecuencia**."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Fármaco",
-              "Efecto sobre el nodo SA"
-            ],
-            [
-              "**Ivabradina**",
-              "Bloquea If (HCN) → baja la frecuencia sin reducir la contractilidad (ICFEr en ritmo sinusal con FC ≥ 70; angina)"
-            ],
-            [
-              "Betabloqueantes",
-              "Bloquean β1 → fase 4 más lenta"
-            ],
-            [
-              "Verapamilo, diltiazem",
-              "Bloquean canales de Ca²⁺ tipo L → menos frecuencia"
-            ],
-            [
-              "**Atropina**",
-              "Antagonista muscarínico → quita el freno vagal → más frecuencia (bradicardia sintomática)"
-            ],
-            [
-              "Digoxina",
-              "Aumenta el tono vagal → enlentece el nodo sinusal y el AV"
-            ],
-            [
-              "Isoprenalina / adrenalina",
-              "Agonistas β → más frecuencia"
-            ]
           ]
         }
       ]

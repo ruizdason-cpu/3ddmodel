@@ -98,6 +98,40 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Las fibras de Purkinje y el músculo ventricular dependen de los **canales rápidos de Na⁺**, así que los fármacos de **clase 1** los enlentecen (QRS más ancho), y los que bloquean canales de K⁺ alargan su repolarización (QT más largo)."
+        },
+        {
+          "h": "Lidocaína (clase 1B)"
+        },
+        {
+          "list": [
+            "Bloquea canales de Na⁺ abiertos e inactivados y se suelta rápido, de modo que respeta el tejido normal y actúa sobre todo en células **despolarizadas e isquémicas**. No alarga (puede acortar) el potencial de acción.",
+            "Solo IV (gran metabolismo hepático de primer paso); para la **taquicardia ventricular** y para prevenir la fibrilación ventricular tras la cardioversión. Reducir la dosis en insuficiencia cardíaca o hepatopatía.",
+            "La toxicidad es **neurológica**, como la de otros anestésicos locales: parestesias, temblor, habla torpe, alteraciones auditivas y **convulsiones** con niveles altos. La mexiletina es su pariente oral."
+          ]
+        },
+        {
+          "h": "Amiodarona (clase 3, con las cuatro acciones)"
+        },
+        {
+          "list": [
+            "Bloquea canales de K⁺ (I_Kr), Na⁺ y Ca²⁺ y receptores β; alarga el PA y el QT, pero rara vez causa torsades. Se usa en arritmias ventriculares y supraventriculares graves.",
+            "Se acumula en grasa, pulmón, hígado y piel; vida media de **semanas**.",
+            "Toxicidad: **fibrosis pulmonar** (mortal en cerca del 1 % incluso con ≤ 200 mg/día), hepatitis, **hipo- o hipertiroidismo** (contiene yodo), microdepósitos corneales (casi todos), fotodermatitis y coloración grisácea de la piel, bradicardia y bloqueo.",
+            "Interacciones: inhibe enzimas CYP y eleva los niveles de **digoxina, warfarina** (reducir su dosis entre un tercio y la mitad) y estatinas."
+          ]
+        },
+        {
+          "note": "**La clase 1C tras un infarto es peligrosa**: en el ensayo CAST, la flecainida y la encainida dadas para suprimir extrasístoles ventriculares tras un infarto multiplicaron la mortalidad por unas 2,5. Un bloqueo de rama o un QRS que se ensancha con un bloqueador de Na⁺ es una señal de alarma."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 14 Antiarrítmicos › Lidocaína; flecainida; amiodarona; cuadro resumen (pág. PDF 383–387, 396)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -105,43 +139,6 @@
             "Los **canales rápidos de Na⁺ (Nav1.5, gen SCN5A)** dan una fase 0 muy rápida.",
             "Muchas uniones comunicantes grandes → baja resistencia entre células → conducción rápida.",
             "Su depósito de glucógeno las sostiene durante la isquemia."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "h": "Los bloqueantes de canales de Na⁺ (clase I) enlentecen este tejido → QRS más ancho"
-        },
-        {
-          "table": [
-            [
-              "Clase",
-              "Fármacos",
-              "Claves"
-            ],
-            [
-              "Ia",
-              "procainamida, quinidina, disopiramida",
-              "También alargan el QT"
-            ],
-            [
-              "Ib",
-              "lidocaína, mexiletina",
-              "Actúan en tejido despolarizado/isquémico; arritmias ventriculares"
-            ],
-            [
-              "Ic",
-              "flecainida, propafenona",
-              "Potentes; **evitar en cardiopatía estructural / tras un IAM** (ensayo CAST)"
-            ]
-          ]
-        },
-        {
-          "list": [
-            "**Dependencia del uso**: los bloqueantes de Na⁺ actúan más a frecuencias altas.",
-            "La hiperpotasemia y la **intoxicación por tricíclicos** también ensanchan el QRS (ATC: tratar con bicarbonato sódico)."
           ]
         }
       ]

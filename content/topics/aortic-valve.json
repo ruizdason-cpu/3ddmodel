@@ -197,14 +197,72 @@
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "No drug slows aortic stenosis (statin trials were negative); treatment is valve replacement (surgical or TAVI).",
-            "In severe AS, be careful with **vasodilators and nitrates**: output is fixed, so they can cause sudden hypotension.",
-            "Aortic regurgitation: vasodilators (e.g. ACE inhibitor, dihydropyridine) to treat high blood pressure."
+          "p": "No drug slows aortic stenosis or regurgitation; the definitive treatment is valve replacement. Drug choice is mostly about **what to avoid**."
+        },
+        {
+          "table": [
+            [
+              "Lesion",
+              "Careful with",
+              "Why"
+            ],
+            [
+              "**Aortic stenosis**",
+              "**Nitrates** and other strong **vasodilators**; high-dose diuretics",
+              "Output is fixed by the narrow valve; dropping preload or afterload can cause sudden **hypotension and syncope**"
+            ],
+            [
+              "**Aortic stenosis**",
+              "**β-blockers** and other rate-slowing drugs in severe stenosis",
+              "The heart rate rises to maintain output when stroke volume is limited"
+            ],
+            [
+              "**Aortic regurgitation**",
+              "Drugs that **slow the heart** (β-blockers)",
+              "A longer diastole means more time for blood to leak back"
+            ],
+            [
+              "**Aortic regurgitation**",
+              "—",
+              "**Arterial vasodilators** (e.g. dihydropyridine Ca²⁺ blockers, ACE inhibitors) are used to treat high blood pressure"
+            ]
           ]
         },
         {
-          "note": "**Endocarditis prophylaxis** (e.g. amoxicillin before certain dental procedures) is only for high-risk patients: prosthetic valves, previous endocarditis, some congenital heart disease."
+          "list": [
+            "Nitrate effects come mostly from **venodilation** (less return to the heart); with a fixed outflow this lowers output instead of only lowering demand.",
+            "Atherosclerotic risk factors are common with calcific aortic stenosis; **statins** treat the coronary disease, but no drug has been shown to stop the valve narrowing."
+          ]
+        },
+        {
+          "note": "**Mechanical valves need warfarin**, with a higher INR target (about **2.5–3.5** for some types) than for most clots (2–3). The direct oral anticoagulants are approved for atrial fibrillation only **without** valvular heart disease. Warfarin must **never be used in pregnancy** (it causes bone malformations and fetal bleeding)."
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Usual germs",
+              "First-choice empirical treatment"
+            ],
+            [
+              "**Acute**",
+              "*Staphylococcus aureus*",
+              "Vancomycin + ceftriaxone"
+            ],
+            [
+              "**Subacute**",
+              "Viridans streptococci, enterococci",
+              "Penicillin + gentamicin"
+            ],
+            [
+              "**Prophylaxis**",
+              "Mouth flora",
+              "Amoxicillin (or clindamycin) before dental, oral or upper-airway procedures, **only in at-risk patients** (e.g. prosthetic valves, previous endocarditis)"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 12 Nitrates (PDF p. 305–307, 323); ch. 11 Antihypertensives (p. 267–299); ch. 34 Warfarin (p. 1000–1001, 1010); ch. 51 Endocarditis (p. 1476, 1489)."
         }
       ]
     }
@@ -212,6 +270,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

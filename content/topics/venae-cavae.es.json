@@ -143,18 +143,60 @@
         }
       ]
     },
-    "biochemistry": {
-      "blocks": []
-    },
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "Los **venodilatadores** (nitratos; diuréticos de asa al inicio) reducen la precarga; los agonistas α1 contraen las venas y aumentan el retorno venoso.",
-            "Los catéteres venosos centrales se colocan con la punta cerca de la unión VCS–atrio derecho para vasopresores, quimioterapia y nutrición parenteral."
+          "h": "Modificar el retorno venoso (precarga)"
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Efecto en las venas",
+              "Uso"
+            ],
+            [
+              "**Nitratos** (nitroglicerina)",
+              "Fuerte **venodilatación**: la sangre se acumula en las venas y vuelve menos al corazón",
+              "Angina, insuficiencia aguda, edema pulmonar"
+            ],
+            [
+              "**Diuréticos de asa** (furosemida)",
+              "Eliminan volumen (y un efecto venodilatador precoz)",
+              "Congestión, edemas"
+            ],
+            [
+              "**Nitroprusiato**",
+              "Dilata venas y arteriolas",
+              "Insuficiencia aguda, emergencias hipertensivas"
+            ],
+            [
+              "**Agonistas α₁** (fenilefrina, noradrenalina)",
+              "Contraen venas y arteriolas: más retorno venoso, más presión",
+              "Hipotensión, shock"
+            ]
           ]
+        },
+        {
+          "h": "Trombosis venosa"
+        },
+        {
+          "list": [
+            "Una trombosis venosa profunda puede extenderse por la VCI o desprenderse como embolia pulmonar. Tratamiento: **heparina** (no fraccionada, controlada con TTPa; o **HBPM**/fondaparinux, en general sin control) y después **warfarina** (INR 2–3), o un **anticoagulante oral directo**.",
+            "Prevención tras prótesis de cadera o rodilla, p. ej., rivaroxabán 10 mg al día (35 días en cadera, 12 en rodilla) o HBPM.",
+            "El principal peligro de la heparina, además de la hemorragia, es la **trombocitopenia inducida por heparina** (trombos paradójicos); se trata con un inhibidor directo de la trombina."
+          ]
+        },
+        {
+          "p": "Los **catéteres venosos centrales**, con la punta cerca de la unión VCS–atrio derecho, permiten administrar fármacos irritantes (vasopresores, quimioterapia, nutrición parenteral) en una vena grande y de flujo rápido, donde se diluyen al instante."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 12 Nitratos (pág. PDF 305–306); cap. 13 Vasodilatadores (348–350); cap. 9 Agonistas α (213–242); cap. 34 Heparina; warfarina; ACOD (995–1005)."
         }
       ]
+    },
+    "biochemistry": {
+      "blocks": []
     }
   }
 }

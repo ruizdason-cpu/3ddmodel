@@ -93,6 +93,55 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "h": "Hipertensión arterial pulmonaria"
+        },
+        {
+          "table": [
+            [
+              "Vía",
+              "Fármacos",
+              "Puntos"
+            ],
+            [
+              "**Prostaciclina (PGI₂)**",
+              "epoprostenol (IV continuo), iloprost (inhalado), treprostinil",
+              "Potente vasodilatador e inhibidor plaquetario"
+            ],
+            [
+              "**Endotelina**",
+              "bosentán (ETA + ETB), ambrisentán, macitentán",
+              "Bloquean la endotelina-1 vasoconstrictora; orales. **Teratógenos**; vigilar el hígado"
+            ],
+            [
+              "**NO / GMPc**",
+              "**sildenafilo**, tadalafilo (inhibidores de la PDE5); **óxido nítrico** inhalado",
+              "Elevan el GMPc del músculo liso pulmonar. **Nunca con nitratos** (hipotensión grave)"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "El **NO inhalado** solo llega a los alvéolos ventilados, así que dilata allí los vasos y mejora el ajuste entre flujo y aire; se usa en **recién nacidos** con insuficiencia respiratoria hipóxica e hipertensión pulmonar, y a corto plazo en adultos.",
+            "El sildenafilo se vende con una marca para la disfunción eréctil y con otra para la hipertensión pulmonar: el mismo fármaco y la misma interacción con nitratos."
+          ]
+        },
+        {
+          "h": "Embolia pulmonar"
+        },
+        {
+          "list": [
+            "Anticoagulación: **heparina** (no fraccionada o de bajo peso molecular) seguida de **warfarina**, o un anticoagulante oral directo (rivaroxabán, apixabán, dabigatrán) para tratar la TVP/EP.",
+            "Embolia masiva con shock: un **trombolítico** (alteplasa, activador tisular del plasminógeno recombinante) disuelve el coágulo, a costa de riesgo de hemorragia."
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 18 Eicosanoides › Prostaciclina (pág. PDF 529, 545–546); cap. 17 Antagonistas de la endotelina (502–503, 516–517); cap. 19 Óxido nítrico (559–560); cap. 12 Inhibidores de la PDE5 (308, 323); cap. 34 Anticoagulantes; trombolíticos (995–1007)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -102,41 +151,6 @@
             "Las mutaciones de **BMPR2** causan la mayoría de las hipertensiones arteriales pulmonares hereditarias.",
             "El endotelio pulmonar es rico en **ECA**: angiotensina I → II y degradación de bradicinina (por eso los IECA pueden dar tos)."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Vía",
-              "Fármacos"
-            ],
-            [
-              "Antagonistas de receptores de endotelina",
-              "bosentán, ambrisentán, macitentán (teratógenos; vigilar función hepática)"
-            ],
-            [
-              "NO / GMPc",
-              "Inhibidores de la PDE5 (sildenafilo, tadalafilo); riociguat (estimulador de la GCs; nunca con un inhibidor de la PDE5); NO inhalado"
-            ],
-            [
-              "Prostaciclina",
-              "epoprostenol, iloprost, treprostinil; selexipag (agonista del receptor IP)"
-            ],
-            [
-              "Señalización por activina",
-              "sotatercept"
-            ],
-            [
-              "Antagonistas del calcio",
-              "solo en pacientes que responden a la prueba de vasorreactividad"
-            ]
-          ]
-        },
-        {
-          "p": "Embolia pulmonar: anticoagulación; trombólisis si hay shock."
         }
       ]
     }

@@ -147,22 +147,50 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "list": [
+            "Recién nacido con **estenosis pulmonar crítica** o atresia pulmonar: el flujo pulmonar depende del [[ductus-arteriosus|conducto arterioso]], así que se infunde **alprostadil (PGE₁)** para mantenerlo abierto hasta abrir la válvula con balón o cirugía.",
+            "Crisis hipoxémicas de la **tetralogía de Fallot** (cianosis brusca): las medidas que elevan la resistencia sistémica o enlentecen el corazón y relajan el tracto de salida, como un **betabloqueante** (propranolol), reducen el cortocircuito derecha-izquierda (práctica habitual; Katzung no lo detalla).",
+            "La insuficiencia pulmonar suele deberse a hipertensión pulmonar; sus fármacos están en [[pulmonary-arteries|arterias pulmonares]]."
+          ]
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Gérmenes habituales",
+              "Tratamiento empírico de primera elección"
+            ],
+            [
+              "**Aguda**",
+              "*Staphylococcus aureus*",
+              "Vancomicina + ceftriaxona"
+            ],
+            [
+              "**Subaguda**",
+              "Estreptococos del grupo viridans, enterococos",
+              "Penicilina + gentamicina"
+            ],
+            [
+              "**Profilaxis**",
+              "Flora oral",
+              "Amoxicilina (o clindamicina) antes de procedimientos dentales, orales o de vía aérea superior, **solo en pacientes de riesgo** (p. ej., válvulas protésicas, endocarditis previa)"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 18 Eicosanoides › Alprostadil; conducto arterioso (pág. PDF 528–529, 546); cap. 10 Betabloqueantes (243–266); cap. 51 Endocarditis (1476, 1489)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "list": [
             "**Síndrome de Noonan** (PTPN11 y otros genes RAS–MAPK): valva pulmonar gruesa y displásica → estenosis.",
             "La cardiopatía carcinoide también la afecta (ver [[tricuspid-valve|valva tricúspide]])."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "Recién nacido con estenosis pulmonar crítica: la **prostaglandina E1 (alprostadil)** mantiene abierto el [[ductus-arteriosus|conducto arterioso]] hasta abrir la valva.",
-            "Fármacos para la hipertensión pulmonar: ver [[pulmonary-arteries|arterias pulmonares]]."
           ]
         }
       ]

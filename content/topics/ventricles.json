@@ -260,39 +260,90 @@
     "pharmacology": {
       "blocks": [
         {
-          "h": "Heart failure with reduced EF – drugs that lower mortality"
+          "h": "Chronic heart failure with reduced EF"
         },
         {
           "table": [
             [
               "Group",
-              "Examples"
+              "Examples",
+              "Why it helps",
+              "Watch for"
             ],
             [
-              "ACE inhibitor / ARB, or ARNI",
-              "ramipril, losartan; **sacubitril–valsartan**"
+              "**ACE inhibitors**",
+              "captopril, enalapril",
+              "Less angiotensin II and aldosterone: dilate arterioles and veins, reduce remodelling; **lower mortality**",
+              "Cough, **high K⁺**, angio-oedema"
             ],
             [
-              "β-blocker",
-              "bisoprolol, carvedilol, metoprolol succinate"
+              "**ARBs** / **ARNI**",
+              "losartan, valsartan; **sacubitril–valsartan**",
+              "ARB if ACE inhibitor cough. Sacubitril blocks neprilysin, so natriuretic peptides last longer; the combination beats enalapril",
+              "High K⁺, angio-oedema, low BP"
             ],
             [
-              "Mineralocorticoid receptor antagonist",
-              "spironolactone, eplerenone"
+              "**β-blockers**",
+              "carvedilol, metoprolol, bisoprolol, nebivolol",
+              "Block harmful sympathetic drive; **lower mortality**. Start low, go slow",
+              "Bradycardia, block, worsening if started in acute failure"
             ],
             [
-              "SGLT2 inhibitor",
-              "dapagliflozin, empagliflozin"
+              "**Aldosterone antagonists**",
+              "spironolactone, eplerenone",
+              "Salt loss, less fibrosis and remodelling; **lower mortality**",
+              "High K⁺; spironolactone causes gynaecomastia"
+            ],
+            [
+              "**Loop diuretics**",
+              "furosemide",
+              "Remove salt and water: relieve oedema and lung congestion; no proven mortality benefit",
+              "Low K⁺, low volume, ototoxicity"
+            ],
+            [
+              "**Digoxin**",
+              "—",
+              "Symptoms, fewer admissions; no mortality benefit",
+              "Narrow window (see below)"
+            ],
+            [
+              "**Hydralazine + nitrate**, **ivabradine**",
+              "—",
+              "Hydralazine–isosorbide may reduce mortality in African-American patients; ivabradine if the sinus rate stays high",
+              "—"
             ]
           ]
         },
         {
           "list": [
-            "Loop diuretics (furosemide) relieve congestion but do not lower mortality.",
-            "**Digoxin**: blocks Na⁺/K⁺-ATPase → more Na⁺ inside → less Ca²⁺ removed by the Na⁺/Ca²⁺ exchanger → more Ca²⁺ → stronger contraction. Toxicity is worse with **hypokalaemia**.",
-            "Inotropes: dobutamine (β1 agonist), milrinone (PDE3 inhibitor), levosimendan (Ca²⁺ sensitiser).",
-            "Hypertrophic cardiomyopathy: β-blockers, verapamil, **mavacamten** (cardiac myosin inhibitor); avoid vasodilators and dehydration."
+            "**Calcium channel blockers** have no role in heart failure; their depressant effect on the heart can make it worse.",
+            "Newer than this edition: **SGLT2 inhibitors** (dapagliflozin, empagliflozin), which Katzung describes as reducing heart-failure admissions in type 2 diabetes, are now a standard HFrEF drug with or without diabetes."
           ]
+        },
+        {
+          "h": "Digoxin"
+        },
+        {
+          "list": [
+            "Inhibits the **Na⁺/K⁺-ATPase** → more intracellular Na⁺ → less Ca²⁺ removed by Na⁺/Ca²⁺ exchange → more Ca²⁺ stored and released: **stronger contraction**. Also a vagal effect that slows the AV node.",
+            "Aim for a plasma level of about **1 ng/mL or less**: mortality was lower below 0.9 ng/mL and higher above 1.5 ng/mL.",
+            "**Toxicity**: nausea, vomiting, diarrhoea, visual changes and **any arrhythmia**. **Low K⁺** and high Ca²⁺ make it worse (K⁺ and digoxin compete for the pump); moderate high K⁺ protects. Severe poisoning: **digoxin-specific Fab antibodies**, temporary pacing."
+          ]
+        },
+        {
+          "h": "Acute heart failure"
+        },
+        {
+          "list": [
+            "IV **furosemide** (loop diuretic) and **vasodilators**: nitroglycerin (mainly veins, ↓ preload), **nitroprusside** (arteries and veins; seconds-long action; cyanide/thiocyanate toxicity).",
+            "Inotropes for low output: **dobutamine** (β₁ agonist) and **milrinone** (PDE3 inhibitor: more cAMP, stronger contraction and vasodilation; IV only, arrhythmias). Helpful in acute systolic failure but often harmful when used long term."
+          ]
+        },
+        {
+          "note": "Translation trap: the Spanish edition of Katzung writes 'hipercalcemia' in several places where the English original means **hyperkalaemia** (high K⁺), e.g. as a side effect of ACE inhibitors and ARBs. These drugs raise **potassium**, not calcium."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 13 Drugs used in heart failure (PDF p. 330–351, summary p. 348); ch. 15 Diuretics (p. 436)."
         }
       ]
     }
@@ -300,6 +351,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

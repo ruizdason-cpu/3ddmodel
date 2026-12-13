@@ -227,11 +227,54 @@
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "Dissection: first an IV **β-blocker** (esmolol, labetalol) to lower heart rate and the force of ejection, then a vasodilator (e.g. nitroprusside) if needed.",
-            "Marfan syndrome: β-blockers or **losartan** to slow aortic root dilation.",
-            "**Fluoroquinolones** are linked to a higher risk of aortic aneurysm and dissection."
+          "h": "High blood pressure (the aorta's main enemy)"
+        },
+        {
+          "table": [
+            [
+              "Group",
+              "Examples",
+              "How it lowers pressure"
+            ],
+            [
+              "**Diuretics**",
+              "hydrochlorothiazide, chlorthalidone",
+              "Less blood volume first, then lower vascular resistance"
+            ],
+            [
+              "**ACE inhibitors / ARBs**",
+              "enalapril, lisinopril; losartan, valsartan",
+              "Block angiotensin II formation or its AT₁ receptor"
+            ],
+            [
+              "**Ca²⁺ channel blockers**",
+              "amlodipine, nifedipine (dihydropyridines); verapamil, diltiazem",
+              "Relax arteriolar smooth muscle"
+            ],
+            [
+              "**β-blockers**",
+              "metoprolol, atenolol; labetalol, carvedilol (also α-block)",
+              "Lower output and renin release"
+            ],
+            [
+              "**Others**",
+              "hydralazine, minoxidil; α₁-blockers; clonidine, methyldopa",
+              "Direct vasodilators; sympatholytics"
+            ]
           ]
+        },
+        {
+          "list": [
+            "**Hypertensive emergencies** use IV drugs that act in minutes: **nitroprusside** (arteries and veins; cyanide/thiocyanate risk), **labetalol** (IV bolus 20–80 mg), nicardipine/clevidipine, fenoldopam.",
+            "**Aortic dissection** (standard practice): lower heart rate and the force of ejection **first** with an IV β-blocker (esmolol, labetalol), then add a vasodilator if pressure is still high; a vasodilator alone causes reflex tachycardia that pulls on the tear.",
+            "**Atherosclerosis** of the aorta: **statins** (HMG-CoA reductase inhibitors) lower LDL; muscle toxicity (myopathy) rises with high doses (e.g. simvastatin 80 mg)."
+          ]
+        },
+        {
+          "note": "**Fluoroquinolones** (ciprofloxacin, levofloxacin…) have rarely been linked to **aortic dissection or rupture**, especially in people with widespread atherosclerosis or hypertension."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 11 Antihypertensive agents (PDF p. 267–299; labetalol p. 288; nitroprusside p. 278–281); ch. 35 Statins (p. 1029–1032); ch. 46 Fluoroquinolones (p. 1364)."
         }
       ]
     }
@@ -239,6 +282,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

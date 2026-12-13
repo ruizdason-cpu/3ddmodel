@@ -176,6 +176,78 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "Ningún fármaco frena la estenosis ni la insuficiencia aórtica; el tratamiento definitivo es el reemplazo valvular. La elección de fármacos trata sobre todo de **qué evitar**."
+        },
+        {
+          "table": [
+            [
+              "Lesión",
+              "Precaución con",
+              "Por qué"
+            ],
+            [
+              "**Estenosis aórtica**",
+              "**Nitratos** y otros **vasodilatadores** potentes; diuréticos a dosis altas",
+              "El gasto está fijado por la válvula estrecha; bajar la precarga o la poscarga puede causar **hipotensión y síncope** bruscos"
+            ],
+            [
+              "**Estenosis aórtica**",
+              "**Betabloqueantes** y otros fármacos que enlentecen en la estenosis grave",
+              "La frecuencia sube para mantener el gasto cuando el volumen sistólico está limitado"
+            ],
+            [
+              "**Insuficiencia aórtica**",
+              "Fármacos que **enlentecen el corazón** (betabloqueantes)",
+              "Una diástole más larga da más tiempo para que la sangre refluya"
+            ],
+            [
+              "**Insuficiencia aórtica**",
+              "—",
+              "Los **vasodilatadores arteriales** (p. ej., bloqueadores de Ca²⁺ dihidropiridínicos, IECA) se usan para tratar la hipertensión"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "El efecto de los nitratos se debe sobre todo a la **venodilatación** (menos retorno al corazón); con una salida fija esto baja el gasto en vez de solo reducir la demanda.",
+            "Los factores de riesgo aterosclerótico son frecuentes en la estenosis aórtica calcificada; las **estatinas** tratan la enfermedad coronaria, pero ningún fármaco ha demostrado frenar el estrechamiento valvular."
+          ]
+        },
+        {
+          "note": "**Las válvulas mecánicas necesitan warfarina**, con un INR objetivo más alto (unos **2,5–3,5** para algunos tipos) que para la mayoría de los trombos (2–3). Los anticoagulantes orales directos están aprobados para la fibrilación atrial solo **sin** valvulopatía. La warfarina **nunca debe usarse en el embarazo** (causa malformaciones óseas y hemorragia fetal)."
+        },
+        {
+          "table": [
+            [
+              "Endocarditis",
+              "Gérmenes habituales",
+              "Tratamiento empírico de primera elección"
+            ],
+            [
+              "**Aguda**",
+              "*Staphylococcus aureus*",
+              "Vancomicina + ceftriaxona"
+            ],
+            [
+              "**Subaguda**",
+              "Estreptococos del grupo viridans, enterococos",
+              "Penicilina + gentamicina"
+            ],
+            [
+              "**Profilaxis**",
+              "Flora oral",
+              "Amoxicilina (o clindamicina) antes de procedimientos dentales, orales o de vía aérea superior, **solo en pacientes de riesgo** (p. ej., válvulas protésicas, endocarditis previa)"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 12 Nitratos (pág. PDF 305–307, 323); cap. 11 Antihipertensivos (267–299); cap. 34 Warfarina (1000–1001, 1010); cap. 51 Endocarditis (1476, 1489)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -183,20 +255,6 @@
             "La **estenosis aórtica calcificada** es un proceso activo, parecido a la ateroesclerosis: entran lípidos (LDL, **lipoproteína(a)**), sigue la inflamación y las células intersticiales cambian a un programa **osteogénico** (RUNX2, BMP-2) y depositan calcio.",
             "Valva bicúspide: algunas familias tienen mutaciones de **NOTCH1**; más frecuente en el **síndrome de Turner**; a menudo se acompaña de dilatación aórtica."
           ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "list": [
-            "Ningún fármaco frena la estenosis aórtica (los ensayos con estatinas fueron negativos); el tratamiento es el reemplazo valvular (quirúrgico o TAVI).",
-            "En la EA grave, cuidado con **vasodilatadores y nitratos**: el gasto es fijo y pueden causar hipotensión brusca.",
-            "Insuficiencia aórtica: vasodilatadores (p. ej., IECA, dihidropiridina) para tratar la hipertensión."
-          ]
-        },
-        {
-          "note": "La **profilaxis de endocarditis** (p. ej., amoxicilina antes de ciertos procedimientos dentales) es solo para pacientes de alto riesgo: prótesis valvulares, endocarditis previa, algunas cardiopatías congénitas."
         }
       ]
     }

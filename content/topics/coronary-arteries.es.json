@@ -231,6 +231,84 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "La angina significa que la **demanda de oxígeno** del corazón supera al **aporte** coronario. La mayoría de los antianginosos actúan **bajando la demanda** (frecuencia, tensión parietal, contractilidad); solo en la angina vasoespástica (variante) el objetivo principal es aumentar el aporte."
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Fármacos",
+              "Cómo ayudan",
+              "Vigilar"
+            ],
+            [
+              "**Nitratos**",
+              "nitroglicerina (sublingual en las crisis), dinitrato/mononitrato de isosorbida",
+              "Liberan NO → GMPc → relajación del músculo liso, sobre todo **venoso**: menos retorno, corazón más pequeño, menos tensión parietal. Alivian el espasmo coronario",
+              "Cefalea, hipotensión postural, taquicardia refleja, **tolerancia**. **Nunca con inhibidores de la PDE5**"
+            ],
+            [
+              "**Betabloqueantes**",
+              "propranolol, metoprolol, atenolol",
+              "Menor frecuencia y fuerza: menos demanda de O₂; previenen las crisis",
+              "Asma, bloqueo AV, insuficiencia aguda. No solos en la angina variante"
+            ],
+            [
+              "**Bloqueadores de Ca²⁺**",
+              "verapamilo, diltiazem; amlodipino, nifedipino",
+              "Reducen la resistencia vascular (y la frecuencia/fuerza con verapamilo y diltiazem); de elección en el **vasoespasmo**",
+              "Bloqueo AV (verapamilo/diltiazem); edemas; **el nifedipino de liberación rápida está contraindicado**"
+            ],
+            [
+              "**Otros**",
+              "ranolazina; ivabradina",
+              "La ranolazina bloquea la corriente tardía de Na⁺; la ivabradina enlentece el ritmo sinusal",
+              "Ranolazina: prolonga el QT (sin más torsades); interacciones por CYP3A"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "La **tolerancia a los nitratos** aparece cuando las formas de acción prolongada (orales, parches, IV) se usan más de unas horas sin pausa; un **intervalo diario sin nitratos** (en general nocturno) mantiene su eficacia.",
+            "La nitroglicerina sublingual actúa en minutos porque evita el gran efecto de primer paso hepático; los comprimidos pierden potencia si no se guardan en frascos de vidrio bien cerrados.",
+            "Retirar los **parches** de nitroglicerina antes de una desfibrilación externa (quemaduras)."
+          ]
+        },
+        {
+          "h": "Coágulos y placas"
+        },
+        {
+          "table": [
+            [
+              "Grupo",
+              "Fármacos",
+              "Puntos"
+            ],
+            [
+              "**Antiagregantes**",
+              "ácido acetilsalicílico; clopidogrel, prasugrel (bloquean el receptor de ADP); abciximab, eptifibatida, tirofibán (GP IIb/IIIa)",
+              "El ácido acetilsalicílico acetila la COX de forma irreversible → menos tromboxano A₂. El prasugrel supera al clopidogrel tras la ICP, pero sangra más; contraindicado tras ictus/AIT"
+            ],
+            [
+              "**Trombolíticos**",
+              "alteplasa, reteplasa, tenecteplasa; estreptocinasa",
+              "Para el IAM con **elevación del ST** cuando no hay ICP disponible; máximo beneficio en las primeras **6 h**; cerca de un 20 % menos de mortalidad"
+            ],
+            [
+              "**Estatinas**",
+              "atorvastatina, rosuvastatina, simvastatina…",
+              "Bajan el colesterol LDL y los eventos coronarios; vigilar la miopatía"
+            ]
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 12 Vasodilatadores y angina (pág. PDF 300–323, resumen 323); cap. 34 Trombolíticos; antiagregantes (1006–1009); cap. 35 Estatinas (1029–1032)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -239,54 +317,6 @@
             "La síntesis de colesterol la controla la **HMG-CoA reductasa** (diana de las estatinas). La **PCSK9** destruye receptores de LDL (diana de los inhibidores de PCSK9). La lipoproteína(a) es un factor de riesgo independiente.",
             "**Óxido nítrico**: la NO sintasa endotelial produce NO a partir de L-arginina → guanilil ciclasa soluble → GMPc → relajación del músculo liso.",
             "La **troponina** sube a las pocas horas del infarto y sigue alta 1–2 semanas; la **CK-MB** se normaliza en 2–3 días (útil para el reinfarto)."
-          ]
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "table": [
-            [
-              "Grupo",
-              "Fármacos",
-              "Claves"
-            ],
-            [
-              "Nitratos",
-              "Nitroglicerina, mononitrato de isosorbida",
-              "Donadores de NO; sobre todo **venodilatación** (↓precarga). Tolerancia. **Nunca con inhibidores de la PDE5** (sildenafilo)"
-            ],
-            [
-              "Betabloqueantes, bloqueantes de canales de Ca²⁺",
-              "metoprolol; amlodipino, diltiazem",
-              "↓Demanda de O₂"
-            ],
-            [
-              "Otros",
-              "ranolazina (corriente tardía de Na⁺), ivabradina, nicorandil",
-              "Complemento en la angina"
-            ],
-            [
-              "Antiagregantes",
-              "ácido acetilsalicílico (COX-1 irreversible); P2Y12: clopidogrel (profármaco, CYP2C19), prasugrel, ticagrelor (reversible)",
-              "SCA, stents"
-            ],
-            [
-              "Anticoagulantes",
-              "heparina, enoxaparina, fondaparinux",
-              "SCA"
-            ],
-            [
-              "Hipolipemiantes",
-              "estatinas; ezetimiba (NPC1L1); inhibidores de PCSK9 (evolocumab, alirocumab, inclisirán)",
-              "Estabilización de la placa"
-            ],
-            [
-              "Fibrinolíticos",
-              "alteplasa, tenecteplasa",
-              "IAMCEST cuando no hay ICP a tiempo"
-            ]
           ]
         }
       ]

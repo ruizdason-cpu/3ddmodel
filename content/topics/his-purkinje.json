@@ -120,37 +120,34 @@
     "pharmacology": {
       "blocks": [
         {
-          "h": "Na⁺ channel blockers (Class I) slow this tissue → wider QRS"
+          "p": "Purkinje fibres and ventricular muscle depend on **fast Na⁺ channels**, so **class 1** drugs slow them (wider QRS), and drugs that block K⁺ channels lengthen their repolarisation (longer QT)."
         },
         {
-          "table": [
-            [
-              "Class",
-              "Drugs",
-              "Points"
-            ],
-            [
-              "Ia",
-              "procainamide, quinidine, disopyramide",
-              "Also prolong QT"
-            ],
-            [
-              "Ib",
-              "lidocaine, mexiletine",
-              "Bind in depolarised/ischaemic tissue; ventricular arrhythmias"
-            ],
-            [
-              "Ic",
-              "flecainide, propafenone",
-              "Strong; **avoid in structural heart disease / after MI** (CAST trial)"
-            ]
-          ]
+          "h": "Lidocaine (class 1B)"
         },
         {
           "list": [
-            "**Use-dependence**: Na⁺-channel blockers work more at fast heart rates.",
-            "Hyperkalaemia and **tricyclic overdose** also widen the QRS (TCA: treat with sodium bicarbonate)."
+            "Blocks open and inactivated Na⁺ channels and lets go quickly, so it spares normal tissue and acts mainly on **depolarised, ischaemic** cells. It does not lengthen (may shorten) the action potential.",
+            "IV only (large first-pass liver metabolism); for **ventricular tachycardia** and to prevent ventricular fibrillation after cardioversion. Lower the dose in heart failure or liver disease.",
+            "Toxicity is **neurological**, like other local anaesthetics: paraesthesia, tremor, slurred speech, hearing changes, and **seizures** at high levels. Mexiletine is the oral relative."
           ]
+        },
+        {
+          "h": "Amiodarone (class 3, with all four actions)"
+        },
+        {
+          "list": [
+            "Blocks K⁺ (I_Kr), Na⁺ and Ca²⁺ channels and β receptors; lengthens the AP and QT but rarely causes torsades. Used for serious ventricular and supraventricular arrhythmias.",
+            "Stored in fat, lung, liver and skin; half-life of **weeks**.",
+            "Toxicity: **pulmonary fibrosis** (fatal in about 1% even at ≤ 200 mg/day), hepatitis, **hypo- or hyperthyroidism** (it contains iodine), corneal microdeposits (almost everyone), photodermatitis and grey skin discolouration, bradycardia and block.",
+            "Interactions: inhibits CYP enzymes and raises **digoxin, warfarin** (cut the warfarin dose by one third to one half) and statin levels."
+          ]
+        },
+        {
+          "note": "**Class 1C after infarction is dangerous**: in the CAST trial, flecainide and encainide given to suppress ventricular extra beats after myocardial infarction increased mortality about 2.5-fold. Bundle-branch block or a widening QRS on a Na⁺ blocker is a warning sign."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 14 Antiarrhythmics › Lidocaine; flecainide; amiodarone; summary table (PDF p. 383–387, 396)."
         }
       ]
     }
@@ -158,6 +155,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }

@@ -39,3 +39,8 @@ The Physiology tabs are study notes written in our own words from:
 Hall JE, Hall ME. *Guyton y Hall. Tratado de Fisiología Médica*, 15.ª ed. Elsevier (Spanish edition of *Guyton and
 Hall Textbook of Medical Physiology*), chapters 9–11, 15, 20–23, 39 and 84. No text or figures are copied; each tab
 ends with a "Source:" line giving the section and PDF page numbers of the owner's copy.
+
+The Pharmacology tabs are study notes written in our own words from:
+Katzung BG, Vanderah TW. *Farmacología básica y clínica*, 15.ª ed. McGraw-Hill (Spanish edition of *Basic &
+Clinical Pharmacology*), chapters 8–19, 34–36, 46, 51 and 59. No text or figures are copied; each tab ends with a
+"Source:" line giving the chapter and PDF page numbers of the owner's copy.

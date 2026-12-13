@@ -299,6 +299,90 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "La mayoría de los fármacos cardíacos actúan sobre una de cuatro cosas: el **ritmo** (canales iónicos del sistema de conducción), la **fuerza** de contracción, la **carga** del corazón (volemia, tono arterial y venoso) o la **coagulación**. Los detalles están en cada parte."
+        },
+        {
+          "table": [
+            [
+              "Problema",
+              "Grupos principales",
+              "Ver"
+            ],
+            [
+              "Arritmias",
+              "Bloqueadores de Na⁺, betabloqueantes, bloqueadores de K⁺ (amiodarona, sotalol), bloqueadores de Ca²⁺, adenosina, digoxina",
+              "[[conduction-system|Sistema de conducción]]"
+            ],
+            [
+              "Insuficiencia cardíaca crónica",
+              "IECA o ARA II (o ARNI), betabloqueante, antagonista de la aldosterona, diuréticos; digoxina para los síntomas",
+              "[[ventricles|Ventrículos]]"
+            ],
+            [
+              "Angina",
+              "Nitratos, betabloqueantes, bloqueadores de Ca²⁺, ranolazina, ivabradina",
+              "[[coronary-arteries|Arterias coronarias]]"
+            ],
+            [
+              "Coágulos",
+              "Antiagregantes, heparinas, warfarina, anticoagulantes orales directos, trombolíticos",
+              "[[atria|Atrios]], [[coronary-arteries|arterias coronarias]]"
+            ],
+            [
+              "Hipertensión arterial",
+              "Diuréticos, IECA/ARA II, bloqueadores de Ca²⁺, betabloqueantes",
+              "[[aorta|Aorta]]"
+            ],
+            [
+              "Hipertensión pulmonar",
+              "Análogos de prostaciclina, antagonistas de la endotelina, inhibidores de la PDE5, NO inhalado",
+              "[[pulmonary-arteries|Arterias pulmonares]]"
+            ]
+          ]
+        },
+        {
+          "h": "Fármacos autonómicos y corazón"
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Receptor",
+              "Efecto en el corazón"
+            ],
+            [
+              "**Atropina**",
+              "Bloquea muscarínicos (M₂)",
+              "Quita el freno vagal: nodo SA más rápido, PR más corto. A dosis bajas puede enlentecer brevemente al principio"
+            ],
+            [
+              "**Betabloqueantes** (propranolol, metoprolol…)",
+              "Bloquean β₁",
+              "Menor frecuencia, conducción AV más lenta, menos fuerza y menos demanda de O₂"
+            ],
+            [
+              "**Dobutamina**",
+              "Agonista β₁",
+              "Más fuerza (IV, insuficiencia aguda); puede causar taquicardia y arritmias"
+            ],
+            [
+              "**Isoproterenol**, **adrenalina**",
+              "β (y α en la adrenalina)",
+              "Corazón más rápido y fuerte; adrenalina en el paro cardíaco y la anafilaxia"
+            ]
+          ]
+        },
+        {
+          "note": "Los electrolitos importan: el **K⁺ bajo** facilita la toxicidad por digoxina y las torsades de pointes (con fármacos que alargan el QT); el **Mg²⁺** IV trata las torsades y las arritmias digitálicas."
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 8 Bloqueadores colinérgicos (pág. PDF 198, 202); caps. 9–10 Fármacos adrenérgicos (213–266); cap. 13 Insuficiencia cardíaca (329–355); cap. 14 Antiarrítmicos (356–401)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
@@ -314,47 +398,6 @@
         },
         {
           "note": "Marcadores de daño: **troponinas I y T** cardíacas (muy específicas); CK-MB (baja antes, útil para el reinfarto)."
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "h": "Principales grupos de fármacos cardíacos"
-        },
-        {
-          "table": [
-            [
-              "Grupo",
-              "Ejemplos",
-              "Uso principal"
-            ],
-            [
-              "Frecuencia / ritmo",
-              "Betabloqueantes, verapamilo, amiodarona, adenosina, digoxina",
-              "[[conduction-system|Arritmias]]"
-            ],
-            [
-              "Insuficiencia cardíaca",
-              "IECA / ARA-II / INRA, betabloqueante, ARM, iSGLT2, diuréticos",
-              "[[ventricles|ICFEr]]"
-            ],
-            [
-              "Antianginosos",
-              "Nitratos, betabloqueantes, antagonistas del calcio, ranolazina",
-              "[[coronary-arteries|Angina]]"
-            ],
-            [
-              "Antitrombóticos",
-              "AAS, inhibidores P2Y12, heparinas, ACOD, warfarina",
-              "SCA, FA, valvulopatías"
-            ],
-            [
-              "Inotrópicos",
-              "Dobutamina, milrinona, levosimendán, digoxina",
-              "Estados de bajo gasto"
-            ]
-          ]
         }
       ]
     }

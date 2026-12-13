@@ -110,17 +110,51 @@
         }
       ]
     },
+    "pharmacology": {
+      "blocks": [
+        {
+          "p": "La rotura o disfunción de un músculo papilar (en general tras un infarto) causa **insuficiencia mitral aguda**. Los fármacos son un puente a la cirugía urgente; funcionan facilitando que la sangre vaya hacia la aorta en lugar de volver al atrio."
+        },
+        {
+          "table": [
+            [
+              "Fármaco",
+              "Acción",
+              "Efecto aquí"
+            ],
+            [
+              "**Nitroprusiato** (IV)",
+              "Libera NO: dilata arteriolas y venas; actúa en segundos",
+              "Menor poscarga → menos flujo regurgitante, más gasto anterógrado"
+            ],
+            [
+              "**Furosemida** (IV)",
+              "Diurético de asa",
+              "Alivia el edema pulmonar"
+            ],
+            [
+              "**Dobutamina** o **milrinona**",
+              "Inotrópicos",
+              "Sostienen el gasto si la presión es baja"
+            ]
+          ]
+        },
+        {
+          "list": [
+            "Nitroprusiato: vigilar la hipotensión excesiva y, con infusiones largas, la **toxicidad por cianuro y tiocianato** (la hidroxocobalamina fija el cianuro).",
+            "La **insuficiencia mitral funcional (isquémica)** por un ventrículo izquierdo dilatado puede disminuir con los fármacos estándar de la insuficiencia cardíaca que revierten el remodelado (IECA/ARA II/ARNI, betabloqueante, antagonista de la aldosterona); ver [[ventricles|ventrículos]].",
+            "Prevenir el infarto que daña el músculo papilar: antiagregantes, estatinas y reperfusión; ver [[coronary-arteries|arterias coronarias]]."
+          ]
+        },
+        {
+          "src": "Katzung y Vanderah, Farmacología básica y clínica, 15.ª ed., cap. 13 Insuficiencia cardíaca › Vasodilatadores; inotrópicos; cuadro resumen (pág. PDF 340–341, 348–350); cap. 11 Nitroprusiato (278–281); cap. 12 Antídoto del cianuro (307)."
+        }
+      ]
+    },
     "biochemistry": {
       "blocks": [
         {
           "p": "Las enfermedades del tejido conectivo (Marfan, Ehlers–Danlos) y la degeneración mixomatosa debilitan y alargan las cuerdas → prolapso o rotura."
-        }
-      ]
-    },
-    "pharmacology": {
-      "blocks": [
-        {
-          "p": "Insuficiencia mitral aguda grave: bajar la poscarga (nitroprusiato IV), diuréticos, balón de contrapulsación intraaórtico como puente a cirugía urgente."
         }
       ]
     }

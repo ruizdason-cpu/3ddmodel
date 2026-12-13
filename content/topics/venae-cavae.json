@@ -156,10 +156,52 @@
     "pharmacology": {
       "blocks": [
         {
-          "list": [
-            "**Venodilators** (nitrates; loop diuretics early) reduce preload; α1 agonists constrict veins and raise venous return.",
-            "Central venous catheters sit with the tip near the SVC–right atrial junction for vasopressors, chemotherapy and parenteral nutrition."
+          "h": "Changing venous return (preload)"
+        },
+        {
+          "table": [
+            [
+              "Drug",
+              "Effect on the veins",
+              "Use"
+            ],
+            [
+              "**Nitrates** (nitroglycerin)",
+              "Strong **venodilation**: blood pools in the veins, less returns to the heart",
+              "Angina, acute heart failure, pulmonary oedema"
+            ],
+            [
+              "**Loop diuretics** (furosemide)",
+              "Remove volume (and an early venodilating effect)",
+              "Congestion, oedema"
+            ],
+            [
+              "**Nitroprusside**",
+              "Dilates veins and arterioles",
+              "Acute heart failure, hypertensive emergencies"
+            ],
+            [
+              "**α₁ agonists** (phenylephrine, norepinephrine)",
+              "Constrict veins and arterioles: more venous return, higher pressure",
+              "Hypotension, shock"
+            ]
           ]
+        },
+        {
+          "h": "Venous thrombosis"
+        },
+        {
+          "list": [
+            "Deep vein thrombosis can extend up the IVC or break off as a pulmonary embolus. Treatment: **heparin** (unfractionated, monitored by aPTT; or **LMW heparin**/fondaparinux, usually not monitored) then **warfarin** (INR 2–3), or a **direct oral anticoagulant**.",
+            "Prevention after hip or knee replacement, e.g. rivaroxaban 10 mg daily (35 days for hip, 12 days for knee) or LMW heparin.",
+            "Heparin's main danger besides bleeding is **heparin-induced thrombocytopenia** (paradoxical clots); it is treated with a direct thrombin inhibitor."
+          ]
+        },
+        {
+          "p": "**Central venous catheters** placed with the tip near the SVC–right atrium junction let irritant drugs (vasopressors, chemotherapy, parenteral nutrition) enter a large, fast-flowing vein where they are diluted at once."
+        },
+        {
+          "src": "Katzung & Vanderah, Basic & Clinical Pharmacology 15th ed. (Spanish edition), ch. 12 Nitrates (PDF p. 305–306); ch. 13 Vasodilators (p. 348–350); ch. 9 α agonists (p. 213–242); ch. 34 Heparin; warfarin; DOACs (p. 995–1005)."
         }
       ]
     }
@@ -167,6 +209,7 @@
   "sources": [
     "moore-8",
     "ross-8",
-    "guyton-15"
+    "guyton-15",
+    "katzung-15"
   ]
 }
