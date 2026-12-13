@@ -36,8 +36,13 @@
     </div>
   </div>
 
-  <div id="card" hidden>
+  <div id="card" hidden><div id="cardInner">
+    <div id="pageBar">
+      <button id="pageBack"></button>
+      <button id="pageLang" aria-label="Language / Idioma"><span data-l="en">EN</span> | <span data-l="es">ES</span></button>
+    </div>
     <button id="closeCard" aria-label="Close">✕</button>
+    <button id="pageOpen"></button>
     <div id="cardName"></div>
     <div id="cardMeta"></div>
     <div id="cardNote"></div>
@@ -46,7 +51,7 @@
       <button id="hideSel">Hide this part</button>
       <button id="showAll">Show all</button>
     </div>
-  </div>
+  </div></div>
 
   <div id="loading"><span id="loadingWord">Loading</span> <span id="loadWhat">model</span>… <span id="loadCount"></span></div>
   <div id="err" hidden></div>

@@ -40,6 +40,8 @@ To add detail: add the model file, add one manifest entry, add one content file.
   The chosen tab stays open as you tap other parts. **Tags** (chips at the bottom) list every topic that shares them,
   and underlined links jump to another topic in its 3D view. All notes are drafts: check against your textbook.
   How to edit them: `content/README.md`.
+- **Full-page reading**: the "⤢ Page" button on a card opens the same notes as a full-screen page with bigger
+  text and wide tables. "◂ 3D model" (or the phone's back swipe / browser Back) returns to the model.
 - **Detailed Anatomy tabs from Moore** (*Anatomía con orientación clínica*, 8.ª ed., ch. 4 Thorax): all 20 topics,
   paraphrased with PDF page references ("Source:" line at the end of each tab).
 - **Detailed Histology tabs from Ross** (*Histología: Texto y Atlas*, 8.ª ed., ch. 11 cardiac muscle and ch. 13

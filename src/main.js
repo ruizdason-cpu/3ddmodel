@@ -21,6 +21,7 @@ const UI = {
         draft: 'Draft notes: check against your textbook.', tagMeta: 'Tag: topics that share it',
         noTopics: 'No topics use this tag yet.', related: 'Related tags:', topicMeta: 'Study topic', source: 'Source: ',
         enOnly: '', noWebGL: 'This browser could not start 3D graphics (WebGL).', noModels: 'Could not load the models: ',
+        page: '⤢ Page', back3d: '◂ 3D model',
         tabs: { anatomy: 'Anatomy', histology: 'Histology', biochemistry: 'Biochem', physiology: 'Physiology', pharmacology: 'Pharm' },
         sources: { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplified)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
                    'own-schematic': 'Approximate: drawn or placed by this project, not in the dataset' } },
@@ -32,6 +33,7 @@ const UI = {
         noTopics: 'Ningún tema usa esta etiqueta todavía.', related: 'Etiquetas relacionadas:', topicMeta: 'Tema de estudio', source: 'Fuente: ',
         enOnly: 'Esta pestaña aún solo está en inglés.', noWebGL: 'Este navegador no pudo iniciar los gráficos 3D (WebGL).',
         noModels: 'No se pudieron cargar los modelos: ',
+        page: '⤢ Página', back3d: '◂ Modelo 3D',
         tabs: { anatomy: 'Anatomía', histology: 'Histología', biochemistry: 'Bioquímica', physiology: 'Fisiología', pharmacology: 'Farmaco' },
         sources: { 'bodyparts3d-3.0': 'BodyParts3D v3.0 (simplificado)', 'bodyparts3d-4.0': 'BodyParts3D v4.0',
                    'own-schematic': 'Aproximado: dibujado o colocado por este proyecto, no está en el conjunto de datos' } },
@@ -362,7 +364,7 @@ function select(item) {
   if (selected?.label) selected.label.text.classList.remove('sel');
   selected = item;
   redraw = null;
-  if (!item) { $('card').hidden = true; requestRender(); return; }
+  if (!item) { if (!inPage()) $('card').hidden = true; requestRender(); return; }   // a full page stays up while the 3D view behind it changes
   if (item.mesh) item.mesh.material.emissive.copy(EMISSIVE);
   if (item.label) item.label.text.classList.add('sel');
   const e = item.entry;
@@ -530,17 +532,37 @@ async function openTopic(id) {
   else { select(null); showCard({ name: doc.title, meta: t('topicMeta'), topic: id }); redraw = () => openTopic(id); }
 }
 
-$('openView').onclick = () => { const id = selected?.entry.opens; if (id) showView(id); };
+$('openView').onclick = () => { const id = selected?.entry.opens; if (id) { closePage(); showView(id); } };
 $('hideSel').onclick = () => { if (selected?.mesh) { const m = selected.mesh; select(null); m.visible = false; requestRender(); } };
 $('showAll').onclick = () => { current?.items.forEach(i => { if (i.mesh) i.mesh.visible = true; }); requestRender(); };
 function aboutView() { select(null); showCard({ name: viewName(current.id), meta: t('aboutMeta'), content: current.def.content }); redraw = aboutView; }
 $('about').onclick = aboutView;
-$('closeCard').onclick = () => { select(null); $('card').hidden = true; requestRender(); };
+$('closeCard').onclick = () => { closePage(); select(null); $('card').hidden = true; requestRender(); };
+
+// ---- full-page mode: the same notes, filling the screen ------------------------------------------
+// The phone's back gesture / browser Back button also returns to the 3D model.
+const inPage = () => $('card').classList.contains('page');
+function openPage() {
+  if (inPage()) return;
+  $('card').classList.add('page'); $('card').scrollTop = 0;
+  history.pushState({ studyPage: true }, '');
+}
+function closePage() {
+  if (!inPage()) return;
+  $('card').classList.remove('page'); $('card').scrollTop = 0;
+  if (history.state?.studyPage) history.back();
+  requestRender();
+}
+$('pageOpen').onclick = openPage;
+$('pageBack').onclick = closePage;
+addEventListener('popstate', () => { if (inPage()) { $('card').classList.remove('page'); requestRender(); } });
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && inPage()) closePage(); });
 
 // ---- language switch -------------------------------------------------------------------------
 function applyLanguage() {
   document.documentElement.lang = lang;
-  for (const s of $('lang').querySelectorAll('span')) s.classList.toggle('on', s.dataset.l === lang);
+  for (const s of document.querySelectorAll('#lang span, #pageLang span')) s.classList.toggle('on', s.dataset.l === lang);
+  $('pageOpen').textContent = t('page'); $('pageBack').textContent = t('back3d');
   panelToggleText();
   $('about').textContent = t('about'); $('resetView').textContent = t('reset');
   $('hideSel').textContent = t('hide'); $('showAll').textContent = t('showAll');
@@ -551,11 +573,11 @@ function applyLanguage() {
   if (!$('card').hidden && redraw) redraw();
   requestRender();
 }
-$('lang').onclick = () => {
+$('lang').onclick = $('pageLang').onclick = () => {
   lang = es() ? 'en' : 'es';
   try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: just don't remember */ }
   const u = new URL(location.href);
-  if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
+  if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(history.state, '', u); }
   applyLanguage();
 };
 applyLanguage();

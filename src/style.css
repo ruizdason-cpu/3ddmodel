@@ -87,3 +87,36 @@ a.tlink { color: #9fd3ff; text-decoration: underline; text-underline-offset: 2px
 /* "Source:" line under the notes, and the "only in English for now" note */
 .tabbody p.src { font-size: 11.5px; font-style: italic; color: #93a4b8; margin-top: 10px; }
 .tabbody p.enonly { font-size: 12px; color: #c9b27a; }
+
+/* full-page reading mode: the card fills the screen ("⤢ Page" button; "◂ 3D model" goes back) */
+#pageOpen { float: right; padding: 2px 8px; margin: -4px 0 0 4px; font-size: 12px; background: #1d3040; border-color: #2f5070; color: #bfe0ff; }
+#pageBar { display: none; }
+#card.page { inset: 0; left: 0; right: 0; top: 0; bottom: 0; width: auto; max-width: none; max-height: none; height: 100%;
+             border-radius: 0; background: #10151c; padding: 0; z-index: 20; }
+#card.page #cardInner { max-width: 820px; margin: 0 auto; box-sizing: border-box;
+             padding: calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right))
+                      calc(30px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
+#card.page #pageBar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+#pageBack { background: #3a5070; font-weight: 600; }
+#pageLang { white-space: nowrap; color: #8a9bb0; }
+#pageLang span.on { color: #fff; font-weight: 700; }
+#card.page #pageOpen, #card.page #closeCard, #card.page #cardRow { display: none; }
+#card.page #cardName { font-size: 26px; padding-right: 0; }
+#card.page #cardMeta { font-size: 13px; margin-bottom: 10px; }
+#card.page #cardNote, #card.page #cardNote .summary { font-size: 16px; }
+#card.page .tabs { top: 0; background: #10151c; margin: 14px 0 0; padding-top: 6px; }
+#card.page .tab { font-size: 15px; padding: 9px 10px; }
+#card.page .tabbody { font-size: 16px; line-height: 1.55; padding: 10px 2px 4px; }
+#card.page .tabbody h4 { font-size: 15px; margin-top: 18px; }
+#card.page .tabbody table { font-size: 14.5px; }
+#card.page .tabbody th, #card.page .tabbody td { padding: 6px 8px; }
+#card.page .clin { font-size: 15px; padding: 8px 12px; }
+#card.page .tabbody p.src { font-size: 13px; }
+#card.page .chip { font-size: 13px; }
+@media (max-width: 699px) {
+  #card.page #cardName { font-size: 22px; }
+  #card.page .tab { font-size: 13px; padding: 8px 5px; }
+  #card.page .tabbody table { font-size: 13px; }
+  #card.page .tabbody th, #card.page .tabbody td { padding: 4px 5px; }
+  #card.page #cardInner { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+}
