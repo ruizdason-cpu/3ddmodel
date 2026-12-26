@@ -28,7 +28,7 @@ Choices made while improving the game without asking, what was tested, and what 
 **Phone layout**
 1. The tabs stay at the top of the screen while you scroll, and the numbers take one line.
 2. Long screens are split into short parts, such as News, Patient, Money, Choices, Supplies and Plan, with a row of buttons and a "Next" button. Only one part is open at a time. The list of parts is in `js/screens/parts.js`.
-3. Permits and departments are one short row each. The explanation, the leader and the budget open when you tap. Departments you cannot open yet are behind one button.
+3. Permits and departments are one short row each. The explanation, the leader and the budget open when you tap. The ones you could open show their price and what they would leave each month, and the ones you cannot open yet are behind one button.
 4. This applies up to 860 pixels wide. Computers still show everything together.
 
 ## Choices

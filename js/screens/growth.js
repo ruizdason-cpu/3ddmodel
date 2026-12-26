@@ -57,7 +57,7 @@ CT.screens.growth = {
     const shop = Object.keys(D).filter(id => !U.get(s, id) && D[id].tier <= s.tier + 1), shut = shop.filter(id => U.blocked(s, id)).length, B = CT.screens.parts;
     return `<p>${s.units.length ? `${s.units.length} of ${slots} spaces in use, with ${CT.ui.num(U.staffCount(s))} people working in them. Average quality is <b>${Math.round(q)}</b> of 100. ${yours ? `You lead ${yours === s.units.length ? yours === 1 ? 'it' : 'all of them' : yours} yourself${yours > 2 ? ', and that is more than one person can do well' : ''}.` : 'Your team leads all of them.'}` : `You have space for ${slots}. Each department has its own team, costs money every month and brings its own patients.`}</p>
       ${s.units.map(x => this.unit(s, x, open)).join('')}
-      <div id="new-units"><h3 class="gap-s">Departments you could open</h3><div class="${B.brief('u-shut')}"><div class="people shop">${shop.map(id => this.shop(s, id, open)).join('')}</div>${shut ? B.more('u-shut', `${shut} you cannot open yet`, 'departments') : ''}</div></div>`;
+      <div id="new-units"><h3 class="gap-s">Departments you could open</h3><p class="phone-line hint">Tap a price to open that department, or its name to read more.</p><div class="${B.brief('u-shut')}"><div class="people shop">${shop.map(id => this.shop(s, id, open)).join('')}</div>${shut ? B.more('u-shut', `${shut} you cannot open yet`, 'departments') : ''}</div></div>`;
   },
   unit(s, x, open) {
     const U = CT.rules.units, u = CT.ui, d = D(x.id), h = U.head(s, x.id), l = x.last, goal = U.target(s, x, s.choices), net = l ? l.income - l.cost : 0;
@@ -71,8 +71,8 @@ CT.screens.growth = {
   shop(s, id, open) {
     const U = CT.rules.units, d = CT.data.units[id], cost = U.openCost(s, id), why = U.blocked(s, id), f = U.forecast(s, id);
     const n = Math.round(f.patients / 5) * 5, net = Math.round(f.net / 1000) * 1000, B = CT.screens.parts;
-    return `<article class="cand ${why ? 'dim' : ''} ${B.brief('s-' + id)}"><h3>${d.name}</h3><p class="phone-line">${d.price ? `${CT.ui.num(n)} patients,<br>${CT.signed(net)} a month` : `Costs about ${CT.money(-net)} a month`}</p><p class="extra">${d.blurb}</p><p class="wide-line">${d.price ? `At full speed here: about ${CT.ui.num(Math.round(f.patients / 5) * 5)} patients a month, and ${CT.money(Math.round(f.net / 1000) * 1000)} after its own costs.` : `It costs about ${CT.money(-Math.round(f.net / 1000) * 1000)} a month.`}</p>
-      ${why ? `<p class="hint">${why}</p>` : ''}${open && !why ? `<button type="button" class="plain" data-act="u-open" data-k="${id}" ${s.cash < cost ? 'disabled' : ''}>Open for ${CT.money(cost)}</button>${s.cash < cost ? '<p class="hint">More than your cash today.</p>' : ''}` : `<p class="cost"><b>${CT.money(cost)}</b> to open</p>`}${B.more('s-' + id, 'Details', d.name)}</article>`;
+    return `<article class="cand ${why ? 'dim' : ''} ${B.brief('s-' + id)}"><h3>${d.name}</h3><p class="phone-line">${d.price ? `${CT.signed(net)} a month` : `Costs about ${CT.money(-net)} a month`}</p><p class="extra">${d.blurb}</p><p class="wide-line">${d.price ? `At full speed here: about ${CT.ui.num(Math.round(f.patients / 5) * 5)} patients a month, and ${CT.money(Math.round(f.net / 1000) * 1000)} after its own costs.` : `It costs about ${CT.money(-Math.round(f.net / 1000) * 1000)} a month.`}</p>
+      ${why ? `<p class="hint">${why}</p>` : ''}${open && !why ? `<button type="button" class="plain" data-act="u-open" data-k="${id}" aria-label="Open ${d.name.toLowerCase()} for ${CT.money(cost)}" ${s.cash < cost ? 'disabled' : ''}><span class="wide">Open for </span>${CT.money(cost)}</button>${s.cash < cost ? '<p class="hint extra">More than your cash today.</p>' : ''}` : `<p class="cost"><b>${CT.money(cost)}</b><span class="wide"> to open</span></p>`}${B.more('s-' + id, 'Details', d.name)}</article>`;
   },
 
   story(s) {
