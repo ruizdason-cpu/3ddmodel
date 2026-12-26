@@ -31,6 +31,12 @@ Choices made while improving the game without asking, what was tested, and what 
 3. Permits and departments are one short row each. The explanation, the leader and the budget open when you tap. The ones you could open show their price and what they would leave each month, and the ones you cannot open yet are behind one button.
 4. This applies up to 860 pixels wide. Computers still show everything together.
 
+**Colorways**
+1. The round button in the header, on the first screen too, opens Colors: Beige, Dark, Silver, Pink, Classic, or Like my device (beige by day, dark at night). Like my device is what you get until you choose. The choice stays in this browser.
+2. Each one has its own background material, header, panels and repaint of the street picture. Dark turns it to night, with stars and lit windows. Your clinic's paint color stays the one you picked.
+3. Classic is the earlier indigo and white look. The colors are in `css/themes.css` and the picker is in `js/screens/theme.js`.
+4. Checked in Chromium, not on a real phone: a text contrast check on the screens and notices of each colorway, the playthrough at four widths, and the 83 rule tests. One faint hint line in Classic's intro box is as it was before.
+
 ## Choices
 
 - **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.

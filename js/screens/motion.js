@@ -4,7 +4,7 @@ CT.screens.motion = {
   setting: 'auto',   // auto follows the device, on and off are the player's choice
   options: { auto: 'Like my device', on: 'On', off: 'Off' },
   init() { try { const v = JSON.parse(localStorage.getItem(this.KEY) || '{}').motion; if (Object.hasOwn(this.options, v)) this.setting = v; } catch (e) { /* keep the ordinary value */ } this.apply(); matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => this.apply()); },
-  set(v) { if (!Object.hasOwn(this.options, v)) return; this.setting = v; try { localStorage.setItem(this.KEY, JSON.stringify({ motion: v })); } catch (e) { /* works until the page closes */ } this.apply(); },
+  set(v) { if (!Object.hasOwn(this.options, v)) return; this.setting = v; CT.screens.theme.keep({ motion: v }); this.apply(); },
   on() { return this.setting === 'on' || this.setting === 'auto' && !matchMedia('(prefers-reduced-motion: reduce)').matches; },
   apply() { document.documentElement.classList.toggle('moves', this.on()); },
   field() { return CT.ui.segmented('motion', 'Movement in the picture and the numbers', Object.entries(this.options).map(([value, label]) => ({ value, label })), this.setting); },

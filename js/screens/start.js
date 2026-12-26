@@ -5,7 +5,7 @@ CT.screens.start = {
   render() {
     const u = CT.ui, f = this.form, d = CT.data, towns = d.towns.filter(t => t.type === f.type);
     return `<div class="start">
-      <header class="hero" id="start-scene">${this.scene()}<div class="hero-text"><h1>Mi Consultorio</h1><p>You have a new medical license, a little money and an empty room in Coahuila.</p></div></header>
+      <header class="hero" id="start-scene">${this.scene()}<div class="hero-text">${CT.screens.theme.button()}<h1>Mi Consultorio</h1><p>You have a new medical license, a little money and an empty room in Coahuila.</p></div></header>
       <div class="sarape"></div>
       <form id="start-form" class="wrap two" novalidate>
         <div>

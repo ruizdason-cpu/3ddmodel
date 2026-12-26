@@ -12,7 +12,7 @@ CT.screens.scene = function (o) {
   const tier = o.tier || 1;
   const p = tier > 1 ? { 2: { x: 400, w: 380, h: 148 }, 3: { x: 385, w: 410, h: 178 }, 4: { x: 350, w: 500, h: 188 }, 5: { x: 320, w: 560, h: 206 } }[tier] : { room: { x: 500, w: 190, h: 118 }, standard: { x: 440, w: 300, h: 138 }, plaza: { x: 380, w: 400, h: 160 } }[o.premises];
   const top = 270 - p.h, door = p.x + p.w * (tier === 1 && o.premises === 'room' ? 0.62 : 0.44);
-  const win = (x, w) => `<rect x="${x}" y="${top + 58}" width="${w}" height="38" fill="#24407c"/><path d="M${x} ${top + 58}h${w}v14H${x}z" fill="#8fc7e8" opacity=".55"/><path d="M${x + w / 2} ${top + 58}v38" stroke="#fff" stroke-width="3"/><path d="M${x - 5} ${top + 98}h${w + 10}" stroke="#d9d3c2" stroke-width="5"/>`;
+  const win = (x, w) => `<rect x="${x}" y="${top + 58}" width="${w}" height="38" class="glass" fill="#24407c"/><path d="M${x} ${top + 58}h${w}v14H${x}z" fill="#8fc7e8" opacity=".55"/><path d="M${x + w / 2} ${top + 58}v38" stroke="#fff" stroke-width="3"/><path d="M${x - 5} ${top + 98}h${w + 10}" stroke="#d9d3c2" stroke-width="5"/>`;
   const name = o.name.length > 26 ? o.name.slice(0, 25) + '…' : o.name;
   const size = Math.min(26, (p.w - 36) / Math.max(8, name.length) * 1.75);
   const shirts = ['#e4572e', '#f2b431', '#2a9d8f', '#c2378b', '#fff', '#6a4fb3', '#e4572e'];
@@ -26,7 +26,7 @@ CT.screens.scene = function (o) {
   const I = CT.rules.identity.me(o.look || {}), hairs = { long: 'M-10-44c-3-24 24-24 21 0l-4 1c1-9-1-12-6-12s-8 3-7 12z', curly: 'M-9-51c-5-13 24-18 20 0-3-4-6-6-10-6s-8 2-10 6z', none: '' };
   const cap = I.extra === 'scarf', you = `<g class="folk" style="animation-delay:-2s"><g transform="translate(${tier >= 4 ? p.x + 246 : p.x + p.w - 34} 293)"><ellipse cx="0" cy="1" rx="16" ry="4" fill="#000" opacity=".16"/><path d="M-6 0v-24h5V0zM2 0v-24h5V0z" fill="#2c3357"/><path d="M-10-16c0-22 3-29 10.500-29S11-38 11-16z" fill="#fff" stroke="#cfd4e6"/><path d="M-3-44l3.500 8 3.500-8z" fill="#8fc7e8"/><path d="M-5-43c-1 8 2 10 5 10" stroke="#2c3357" stroke-width="1.500" fill="none"/><circle cx=".5" cy="-54" r="8.500" fill="${CT.data.look.skins[I.skin].color}"/><path d="${cap ? 'M-8-55c0-12 17-12 17 0-5-2-11-2-17 0z' : hairs[I.cut] ?? 'M-8-55c0-12 17-12 17 0-5-5-11-5-17 0z'}" fill="${cap ? '#2a9d8f' : CT.data.look.hairs[I.hair].color}"/>${I.cut === 'bun' && !cap ? `<circle cx=".5" cy="-66" r="4.500" fill="${CT.data.look.hairs[I.hair].color}"/>` : ''}</g></g>`;
   // Two storeys and up: rows of windows over the painted base, and a hospital tower at the end.
-  const glass = (x, y, w, h, n) => Array.from({ length: n }, (_, i) => { const cw = w / n, gx = x + i * cw + 5; return `<rect x="${gx}" y="${y}" width="${cw - 10}" height="${h}" fill="#24407c"/><path d="M${gx} ${y}h${cw - 10}v${h * 0.4}H${gx}z" fill="#8fc7e8" opacity=".55"/>`; }).join('');
+  const glass = (x, y, w, h, n) => Array.from({ length: n }, (_, i) => { const cw = w / n, gx = x + i * cw + 5; return `<rect x="${gx}" y="${y}" width="${cw - 10}" height="${h}" class="glass" fill="#24407c"/><path d="M${gx} ${y}h${cw - 10}v${h * 0.4}H${gx}z" fill="#8fc7e8" opacity=".55"/>`; }).join('');
   const seals = () => (o.shut ? `<g transform="rotate(-6 ${door + 25} 258)"><rect x="${door - 22}" y="246" width="96" height="22" fill="#fff" stroke="#a62f0e" stroke-width="3"/><text x="${door + 26}" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#a62f0e">${o.shut}</text></g>` : '') + (o.unpaid ? `<g transform="rotate(-6 ${door + 25} 278)"><rect x="${door + 8}" y="268" width="34" height="20" fill="#ff7fb0"/><path d="M${door + 13} 275h24m-24 7h17" stroke="#5a1230" stroke-width="3"/></g>` : '');
   function big() {
     const rows = { 2: 1, 3: 2, 4: 3, 5: 4 }[tier], wing = tier === 5 ? 210 : tier === 4 ? 160 : 0, tx = p.x + wing, tw = p.w - wing, signY = tier > 3 ? top + 10 : top + 12, rowH = (p.h - 100) / rows;
@@ -59,15 +59,16 @@ CT.screens.scene = function (o) {
   const ambulance = has('ambulance') ? '<g transform="translate(66 294)"><path d="M0-8v-31h52v31zM52-8v-24h13l13 13v11z" fill="#fff"/><path d="M0-19h78" stroke="#c73d17" stroke-width="4"/><path d="M56-29h8l8 9H56z" fill="#8fc7e8"/><path d="M22-34v10m-5-5h10" stroke="#c73d17" stroke-width="4"/><path d="M40-43h9v4h-9z" fill="#2140a0"/><circle cx="16" cy="-6" r="8" fill="#22253a"/><circle cx="62" cy="-6" r="8" fill="#22253a"/></g>' : '';
   const crane = o.building ? `<g stroke="#e0a100" stroke-width="5" fill="none"><path d="M905 292V92M905 104H820M905 104h110M905 92l-60 12M905 92l80 12M893 292h24"/><path d="M1000 104v52" stroke-width="2"/><path d="M986 156h28v14h-28z" fill="#c98b6d" stroke="none"/><path d="M845 262h130v30H845z" fill="#c98b6d" stroke="none"/><path d="M845 272h130m-130 10h130" stroke="#a96e50" stroke-width="2"/></g>` : '';
   return `<svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(o.name)}, a ${['', 'small clinic', 'community clinic', 'specialty center', 'hospital', 'large hospital'][tier]} on a street in ${esc(o.town)}">
-    <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+    <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop class="s1" stop-color="${sky[0]}"/><stop class="s2" offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
     <rect width="1200" height="320" fill="url(#sky)"/>
+    <g class="stars" fill="#fff">${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 197 + (i * i * 13) % 89) % 1200}" cy="${(i * 67) % 160 + 6}" r="${i % 7 ? 1.1 : 2}"/>`).join('')}</g>
     <g class="sun"><circle cx="1010" cy="70" r="${hot ? 40 : 30}" fill="${hot ? '#fff2b0' : '#fff6d8'}"/>${hot ? '<circle class="glow" cx="1010" cy="70" r="58" fill="#fff2b0" opacity=".35"/>' : ''}</g>${clouds}
-    <path d="M0 190 90 120l70 42 110-92 95 70 60-34 120 84 130-104 100 66 85-52 120 88 90-60 130 70v80H0z" fill="#9c93c9"/>
-    <path d="m270 70 95 70 60-34 20 14-80 40-60-20zM675 86l100 66 40-25-60 60-60-30z" fill="#b9b0dd"/>
-    <path d="M0 226c120-46 240-30 360-12s250-40 420-14 280-26 420 6v70H0z" fill="#6f6aa8"/>
+    <path d="M0 190 90 120l70 42 110-92 95 70 60-34 120 84 130-104 100 66 85-52 120 88 90-60 130 70v80H0z" class="m1" fill="#9c93c9"/>
+    <path d="m270 70 95 70 60-34 20 14-80 40-60-20zM675 86l100 66 40-25-60 60-60-30z" class="snow" fill="#b9b0dd"/>
+    <path d="M0 226c120-46 240-30 360-12s250-40 420-14 280-26 420 6v70H0z" class="m2" fill="#6f6aa8"/>
     ${frost}${far}${dust}
-    <rect y="262" width="1200" height="58" fill="#e9c08f"/><path d="M0 298h1200v22H0z" fill="#59577a"/><path d="M0 309h1200" stroke="#f2b431" stroke-width="3" stroke-dasharray="34 26"/>
-    <path d="M0 290h1200v9H0z" fill="#d6d0c4"/>
+    <rect class="gnd" y="262" width="1200" height="58" fill="#e9c08f"/><path class="road" d="M0 298h1200v22H0z" fill="#59577a"/><path d="M0 309h1200" stroke="#f2b431" stroke-width="3" stroke-dasharray="34 26"/>
+    <path d="M0 290h1200v9H0z" class="walk" fill="#d6d0c4"/>
     <g class="crown"><path d="M300 292c4-44 2-70-4-96" stroke="#5b3a2c" stroke-width="11" fill="none"/><path d="M296 232c-14-8-22-18-26-32M299 218c12-6 20-14 24-26" stroke="#5b3a2c" stroke-width="6" fill="none"/>
       <path d="M226 190c-8-26 16-44 36-38 8-26 50-30 62-6 26-4 42 20 30 40 8 20-18 34-36 24-16 14-42 12-52-4-20 4-38-2-40-16z" fill="#2f7d57"/><path d="M262 152c8-26 50-30 62-6 26-4 42 20 30 40-20-20-50-34-92-34z" fill="#4a9f6c"/></g>
     <g fill="#3c8a62"><path d="M1040 292c-16-4-20-30-8-40 10 4 14 20 12 28 0-22 8-36 20-38 10 10 4 32-8 40 12-14 26-14 32-8-2 12-18 20-34 18z"/><circle cx="1064" cy="242" r="5" fill="#e4572e"/><circle cx="1032" cy="251" r="4" fill="#e4572e"/></g>

@@ -13,6 +13,7 @@ CT.app = {
     root.addEventListener('click', e => { const f = e.target.closest('#standing > summary'); if (f) CT.screens.play.more = !f.parentNode.open; });
     root.addEventListener('input', e => this.input(e.target));
     document.addEventListener('submit', e => { e.preventDefault(); this.submit(e.target); });
+    CT.screens.theme.init();
     CT.screens.motion.init();
     dlg.addEventListener('change', e => { if (e.target.name === 'motion') CT.screens.motion.set(e.target.value); if (e.target.type === 'file' && e.target.files[0]) e.target.files[0].text().then(t => this.load(t), () => this.menu('That file could not be read.')); });
     dlg.addEventListener('click', e => { if (e.target === dlg) CT.ui.closeDialog(); });
@@ -46,7 +47,7 @@ CT.app = {
     const stat = (label, value, bar, bad, key) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd><span ${key ? `data-stat="${key}"` : ''}>${value}</span></dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
     const two = (wide, phone) => `<span class="wide">${wide}</span><span class="phone">${phone}</span>`;
     const tab = (id, label) => `<button type="button" data-act="view" data-view="${id}" ${this.view === id ? 'aria-current="page"' : ''}>${label}</button>`;
-    return { brand: CT.rules.identity.look(s.config).base, bar: `<div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div></div>
+    return { brand: CT.rules.identity.look(s.config).base, bar: `<div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div>${CT.screens.theme.button()}</div>
       <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('growth', 'Growth')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('politics', 'Politics')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and settings</button></nav>`,
       stats: `${stat('Month', two(CT.monthName(s.month), CT.shortMonth(s.month)))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0, 'cash')}${stat('Reputation', u.num(s.reputation), s.reputation, false, 'reputation')}${stat(two('Your energy', 'Energy'), u.num(s.energy), s.energy, s.energy < 40, 'energy').replace('<div class="', `<div class="you `).replace('<dt>', CT.screens.look.me(s.config, s.energy) + '<dt>')}${stat(two('Regular patients', 'Regulars'), u.num(s.panel), undefined, false, 'panel')}`,
       note: CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and settings to keep a copy of your run.</p>' };
@@ -91,6 +92,8 @@ CT.app = {
   act(el) {
     const s = this.state, a = el.dataset.act;
     if (a === 'term') return CT.ui.showTerm(el);
+    if (a === 'colors-menu') return CT.screens.theme.picker();
+    if (a === 'colors') return CT.screens.theme.pick(el.dataset.v);
     if (a === 'more') return CT.screens.parts.toggle(el);
     if (a === 'part') return CT.screens.parts.go(el.dataset.to);
     if (a === 'view') { this.view = el.dataset.view; if (el.dataset.to) CT.screens.parts.chosen[this.view] = el.dataset.to; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
@@ -128,7 +131,7 @@ CT.app = {
       <h3>Load a run</h3>${s ? '<p>Loading replaces your current run.</p>' : ''}<div class="field"><label for="file">Save file</label><input type="file" id="file" accept=".json,application/json"></div>
       <form id="paste-form" class="field"><label for="paste">Or paste save text</label><textarea id="paste" rows="2"></textarea><button type="submit" class="plain">Load pasted text</button></form>
       ${s ? `<h3>End this run</h3><div class="row"><button type="button" class="plain" data-act="new-run">Start a new run</button>${s.phase !== 'over' ? '<button type="button" class="plain" data-act="close-clinic">Close the clinic</button>' : ''}</div>` : ''}
-      <h3>Settings</h3>${CT.screens.motion.field()}<div class="row"><button type="button" class="plain" data-act="h-help">How the game works</button>${s && !s.guide.on ? '<button type="button" class="plain" data-act="h-on">Bring back the advice</button>' : ''}</div>
+      <h3>Settings</h3>${CT.screens.motion.field()}<div class="row"><button type="button" class="plain" data-act="colors-menu">Colors</button><button type="button" class="plain" data-act="h-help">How the game works</button>${s && !s.guide.on ? '<button type="button" class="plain" data-act="h-on">Bring back the advice</button>' : ''}</div>
       <div class="row end"><button type="button" class="link" data-act="close-dialog">Back to the game</button></div>`);
   },
   async copy() {
