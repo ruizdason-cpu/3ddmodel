@@ -168,5 +168,6 @@ CT.screens.play = {
     if (p.cash === '' || !isFinite(+p.cash)) return bad('cash', 'Write how much cash you expect at the end of the month. A guess is fine.');
     CT.rules.month.run(s);
     CT.app.changed(true);
+    CT.screens.motion.pass();
   }
 };

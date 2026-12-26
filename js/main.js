@@ -11,7 +11,8 @@ CT.app = {
     root.addEventListener('click', e => { const f = e.target.closest('#standing > summary'); if (f) CT.screens.play.more = !f.parentNode.open; });
     root.addEventListener('input', e => this.input(e.target));
     document.addEventListener('submit', e => { e.preventDefault(); this.submit(e.target); });
-    dlg.addEventListener('change', e => { if (e.target.type === 'file' && e.target.files[0]) e.target.files[0].text().then(t => this.load(t), () => this.menu('That file could not be read.')); });
+    CT.screens.motion.init();
+    dlg.addEventListener('change', e => { if (e.target.name === 'motion') CT.screens.motion.set(e.target.value); if (e.target.type === 'file' && e.target.files[0]) e.target.files[0].text().then(t => this.load(t), () => this.menu('That file could not be read.')); });
     dlg.addEventListener('click', e => { if (e.target === dlg) CT.ui.closeDialog(); });
     this.render();
   },
@@ -22,32 +23,43 @@ CT.app = {
     if (!s) { root.innerHTML = CT.screens.start.render(); document.title = 'Mi Consultorio'; return; }
     const S = CT.screens, body = this.view === 'finances' ? S.finances.render(s) : this.view === 'logbook' ? S.logbook.render(s) : this.view === 'team' ? S.team.render(s) : this.view === 'equipment' ? S.equipment.render(s) : this.view === 'skills' ? S.skills.render(s) : this.view === 'permits' ? S.permits.render(s) : this.view === 'growth' ? S.growth.render(s) : this.view === 'politics' ? S.politics.render(s)
       : s.phase === 'over' ? S.gameover.render(s) : s.phase === 'debrief' ? S.debrief.render(s) : S.play.render(s);
-    root.innerHTML = this.header(s) + `<main>${body}</main>`;
+    // The header is updated piece by piece, so that the picture keeps moving when nothing in it changed.
+    const h = this.header(s), scene = this.scene(s), same = root.querySelector('.top');
+    if (!same) { root.innerHTML = '<header class="top"><div class="bar"></div><div class="picture"></div><div class="sarape"></div><dl class="stats"></dl><div class="nosave-box"></div></header><main></main>'; this.drawn = null; CT.screens.motion.shown = null; }
+    const put = (sel, html) => { root.querySelector(sel).innerHTML = html; };
+    root.querySelector('.top').style.setProperty('--brand', h.brand);
+    put('.top > .bar', h.bar); put('.stats', h.stats); put('.nosave-box', h.note);
+    if (this.drawn !== scene) { put('.picture', scene); this.drawn = scene; }
+    put('main', body);
+    CT.screens.motion.count(s);
     document.title = `${s.config.clinic}, ${CT.monthName(s.month)}`;
     S.cashChart.mount(s);
     const tab = root.querySelector('nav [aria-current]'); if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - 60;
   },
 
   header(s) {
-    const u = CT.ui, points = CT.rules.skills.points(s), papers = s.phase === 'over' ? 0 : CT.rules.law.missing(s).length, town = CT.rules.state.town(s), last = s.history[s.history.length - 1];
-    const stat = (label, value, bar, bad) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd>${value}</dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
+    const u = CT.ui, points = CT.rules.skills.points(s), papers = s.phase === 'over' ? 0 : CT.rules.law.missing(s).length, town = CT.rules.state.town(s);
+    const stat = (label, value, bar, bad, key) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd><span ${key ? `data-stat="${key}"` : ''}>${value}</span></dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
     const tab = (id, label) => `<button type="button" data-act="view" data-view="${id}" ${this.view === id ? 'aria-current="page"' : ''}>${label}</button>`;
-    return `<header class="top" style="--brand:${CT.rules.identity.look(s.config).base}"><div class="bar"><div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div></div>
-      <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('growth', 'Growth')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('politics', 'Politics')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and load</button></nav></div>
-      ${CT.screens.scene({ look: s.config, name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.map(p => p.role) })}
-      <div class="sarape"></div>
-      <dl class="stats">${stat('Month', CT.monthName(s.month))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0)}${stat('Reputation', u.num(s.reputation), s.reputation)}${stat('Your energy', u.num(s.energy), s.energy, s.energy < 40)}${stat('Regular patients', u.num(s.panel))}</dl>
-      ${CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and load to keep a copy of your run.</p>'}</header>`;
+    return { brand: CT.rules.identity.look(s.config).base, bar: `<div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div></div>
+      <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('growth', 'Growth')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('politics', 'Politics')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and settings</button></nav>`,
+      stats: `${stat('Month', CT.monthName(s.month))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0, 'cash')}${stat('Reputation', u.num(s.reputation), s.reputation, false, 'reputation')}${stat('Your energy', u.num(s.energy), s.energy, s.energy < 40, 'energy')}${stat('Regular patients', u.num(s.panel), undefined, false, 'panel')}`,
+      note: CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and settings to keep a copy of your run.</p>' };
+  },
+  scene(s) {
+    const town = CT.rules.state.town(s), last = s.history[s.history.length - 1], now = CT.rules.local.now(s);
+    return CT.screens.scene({ look: s.config, name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.filter(p => !p.gone).map(p => p.role), situation: now ? s.local.now.id : '' });
   },
 
   // Call after any change to the run. `top` scrolls to the start of the new screen.
   changed(top) {
     CT.save.store(this.state);
     this.render();
-    if (top) this.toTop();
+    if (top) { this.toTop(); CT.screens.motion.enter(document.querySelector('main')); }
   },
-  toTop() { const el = document.querySelector('.stats'); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY); else scrollTo(0, 0); },
-  begin(state) { this.state = state; this.view = 'month'; CT.screens.play.more = null; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
+// To the top of the new screen. On a tall window the picture stays in view.
+  toTop() { const el = document.querySelector(innerHeight >= 800 && innerWidth > 860 ? '.picture' : '.stats'); scrollTo(0, el ? el.getBoundingClientRect().top + scrollY : 0); },
+  begin(state) { this.state = state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.play.more = null; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
 
   input(el) {
     if (!this.state) return CT.screens.start.input(el);
@@ -73,7 +85,7 @@ CT.app = {
   act(el) {
     const s = this.state, a = el.dataset.act;
     if (a === 'term') return CT.ui.showTerm(el);
-    if (a === 'view') { this.view = el.dataset.view; this.render(); return this.toTop(); }
+    if (a === 'view') { this.view = el.dataset.view; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
     if (a.startsWith('g-') || a.startsWith('u-')) return CT.screens.growth.act(s, a, el);
@@ -100,12 +112,13 @@ CT.app = {
 
   menu(error) {
     const s = this.state;
-    CT.ui.dialog(`<h2>Save and load</h2>${error ? `<p class="error" role="alert">${CT.ui.esc(error)}</p>` : ''}
+    CT.ui.dialog(`<h2>Save and settings</h2>${error ? `<p class="error" role="alert">${CT.ui.esc(error)}</p>` : ''}
       ${s ? `<p>${CT.save.ok ? 'Your run saves itself in this browser after every change.' : 'Autosave is not working in this browser.'} Export a copy to back it up or send it to a friend.</p>
         <div class="row"><button type="button" class="go" data-act="export">Export save file</button><button type="button" class="plain" data-act="copy">Copy save as text</button></div>` : ''}
       <h3>Load a run</h3>${s ? '<p>Loading replaces your current run.</p>' : ''}<div class="field"><label for="file">Save file</label><input type="file" id="file" accept=".json,application/json"></div>
       <form id="paste-form" class="field"><label for="paste">Or paste save text</label><textarea id="paste" rows="2"></textarea><button type="submit" class="plain">Load pasted text</button></form>
       ${s ? `<h3>End this run</h3><div class="row"><button type="button" class="plain" data-act="new-run">Start a new run</button>${s.phase !== 'over' ? '<button type="button" class="plain" data-act="close-clinic">Close the clinic</button>' : ''}</div>` : ''}
+      <h3>Settings</h3>${CT.screens.motion.field()}
       <div class="row end"><button type="button" class="link" data-act="close-dialog">Back to the game</button></div>`);
   },
   async copy() {
@@ -116,7 +129,7 @@ CT.app = {
     const r = CT.save.parse(text);
     if (r.error) return this.menu(r.error);
     const before = this.state, view = this.view;
-    this.state = r.state; this.view = 'month';
+    this.state = r.state; this.view = 'month'; CT.screens.motion.shown = null;
     // Draw every screen once: a save that breaks one of them is rejected.
     try { for (const v of ['finances', 'logbook', 'team', 'equipment', 'skills', 'permits', 'growth', 'politics', 'month']) { this.view = v; this.render(); } } catch (e) {
       this.state = before; this.view = view; this.render();

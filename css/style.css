@@ -210,3 +210,29 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .aim-now { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; } .aim-now .meter { flex: 1; margin: 0; } .aim-now span { flex: none; }
 .medal { width: 40px; height: 48px; flex: none; } .shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 24px; } .shelf li, .won div { display: flex; gap: 12px; align-items: center; } .shelf p, .won p { margin: 0; line-height: 1.35; } .shelf small, .won small { display: block; } .shelf li:not(.on) b { color: var(--soft); } .shelf small span { display: block; color: var(--deep); font-weight: 650; }
 .won { display: flex; flex-wrap: wrap; gap: 14px 40px; background: #fdf3d9; border-left: 6px solid var(--gold); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; } .won b { font-size: 18px; color: var(--deep); }
+
+/* Movement: only when <html> has .moves (js/screens/motion.js) */
+.picture { overflow: hidden; } .car { transform: translateX(-160px); } .stats > div { position: relative; }
+.chip { position: absolute; right: 0; top: 0; font: 650 14px/1.3 var(--head); padding: 1px 7px; border-radius: 10px; background: var(--good); color: #fff; } .chip.down { background: var(--red); }
+.moves .c1 { animation: drift 90s ease-in-out infinite alternate; } .moves .c2 { animation: drift 60s ease-in-out infinite alternate-reverse; }
+.moves .crown { animation: sway 7s ease-in-out infinite; transform-origin: 300px 292px; } .moves .folk { animation: bob 3.4s ease-in-out infinite; } .moves .flag { animation: flap 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.moves .car { animation: drive 17s linear 2s infinite; } .moves .rain { animation: rain .7s linear infinite; } .moves .dust { animation: dust 4s ease-in-out infinite; } .moves .glow { animation: glow 4s ease-in-out infinite; }
+.moves .chip { animation: chip 2.200s ease-out both; }
+.moves .enter > * { animation: fade .3s ease-out both; } .moves .enter .d-bar i, .moves .enter .c-bar i, .moves .enter .meter i { animation: fillup .7s ease-out both; } .moves .enter .won .medal { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) .25s both; }
+.moves .passing .sun { animation: arc 1.4s ease-in-out; transform-origin: 600px 420px; } .moves .passing .night { animation: nightfall 1.4s ease-in-out; }
+.moves #live:not(:empty) { animation: rise .25s ease-out; } .moves dialog[open] { animation: rise .2s ease-out; } .moves .go, .moves .plain, .moves .seg span, .moves .card > span, .moves .swatches span { transition: background-color .15s, border-color .15s, box-shadow .15s; }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(140px); } }
+@keyframes sway { 50% { transform: skewX(1.6deg); } }
+@keyframes bob { 0%, 60%, 100% { transform: translateY(0); } 80% { transform: translateY(-2.500px); } }
+@keyframes flap { 50% { transform: skewX(9deg) scaleY(.9); } }
+@keyframes drive { 0% { transform: translateX(-160px); } 55%, 100% { transform: translateX(1300px); } }
+@keyframes rain { to { transform: translate(-22px, 66px); } }
+@keyframes dust { 50% { transform: translateX(60px); opacity: .25; } }
+@keyframes glow { 50% { opacity: .12; } }
+@keyframes chip { 0% { transform: translateY(8px); opacity: 0; } 12%, 70% { transform: none; opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes fillup { from { transform: scaleX(0); transform-origin: 0 50%; } to { transform-origin: 0 50%; } }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); } }
+@keyframes arc { 0% { transform: rotate(-75deg); } 49% { transform: rotate(75deg); } 50% { transform: rotate(-75deg); } }
+@keyframes nightfall { 0%, 50%, 100% { opacity: 0; } 25%, 75% { opacity: .55; } }

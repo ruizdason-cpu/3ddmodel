@@ -26,5 +26,5 @@ I played fresh runs, looked at every screen on a computer and a phone, and let t
 - [x] **4. People with character.** Traits that matter, portraits, a team meeting, a shorter Team page, maternity leave and work accidents.
 - [x] **5. A clinic of your own.** Colors, emblem, motto, how patients book, and what the clinic is known for.
 - [x] **6. Goals and awards.** A goal chosen each year with a reward, and awards that remember special moments.
-- [ ] **7. Movement.** A living picture with weather, numbers that count, smooth screen changes, and a setting to turn it off.
+- [x] **7. Movement.** A living picture with weather, numbers that count, smooth screen changes, and a setting to turn it off.
 - [ ] **8. Teaching moments.** Questions from students that use the consult cases.
