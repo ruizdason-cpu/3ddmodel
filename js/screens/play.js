@@ -2,7 +2,7 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}${s.phase === 'plan' ? CT.screens.questions.render(s) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {

@@ -679,6 +679,19 @@ test('awards can be won in ordinary play', () => {
   assert(s.awards.length >= 3, 'awards: ' + s.awards.length); assert(new Set(s.awards.map(a => a.id)).size === s.awards.length); assert(!S.problem(s), S.problem(s));
 });
 
+test('questions are built from the cases, have one right answer, and teach', () => {
+  const Q = CT.rules.questions, s = fresh(cfg({ town: 'saltillo' }), 3); let apart = 0;
+  for (const c of CT.data.cases) for (const kind of Q.kinds(c)) for (let i = 0; i < 6; i++) {
+    const b = Q.build(s, c, kind), q = { kind, id: c.id, ...b, from: 'A B', line: 0, student: null, sex: 'F', age: 30, answer: null };
+    s.quiz.q = q; assert(!S.problem(s), c.id + S.problem(s)); assert(new Set(b.options).size === b.options.length && b.options.length >= 2 && b.options.filter(o => o === Q.right(q)).length === 1, c.id + kind + b.options);
+    if (kind === 'apart') { apart++; const words = b.options.map(o => { const [id, k] = o.split(':'); return Q.byId(id).ddx[k]; }); assert(new Set(words).size === words.length, c.id + ' repeats an option'); }
+  }
+  assert(apart > 60);
+  s.students = [{ id: 900, name: 'Eva', learned: 10, until: 9 }]; s.month = 4; Q.open(s); const q = s.quiz.q; assert(q && q.student === 900); s.phase = 'plan'; const xp = s.tree.xp;
+  assert(Q.answer(s, Q.right(q)) && s.quiz.right === 1 && s.students[0].learned === 18 && s.tree.xp > xp && !Q.answer(s, 'look'), 'once');
+  Q.open(s); s.phase = 'plan'; assert(Q.answer(s, 'look') && s.quiz.total === 1, 'looking it up is not wrong');
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

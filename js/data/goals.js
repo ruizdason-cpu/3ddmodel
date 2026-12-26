@@ -32,6 +32,7 @@ CT.data.awards = [
   { id: 'happy', name: 'A good place to work', text: 'Average morale of 80 with three people or more.', test: s => s.staff.length >= 3 && s.staff.reduce((t, p) => t + p.morale, 0) / s.staff.length >= 80 },
   { id: 'known', name: 'Known for it', text: 'Make your name fully in one field.', test: s => !!s.focus && s.focus.depth >= 100 },
   { id: 'teacher', name: 'Maestro', text: 'Teach five medical students.', test: s => s.taught >= 5 },
+  { id: 'questions', name: 'Good question', text: 'Answer ten clinical questions correctly.', test: s => s.quiz.right >= 10 },
   { id: 'outlast', name: 'Last one standing', text: 'Outlast a competitor.', test: s => s.outlasted > 0 },
   { id: 'comeback', name: 'Back from the edge', text: 'Climb out of the red after a month below zero.', test: (s, r, h) => h.some(x => x !== r && x.closing.cash < 0) && s.cash > 50000 * s.priceIndex },
   { id: 'open', name: 'Nobody turned away', text: 'Give 300 free consults in all.', test: (s, r, h) => h.reduce((t, r) => t + r.result.free, 0) >= 300 },

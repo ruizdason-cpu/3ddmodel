@@ -236,3 +236,9 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 @keyframes pop { from { transform: scale(0) rotate(-40deg); } }
 @keyframes arc { 0% { transform: rotate(-75deg); } 49% { transform: rotate(75deg); } 50% { transform: rotate(-75deg); } }
 @keyframes nightfall { 0%, 50%, 100% { opacity: 0; } 25%, 75% { opacity: .55; } }
+
+/* Questions */
+.ask { border: 1px solid var(--line); border-left: 6px solid #2a9d8f; border-radius: 6px; padding: 22px clamp(16px, 3vw, 28px); } .ask .question { font-size: 19px; font-weight: 650; color: var(--deep); } .found { margin: 0 0 14px; padding-left: 20px; }
+.answers { display: grid; gap: 8px; max-width: 720px; margin-bottom: 10px; } .answers button { text-align: left; background: #fff; border: 1px solid #8b92b0; border-radius: 6px; padding: 11px 15px; min-height: 44px; } .answers button:hover:enabled { border-color: var(--blue); background: var(--tint); } .answers button:disabled { color: var(--soft); opacity: 1; } .answers .right:disabled { border: 2px solid var(--good); color: var(--good); font-weight: 650; background: #eaf6f0; } .answers .wrong:disabled { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+.reply { outline: none; } .reply > :last-child { margin-bottom: 0; }
+.ask .notes span { background: var(--tint); }

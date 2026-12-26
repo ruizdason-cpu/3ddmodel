@@ -27,4 +27,4 @@ I played fresh runs, looked at every screen on a computer and a phone, and let t
 - [x] **5. A clinic of your own.** Colors, emblem, motto, how patients book, and what the clinic is known for.
 - [x] **6. Goals and awards.** A goal chosen each year with a reward, and awards that remember special moments.
 - [x] **7. Movement.** A living picture with weather, numbers that count, smooth screen changes, and a setting to turn it off.
-- [ ] **8. Teaching moments.** Questions from students that use the consult cases.
+- [x] **8. Teaching moments.** Questions from students that use the consult cases.

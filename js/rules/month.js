@@ -140,6 +140,7 @@ CT.rules.month = {
     state.event = id ? CT.rules.events.open(state, id) : null;
     state.cases.risk = Math.max(0, state.cases.risk - CT.data.consult.risk.decay);
     state.consult = state.law.closed ? null : CT.rules.consult.open(state);
+    CT.rules.questions.open(state);
     state.phase = id ? 'event' : 'plan';
   },
 

@@ -87,6 +87,8 @@ CT.data.sources.push(
     use: 'Breaking official seals, bribery, suspension from a profession, and practicing without a license.' }
 );
 CT.data.simplified = [
+  'Town advantages and drawbacks, situations in town, competitors, headlines, characters of the team and what a clinic is known for are invented for the game. They are not claims about the real towns.',
+  'Questions from students and colleagues are built from the same cases as the consults. They show the best answer among a few, not every exception.',
   'Equipment prices, wear, supply prices, shelf lives and how often patients need each service are game estimates.',
   'Profit sharing: the first year is exempt, as the labor law says for new businesses. The SAT leaflet mentions only companies there, so an accountant might disagree.',
   'Profit sharing: salaries are subtracted from the profit and equipment purchases are not. The law does not mention salaries, and accountants differ.',

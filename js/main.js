@@ -90,6 +90,7 @@ CT.app = {
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
     if (a.startsWith('g-') || a.startsWith('u-')) return CT.screens.growth.act(s, a, el);
     if (a.startsWith('m-')) return CT.screens.play.act(s, a);
+    if (a === 'q-answer') return CT.screens.questions.act(s, el);
     if (a.startsWith('s-')) return CT.screens.team.school(s, a);
     if (a.startsWith('p-')) return CT.screens.permits.act(s, a, el);
     if (a === 'learn') return CT.screens.skills.act(s, el);
