@@ -32,7 +32,7 @@ CT.rules.team = {
   costs(state, ch) {
     const sum = fn => Math.round(state.staff.reduce((t, p) => t + fn(p), 0));
     const items = [{ cat: 'staff', label: 'Staff salaries', amount: sum(p => p.salary - this.sickCut(state, ch, p)) }, { cat: 'social', label: 'IMSS, Infonavit and payroll tax', amount: sum(p => this.social(state, p.salary)) },
-      { cat: 'overtime', label: 'Staff overtime', amount: sum(p => this.overtimePay(state, ch, p)) }];
+      { cat: 'overtime', label: 'Staff overtime', amount: sum(p => p.gone ? 0 : this.overtimePay(state, ch, p)) }];
     if (state.month % 12 === 11) items.push({ cat: 'staff', label: 'Aguinaldo (December bonus)', amount: sum(p => this.aguinaldo(state, p)) });
     items.push({ cat: 'staff', label: 'Vacation premium', amount: sum(p => this.vacationPremium(state, ch, p)) });
     if (state.sharingDue && state.month % 12 === CT.data.staff.sharing.payMonth) items.push({ cat: 'sharing', label: 'Profit sharing (PTU)', amount: state.sharingDue.amount });
@@ -61,22 +61,27 @@ CT.rules.team = {
   // --- Sick leave ---
   // Salary you do not pay because the employee is off sick.
   sickCut(state, ch, p) {
+    if (this.isAway(state, p)) return p.salary;   // the IMSS pays parental leave and leave after a work accident
     const s = CT.data.staff.sick, daily = p.salary / CT.data.staff.daysPerMonth, long = Math.max(0, p.sick - s.freeDays);
     return ch.sickPay === 'law' ? daily * p.sick : ch.sickPay === 'three' ? daily * long : daily * long * s.imss;
   },
   // Share of the month someone is at work. Leading a department takes a third of it.
-  presence(ch, p) { return (p.leads ? 0.65 : 1) * Math.max(0, 1 - p.sick / CT.data.staff.daysPerMonth - this.vacationNow(ch, p) / (ch.days * 4.33)); },
+  isAway(state, p) { return p.away > state.month; },
+  presence(ch, p) { return p.gone ? 0 : (p.leads ? 0.65 : 1) * Math.max(0, 1 - p.sick / CT.data.staff.daysPerMonth - this.vacationNow(ch, p) / (ch.days * 4.33)); },
 
   // New anniversaries, vacations that can wait no longer, and illness. Runs as each month opens.
   open(state) {
     const s = CT.data.staff.sick, r = () => CT.rules.random.next(state);
     for (const p of state.staff) {
+      if (p.away === state.month && p.away) { p.away = 0; state.notices.push(`${p.name} is back at work.`); }
+      p.gone = this.isAway(state, p);
       if (state.month > p.hired && (state.month - p.hired) % 12 === 0) {
         p.leave += this.daysFor(this.years(state, p)); p.leaveBy = state.month + CT.data.staff.vacationWithin - 1;
         state.notices.push(`${p.name} completed ${this.years(state, p) === 1 ? 'a year' : this.years(state, p) + ' years'} with you and has ${p.leave} days of vacation to take by ${CT.monthName(p.leaveBy)}. Choose the month in Team.`);
       }
+      if (p.gone) { p.leaveBy = Math.max(p.leaveBy, p.away + 1); continue; }
       if (this.mustRest(state, p)) { p.off = true; state.notices.push(`${p.name} is on vacation this month. The law gives you six months to grant it, and time is up.`); }
-      if (r() < s.chance + p.burnout * s.perBurnout) {
+      if (r() < s.chance + p.burnout * s.perBurnout && !p.gone) {
         const kind = r(), n = r();
         p.sick = kind < 0.6 ? 1 + Math.floor(n * 3) : kind < 0.9 ? 4 + Math.floor(n * 7) : 11 + Math.floor(n * 12);
         state.notices.push(`${p.name} is off sick for ${p.sick} ${p.sick === 1 ? 'day' : 'days'} this month.`);
@@ -125,8 +130,26 @@ CT.rules.team = {
 
   // Usable strength of one person: about 0.5 to 1.2.
   strength(state, p) {
-    return (1 + CT.rules.skills.sum(state, 'team')) * (0.5 + p.skill * 0.07) * (0.6 + 0.4 * p.morale / 100) * (p.burnout > 70 ? 0.85 : 1) * (state.month === p.hired ? 0.75 : 1);
+    return (this.trait(p).strength || 1) * (1 + CT.rules.skills.sum(state, 'team')) * (0.5 + p.skill * 0.07) * (0.6 + 0.4 * p.morale / 100) * (p.burnout > 70 ? 0.85 : 1) * (state.month === p.hired ? 0.75 : 1);
   },
+  trait(p) { return CT.data.staff.traits[p.trait] || {}; },
+  // You learn someone's character from references, a talk, or a month of working together.
+  traitKnown(state, p) { return p.known || p.hired !== undefined && state.month > p.hired; },
+  traits(state, key, not) { return state.staff.reduce((t, p) => t + (p === not || p.gone ? 0 : this.trait(p)[key] || 0), 0); },
+  // What is on someone's mind: one id of CT.data.staff.moods.
+  mind(state, p) {
+    const last = state.history[state.history.length - 1], fair = p.salary / this.market(state, p.role, p.skill) - 1 - (this.trait(p).asks || 0), h = this.hours(state, state.choices);
+    if (p.gone) return 'away';
+    if (fair < -0.08) return 'pay';
+    if (p.burnout > 60) return 'tired';
+    if (h.overtime > 4) return 'overtime';
+    if (p.leave && p.leaveBy - state.month <= 3) return 'vacation';
+    if (last && last.result.use > 1.05 && p.hired < state.month) return 'busy';
+    if (state.energy < 30) return 'leader';
+    if (p.morale < 45) return 'low';
+    return p.hired === state.month ? 'new' : p.morale >= 68 ? 'good' : 'fine';
+  },
+  mood(state, p) { const list = CT.data.staff.moods[this.mind(state, p)]; return list[(p.id + state.month) % list.length]; },
   of(state, role) { return state.staff.filter(p => p.role === role); },
   // Support per doctor. A second receptionist adds little until there is a second doctor.
   support(state, ch, role) {
@@ -137,7 +160,7 @@ CT.rules.team = {
   // Hired doctors who have a room and a working exam set. You use the first of each.
   doctorsWorking(state, ch) {
     const rooms = CT.rules.growth.place(state, ch.premises).rooms, sets = state.equipment.filter(e => e.type === 'exam' && !e.broken).length;
-    return this.of(state, 'doctor').slice(0, Math.max(0, Math.min(rooms, sets) - 1));
+    return this.of(state, 'doctor').filter(p => !p.gone).slice(0, Math.max(0, Math.min(rooms, sets) - 1));
   },
 
   // --- Hiring ---
@@ -149,7 +172,7 @@ CT.rules.team = {
       const skill = 2 + Math.round((r() + r()) * 3.5), reliability = Math.min(10, 2 + Math.round((r() + r()) * 4) + CT.rules.skills.sum(state, 'reliability'));
       let name; do name = pick(d.first) + ' ' + pick(d.last); while (state.candidates.concat(state.staff).some(p => p.name === name));
       const ask = Math.max(this.minimum(state), Math.round(this.market(state, role, skill) * (0.94 + r() * 0.16) / 100) * 100);
-      state.candidates.push({ id: ++state.personCount, name, role, skill, reliability, known: false, ask, impression: pick(d.impressions) });
+      state.candidates.push({ id: ++state.personCount, name, role, skill, reliability, trait: pick(Object.keys(d.traits)), known: false, ask, impression: pick(d.impressions) });
     }
   },
   reference(p) { return CT.data.staff.references.find(x => p.reliability >= x[0])[1]; },
@@ -175,7 +198,7 @@ CT.rules.team = {
     const salary = this.offerFor(state, c, offer);
     if (salary < c.ask && CT.rules.random.next(state) > 0.55) { c.refused = true; return { ok: false, text: `${c.name} turned down your offer and took another job.` }; }
     state.candidates.splice(state.candidates.indexOf(c), 1);
-    state.staff.push({ id: c.id, name: c.name, role: c.role, skill: c.skill, reliability: c.reliability, known: c.known, salary, hired: state.month,
+    state.staff.push({ id: c.id, name: c.name, role: c.role, skill: c.skill, reliability: c.reliability, trait: c.trait, away: 0, gone: false, known: c.known, salary, hired: state.month,
       morale: CT.clamp(68 + (salary / c.ask - 1) * 110 + (c.alum ? 12 : 0), 0, 100), burnout: 5, leads: null, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0 });
     return { ok: true, text: `${c.name} starts now at ${CT.money(salary)} a month.` };
   },
@@ -183,11 +206,21 @@ CT.rules.team = {
   // --- Managing ---
   talk(state, id) {
     const p = state.staff.find(x => x.id === id);
-    if (!p || p.talked === state.month) return false;
+    if (!p || p.gone || p.talked === state.month) return false;
     p.talked = state.month; p.known = true;
     p.morale = Math.min(100, p.morale + 3 + state.skills.people * 0.6); p.burnout = Math.max(0, p.burnout - 3);
     state.energy = Math.max(6, state.energy - 2);
     return true;
+  },
+  // Everyone in one room, once a month. Cheaper than talking to each person, and less personal. Returns what you heard.
+  canMeet(state) { return state.staff.length > 1 && state.met !== state.month; },
+  meeting(state) {
+    if (!this.canMeet(state)) return null;
+    const people = state.staff.filter(p => !p.gone), minds = {};
+    for (const p of people) { p.morale = Math.min(100, p.morale + 1.5 + state.skills.people * 0.35); p.burnout = Math.max(0, p.burnout - 1.5); const m = this.mind(state, p); minds[m] = (minds[m] || 0) + 1; }
+    state.met = state.month; state.energy = Math.max(6, state.energy - 3);
+    const top = Object.entries(minds).filter(([k]) => !['good', 'fine', 'new', 'away'].includes(k)).sort((a, b) => b[1] - a[1])[0];
+    return { pay: 'What you hear most: other clinics pay better.', tired: 'What you hear most: people are exhausted.', busy: 'What you hear most: there are too many patients for this team.', vacation: 'What you hear most: people want to know when they can take their vacation.', overtime: 'What you hear most: the days are too long.', leader: 'What you hear most: they are worried about you.', low: 'What you hear most: nothing. People look at the floor.' }[top && top[0]] || 'The mood is good, and somebody brought cake.';
   },
   raise(state, id, salary) {
     const p = state.staff.find(x => x.id === id);
@@ -201,14 +234,14 @@ CT.rules.team = {
   canTrain(state, p) { return p.skill < 10 && state.month - p.trained >= CT.data.staff.trainingEvery - (CT.rules.skills.sum(state, 'training') ? 1 : 0); },
   train(state, id) {
     const p = state.staff.find(x => x.id === id), cost = this.trainingCost(state);
-    if (!p || !this.canTrain(state, p) || state.cash < cost) return false;
+    if (!p || p.gone || !this.canTrain(state, p) || state.cash < cost) return false;
     CT.rules.finance.post(state, 'training', 'Training for ' + p.name, -cost);
     p.trained = state.month; p.skill++; p.morale = Math.min(100, p.morale + 4);
     return true;
   },
   dismiss(state, id) {
     const p = state.staff.find(x => x.id === id);
-    if (!p) return false;
+    if (!p || p.gone) return false;   // nobody can be dismissed while on leave
     CT.rules.finance.post(state, 'severance', 'Severance for ' + p.name, -this.severance(state, p));
     const trial = this.onTrial(state, p);
     state.staff.splice(state.staff.indexOf(p), 1);
@@ -226,7 +259,9 @@ CT.rules.team = {
   close(state, ch, use) {
     const news = [], r = () => CT.rules.random.next(state), h = this.hours(state, ch);
     for (const p of state.staff.slice()) {
-      const risk = 0.012 + p.burnout * 0.0012 + Math.max(0, 6 - p.reliability) * 0.01 + Math.max(0, 5 - p.skill) * 0.008;
+      const kind = this.trait(p);
+      if (p.gone) { p.morale = CT.clamp(p.morale + 1, 0, 100); p.burnout = Math.max(0, p.burnout - 20); p.sick = 0; p.off = false; continue; }
+      const risk = (0.012 + p.burnout * 0.0012 + Math.max(0, 6 - p.reliability) * 0.01 + Math.max(0, 5 - p.skill) * 0.008) * (kind.mistakes || 1);
       if (r() < risk) {
         const list = CT.data.staff.mistakes[p.role], m = list[Math.floor(r() * list.length)];
         const notes = CT.rules.events.apply(state, { title: 'Mistake by ' + p.name }, m.effects);
@@ -238,16 +273,19 @@ CT.rules.team = {
       if (share) p.morale = Math.min(100, p.morale + Math.min(8, share.amount / p.salary * 10));
       p.off = false; p.sick = 0;
       const strain = Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2;
-      p.burnout = CT.clamp(p.burnout + strain * (strain > 0 ? 1 - CT.rules.skills.sum(state, 'workload') : 1), 0, 100);
-      const fair = p.salary / this.market(state, p.role, p.skill) - 1;
-      const goal = 63 + CT.rules.units.week(state, ch).morale + (p.leads ? 2 : 0) + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
+      p.burnout = CT.clamp(p.burnout + strain * (strain > 0 ? (1 - CT.rules.skills.sum(state, 'workload')) * (kind.strain || 1) : 1), 0, 100);
+      const fair = p.salary / this.market(state, p.role, p.skill) - 1 - (kind.asks || 0);
+      const goal = 63 + (kind.own || 0) + CT.clamp(this.traits(state, 'team', p), -6, 6) + CT.rules.units.week(state, ch).morale + (p.leads ? 2 : 0) + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
       p.morale = CT.clamp(p.morale + (goal - p.morale) * 0.28 + (r() - 0.5) * 6, 0, 100);
       const was = p.unhappy;
       p.unhappy = p.morale < 40 ? was + 1 : 0;
-      if (was && p.unhappy && r() < 0.22 + (40 - p.morale) / 55 + (6 - p.reliability) * 0.02) {
+      if (was && p.unhappy && r() < (0.22 + (40 - p.morale) / 55 + (6 - p.reliability) * 0.02) * (kind.quit || 1)) {
         this.leave(state, p);
         news.push(`${p.name} resigned. ${fair < -0.07 ? 'Another employer pays better.' : p.burnout > 60 ? 'The workload was too much.' : 'They no longer felt valued.'}`);
+        continue;
       }
+      if (kind.learns && p.skill < 10 && r() < 0.1) { p.skill++; news.push(`${p.name} studied in the evenings. Skill is now ${p.skill * 10}.`); }
+      if (kind.teaches) { const pupil = state.staff.filter(x => x !== p && !x.gone && x.skill < p.skill).sort((a, b) => a.skill - b.skill)[0]; if (pupil && r() < 0.12) { pupil.skill++; news.push(`${p.name} taught ${pupil.name} something new. ${pupil.name}'s skill is now ${pupil.skill * 10}.`); } }
     }
     return news;
   }

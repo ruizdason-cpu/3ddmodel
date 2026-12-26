@@ -5,7 +5,7 @@ CT.rules.demand = {
   REFERRALS: 0.014,      // new patients a month sent by each regular patient
 
   marketFee(state) { return Math.round(CT.rules.state.town(state).fee * state.priceIndex / 5) * 5; },
-  mod(state, target) { return state.mods.filter(m => m.target === target).reduce((f, m) => f * m.factor, 1) * CT.rules.politics.factor(state, target) * (target === 'supplies' ? CT.rules.towns.fx(state, 'supplies') : 1); },
+  mod(state, target) { return state.mods.filter(m => m.target === target).reduce((f, m) => f * m.factor, 1) * CT.rules.politics.factor(state, target) * (target === 'supplies' ? CT.rules.towns.fx(state, 'supplies') * (1 - Math.min(0.08, CT.rules.team.traits(state, 'supplies'))) : 1); },
   charged(state, ch) { return ch.fee * this.mod(state, 'fee') * CT.rules.local.fee(state, ch); },
 
   priceFactor(state, fee) {
@@ -31,7 +31,7 @@ CT.rules.demand = {
     const appeal = neutral.equipment ? 0 : CT.rules.equipment.appeal(state);
     const space = CT.clamp(1 - state.panel / (t.municipality * 0.25), 0.2, 1);   // small towns run out of new people
     const words = state.panel * this.REFERRALS * (1 + K.sum(state, 'referrals')) * state.reputation / 60;
-    const newcomers = (t.flow * CT.rules.growth.tier(state).flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers')) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'new')) * now.new * now.all * (1 - pull.new) * (neutral.units ? 1 : 1 + CT.rules.units.sum(state, 'newcomers'));
+    const newcomers = (t.flow * CT.rules.growth.tier(state).flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers')) * (neutral.team ? 1 : 1 + CT.rules.team.traits(state, 'new')) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'new')) * now.new * now.all * (1 - pull.new) * (neutral.units ? 1 : 1 + CT.rules.units.sum(state, 'newcomers'));
     const returning = state.panel * this.RETURN_RATE * Math.sqrt(price) * Math.min(1, 0.6 + 0.4 * access) * season * all * (1 + 0.1 * team.rec) * (1 + 0.17 * team.nurse) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'back')) * now.all * (1 - pull.back);
     return { newcomers, returning, total: newcomers + returning };
   },
@@ -56,7 +56,7 @@ CT.rules.demand = {
     const others = state.staff.filter(p => p.role === 'receptionist' || p.role === 'nurse');
     const service = others.length ? others.reduce((t, p) => t + (p.skill - 3.5) * 1.1 + (p.morale - 55) * 0.08, 0) / Math.sqrt(others.length) : 0;
     const q = CT.rules.units.quality(state), units = q === null ? 0 : (q - 60) * 0.2 * Math.min(1, state.units.length / 3);
-    return CT.clamp(units + 48 + clinical * 2 + s.people * 2.2 + CT.rules.skills.sum(state, 'satisfaction') + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
+    return CT.clamp(units + 48 + Math.min(6, CT.rules.team.traits(state, 'service')) + clinical * 2 + s.people * 2.2 + CT.rules.skills.sum(state, 'satisfaction') + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
       - Math.max(0, use - 0.85) * 60
       - Math.max(0, 45 - state.energy) * 0.5
       - Math.max(0, ratio - 1) * 30 + Math.max(0, 1 - ratio) * 8

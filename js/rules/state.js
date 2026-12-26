@@ -34,7 +34,7 @@ CT.rules.state = {
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
       choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', teach: 'teach', students: 1 },
-      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, home: config.town, politics: null
+      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, home: config.town, politics: null
     };
     state.politics = CT.rules.politics.blank(state);
     state.milestones.push({ month: 0, text: 'Opened ' + config.clinic + ' in ' + town.name });
@@ -133,7 +133,11 @@ CT.rules.state = {
     if (!s || s.version !== 7 || !s.config || !Array.isArray(s.notices) || !s.choices || !this.town(s) || typeof s.month !== 'number') return s;
     s.version = 8;
     CT.rules.local.blank(s);
-    if (s.phase !== 'over') s.notices.push('New in the game: every town now has its own advantages and drawbacks, situations that last for months, a newspaper and, sooner or later, a competitor.');
+    s.met = -1;
+    const kinds = Object.keys(CT.data.staff.traits);
+    for (const p of [...s.staff, ...s.candidates]) p.trait = kinds[p.id % kinds.length];
+    for (const p of s.staff) { p.away = 0; p.gone = false; }
+    if (s.phase !== 'over') s.notices.push('New in the game: your team members have a character, and every town now has its own advantages and drawbacks, situations that last for months, a newspaper and, sooner or later, a competitor.');
     return s;
   },
 
@@ -162,7 +166,7 @@ CT.rules.state = {
     const D = CT.data, arrays = [s.staff, s.candidates, s.equipment, s.stock];
     if (!arrays.every(a => Array.isArray(a) && a.every(obj)) || !num(s.personCount) || !num(s.equipmentCount) || !obj(ch.order) || !Object.hasOwn(D.maintenance, ch.maintenance)) return 'This save is incomplete.';
     if (![...s.staff, ...s.candidates].every(p => Object.hasOwn(D.staff.roles, p.role) && typeof p.name === 'string' && num(p.id) && num(p.skill) && num(p.reliability)) ||
-      !s.staff.every(p => [p.salary, p.morale, p.burnout, p.hired, p.unhappy, p.talked, p.trained, p.leave, p.leaveBy, p.sick].every(num)) || !s.candidates.every(p => num(p.ask))) return 'This save has damaged staff records.';
+      !s.staff.every(p => [p.salary, p.morale, p.burnout, p.hired, p.unhappy, p.talked, p.trained, p.leave, p.leaveBy, p.sick].every(num)) || !s.candidates.every(p => num(p.ask)) || ![...s.staff, ...s.candidates].every(p => Object.hasOwn(D.staff.traits, p.trait)) || !s.staff.every(p => num(p.away)) || !num(s.met)) return 'This save has damaged staff records.';
     if (!s.equipment.every(e => Object.hasOwn(D.equipment, e.type) && num(e.id) && num(e.condition)) || !s.stock.every(l => Object.hasOwn(D.supplies, l.item) && num(l.qty) && num(l.cost) && num(l.last)) ||
       !Object.entries(ch.order).every(([k, v]) => Object.hasOwn(D.supplies, k) && num(v) && v >= 0)) return 'This save has damaged equipment or supplies.';
     const people = (o, keys) => obj(o) && Array.isArray(o.people) && o.people.every(e => obj(e) && keys.every(k => num(e[k])));

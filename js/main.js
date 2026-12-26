@@ -82,7 +82,7 @@ CT.app = {
     if (a === 'learn') return CT.screens.skills.act(s, el);
     if (a === 'next') { CT.rules.month.next(s); return this.changed(true); }
     if (a === 'restructure') { if (CT.rules.finance.restructure(s)) CT.ui.say('Your lenders agreed to four months of interest-only payments.'); return this.changed(); }
-    if (['check', 'hire', 'talk', 'train', 'rest', 'dismiss', 'dismiss-yes'].includes(a)) return CT.screens.team.act(s, a, el);
+    if (['meet', 'check', 'hire', 'talk', 'train', 'rest', 'dismiss', 'dismiss-yes'].includes(a)) return CT.screens.team.act(s, a, el);
     if (['buy', 'repair', 'sell', 'sell-yes'].includes(a)) return CT.screens.equipment.act(s, a, el);
     if (a === 'menu') return this.menu();
     if (a === 'close-dialog') return CT.ui.closeDialog();

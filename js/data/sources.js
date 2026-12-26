@@ -79,6 +79,10 @@ CT.data.sources.push(
     use: 'City halls in Coahuila vote on 6 June 2027. The next governor vote is expected in 2029, and the exact date was not confirmed.' },
   { id: 'art85', kind: 'secondary', checked: '2026-12-26', title: 'Reglamento de la Ley General de Salud en Materia de Prestación de Servicios de Atención Médica, art. 85', url: 'https://mley.mx/Reg_LGS_MPSAM/articulo/85/',
     use: 'A hospital may not hold patients or bodies to force payment.' },
+  { id: 'maternity', kind: 'official', checked: '2026-12-26', title: 'IMSS, incapacidad por maternidad', url: 'https://www.imss.gob.mx/_maternidad2/incapacidad/proceso-incapacidad-maternidad',
+    use: '84 days of leave. The IMSS pays the full registered salary after 30 weeks of contributions. Read in search results.' },
+  { id: 'workrisk', kind: 'official', checked: '2026-12-26', title: 'IMSS report 2025-2026, chapter on work risks', url: 'https://www.imss.gob.mx/sites/all/statics/pdf/informes/20252026/07-Cap03.pdf',
+    use: 'After an accident at work, the IMSS pays from the first day. Read in search results.' },
   { id: 'cpf', kind: 'official', checked: '2026-12-26', title: 'Código Penal Federal, arts. 187, 222, 228 and 250', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf',
     use: 'Breaking official seals, bribery, suspension from a profession, and practicing without a license.' }
 );
@@ -89,7 +93,7 @@ CT.data.simplified = [
   'Profit sharing: the limit is one month of salary each while you are the only doctor, because your income comes from your own work. If you employ another doctor, the game uses the general limit of three months.',
   'Administrators do not receive profit sharing, because the law excludes general managers.',
   'Vacations are taken all at once. The law lets employees split them.',
-  'How often people fall ill is a game estimate. Work accidents, maternity leave and dismissal for a proven cause are left out.',
+  'How often people fall ill is a game estimate. Dismissal for a proven cause is left out. Leave for a new baby is twelve weeks for anyone in the game, and it is always paid by the IMSS.',
   'Trial periods are one month for receptionists and nurses, and six for administrators and doctors.',
   'Patient numbers, price reactions, seasons, salaries offered, setup costs, utilities and living costs are game estimates.',
   'Every consult is invoiced, and tax is paid the month after. Annual tax returns are left out.',

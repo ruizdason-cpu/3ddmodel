@@ -10,6 +10,7 @@ CT.screens.team = {
       <p>${s.staff.length ? `You employ ${s.staff.length} of the ${place.people} people your premises can hold. They cost <b>${CT.money(total)}</b> a month with contributions.` : `You work alone. Your premises can hold ${place.people} employees.`}
         In ${T.year(s)} the legal working week is ${week.hours} hours, plus up to ${week.overtime} of overtime at double pay.</p>
       ${s.staff.length && s.sharingDue ? `<p>In June you pay your team <b>${CT.money(s.sharingDue.amount)}</b>, their share of last year's profit (${u.term('PTU')}).</p>` : ''}
+      ${s.staff.length > 1 && open ? `<section class="papers"><p><b>Team meeting.</b> ${s.met === s.month ? 'You met this month.' : 'An hour with everyone. It costs you some energy, lifts morale and shows what is on their minds.'}</p><button type="button" class="plain" data-act="meet" ${T.canMeet(s) ? '' : 'disabled'}>Meet the team</button></section>` : ''}
       ${s.staff.map(p => this.person(s, p, open)).join('')}
       ${s.staff.length ? `<section class="gap"><h2>Sick pay</h2>${u.segmented('sickPay', 'When someone is ill, you pay', Object.entries(d.sickPay).map(([id, x]) => ({ value: id, label: x.name })), s.choices.sickPay, d.sickPay[s.choices.sickPay].blurb)}</section>` : ''}
       ${this.students(s, open)}
@@ -19,21 +20,31 @@ CT.screens.team = {
       <details class="about"><summary>What each role does</summary><dl class="roles">${Object.values(d.roles).map(r => `<div><dt>${r.name}</dt><dd>${r.blurb}</dd></div>`).join('')}</dl></details></div>`;
   },
 
+  // A portrait drawn from the name, so it never changes. The mouth follows morale.
+  face(p) {
+    let h = 7; for (const c of String(p.name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const pick = (a, n) => a[(h >>> n) % a.length], skin = pick(['#d9a878', '#c58a5c', '#a86f45', '#8d5636', '#e2b78d'], 2), hair = pick(['#2b1c18', '#1c1a22', '#4a2d1e', '#6b4a35', '#8f8a86'], 7), coat = { receptionist: '#c2378b', nurse: '#dfe5ff', administrator: '#565c78', doctor: '#2a9d8f' }[p.role] || '#e4572e';
+    const cut = [`<path d="M16 30c-2-22 34-22 32 0-2-9-8-12-16-12s-14 3-16 12z" fill="${hair}"/>`, `<path d="M13 44c-5-40 43-40 38 0l-6 2c3-18 0-24-13-24S16 28 19 46z" fill="${hair}"/>`, `<path d="M16 29c0-20 32-20 32 0-7-1-10-6-12-9-4 5-12 8-20 9z" fill="${hair}"/>`, `<circle cx="32" cy="9" r="7" fill="${hair}"/><path d="M16 29c0-20 32-20 32 0-5-7-10-9-16-9s-11 2-16 9z" fill="${hair}"/>`, `<path d="M15 32c-3-26 37-26 34 0 2-3-1-10-5-12-8 3-18 3-24 0-4 2-7 9-5 12z" fill="${hair}"/>`][(h >>> 12) % 5];
+    const m = p.morale === undefined ? 62 : +p.morale || 0, mouth = m < 40 ? 'M27 41q5-4 10 0' : m < 60 ? 'M27 40h10' : 'M26 38q6 6 12 0';
+    return `<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#fdf0cf"/><path d="M8 64c0-16 11-19 24-19s24 3 24 19z" fill="${coat}"/><path d="M27 42h10v7q-5 5-10 0z" fill="${skin}"/><ellipse cx="32" cy="31" rx="14" ry="16" fill="${skin}"/>${cut}<path d="M26 31v2M38 31v2" stroke="#1b2036" stroke-width="2.600" stroke-linecap="round"/><path d="${mouth}" stroke="#1b2036" stroke-width="2" fill="none" stroke-linecap="round"/>${(h >>> 17) % 4 === 0 ? '<path d="M21 31h9v5h-9zM34 31h9v5h-9zM30 33h4" stroke="#1b2036" stroke-width="1.400" fill="none"/>' : ''}</svg>`;
+  },
+  trait(s, p) { const t = CT.rules.team.trait(p); return CT.rules.team.traitKnown(s, p) ? `<p class="trait"><b>${t.name}.</b> ${t.text}</p>` : ''; },
+
   person(s, p, open) {
     const u = CT.ui, T = CT.rules.team, role = CT.data.staff.roles[p.role], market = T.market(s, p.role, p.skill), id = +p.id;
-    const gap = p.salary / market - 1, idle = p.role === 'doctor' && !T.doctorsWorking(s, s.choices).includes(p);
+    const gap = p.salary / market - 1, idle = p.role === 'doctor' && !p.gone && !T.doctorsWorking(s, s.choices).includes(p);
     const trial = T.onTrial(s, p), cost = CT.money(T.trainingCost(s));
-    return `<article class="person"><div class="p-who"><h3>${u.esc(p.name)}</h3><p>${role.name}, ${s.month === p.hired ? 'first month' : u.num(s.month - p.hired) + ' months with you'}</p>
-        <p><b>${CT.money(p.salary)}</b> a month, ${CT.money(p.salary + T.social(s, p.salary))} with contributions. ${gap < -0.05 ? `Others here pay about ${CT.money(market)} for this skill.` : gap > 0.05 ? 'That is above the local market.' : 'That is the going rate.'}</p>
-        ${p.known ? `<p>${T.reference(p).replace('References are', 'Track record:').replace(': excellent:', ': excellent,')}</p>` : ''}
-        ${p.sick ? `<p>Off sick for ${u.num(p.sick)} ${p.sick === 1 ? 'day' : 'days'} this month.</p>` : ''}${p.leave ? `<p>${u.num(p.leave)} days of vacation to take by ${CT.monthName(+p.leaveBy)}.${p.off ? ' <b>On vacation this month.</b>' : ''}</p>` : ''}
+    return `<article class="person mate">${this.face(p)}<div class="p-who"><h3>${u.esc(p.name)}</h3><p>${role.name}, ${s.month === p.hired ? 'first month' : u.num(s.month - p.hired) + ' months with you'}. <b>${CT.money(p.salary)}</b> a month${gap < -0.05 ? `, and others here pay about ${CT.money(market)}` : gap > 0.05 ? ', above the local market' : ''}.</p>
+        ${this.trait(s, p)}<p class="mood">${T.mood(s, p)}</p>
+        ${p.gone ? `<p><b>On leave until ${CT.monthName(+p.away)}.</b> The IMSS pays the salary.</p>` : ''}${p.sick ? `<p>Off sick for ${u.num(p.sick)} ${p.sick === 1 ? 'day' : 'days'} this month.</p>` : ''}${p.leave ? `<p>${u.num(p.leave)} days of vacation to take by ${CT.monthName(+p.leaveBy)}.${p.off ? ' <b>On vacation this month.</b>' : ''}</p>` : ''}
         ${idle ? `<p class="error">Cannot see patients: there is no free consulting room with a working exam room set.</p>` : ''}${p.unhappy ? '<p class="error">Thinking of leaving.</p>' : ''}${p.leads ? `<p>Leads <b>${CT.data.units[p.leads].name.toLowerCase()}</b>, which takes about a third of the week.</p>` : ''}</div>
       <div class="p-meters">${this.meter('Skill', p.skill * 10)}${this.meter('Morale', p.morale, p.morale < 40)}${this.meter('Burnout', p.burnout, p.burnout > 60)}</div>
-      ${open ? `<div class="p-act"><button type="button" class="plain" data-act="talk" data-id="${id}" ${p.talked === s.month ? 'disabled' : ''}>${p.talked === s.month ? 'You talked this month' : 'Talk one to one'}</button>
+      ${open && !p.gone ? `<div class="p-act"><button type="button" class="plain" data-act="talk" data-id="${id}" ${p.talked === s.month ? 'disabled' : ''}>${p.talked === s.month ? 'You talked this month' : 'Talk one to one'}</button>
         <button type="button" class="plain" data-act="train" data-id="${id}" ${T.canTrain(s, p) && s.cash >= T.trainingCost(s) ? '' : 'disabled'}>Train for ${cost}</button>
-        ${p.leave ? `<button type="button" class="plain" data-act="rest" data-id="${id}" ${T.mustRest(s, p) ? 'disabled' : ''}>${T.mustRest(s, p) ? 'Vacation cannot wait' : p.off ? 'Cancel this month\'s vacation' : 'Give vacation this month'}</button>` : ''}
-        <form class="money-form" data-raise="${id}"><label for="raise-${id}">New salary</label><div><input type="number" id="raise-${id}" min="${p.salary}" step="100" value="${Math.round(Math.max(p.salary * 1.05, market) / 100) * 100}"><button type="submit">Raise</button></div></form>
-        <button type="button" class="link" data-act="dismiss" data-id="${id}">Dismiss (${trial ? 'on trial, ' + CT.money(T.severance(s, p)) : CT.money(T.severance(s, p))})</button></div>` : ''}</article>`;
+        ${p.leave ? `<button type="button" class="plain" data-act="rest" data-id="${id}" ${T.mustRest(s, p) ? 'disabled' : ''}>${T.mustRest(s, p) ? 'Vacation cannot wait' : p.off ? 'Cancel the vacation' : 'Give vacation this month'}</button>` : ''}
+        <details class="more"><summary>Salary and contract</summary><p>${CT.money(p.salary + T.social(s, p.salary))} a month with contributions. ${p.known ? T.reference(p).replace('References are', 'Track record:').replace(': excellent:', ': excellent,') : ''}</p>
+          <form class="money-form" data-raise="${id}"><label for="raise-${id}">New salary</label><div><input type="number" id="raise-${id}" min="${p.salary}" step="100" value="${Math.round(Math.max(p.salary * 1.05, market) / 100) * 100}"><button type="submit">Raise</button></div></form>
+          <button type="button" class="link" data-act="dismiss" data-id="${id}">Dismiss (${trial ? 'on trial, ' + CT.money(T.severance(s, p)) : CT.money(T.severance(s, p))})</button></details></div>` : '<div></div>'}</article>`;
   },
 
   // Medical students: the agreement with the school, how many, and how you teach.
@@ -55,8 +66,8 @@ CT.screens.team = {
 
   candidate(s, c, open) {
     const u = CT.ui, T = CT.rules.team, id = +c.id, full = T.room(s, c.role), low = T.offerFor(s, c, -0.1), high = T.offerFor(s, c, 0.1);
-    return `<article class="cand"><h3>${u.esc(c.name)}</h3><p>${CT.data.staff.roles[c.role].name}. ${u.esc(c.impression)}</p>${this.meter('Skill', c.skill * 10)}
-      <p class="ref">${c.known ? T.reference(c) : 'References not checked.'}</p><p>Asks for <b>${CT.money(c.ask)}</b> a month (${CT.money(c.ask + T.social(s, c.ask))} with contributions).</p>
+    return `<article class="cand"><div class="c-head">${this.face(c)}<div><h3>${u.esc(c.name)}</h3><p>${CT.data.staff.roles[c.role].name}. ${u.esc(c.impression)}</p></div></div>${this.meter('Skill', c.skill * 10)}
+      <p class="ref">${c.known ? T.reference(c) : 'References not checked.'}</p>${this.trait(s, c)}<p>Asks for <b>${CT.money(c.ask)}</b> a month (${CT.money(c.ask + T.social(s, c.ask))} with contributions).</p>
       ${c.refused ? '<p>Took another job.</p>' : !open ? '' : full ? `<p class="hint">${full}</p>` : `<div class="p-act">${c.known ? '' : `<button type="button" class="link" data-act="check" data-id="${id}">Check references</button>`}
         <button type="button" class="go" data-act="hire" data-id="${id}" data-offer="0">Hire at ${CT.money(c.ask)}</button>
         <div class="row">${low < c.ask ? `<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="-0.1">Offer ${CT.money(low)}</button>` : ''}<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="0.1">Offer ${CT.money(high)}</button></div></div>`}</article>`;
@@ -65,6 +76,7 @@ CT.screens.team = {
   act(s, a, el) {
     const T = CT.rules.team, id = +el.dataset.id, p = s.staff.find(x => x.id === id);
     if (s.phase !== 'plan') return;
+    if (a === 'meet') CT.ui.say(T.meeting(s) || '');
     if (a === 'check') T.check(s, id);
     if (a === 'hire') CT.ui.say(T.hire(s, id, +el.dataset.offer).text);
     if (a === 'talk' && T.talk(s, id)) CT.ui.say(`You and ${p.name} talked it over. Morale is up.`);

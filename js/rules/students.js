@@ -48,7 +48,7 @@ CT.rules.students = {
     if (back && r() < 0.6) {
       state.alumni.splice(state.alumni.indexOf(back), 1);
       const skill = CT.clamp(Math.round(3 + back.learned / 18 + r()), 3, 9), ask = Math.max(CT.rules.team.minimum(state), Math.round(CT.rules.team.market(state, 'doctor', skill) * 0.92 / 100) * 100);
-      state.candidates.push({ id: ++state.personCount, name: back.name, role: 'doctor', skill, reliability: CT.clamp(5 + Math.round(back.learned / 25), 5, 10), known: true, ask, alum: true, impression: 'Once your student, now a doctor. Would like to come back.' });
+      state.candidates.push({ id: ++state.personCount, name: back.name, role: 'doctor', skill, reliability: CT.clamp(5 + Math.round(back.learned / 25), 5, 10), known: true, ask, trait: ['teacher', 'warm', 'careful', 'devoted'][Math.floor(r() * 4)], alum: true, impression: 'Once your student, now a doctor. Would like to come back.' });
       state.notices.push(`${back.name}, once your student, has a medical license now and is looking for a first job. You can find them in Team.`);
     }
   },

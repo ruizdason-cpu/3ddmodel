@@ -9,7 +9,7 @@ CT.rules.events = {
     if (e.vars) str = str.replace(/\{v:(\w+)\}/g, (_, k) => e.vars[k] ?? '');
     return str.replace(/\{(\d+)\}/g, (_, n) => CT.money(this.scale(state, +n))).replace(/\{name\}/g, () => e.name || '').replace(/\{other\}/g, () => e.otherName || '');
   },
-  people(state, ev) { return ev.staff ? state.staff.filter(p => ev.staff(p, state)) : []; },
+  people(state, ev) { return ev.staff ? state.staff.filter(p => !p.gone && ev.staff(p, state)) : []; },
   // The saved record of an event, with the people it is about.
   open(state, id) {
     const ev = this.byId(id), out = { id, done: false }, r = n => Math.floor(CT.rules.random.next(state) * n);
@@ -112,6 +112,7 @@ CT.rules.events = {
       if (x.skill && p.skill < 10) { p.skill += x.skill; notes.push(`${p.name}: skill +${x.skill}`); }
       if (x.morale) { p.morale = CT.clamp(p.morale + x.morale, 0, 100); notes.push(`${p.name}: morale ${x.morale > 0 ? 'up' : 'down'}`); }
       if (x.burnout) p.burnout = CT.clamp(p.burnout + x.burnout, 0, 100);
+      if (x.away) { p.away = state.month + x.away; p.gone = true; p.off = false; p.sick = 0; notes.push(`${p.name} is away until ${CT.monthName(p.away)}. The IMSS pays the salary`); }
       if (x.leave) { CT.rules.team.leave(state, p); notes.push(`${p.name} left the team`); }
     }
     if (fx.addStock) { const a = fx.addStock; CT.rules.stock.add(state, a.item, a.qty, a.cost, a.life); notes.push(`${a.qty} ${CT.data.supplies[a.item].name.toLowerCase()} added to your stock`); }

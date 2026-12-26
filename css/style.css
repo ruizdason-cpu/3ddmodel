@@ -191,3 +191,8 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .paper ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px 28px; } .paper li { font: 16px/1.35 Georgia, "Times New Roman", serif; } .paper li:first-child { font-weight: 700; }
 .around article { border-left: 5px solid var(--gold); padding: 2px 0 2px 20px; margin-bottom: 26px; } .around .field { margin-bottom: 8px; } .around .tm { max-width: 420px; }
 .sums dd { flex: none; }
+
+/* People */
+.face { width: 64px; height: 64px; display: block; flex: none; border-radius: 8px; } .person.mate { grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px 24px; } .mate .p-act { display: flex; flex-wrap: wrap; align-content: start; } .mate .plain { min-height: 44px; padding: 8px 14px; } .mate .more { flex-basis: 100%; }
+.more summary { padding: 8px 0; color: var(--blue); } .mood { font-style: italic; color: var(--soft); } .trait b { color: var(--deep); } .c-head { display: flex; gap: 14px; margin-bottom: 6px; } .c-head .face { background: #fff; }
+@media (max-width: 860px) { .person.mate { grid-template-columns: 64px minmax(0, 1fr); } .mate > .p-meters, .mate > .p-act { grid-column: 1 / -1; } }

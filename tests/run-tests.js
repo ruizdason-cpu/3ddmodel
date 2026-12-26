@@ -42,7 +42,7 @@ function grown(tier, o) {
 }
 
 // Adds one employee with the given role, whoever is looking for work.
-function team(s, role, o) { s.staff.push({ id: ++s.personCount, name: 'P' + s.personCount, role, skill: 6, reliability: 8, known: true, salary: T.market(s, role, 6), hired: s.month, morale: 70, burnout: 0, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0, leads: null, ...o }); return s.staff[s.staff.length - 1]; }
+function team(s, role, o) { s.staff.push({ id: ++s.personCount, name: 'P' + s.personCount, role, skill: 6, reliability: 8, trait: 'warm', away: 0, gone: false, known: true, salary: T.market(s, role, 6), hired: s.month, morale: 70, burnout: 0, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0, leads: null, ...o }); return s.staff[s.staff.length - 1]; }
 
 // Plays randomly, using every lever, and calls check(state) after each month.
 function fuzz(seed, months, check, well) {
@@ -144,7 +144,7 @@ const race = s => ({ office: 'state', month: 7, a: { party: 'nogal', name: 'A A'
 test('every event choice and outcome applies cleanly', () => {
   for (const ev of CT.data.events) for (const ch of [...ev.choices, ...(ev.clean || [])]) for (const o of ch.outcomes || [ch]) {
     const s = fresh(cfg({ savings: 160000 }), 5); s.history.push({}); s.month = 9;
-    for (let i = 0; i < 3; i++) { team(s, i === 2 ? 'doctor' : 'nurse'); s.staff[i].hired = 0; }
+    for (let i = 0; i < 3; i++) { team(s, i === 2 ? 'doctor' : 'nurse'); s.staff[i].hired = ev.id === 'years' ? -30 : 0; }
     if (ev.id === 'inspection') s.law.next.health = 0;
     N.sign(s); s.students = [{ id: 900, name: 'Eva Ríos', learned: 40, until: 9 }]; s.politics.race = race(s); if (['election', 'candidate'].includes(ev.id)) s.politics.race.month = ev.id === 'election' ? 9 : 12;
     s.event = E.open(s, ev.id);
@@ -623,6 +623,25 @@ test('a rival takes patients, reacts to answers, and can close', () => {
   assert(!L.answers(s).some(a => a.id === 'friends'), 'a discount clinic does not cooperate');
   s.choices.answer = 'price'; assert(Math.abs(D.charged(s, s.choices) - s.choices.fee * 0.92) < 0.01);
   s.reputation = 90; for (let i = 0; i < 30 && s.rival; i++) { s.month++; L.close(s, s.choices, 90); } assert(!s.rival && s.rivalNext > s.month, 'a good clinic outlasts a rival');
+});
+
+test('every member of the team has a character that changes the numbers', () => {
+  const D = CT.data.staff.traits, s = fresh(cfg({ town: 'saltillo' }), 2), p = team(s, 'nurse'), q = team(s, 'receptionist');
+  assert(s.candidates.concat(S.create(cfg(), 5).candidates).every(c => D[c.trait]));
+  const at = t => { p.trait = t; return T.strength(s, p); };
+  assert(at('quick') > at('warm') && at('careful') < at('warm'));
+  p.trait = 'known'; const more = CT.rules.demand.wanted(s, s.choices).total; p.trait = 'careful'; assert(more > CT.rules.demand.wanted(s, s.choices).total);
+  q.trait = 'warm'; const run = t => { p.trait = t; q.morale = 60; q.burnout = 0; const c = JSON.parse(JSON.stringify(s)); T.close(c, c.choices, 0.7); return c.staff.find(x => x.id === q.id).morale; };
+  assert(run('peacemaker') > run('grumbler'));
+  for (const x of s.staff) assert(typeof T.mood(s, x) === 'string');
+  const e = s.energy, m = p.morale; assert(typeof T.meeting(s) === 'string' && p.morale > m && s.energy < e && T.meeting(s) === null, 'one meeting a month');
+});
+
+test('someone on leave is paid by the IMSS, cannot be dismissed, and comes back', () => {
+  const s = fresh(cfg({ town: 'saltillo' }), 2), p = team(s, 'nurse', { hired: 0 }); s.month = 9; s.phase = 'event'; s.event = CT.rules.events.open(s, 'baby');
+  const paid = () => CT.rules.team.costs(s, s.choices).find(i => i.label === 'Staff salaries').amount;
+  assert(paid() === p.salary); CT.rules.events.choose(s, 0); assert(p.gone && p.away === 12 && paid() === 0 && T.presence(s.choices, p) === 0 && !T.dismiss(s, p.id) && !S.problem(s), S.problem(s));
+  s.cash = s.opening.cash = 5e5; let n = 0; while (s.month < 12 && n++ < 9) { skip(s); s.cash = s.opening.cash = 5e5; M.run(s); M.next(s); } assert(!p.gone && p.away === 0 && s.staff.includes(p), 'back');
 });
 
 let failed = 0;
