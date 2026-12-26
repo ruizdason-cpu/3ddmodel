@@ -27,7 +27,7 @@ Choices made while improving the game without asking, what was tested, and what 
 
 ## Choices
 
-- **The public page was not updated.** It still shows Phase 4. The game in this repository is newer.
+- **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.
 - **Phase 5 length:** a strong test player reaches the big city hospital after about 115 to 145 months, depending on the town. Very small towns are much harder to grow from, on purpose.
 - **Forecasts stay in the game** because comparing a plan with reality is the learning goal. They are just quicker to fill in.
 - **No new save version for small additions.** The save is now version 8. Older saves are upgraded, and anything missing gets its ordinary value (`fill` in `js/rules/state.js`).
@@ -52,7 +52,6 @@ Choices made while improving the game without asking, what was tested, and what 
 
 ## What still needs you
 
-1. **The public page.** It still shows Phase 4. Say so if you want it updated.
-2. **A doctor or teacher to read the consults.** I wrote them from review articles and official pages, mostly from their abstracts or search results. No clinician has checked them. The eight new cases are in `js/data/cases-new.js`.
-3. **Someone who knows the rules in Coahuila,** if you want the permits to be exact. The doubts are listed under "Sources, and what the game simplifies" on the start screen.
-4. **Your own judgment on play.** Test players do not get bored. Tell me which months feel long, and which events you skip.
+1. **A doctor or teacher to read the consults.** I wrote them from review articles and official pages, mostly from their abstracts or search results. No clinician has checked them. The eight new cases are in `js/data/cases-new.js`.
+2. **Someone who knows the rules in Coahuila,** if you want the permits to be exact. The doubts are listed under "Sources, and what the game simplifies" on the start screen.
+3. **Your own judgment on play.** Test players do not get bored. Tell me which months feel long, and which events you skip.
