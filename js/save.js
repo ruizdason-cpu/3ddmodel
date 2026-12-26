@@ -14,7 +14,7 @@ CT.save = {
   parse(text) {
     let s;
     try { s = JSON.parse(text); } catch (e) { return { error: 'This is not a save file. It may have been cut short when copied.' }; }
-    s = CT.rules.state.upgrade(s);
+    try { s = CT.rules.state.upgrade(s); } catch (e) { return { error: 'This save is damaged and could not be brought up to date.' }; }
     const error = CT.rules.state.problem(s);
     return error ? { error } : { state: s };
   },

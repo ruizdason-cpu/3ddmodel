@@ -5,10 +5,11 @@ CT.rules.consult = {
   current(state) { return this.byId(state.consult.id); },
   blank() { return { risk: 0, finalWarning: false, good: 0, total: 0, harmed: 0, seen: {}, last: '', claims: [] }; },
 
-  // Chooses this month's patient, or null. Cases repeat only after you have met the others in season.
+  // Chooses this month's patient, or null, but never null twice in a row. Cases repeat only after you have met the others in season.
   open(state) {
     const D = CT.data.consult, r = () => CT.rules.random.next(state), pick = a => a[Math.floor(r() * a.length)];
-    if (state.month > 0 && r() > D.chance) return null;
+    const last = state.history[state.history.length - 1];
+    if (last && last.consult && r() > D.chance) return null;
     const log = state.cases;
     let pool = CT.data.cases.filter(c => (!c.when || c.when(state)) && c.group !== log.last);
     if (state.month === 0) pool = pool.filter(c => D.firstCases.includes(c.id));

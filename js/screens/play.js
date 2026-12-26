@@ -2,7 +2,7 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${this.event(s)}${s.phase === 'plan' && s.consult && s.consult.done ? CT.screens.consult.card(s.consult) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${this.event(s)}${s.phase === 'plan' && s.consult && s.consult.done ? CT.screens.consult.card(s.consult) : ''}${s.phase === 'plan' && !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month, right before you plan.</p>' : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {

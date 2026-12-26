@@ -346,6 +346,13 @@ test('good consults never lead to malpractice, and cases do not repeat too soon'
     assert(new Set(met.slice(0, 18)).size === Math.min(18, met.length), 'repeats: ' + met.slice(0, 18));
   }
 });
+test('no two months in a row pass without a patient', () => {
+  for (let i = 1; i <= 30; i++) {
+    const s = S.create(cfg({ savings: 160000 }), i);
+    while (s.month < 30 && !s.ended) { if (s.phase === 'plan') { s.cash = 90000; s.opening.cash = 90000; } step(s); s.negativeMonths = 0; }
+    s.history.forEach((h, n) => assert(n === 0 || h.consult || s.history[n - 1].consult));
+  }
+});
 test('a complaint about a patient arrives, can be settled, and insurance pays its part', () => {
   const s = S.create(cfg(), 2); s.insurance = 'broad'; s.phase = 'debrief'; s.history.push({ result: {} }); s.cases.claims.push({ month: 1, name: 'Ana Reyna', title: 'A visit', harm: 3, record: true, amount: 95000 });
   M.next(s); assert(s.event.id === 'queja' && s.event.name === 'Ana Reyna' && !s.cases.claims.length); const cash = s.cash;
@@ -354,6 +361,14 @@ test('a complaint about a patient arrives, can be settled, and insurance pays it
 test('a save from before the consults is brought up to date', () => {
   const s = JSON.parse(JSON.stringify(fuzz(9, 6, () => {}))); s.version = 3; delete s.cases; delete s.consult; for (const h of s.history) delete h.consult; if (s.phase === 'consult') s.phase = 'plan';
   const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error);
+  for (const phase of ['plan', 'event', 'debrief']) {
+    const o = S.create(cfg(), 5); skip(o);
+    while (o.month < 3 || o.phase !== phase) { assert(o.month < 60 && !o.ended); o.cash = 90000; if (o.phase === 'consult') skip(o); else step(o); }
+    o.version = 3; delete o.cases; delete o.consult; for (const h of o.history) delete h.consult;
+    const x = CT.save.parse(JSON.stringify(o)); assert(!x.error, x.error); const month = x.state.month;
+    while (x.state.phase !== 'consult') { x.state.cash = 90000; step(x.state); }
+    assert.strictEqual(x.state.month - month, phase === 'debrief' ? 1 : 0, phase + ': the first patient should come at once');
+  }
   for (let i = 0; i < 60 && r.state.phase !== 'over'; i++) { step(r.state); finite(r.state); }
 });
 test('every month of a long run can be saved and loaded', () => {

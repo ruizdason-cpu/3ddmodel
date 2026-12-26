@@ -137,3 +137,4 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .draft dt { font-size: 14px; color: var(--soft); } .draft dd { font-weight: 600; margin-bottom: 8px; } .panel .plain { width: 100%; } .panel h3.gap { margin-top: 24px; }
 .parts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px 44px; } .parts .meter { margin: 5px 0 10px; } .tinted span { background: var(--tint); } .gap-s { margin-top: 18px; }
 .visit { border: 0; background: #fdf0cf; border-radius: 6px; padding: 0 clamp(16px, 3vw, 28px); margin-bottom: 10px; } .visit .two { background: #fff; padding: 20px; border-radius: 6px; margin-bottom: 14px; }
+.quiet { background: var(--tint); padding: 14px 20px; border-radius: 6px; max-width: none; }

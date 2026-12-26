@@ -78,11 +78,13 @@ CT.rules.state = {
     return s;
   },
 
-  // Adds the patients you see yourself. They begin the month after.
+  // Adds the patients you see yourself. The first one is already waiting.
   fromThree(s) {
-    if (!s || s.version !== 3 || !Array.isArray(s.notices)) return s;
+    if (!s || s.version !== 3 || !Array.isArray(s.notices) || !Array.isArray(s.history)) return s;
     Object.assign(s, { version: 4, cases: CT.rules.consult.blank(), consult: null });
-    s.notices.push('Phase 3 has arrived: from next month, some patients need your full attention. You will interview, examine, test, diagnose and treat them yourself.');
+    s.notices.push('Phase 3 has arrived: in most months a patient needs your full attention. You interview, examine, test, diagnose and treat them yourself, before you plan the month.');
+    if (s.phase === 'plan' || s.phase === 'event') s.consult = CT.rules.consult.open(s);
+    if (s.phase === 'plan') s.phase = 'consult';
     return s;
   },
 
