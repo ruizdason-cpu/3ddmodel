@@ -8,6 +8,7 @@ CT.app = {
     document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el?.classList.contains('term')) CT.ui.hideTerm(); if (el) this.act(el); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') CT.ui.hideTerm(); });
     addEventListener('scroll', () => CT.ui.hideTerm(), { passive: true });
+    root.addEventListener('click', e => { const f = e.target.closest('#standing > summary'); if (f) CT.screens.play.more = !f.parentNode.open; });
     root.addEventListener('input', e => this.input(e.target));
     document.addEventListener('submit', e => { e.preventDefault(); this.submit(e.target); });
     dlg.addEventListener('change', e => { if (e.target.type === 'file' && e.target.files[0]) e.target.files[0].text().then(t => this.load(t), () => this.menu('That file could not be read.')); });
@@ -24,6 +25,7 @@ CT.app = {
     root.innerHTML = this.header(s) + `<main>${body}</main>`;
     document.title = `${s.config.clinic}, ${CT.monthName(s.month)}`;
     S.cashChart.mount(s);
+    const tab = root.querySelector('nav [aria-current]'); if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - 60;
   },
 
   header(s) {
@@ -45,7 +47,7 @@ CT.app = {
     if (top) this.toTop();
   },
   toTop() { const el = document.querySelector('.stats'); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY); else scrollTo(0, 0); },
-  begin(state) { this.state = state; this.view = 'month'; this.changed(); scrollTo(0, 0); },
+  begin(state) { this.state = state; this.view = 'month'; CT.screens.play.more = null; this.changed(); scrollTo(0, 0); },
 
   input(el) {
     if (!this.state) return CT.screens.start.input(el);
@@ -74,6 +76,7 @@ CT.app = {
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
     if (a.startsWith('g-') || a.startsWith('u-')) return CT.screens.growth.act(s, a, el);
+    if (a.startsWith('m-')) return CT.screens.play.act(s, a);
     if (a.startsWith('s-')) return CT.screens.team.school(s, a);
     if (a.startsWith('p-')) return CT.screens.permits.act(s, a, el);
     if (a === 'learn') return CT.screens.skills.act(s, el);

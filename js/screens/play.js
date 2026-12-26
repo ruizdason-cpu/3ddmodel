@@ -13,10 +13,30 @@ CT.screens.play = {
       <p class="hint">You have ${CT.money(s.cash)}. Decide this first. Then plan the month.</p></section>`;
   },
 
+  more: null,   // whether the standing arrangements are unfolded. null = only in the first month
+  standing(s) {
+    const c = CT.rules.state.country(s), ch = s.choices;
+    return [`${c.insurance[ch.insurance].name} insurance`.replace('None insurance', 'No insurance'), ch.charity ? CT.pct(ch.charity) + ' free care' : 'no free care', CT.rules.growth.premises(s, ch.premises).name.toLowerCase(), ch.maintenance === 'none' ? 'no maintenance' : CT.data.maintenance[ch.maintenance].name.toLowerCase() + ' maintenance'].join(', ') + '.';
+  },
+  // What the numbers on this screen lead to if this many patients come.
+  cashFor(s, visits) {
+    const b = this.budget(s);
+    return Math.round((s.cash - b.total + visits * b.each) / 100) * 100;
+  },
+  budget(s) {
+    const f = CT.rules.finance, c = CT.rules.state.country(s), ch = s.choices, U = CT.rules.units;
+    const orders = CT.rules.stock.orders(s, ch).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
+    const rows = [...f.knownCosts(s, ch).map(i => [i.label, i.amount]), ['Supply orders', orders], ['Your own pay', ch.pay], ['Loan payments', f.debtService(s)], ['Income tax for last month', s.taxDue], ['Late charges', s.opening.cash < 0 ? -s.opening.cash * c.lateRate : 0]].filter(r => Math.round(r[1]));
+    const net = s.units.reduce((t, x) => { const n = U.expected(s, x, ch) * CT.rules.law.openShare(s); return t + n * U.price(s, x) - n * U.each(s, x) - U.fixed(s, x); }, 0);
+    const fee = CT.rules.demand.charged(s, ch), extra = CT.rules.equipment.services(s, ch, 100).reduce((t, x) => t + x.count * x.price, 0) / 100;
+    return { rows, net, total: rows.reduce((t, r) => t + r[1], 0) - net, fee, each: (fee + extra) * (1 - ch.charity) };
+  },
+
   planner(s) {
     const u = CT.ui, c = CT.rules.state.country(s), ch = s.choices, town = CT.rules.state.town(s), market = CT.rules.demand.marketFee(s);
     const k = s.priceIndex * CT.rules.state.difficulty(s).costs, living = Math.round(town.living * s.priceIndex);
     const last = s.history[s.history.length - 1];
+    const more = this.more === null ? s.month === 0 : this.more, old = last && last.plan.priority && Object.hasOwn(CT.rules.debrief.priorities, last.plan.priority);
     return `<form id="plan-form" class="wrap two" novalidate><div>
       <section><h2>Your choices for ${CT.monthName(s.month)}</h2>
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
@@ -25,23 +45,25 @@ CT.screens.play = {
         ${s.tier >= 2 ? u.segmented('week', 'Your own week', Object.entries(CT.data.week).map(([id, w]) => ({ value: id, label: w.name })), ch.week, CT.data.week[ch.week].blurb) : ''}
         ${u.range('pay', 'Your own pay', ch.pay, 0, Math.max(60000, ch.pay), 500, CT.money(ch.pay), `Living modestly here costs about ${CT.money(living)}. Paying yourself less wears you down.`)}
         ${u.range('marketing', 'Marketing', ch.marketing, 0, Math.max(10000, ch.marketing), 500, CT.money(ch.marketing), 'Posters, social media and radio spots. The first pesos do the most.')}
+        <details class="fold" id="standing" ${more ? 'open' : ''}><summary><b>Standing arrangements</b><small id="standing-now">${this.standing(s)}</small></summary><div>
         ${u.segmented('insurance', `Liability insurance (<span lang="es">responsabilidad civil</span>)`, Object.entries(c.insurance).map(([id, i]) => ({ value: id, label: `${i.name} ${i.monthly ? CT.money(i.monthly * k) : ''}` })), ch.insurance, c.insurance[ch.insurance].blurb)}
         ${u.segmented('charity', 'Free consults for people who cannot pay', [0, 0.05, 0.1, 0.2].map(v => ({ value: v, label: v ? CT.pct(v) : 'None' })), ch.charity, 'Free care builds trust. It also uses your time and supplies.')}
         ${u.cards('premises', 'Premises', Object.keys(c.premises).map(id => [id, CT.rules.growth.premises(s, id)]).map(([id, p]) => ({ value: id, label: p.name, text: `${p.blurb} Rent ${CT.money(CT.rules.finance.rent(s, id))}.${id !== s.premises ? ` Moving costs ${CT.money(CT.rules.finance.movingCost(s, id))}${CT.rules.law.movedList(s).length ? ', and a new address needs new permits' : ''}.` : ''}` })), ch.premises)}
-        ${u.segmented('maintenance', 'Equipment maintenance', Object.entries(CT.data.maintenance).map(([id, x]) => ({ value: id, label: `${x.name} ${x.rate ? CT.money(CT.rules.equipment.maintenanceCost(s, id)) : ''}` })), ch.maintenance, CT.data.maintenance[ch.maintenance].blurb)}
+        ${u.segmented('maintenance', 'Equipment maintenance', Object.entries(CT.data.maintenance).map(([id, x]) => ({ value: id, label: `${x.name} ${x.rate ? CT.money(CT.rules.equipment.maintenanceCost(s, id)) : ''}` })), ch.maintenance, CT.data.maintenance[ch.maintenance].blurb)}</div></details>
       </section>
       <section id="supplies">${this.supplies(s)}</section>
       <section><h2>Your plan</h2><p>Write it before you run the month. The debrief compares it with what happens.</p>
+        ${old && s.month > 1 ? `<button type="button" class="plain quick" data-act="m-same">Same priority, and expect a month like the last one</button>` : ''}
         ${last && last.reflection ? `<blockquote><p>${u.esc(last.reflection)}</p><footer>You, last month</footer></blockquote>` : ''}
         ${u.cards('priority', 'Main priority', Object.entries(CT.rules.debrief.priorities).filter(([id]) => id !== 'debt' || s.loans.length).map(([id, p]) => ({ value: id, label: p.name, text: p.test + '.' })), s.plan.priority)}
         <div class="pair"><div class="field"><label for="visits">Patients you expect to see</label><input id="visits" name="visits" type="number" inputmode="numeric" min="0" step="1" value="${u.esc(s.plan.visits)}"></div>
-        <div class="field"><label for="cash">Cash you expect at month end</label><input id="cash" name="cash" type="number" step="1" value="${u.esc(s.plan.cash)}"></div></div>
+        <div class="field"><label for="cash">Cash you expect at month end</label><input id="cash" name="cash" type="number" step="1" value="${u.esc(s.plan.cash)}"><button type="button" class="link small" data-act="m-cash">Work it out from my patients</button></div></div>
         <div class="field"><label for="intention">What you are trying to do, and why (optional)</label><textarea id="intention" name="intention" rows="2" maxlength="600">${u.esc(s.plan.intention)}</textarea></div>
         <div class="field"><label for="risk">What could go wrong (optional)</label><textarea id="risk" name="risk" rows="2" maxlength="600">${u.esc(s.plan.risk)}</textarea></div>
         <p id="plan-error" class="error" role="alert"></p>
         <button class="go" type="submit">Run ${CT.MONTHS[s.month % 12]}</button>
       </section></div>
-      <aside><section class="panel" id="known">${this.known(s)}</section></aside></form>`;
+      <aside><section class="panel"><div id="known">${this.known(s)}</div><button class="go" type="submit">Run ${CT.MONTHS[s.month % 12]}</button></section></aside></form>`;
   },
 
   hoursHint(s) {
@@ -58,7 +80,7 @@ CT.screens.play = {
         return `<div class="order"><label for="order-${k}">${D.supplies[k].name}<small>${D.supplies[k].blurb} ${CT.money(D.supplies[k].cost * s.priceIndex * CT.rules.demand.mod(s, 'supplies'))} each, lasts ${D.supplies[k].life} months.</small></label>
           <div><input type="number" id="order-${k}" name="order-${k}" min="0" max="5000" step="1" inputmode="numeric" value="${n || ''}" placeholder="0"><output id="cost-${k}">${n ? CT.money(K.orderCost(s, k, n)) : ''}</output></div>
           <p class="hint">In stock: ${u.num(K.onHand(s, k))}${soon ? `, ${u.num(soon)} of them expiring by ${CT.MONTHS[(s.month + 1) % 12]}` : ''}.${used(k) !== null ? ` Used last month: ${used(k)}.` : ''}</p></div>`; }).join('')}</div>
-        <p id="need" class="hint">${this.need(s)}</p>`}`;
+        <p id="need" class="hint">${this.need(s)}</p><button type="button" class="plain quick" data-act="m-order">Order enough for ${+s.plan.visits > 0 ? 'my forecast' : last ? 'a month like the last one' : '60 patients'}</button>`}`;
   },
   need(s) {
     const n = +s.plan.visits;
@@ -76,13 +98,7 @@ CT.screens.play = {
     return list.length ? `<p><b>Coming up:</b> ${list.join(', and ')}.</p>` : '';
   },
   known(s) {
-    const u = CT.ui, f = CT.rules.finance, c = CT.rules.state.country(s), ch = s.choices, items = f.knownCosts(s, ch);
-    const orders = CT.rules.stock.orders(s, ch).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
-    const loans = f.debtService(s), late = s.opening.cash < 0 ? -s.opening.cash * c.lateRate : 0;
-    const rows = [...items.map(i => [i.label, i.amount]), ['Supply orders', orders], ['Your own pay', ch.pay], ['Loan payments', loans], ['Income tax for last month', s.taxDue], ['Late charges', late]].filter(r => Math.round(r[1]));
-    const U = CT.rules.units, dept = s.units.map(x => { const n = U.expected(s, x, ch) * CT.rules.law.openShare(s); return { income: n * U.price(s, x), cost: n * U.each(s, x) + U.fixed(s, x) }; }), net = dept.reduce((t, x) => t + x.income - x.cost, 0);
-    const total = rows.reduce((t, r) => t + r[1], 0) - net, fee = CT.rules.demand.charged(s, ch), extra = CT.rules.equipment.services(s, ch, 100).reduce((t, x) => t + x.count * x.price, 0) / 100;
-    const each = (fee + extra) * (1 - ch.charity), recent = s.history.slice(-3);
+    const u = CT.ui, c = CT.rules.state.country(s), ch = s.choices, { rows, net, total, fee, each } = this.budget(s), recent = s.history.slice(-3);
     const row = (a, b, k) => `<div class="${k || ''}"><dt>${a}</dt><dd>${b}</dd></div>`;
     let hint = '';
     if (!s.history.length) {
@@ -97,6 +113,19 @@ CT.screens.play = {
       <button type="button" class="link" data-act="view" data-view="finances">Borrow or repay in Finances</button>`;
   },
 
+  act(s, a) {
+    const last = s.history[s.history.length - 1], p = s.plan, again = id => { const y = scrollY; CT.app.changed(); scrollTo(0, y); document.getElementById(id)?.focus({ preventScroll: true }); };
+    if (s.phase !== 'plan') return;
+    if (a === 'm-same' && last) { p.priority = last.plan.priority === 'debt' && !s.loans.length ? 'grow' : last.plan.priority; p.visits = String(Math.round(last.result.seen)); p.cash = String(this.cashFor(s, last.result.seen)); again('visits'); }
+    if (a === 'm-cash') { if (!(+p.visits > 0)) { document.getElementById('plan-error').textContent = 'Write how many patients you expect first.'; return document.getElementById('visits').focus(); } p.cash = String(this.cashFor(s, +p.visits)); again('cash'); }
+    if (a === 'm-order') {
+      const n = +p.visits > 0 ? +p.visits : last ? last.result.seen : 60, need = CT.rules.stock.need(s, s.choices, n * 1.1);
+      for (const k of CT.rules.stock.items(s)) s.choices.order[k] = Math.max(0, Math.ceil((need[k] || 0) - CT.rules.stock.onHand(s, k)));
+      const total = CT.rules.stock.orders(s, s.choices).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
+      CT.ui.say(total ? `Order written: ${CT.money(total)}. It includes a tenth more than you expect to use.` : 'You already have enough in stock.');
+      again('need');
+    }
+  },
   input(s, el) {
     const k = el.name, ch = s.choices, out = document.getElementById(k + '-out'), hint = document.getElementById(k + '-hint');
     if (k in s.plan) {
@@ -119,10 +148,11 @@ CT.screens.play = {
     if (k === 'week') hint.textContent = CT.data.week[ch.week].blurb;
     if (k === 'maintenance') hint.textContent = CT.data.maintenance[ch.maintenance].blurb;
     if (['days', 'hours', 'premises', 'week'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
+    document.getElementById('standing-now').textContent = this.standing(s);
     document.getElementById('known').innerHTML = this.known(s);
   },
   submit(s) {
-    const p = s.plan, bad = (id, text) => { document.getElementById('plan-error').textContent = text; (document.getElementById(id) || document.querySelector(`[name=${id}]`)).focus(); };
+    const p = s.plan, bad = (id, text) => { document.getElementById('plan-error').textContent = text; if (id === 'premises') document.getElementById('standing').open = true; (document.getElementById(id) || document.querySelector(`[name=${id}]`)).focus(); };
     const place = CT.rules.growth.place(s, s.choices.premises), doctors = CT.rules.team.of(s, 'doctor').length;
     if (s.staff.length > place.people) return bad('premises', `Your team of ${s.staff.length} does not fit in those premises, which hold ${place.people}.`);
     if (doctors && s.choices.premises !== s.premises && doctors + 1 > place.rooms) return bad('premises', 'Those premises do not have enough consulting rooms for your doctors.');
