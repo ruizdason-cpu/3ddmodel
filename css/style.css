@@ -185,3 +185,9 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .fold > .scroll { padding: 6px 18px 0; } .fold td, .fold th { font-size: 15px; }
 @media (min-width: 861px) { aside .panel { padding-bottom: 0; } aside .panel::after { content: ""; display: block; height: 22px; } aside .panel .go { position: sticky; bottom: 14px; box-shadow: 0 0 0 14px var(--tint); } }
 #town-info { margin-bottom: 18px; }
+
+/* The town */
+.paper { border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 2px 12px; margin-bottom: 18px; } .paper header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 6px; } .paper header b { font: 700 20px/1.2 Georgia, "Times New Roman", serif; } .paper header span { font-size: 14px; color: var(--soft); }
+.paper ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px 28px; } .paper li { font: 16px/1.35 Georgia, "Times New Roman", serif; } .paper li:first-child { font-weight: 700; }
+.around article { border-left: 5px solid var(--gold); padding: 2px 0 2px 20px; margin-bottom: 26px; } .around .field { margin-bottom: 8px; } .around .tm { max-width: 420px; }
+.sums dd { flex: none; }

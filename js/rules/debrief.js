@@ -122,6 +122,8 @@ CT.rules.debrief = {
     for (const i of CT.rules.law.practices(state)) if (x[i.id] && x[i.id] !== y[i.id]) out.push(`changed ${i.name.toLowerCase()} to ${i.options[y[i.id]].name.toLowerCase()}`);
     const papers = -b.ledger.filter(l => l.cat === 'permits').reduce((t, l) => t + l.amount, 0);
     if (papers) out.push(`spent ${CT.money(papers)} on permits`);
+    if (y.stance && y.stance !== 'usual' && x.stance !== y.stance) out.push('changed how you answered the situation in town');
+    if (y.answer && x.answer !== y.answer) out.push(y.answer === 'ignore' ? 'stopped answering your competitor' : 'answered your competitor');
     if (x.week && x.week !== y.week) out.push(`changed your week to ${CT.data.week[y.week].name.toLowerCase()}`);
     const un = a.result.units ? a.result.units.length : 0, um = b.result.units ? b.result.units.length : 0;
     if (um > un) out.push(`opened ${um - un === 1 ? 'a department' : um - un + ' departments'}`); else if (um < un) out.push('closed a department');

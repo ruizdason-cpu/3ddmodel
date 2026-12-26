@@ -85,6 +85,7 @@ CT.rules.growth = {
     if (move) {
       const fee = CT.rules.demand.marketFee(state);
       state.config.town = p.town;
+      CT.rules.local.moved(state);
       state.panel *= 0.3; state.reputation = 30 + (state.reputation - 30) * 0.65;
       for (const x of state.staff.slice()) if (x.morale < 55 && CT.rules.random.next(state) < 0.6) { T.leave(state, x, 'Final pay for ' + x.name); stay.push(x.name); }
       state.choices.fee = Math.max(state.choices.fee, Math.round(state.choices.fee * CT.rules.demand.marketFee(state) / fee / 10) * 10);

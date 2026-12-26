@@ -103,7 +103,7 @@ CT.rules.finance = {
   },
 
   // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
-  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste', 'units'],
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste', 'units', 'local'],
 
   rent(state, premises) {
     return CT.rules.state.town(state).rent * CT.rules.state.country(state).premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent')) * CT.rules.growth.tier(state).rent * CT.rules.politics.factor(state, 'rent');
@@ -122,6 +122,7 @@ CT.rules.finance = {
       ...CT.rules.team.costs(state, ch),
       { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
+    items.push(...CT.rules.local.costs(state, ch));
     if (state.project) items.push({ cat: 'project', label: 'New building: monthly payment', amount: CT.rules.growth.installment(state) });
     if (ch.premises !== state.premises) items.push({ cat: 'moving', label: 'Moving premises', amount: this.movingCost(state, ch.premises) });
     return items.map(i => ({ ...i, amount: Math.round(i.amount) })).filter(i => i.amount);

@@ -6,7 +6,7 @@ CT.rules.demand = {
 
   marketFee(state) { return Math.round(CT.rules.state.town(state).fee * state.priceIndex / 5) * 5; },
   mod(state, target) { return state.mods.filter(m => m.target === target).reduce((f, m) => f * m.factor, 1) * CT.rules.politics.factor(state, target) * (target === 'supplies' ? CT.rules.towns.fx(state, 'supplies') : 1); },
-  charged(state, ch) { return ch.fee * this.mod(state, 'fee'); },
+  charged(state, ch) { return ch.fee * this.mod(state, 'fee') * CT.rules.local.fee(state, ch); },
 
   priceFactor(state, fee) {
     const t = CT.rules.state.town(state);
@@ -26,12 +26,13 @@ CT.rules.demand = {
     const season = neutral.season ? 1 : c.season[state.month % 12] * CT.rules.towns.season(state);
     const all = neutral.mods ? 1 : this.mod(state, 'all');
     const fresh = neutral.mods ? 1 : this.mod(state, 'new');
+    const L = CT.rules.local, pull = neutral.rival ? { new: 0, back: 0 } : L.pull(state, ch), now = neutral.local ? { new: 1, all: 1 } : { new: L.fx(state, ch, 'new'), all: L.fx(state, ch, 'all') };
     const team = neutral.team ? { rec: 0, nurse: 0, admin: 0 } : { admin: CT.rules.team.support(state, ch, 'administrator'), rec: CT.rules.team.support(state, ch, 'receptionist'), nurse: CT.rules.team.support(state, ch, 'nurse') };
     const appeal = neutral.equipment ? 0 : CT.rules.equipment.appeal(state);
     const space = CT.clamp(1 - state.panel / (t.municipality * 0.25), 0.2, 1);   // small towns run out of new people
     const words = state.panel * this.REFERRALS * (1 + K.sum(state, 'referrals')) * state.reputation / 60;
-    const newcomers = (t.flow * CT.rules.growth.tier(state).flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers')) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'new')) * (neutral.units ? 1 : 1 + CT.rules.units.sum(state, 'newcomers'));
-    const returning = state.panel * this.RETURN_RATE * Math.sqrt(price) * Math.min(1, 0.6 + 0.4 * access) * season * all * (1 + 0.1 * team.rec) * (1 + 0.17 * team.nurse) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'back'));
+    const newcomers = (t.flow * CT.rules.growth.tier(state).flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers')) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'new')) * now.new * now.all * (1 - pull.new) * (neutral.units ? 1 : 1 + CT.rules.units.sum(state, 'newcomers'));
+    const returning = state.panel * this.RETURN_RATE * Math.sqrt(price) * Math.min(1, 0.6 + 0.4 * access) * season * all * (1 + 0.1 * team.rec) * (1 + 0.17 * team.nurse) * (neutral.town ? 1 : CT.rules.towns.fx(state, 'back')) * now.all * (1 - pull.back);
     return { newcomers, returning, total: newcomers + returning };
   },
 
@@ -40,7 +41,7 @@ CT.rules.demand = {
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
     const own = ch.days * ch.hours * CT.rules.units.week(state, ch).own * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
     const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
-    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity') * CT.rules.law.paperTime(state, ch) * (1 - CT.rules.students.time(state, ch)) * CT.rules.law.openShare(state));
+    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity') * CT.rules.local.fx(state, ch, 'capacity') * CT.rules.law.paperTime(state, ch) * (1 - CT.rules.students.time(state, ch)) * CT.rules.law.openShare(state));
   },
   // Visits an hour for each doctor.
   speed(state, ch) {
@@ -70,7 +71,7 @@ CT.rules.demand = {
       - Math.max(0, week - 36) * 0.62 + Math.max(0, 36 - week) * 0.3
       - Math.max(0, Math.min(use, 1.5) - 0.8) * 42 * (1 - K.sum(state, 'boundaries')) - short * 15
       + 2 * CT.rules.team.support(state, ch, 'receptionist') + 1.5 * CT.rules.team.support(state, ch, 'nurse') + 3.5 * CT.rules.team.support(state, ch, 'administrator') - Math.min(6, state.staff.length) * 0.8 - Math.max(0, state.staff.length - 6) * 0.4
-      + CT.rules.units.week(state, ch).energy - CT.rules.units.yours(state).length * 0.9 - (state.units.length - CT.rules.units.yours(state).length) * 0.25 - (state.project ? 1.5 : 0) + state.students.length * CT.rules.students.style(state, ch).energy
+      + CT.rules.local.energy(state, ch) + CT.rules.units.week(state, ch).energy - CT.rules.units.yours(state).length * 0.9 - (state.units.length - CT.rules.units.yours(state).length) * 0.25 - (state.project ? 1.5 : 0) + state.students.length * CT.rules.students.style(state, ch).energy
       + (ch.pay > need * 1.5 ? 2 : 0) + K.sum(state, 'recovery') + (state.staff.length > 1 ? K.sum(state, 'selfrun') : 0);
   },
 
@@ -87,6 +88,8 @@ CT.rules.demand = {
     add('equipment', 'Your equipment', 'Patients who come because of what you can offer.', base - this.wanted(state, ch, { equipment: 1 }).total);
     add('units', 'Your departments', 'People who come for a department and stay as your patients.', base - this.wanted(state, ch, { units: 1 }).total);
     add('town', CT.rules.state.town(state).name, CT.rules.towns.traits(CT.rules.state.town(state)).filter(t => t.fx.new || t.fx.back).map(t => t.name).join(', ') + '.', base - this.wanted(state, ch, { town: 1 }).total);
+    if (CT.rules.local.now(state)) add('local', CT.rules.local.now(state).name, `Your answer: ${CT.rules.local.stance(state, ch).label.toLowerCase()}.`, base - this.wanted(state, ch, { local: 1 }).total);
+    if (state.rival) add('rival', state.rival.name, 'Patients who went to your competitor.', base - this.wanted(state, ch, { rival: 1 }).total);
     add('season', 'Time of year', `Outside your control, but predictable.`, base - this.wanted(state, ch, { season: 1 }).total);
     const names = [...new Set([...state.mods.filter(m => m.target === 'new' || m.target === 'all').map(m => m.label), ...state.politics.policies.filter(p => { const f = CT.rules.politics.policy(p.id).f; return f.new || f.all; }).map(p => CT.rules.politics.policy(p.id).name)])];
     add('mods', 'Recent events', names.join(', ') + '.', base - this.wanted(state, ch, { mods: 1 }).total);

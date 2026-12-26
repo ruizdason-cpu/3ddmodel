@@ -2,7 +2,7 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {
@@ -38,6 +38,7 @@ CT.screens.play = {
     const last = s.history[s.history.length - 1];
     const more = this.more === null ? s.month === 0 : this.more, old = last && last.plan.priority && Object.hasOwn(CT.rules.debrief.priorities, last.plan.priority);
     return `<form id="plan-form" class="wrap two" novalidate><div>
+      ${CT.screens.local.render(s)}
       <section><h2>Your choices for ${CT.monthName(s.month)}</h2>
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
         <div class="pair">${u.segmented('days', 'Days a week', [4, 5, 6, 7].map(v => ({ value: v, label: v })), ch.days)}
@@ -142,6 +143,7 @@ CT.screens.play = {
     }
     if (k === 'delegate') { ch.delegate = el.checked; document.getElementById('supplies').innerHTML = this.supplies(s); document.getElementById('known').innerHTML = this.known(s); document.querySelector('[name=delegate]').focus(); return; }
     if (!(k in ch)) return;
+    if (k === 'stance' || k === 'answer') { ch[k] = el.value; CT.screens.local.input(s, k); document.getElementById('hours-hint').textContent = this.hoursHint(s); document.getElementById('known').innerHTML = this.known(s); return; }
     ch[k] = ['premises', 'insurance', 'maintenance', 'week'].includes(k) ? el.value : +el.value;
     if (out) out.textContent = k === 'hours' ? ch.hours : CT.money(ch[k]);
     if (k === 'insurance') hint.textContent = CT.rules.state.country(s).insurance[ch.insurance].blurb;

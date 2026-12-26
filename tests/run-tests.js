@@ -220,7 +220,7 @@ test('profit sharing skips the first year and is paid in June, also to people wh
   const paid = [];
   while (s.month < 31) {
     if (s.month === 26) s.staff = [];
-    s.cash = 300000; s.opening.cash = 300000; s.panel = Math.max(s.panel, 500); s.staff.forEach(p => { p.morale = 80; });
+    s.cash = 300000; s.opening.cash = 300000; s.panel = Math.max(s.panel, 500); s.energy = 80; s.equipment.forEach(e => { e.broken = false; e.condition = 90; }); s.staff.forEach(p => { p.morale = 80; });
     M.run(s); const x = s.history[s.history.length - 1]; if (x.result.sharing) paid.push([x.month, x.result.sharing]);
     M.next(s); skip(s);
     if (s.month === 24) assert(s.sharingDue && s.sharingDue.people.length >= 1);
@@ -601,6 +601,28 @@ test('every town has advantages, drawbacks and effects the rules use', () => {
   const far = fresh(cfg({ town: 'cienegas' }), 1), near = fresh(cfg({ town: 'cepeda' }), 1);
   assert(CT.rules.stock.orderCost(far, 'basics', 10) > CT.rules.stock.orderCost(near, 'basics', 10), 'far towns pay more for supplies');
   const p = fresh(cfg({ town: 'parras' }), 1); p.month = 7; const august = CT.rules.demand.wanted(p, p.choices).total; p.month = 8; assert(august > CT.rules.demand.wanted(p, p.choices).total, 'harvest');
+});
+
+test('situations in town come with a warning, last for months and answer to choices', () => {
+  const L = CT.rules.local, D = CT.rules.demand;
+  for (const [id, x] of Object.entries(CT.data.situations)) {
+    assert(x.stances.length === 3 && x.stances[0].id === 'usual' && !x.stances[0].cost, id);
+    const s = fresh(cfg({ town: 'monclova' }), 4); s.local.now = { id, since: 0, until: 3 };
+    const seen = x.stances.map(st => { s.choices.stance = st.id; const e = D.energyChange(s, s.choices, 0.5); return [D.wanted(s, s.choices).total, D.capacity(s, s.choices), e, st.cost || 0, st.rep || 0, st.team || 0].join(); });
+    assert(new Set(seen).size === 3, id + ' has answers that do the same');
+  }
+  let n = 0, soon = 0;
+  for (let seed = 1; seed < 6; seed++) { const s = S.create(cfg({ town: 'parras' }), seed); s.cash = s.opening.cash = 5e6; for (let i = 0; i < 160 && s.month < 40 && s.phase !== 'over'; i++) { const before = s.local.soon; step(s); assert(!S.problem(s), S.problem(s)); s.cash = Math.max(s.cash, 1e6); s.law.next.health = s.law.next.city = s.law.next.data = 99; if (s.local.now && before === s.local.now.id) soon++; if (s.local.now && s.local.now.since === s.month && s.phase === 'plan') n++; assert(s.local.news.length >= 3); } }
+  assert(n > 5 && soon > 5, `situations started: ${n}, announced: ${soon}`);
+});
+
+test('a rival takes patients, reacts to answers, and can close', () => {
+  const L = CT.rules.local, D = CT.rules.demand, s = fresh(cfg({ town: 'torreon' }), 4), before = D.wanted(s, s.choices).total;
+  s.rival = { type: 'cheap', name: 'Consultorio Express', since: 0, power: 60 }; assert(D.wanted(s, s.choices).total < before);
+  const dear = { ...s.choices, fee: s.choices.fee * 1.3 }; assert(L.pull(s, dear).new > L.pull(s, s.choices).new, 'a discount clinic hurts expensive doctors more');
+  assert(!L.answers(s).some(a => a.id === 'friends'), 'a discount clinic does not cooperate');
+  s.choices.answer = 'price'; assert(Math.abs(D.charged(s, s.choices) - s.choices.fee * 0.92) < 0.01);
+  s.reputation = 90; for (let i = 0; i < 30 && s.rival; i++) { s.month++; L.close(s, s.choices, 90); } assert(!s.rival && s.rivalNext > s.month, 'a good clinic outlasts a rival');
 });
 
 let failed = 0;

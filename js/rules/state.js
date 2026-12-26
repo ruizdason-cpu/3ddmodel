@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 7,
+  VERSION: 8,
   country(state) { return CT.data.countries[state.config.country]; },
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
@@ -39,6 +39,8 @@ CT.rules.state = {
     state.politics = CT.rules.politics.blank(state);
     state.milestones.push({ month: 0, text: 'Opened ' + config.clinic + ' in ' + town.name });
     state.law = CT.rules.law.blank(state);
+    CT.rules.local.blank(state);
+    state.local.news = [`${config.clinic} opens its doors`, 'City hall says that the potholes are temporary', 'Bakery sells out of rosca before noon'];
     this.equip(state, 100);
     if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
     if (config.family) CT.rules.finance.makeLoan(state, 'family', config.family, 24, 0);
@@ -55,7 +57,7 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromSix(this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s)))))); },
+  upgrade(s) { return this.fromSeven(this.fromSix(this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s))))))); },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -126,6 +128,15 @@ CT.rules.state = {
     return s;
   },
 
+  // Adds the town around the clinic.
+  fromSeven(s) {
+    if (!s || s.version !== 7 || !s.config || !Array.isArray(s.notices) || !s.choices || !this.town(s) || typeof s.month !== 'number') return s;
+    s.version = 8;
+    CT.rules.local.blank(s);
+    if (s.phase !== 'over') s.notices.push('New in the game: every town now has its own advantages and drawbacks, situations that last for months, a newspaper and, sooner or later, a competitor.');
+    return s;
+  },
+
   // Snapshot at the start of a month, and a blank plan.
   open(state) {
     state.ledger = [];
@@ -180,6 +191,9 @@ CT.rules.state = {
     if (!obj(P) || !obj(P.gov) || !obj(P.next) || !offices.every(k => person(P.gov[k]) && num(P.next[k])) || !Array.isArray(P.policies) || !P.policies.every(p => obj(p) && Object.hasOwn(X.policies, p.id) && num(p.since) && num(p.until)) ||
       !Array.isArray(P.coming) || !P.coming.every(c => person(c) && offices.includes(c.office) && num(c.month) && policy(c.policy)) || P.race !== null && !(obj(P.race) && offices.includes(P.race.office) && num(P.race.month) && num(P.race.polls) && person(P.race.a) && person(P.race.b) && policy(P.race.a.policy) && policy(P.race.b.policy) && [null, 'a', 'b'].includes(P.race.backed))) return 'This save has damaged politics.';
     if (s.event && s.event.vars !== undefined && !(obj(s.event.vars) && Object.values(s.event.vars).every(v => typeof v === 'string'))) return 'This save has a damaged event.';
+    const N = s.local, R = CT.data.rivals, sit = id => id === null || Object.hasOwn(CT.data.situations, id);
+    if (!obj(N) || !num(N.next) || !sit(N.soon) || !(N.now === null || obj(N.now) && N.now.id !== null && sit(N.now.id) && num(N.now.since) && num(N.now.until)) || !obj(N.seen) || !Array.isArray(N.news) || !num(s.rivalNext) || !Object.hasOwn(R.answers, ch.answer) || typeof ch.stance !== 'string' ||
+      s.rival !== null && !(obj(s.rival) && Object.hasOwn(R.types, s.rival.type) && R.places[s.rival.type].includes(s.rival.name) && num(s.rival.since) && num(s.rival.power))) return 'This save has damaged town news.';
     if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
     if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';
     return '';
