@@ -2,6 +2,7 @@
 CT.rules.month = {
   run(state) {
     if (state.phase !== 'plan') return;
+    CT.rules.consult.simulate(state);   // the default for a patient you did not see yourself
     const f = CT.rules.finance, d = CT.rules.demand, c = CT.data.countries.MX;
     const ch = { ...state.choices, order: { ...state.choices.order } }, diff = CT.rules.state.difficulty(state);
     const known = f.knownCosts(state, ch), team = CT.rules.team, stock = CT.rules.stock;
@@ -64,7 +65,7 @@ CT.rules.month = {
 
     // People
     const need = CT.rules.state.town(state).living * state.priceIndex;
-    const keep = 0.12 + 0.0042 * satisfaction, leave = 0.055 + Math.max(0, 65 - satisfaction) * 0.0025 + Math.max(0, use - 1) * 0.08;
+    const keep = 0.12 + 0.0042 * satisfaction, leave = (0.055 + Math.max(0, 65 - satisfaction) * 0.0025 + Math.max(0, use - 1) * 0.08) * (1 - CT.rules.skills.sum(state, 'loyal'));
     state.panel = Math.max(0, state.panel * (1 - Math.min(0.5, leave)) + newSeen * keep);
     state.reputation = CT.clamp(state.reputation + (satisfaction - state.reputation) * 0.09, 0, 100);
     state.energy = CT.clamp(state.energy + d.energyChange(state, ch, use), 0, 100);
@@ -94,6 +95,9 @@ CT.rules.month = {
     if (state.ended) state.warnings = []; else CT.rules.consult.warn(state);
     record.warnings = state.warnings.slice();
     record.review = CT.rules.debrief.review(record);
+    record.xp = CT.rules.skills.forMonth(record);
+    record.xp.forEach(x => CT.rules.skills.earn(state, x.n));
+    if (state.consult) record.xp.push({ label: state.consult.how === 'seen' ? 'A visit you did yourself' : 'A simulated visit', n: state.consult.review.xp });
     state.phase = 'debrief';
   },
 
@@ -125,7 +129,7 @@ CT.rules.month = {
     state.event = id ? CT.rules.events.open(state, id) : null;
     state.cases.risk = Math.max(0, state.cases.risk - CT.data.consult.risk.decay);
     state.consult = CT.rules.consult.open(state);
-    state.phase = id ? 'event' : state.consult ? 'consult' : 'plan';
+    state.phase = id ? 'event' : 'plan';
   },
 
   close(state) { state.ended = { type: 'closed', month: state.month }; state.phase = 'over'; }

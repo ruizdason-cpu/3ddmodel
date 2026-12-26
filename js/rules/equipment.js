@@ -34,13 +34,14 @@ CT.rules.equipment = {
   winter(state) { return [10, 11, 0, 1].includes(state.month % 12); },
   // How many of each service patients would use this month, before supplies run short.
   services(state, ch, visits) {
-    const nurse = Math.min(1, CT.rules.team.support(state, ch, 'nurse'));
+    const nurse = Math.min(1, CT.rules.team.support(state, ch, 'nurse')), K = CT.rules.skills;
+    const price = p => Math.round(this.localPrice(state, p) * (1 + K.sum(state, 'prices')) / 5) * 5;
     const list = state.equipment.filter(e => !e.broken && CT.data.equipment[e.type].service).map(e => {
       const s = CT.data.equipment[e.type].service;
-      return { name: s.name, supply: s.supply, price: this.localPrice(state, s.price), count: visits * s.share * (this.winter(state) && s.winter ? s.winter : 1) * (s.nurse ? 0.5 + 0.5 * nurse : 1) };
+      return { name: s.name, supply: s.supply, price: price(s.price), count: visits * s.share * (1 + K.sum(state, 'services')) * (this.winter(state) && s.winter ? s.winter : 1) * (s.nurse ? 0.5 + 0.5 * nurse : 1) };
     });
     const inj = CT.data.supplies.injectables;
-    list.push({ name: 'Injections', supply: 'injectables', price: this.localPrice(state, inj.price), count: visits * inj.perVisit });
+    list.push({ name: 'Injections', supply: 'injectables', price: price(inj.price), count: visits * inj.perVisit });
     return list;
   },
 
@@ -50,7 +51,7 @@ CT.rules.equipment = {
     for (const e of state.equipment) {
       if (e.broken) continue;
       const info = CT.data.equipment[e.type];
-      e.condition = Math.max(0, e.condition - info.wear * m.wear * (0.6 + 0.6 * Math.min(use, 1.2)));
+      e.condition = Math.max(0, e.condition - info.wear * m.wear * (1 - CT.rules.skills.sum(state, 'wear')) * (0.6 + 0.6 * Math.min(use, 1.2)));
       const worn = 1 - e.condition / 100;
       if (CT.rules.random.next(state) < (0.003 + 0.26 * worn * worn) * m.risk) {
         e.broken = true;

@@ -57,7 +57,7 @@ CT.rules.events = {
     state.event.result = this.text(state, hit.result);
     state.event.notes = notes;
     state.eventSeen[ev.id] = state.month;
-    state.phase = state.consult && !state.consult.done ? 'consult' : 'plan';
+    state.phase = 'plan';
   },
 
   apply(state, ev, fx) {
@@ -82,7 +82,8 @@ CT.rules.events = {
       }
     }
     if (fx.rep) { state.reputation = CT.clamp(state.reputation + fx.rep, 0, 100); notes.push(`Reputation ${fx.rep > 0 ? '+' : '−'}${Math.abs(fx.rep)}`); }
-    if (fx.energy) { state.energy = CT.clamp(state.energy + fx.energy, 0, 100); notes.push(`Energy ${fx.energy > 0 ? '+' : '−'}${Math.abs(fx.energy)}`); }
+    const energy = fx.energy < 0 ? Math.min(-1, Math.round(fx.energy * (1 - CT.rules.skills.sum(state, 'calm')))) : fx.energy;
+    if (energy) { state.energy = CT.clamp(state.energy + energy, 0, 100); notes.push(`Energy ${energy > 0 ? '+' : '−'}${Math.abs(energy)}`); }
     if (fx.risk) { state.cases.risk = CT.clamp(state.cases.risk + fx.risk, 0, CT.data.consult.risk.end - 1); notes.push(`Legal risk ${fx.risk > 0 ? '+' : '−'}${Math.abs(fx.risk)}`); }
     if (fx.panel) { state.panel = Math.max(0, state.panel * (1 + fx.panel)); notes.push(fx.panel > 0 ? 'More regular patients' : 'Fewer regular patients'); }
     for (const [key, id] of [['staff', state.event?.who], ['other', state.event?.other]]) {

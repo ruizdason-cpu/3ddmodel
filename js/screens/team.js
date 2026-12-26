@@ -4,7 +4,7 @@ CT.screens.team = {
 
   render(s) {
     const u = CT.ui, T = CT.rules.team, d = CT.data.staff, open = s.phase === 'plan', place = d.places[s.choices.premises], week = T.legalWeek(s);
-    const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : 'debrief'} first. You can hire and manage people when you plan.`}</p>`;
+    const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can hire and manage people when you plan.`}</p>`;
     const total = s.staff.reduce((t, p) => t + p.salary + T.social(s, p.salary), 0);
     return `<div class="wrap"><h2>Team</h2>${lock}
       <p>${s.staff.length ? `You employ ${s.staff.length} of the ${place.people} people your premises can hold. They cost <b>${CT.money(total)}</b> a month with contributions.` : `You work alone. Your premises can hold ${place.people} employees.`}
@@ -21,7 +21,7 @@ CT.screens.team = {
   person(s, p, open) {
     const u = CT.ui, T = CT.rules.team, role = CT.data.staff.roles[p.role], market = T.market(s, p.role, p.skill), id = +p.id;
     const gap = p.salary / market - 1, idle = p.role === 'doctor' && !T.doctorsWorking(s, s.choices).includes(p);
-    const trial = T.onTrial(s, p), cost = CT.money(CT.data.staff.trainingCost * s.priceIndex);
+    const trial = T.onTrial(s, p), cost = CT.money(T.trainingCost(s));
     return `<article class="person"><div class="p-who"><h3>${u.esc(p.name)}</h3><p>${role.name}, ${s.month === p.hired ? 'first month' : u.num(s.month - p.hired) + ' months with you'}</p>
         <p><b>${CT.money(p.salary)}</b> a month, ${CT.money(p.salary + T.social(s, p.salary))} with contributions. ${gap < -0.05 ? `Others here pay about ${CT.money(market)} for this skill.` : gap > 0.05 ? 'That is above the local market.' : 'That is the going rate.'}</p>
         ${p.known ? `<p>${T.reference(p).replace('References are', 'Track record:').replace(': excellent:', ': excellent,')}</p>` : ''}
@@ -29,7 +29,7 @@ CT.screens.team = {
         ${idle ? `<p class="error">Cannot see patients: there is no free consulting room with a working exam room set.</p>` : ''}${p.unhappy ? '<p class="error">Thinking of leaving.</p>' : ''}</div>
       <div class="p-meters">${this.meter('Skill', p.skill * 10)}${this.meter('Morale', p.morale, p.morale < 40)}${this.meter('Burnout', p.burnout, p.burnout > 60)}</div>
       ${open ? `<div class="p-act"><button type="button" class="plain" data-act="talk" data-id="${id}" ${p.talked === s.month ? 'disabled' : ''}>${p.talked === s.month ? 'You talked this month' : 'Talk one to one'}</button>
-        <button type="button" class="plain" data-act="train" data-id="${id}" ${T.canTrain(s, p) && s.cash >= CT.data.staff.trainingCost * s.priceIndex ? '' : 'disabled'}>Train for ${cost}</button>
+        <button type="button" class="plain" data-act="train" data-id="${id}" ${T.canTrain(s, p) && s.cash >= T.trainingCost(s) ? '' : 'disabled'}>Train for ${cost}</button>
         ${p.leave ? `<button type="button" class="plain" data-act="rest" data-id="${id}" ${T.mustRest(s, p) ? 'disabled' : ''}>${T.mustRest(s, p) ? 'Vacation cannot wait' : p.off ? 'Cancel this month\'s vacation' : 'Give vacation this month'}</button>` : ''}
         <form class="money-form" data-raise="${id}"><label for="raise-${id}">New salary</label><div><input type="number" id="raise-${id}" min="${p.salary}" step="100" value="${Math.round(Math.max(p.salary * 1.05, market) / 100) * 100}"><button type="submit">Raise</button></div></form>
         <button type="button" class="link" data-act="dismiss" data-id="${id}">Dismiss (${trial ? 'on trial, ' + CT.money(T.severance(s, p)) : CT.money(T.severance(s, p))})</button></div>` : ''}</article>`;

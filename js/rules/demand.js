@@ -10,15 +10,15 @@ CT.rules.demand = {
 
   priceFactor(state, fee) {
     const t = CT.rules.state.town(state);
-    return 2 / (1 + Math.exp(t.priceSense * (fee / (t.fee * state.priceIndex) - 1)));
+    return 2 / (1 + Math.exp(t.priceSense * (1 - CT.rules.skills.sum(state, 'price')) * (fee / (t.fee * state.priceIndex) - 1)));
   },
 
   // Expected visits before luck. `neutral` switches single causes off so the debrief can measure them.
   wanted(state, ch, neutral) {
     neutral = neutral || {};
-    const c = CT.data.countries.MX, t = CT.rules.state.town(state), d = CT.rules.state.difficulty(state);
+    const c = CT.data.countries.MX, t = CT.rules.state.town(state), d = CT.rules.state.difficulty(state), K = CT.rules.skills;
     const price = neutral.price ? 1 : this.priceFactor(state, this.charged(state, ch));
-    const adverts = neutral.marketing ? 0 : t.marketing * (1 - Math.exp(-ch.marketing / (2600 * state.priceIndex)));
+    const adverts = neutral.marketing ? 0 : t.marketing * (1 - Math.exp(-ch.marketing / (2600 * state.priceIndex))) * (1 + K.sum(state, 'adverts'));
     const aware = 0.42 + 0.0085 * state.reputation + adverts;
     const week = ch.days * ch.hours;
     const access = neutral.hours ? 1 : Math.min(1.06, 0.5 + 0.5 * week / 40) * (ch.days >= 6 ? 1.06 : 1);
@@ -29,14 +29,14 @@ CT.rules.demand = {
     const team = neutral.team ? { rec: 0, nurse: 0, admin: 0 } : { admin: CT.rules.team.support(state, ch, 'administrator'), rec: CT.rules.team.support(state, ch, 'receptionist'), nurse: CT.rules.team.support(state, ch, 'nurse') };
     const appeal = neutral.equipment ? 0 : CT.rules.equipment.appeal(state);
     const space = CT.clamp(1 - state.panel / (t.municipality * 0.25), 0.2, 1);   // small towns run out of new people
-    const words = state.panel * this.REFERRALS * state.reputation / 60;
-    const newcomers = (t.flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space;
+    const words = state.panel * this.REFERRALS * (1 + K.sum(state, 'referrals')) * state.reputation / 60;
+    const newcomers = (t.flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers'));
     const returning = state.panel * this.RETURN_RATE * Math.sqrt(price) * Math.min(1, 0.6 + 0.4 * access) * season * all * (1 + 0.1 * team.rec) * (1 + 0.17 * team.nurse);
     return { newcomers, returning, total: newcomers + returning };
   },
 
   capacity(state, ch) {
-    const tired = state.energy < 20 ? 0.7 : state.energy < 40 ? 0.9 : 1;
+    const tired = state.energy < 20 ? 0.7 : state.energy < 40 && !CT.rules.skills.sum(state, 'steady') ? 0.9 : 1;
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
     const own = ch.days * ch.hours * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
     const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
@@ -45,7 +45,7 @@ CT.rules.demand = {
   // Visits an hour for each doctor.
   speed(state, ch) {
     const T = CT.rules.team;
-    return this.VISITS_PER_HOUR + 0.4 * T.support(state, ch, 'receptionist') + 0.45 * T.support(state, ch, 'nurse') + (CT.rules.equipment.has(state, 'computer') ? CT.data.equipment.computer.speed : 0);
+    return this.VISITS_PER_HOUR + 0.4 * T.support(state, ch, 'receptionist') + 0.45 * T.support(state, ch, 'nurse') + (CT.rules.equipment.has(state, 'computer') ? CT.data.equipment.computer.speed : 0) + CT.rules.skills.sum(state, 'speed');
   },
 
   satisfaction(state, ch, use) {
@@ -54,7 +54,7 @@ CT.rules.demand = {
     const docs = CT.rules.team.doctorsWorking(state, ch), clinical = docs.reduce((t, p) => t + p.skill, s.clinical) / (docs.length + 1);
     const others = state.staff.filter(p => p.role === 'receptionist' || p.role === 'nurse');
     const service = others.length ? others.reduce((t, p) => t + (p.skill - 3.5) * 1.1 + (p.morale - 55) * 0.08, 0) / Math.sqrt(others.length) : 0;
-    return CT.clamp(48 + clinical * 2 + s.people * 2.2 + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
+    return CT.clamp(48 + clinical * 2 + s.people * 2.2 + CT.rules.skills.sum(state, 'satisfaction') + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
       - Math.max(0, use - 0.85) * 60
       - Math.max(0, 45 - state.energy) * 0.5
       - Math.max(0, ratio - 1) * 30 + Math.max(0, 1 - ratio) * 8
@@ -62,14 +62,14 @@ CT.rules.demand = {
   },
 
   energyChange(state, ch, use) {
-    const week = ch.days * ch.hours, t = CT.rules.state.town(state);
+    const week = ch.days * ch.hours, t = CT.rules.state.town(state), K = CT.rules.skills;
     const need = t.living * state.priceIndex;
     const short = Math.max(0, 1 - ch.pay / need);
     return 5 + (state.skills.resilience - 5) * 0.9
       - Math.max(0, week - 36) * 0.62 + Math.max(0, 36 - week) * 0.3
-      - Math.max(0, Math.min(use, 1.5) - 0.8) * 42 - short * 15
+      - Math.max(0, Math.min(use, 1.5) - 0.8) * 42 * (1 - K.sum(state, 'boundaries')) - short * 15
       + 2 * CT.rules.team.support(state, ch, 'receptionist') + 1.5 * CT.rules.team.support(state, ch, 'nurse') + 3.5 * CT.rules.team.support(state, ch, 'administrator') - state.staff.length * 0.8
-      + (ch.pay > need * 1.5 ? 2 : 0);
+      + (ch.pay > need * 1.5 ? 2 : 0) + K.sum(state, 'recovery') + (state.staff.length > 1 ? K.sum(state, 'selfrun') : 0);
   },
 
   // What caused this month's visits, in visits gained or lost against a neutral choice.

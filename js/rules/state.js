@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 4,
+  VERSION: 5,
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
   background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
@@ -25,9 +25,9 @@ CT.rules.state = {
     if (p.cash < 0) throw new Error('Not enough money to open');
     const town = CT.data.towns.find(t => t.id === config.town), o = CT.data.startOptions;
     const state = {
-      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'consult',
+      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'plan',
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
-      energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, priceIndex: 1,
+      energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, tree: CT.rules.skills.blank(), priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
@@ -50,7 +50,7 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromThree(this.fromTwo(this.fromOne(s))); },
+  upgrade(s) { return this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s)))); },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -82,9 +82,20 @@ CT.rules.state = {
   fromThree(s) {
     if (!s || s.version !== 3 || !Array.isArray(s.notices) || !Array.isArray(s.history)) return s;
     Object.assign(s, { version: 4, cases: CT.rules.consult.blank(), consult: null });
-    s.notices.push('Phase 3 has arrived: in most months a patient needs your full attention. You interview, examine, test, diagnose and treat them yourself, before you plan the month.');
+    s.notices.push('Phase 3 has arrived: in most months a patient needs your full attention. You interview, examine, test, diagnose and treat them yourself, or simulate the visit.');
     if (s.phase === 'plan' || s.phase === 'event') s.consult = CT.rules.consult.open(s);
-    if (s.phase === 'plan') s.phase = 'consult';
+    return s;
+  },
+
+  // Adds experience and the skill tree. Months already played count.
+  fromFour(s) {
+    if (!s || s.version !== 4 || !Array.isArray(s.notices) || !Array.isArray(s.history) || !s.skills) return s;
+    const K = CT.rules.skills;
+    s.version = 5; s.tree = K.blank();
+    for (const h of s.history) { K.forMonth(h).forEach(x => K.earn(s, x.n)); if (h.consult && h.consult.done) K.earn(s, K.forVisit(h.consult)); }
+    if (s.phase === 'consult' && s.consult && !s.consult.done) s.phase = 'plan';
+    const n = K.points(s);
+    s.notices.push(`New: a skill tree. Every month and every patient now earns experience.${n ? ` The months you have already played give you ${n} skill ${n === 1 ? 'point' : 'points'} to spend in Skills.` : ''} Visits are now simulated unless you see the patient yourself.`);
     return s;
   },
 
@@ -105,6 +116,8 @@ CT.rules.state = {
     if (![s.loans, s.mods, s.scheduled, s.ledger, s.history, s.warnings, s.notices].every(Array.isArray)) return 'This save is incomplete.';
     if (![s.choices, s.plan, s.opening, s.skills, s.flags, s.eventSeen, s.totals].every(obj)) return 'This save is incomplete.';
     if (!['event', 'consult', 'plan', 'debrief', 'over'].includes(s.phase)) return 'This save is incomplete.';
+    if (!Object.keys(CT.data.skills).every(k => num(s.skills[k])) || !obj(s.tree) || !num(s.tree.xp) || s.tree.xp < 0 || s.tree.xp > 1e6 || !obj(s.tree.learned) ||
+      !Object.entries(s.tree.learned).every(([k, v]) => { const x = CT.rules.skills.byId(k); return x && Number.isInteger(v) && v > 0 && v <= x.ranks; })) return 'This save has damaged skills.';
     const c = CT.data.countries.MX, ch = s.choices;
     if (![ch.fee, ch.days, ch.hours, ch.marketing, ch.pay, ch.charity].every(num) || !Object.hasOwn(c.premises, ch.premises) || !Object.hasOwn(c.insurance, ch.insurance) ||
       !Object.hasOwn(c.premises, s.premises) || !Object.hasOwn(c.insurance, s.insurance)) return 'This save has damaged choices.';
@@ -140,7 +153,7 @@ CT.rules.state = {
     if (p.dx && !Object.hasOwn(dx, p.dx) || p.place && !Object.hasOwn(D.places, p.place)) return false;
     if (!p.done) return true;
     const j = p.review, texts = a => Array.isArray(a) && a.every(t => typeof t === 'string');
-    return !!j && Object.hasOwn(D.harm, j.harm) && Array.isArray(j.reasons) && j.reasons.every(r => r && typeof r.text === 'string') && texts(j.notes) && texts(j.effects) && ['seen', 'colleague', 'away'].includes(p.how) &&
-      (p.how !== 'seen' || !!j.parts && Object.values(j.parts).every(v => typeof v === 'number') && typeof j.score === 'number' && ids(j.missedAsk, D.questions) && ids(j.missedLook, D.exams) && ids(j.missingTests, D.tests) && ids(j.waste, D.tests) && ids(j.useless, D.drugs) && ids(j.missedAdvice, D.advice));
+    return !!j && Object.hasOwn(D.harm, j.harm) && Array.isArray(j.reasons) && j.reasons.every(r => r && typeof r.text === 'string') && texts(j.notes) && texts(j.effects) && ['seen', 'simulated', 'colleague', 'away'].includes(p.how) &&
+      (!['seen', 'simulated'].includes(p.how) || !!j.parts && Object.values(j.parts).every(v => typeof v === 'number') && typeof j.score === 'number' && ids(j.missedAsk, D.questions) && ids(j.missedLook, D.exams) && ids(j.missingTests, D.tests) && ids(j.waste, D.tests) && ids(j.useless, D.drugs) && ids(j.missedAdvice, D.advice));
   }
 };

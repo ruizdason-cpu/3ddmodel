@@ -5,7 +5,7 @@ CT.rules.stock = {
   onHand(state, item) { return state.stock.filter(l => l.item === item).reduce((t, l) => t + l.qty, 0); },
   expiring(state, item, within) { return state.stock.filter(l => l.item === item && l.last <= state.month + within).reduce((t, l) => t + l.qty, 0); },
   unitCost(state, item, qty) {
-    const base = CT.data.supplies[item].cost * state.priceIndex * CT.rules.demand.mod(state, 'supplies') * (1 - 0.06 * Math.min(1, CT.rules.team.support(state, state.choices, 'administrator')));
+    const base = CT.data.supplies[item].cost * state.priceIndex * CT.rules.demand.mod(state, 'supplies') * (1 - CT.rules.skills.sum(state, 'supplies')) * (1 - 0.06 * Math.min(1, CT.rules.team.support(state, state.choices, 'administrator')));
     const bulk = CT.data.bulk.find(b => base * qty >= b.from);
     return base * (1 - (bulk ? bulk.off : 0));
   },

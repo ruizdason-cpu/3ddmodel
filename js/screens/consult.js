@@ -1,5 +1,13 @@
 // The consult: interview, examine, test, diagnose and treat. Then the review.
 CT.screens.consult = {
+  // On the planning screen, before the visit.
+  waiting(s) {
+    const u = CT.ui, R = CT.rules.consult, p = s.consult, c = R.current(s), X = CT.data.xp, t = str => u.terms(R.text(p, str)), begun = p.asked.length || p.examined.length;
+    return `<section class="patient"><h2>${t(c.title)}</h2><p><b>${u.esc(p.name)}</b>, ${u.num(p.age)} ${p.age === 1 ? 'year' : 'years'} old</p><blockquote><p>“${t(c.says)}”</p></blockquote>
+      <p>This visit is simulated when you run the month, for ${X.simulated} experience. See the patient yourself to earn ${X.visit} to ${CT.rules.skills.best()}.</p>
+      <div class="row"><button type="button" class="go" data-act="c-see">${begun ? 'Continue the visit' : 'See the patient yourself'}</button><button type="button" class="plain" data-act="c-sim">Simulate it now</button></div></section>`;
+  },
+
   render(s) {
     const u = CT.ui, R = CT.rules.consult, p = s.consult, c = R.current(s), D = CT.data.consult, t = str => u.terms(R.text(p, str));
     if (p.done) return this.review(s);
@@ -16,6 +24,7 @@ CT.screens.consult = {
       <div class="clock" id="clock">${this.clock(s)}</div>
       <section><h3>Interview</h3>${talk(p.asked, 'c-ask', R.questions(p), D.questions, k => `“${t(R.answer(p, k))}”`)}</section>
       <section><h3>Examine</h3>${talk(p.examined, 'c-exam', Object.keys(D.exams), D.exams, k => t(R.finding(p, k)))}</section>
+      ${p.examined.includes('vitals') && CT.rules.skills.sum(s, 'redflags') ? `<p class="warn ${c.need >= 2 ? 'warning' : 'note'}">${c.need >= 2 ? '<b>Red flags:</b> this patient needs a hospital today.' : '<b>Red flags:</b> nothing here needs a hospital today.'}</p>` : ''}
       <section><h3>Order tests</h3><p>The patient pays for each one. Tests at an outside laboratory take hours or days.</p>${talk(p.tested, 'c-test', R.tests(p), D.tests, k => t(R.result(p, k)))}</section>
       <section><h3>Diagnosis</h3><fieldset class="field"><legend>Your working diagnosis</legend>${chips('c-dx', 'radio', dx, [p.dx])}</fieldset>
         <fieldset class="field"><legend>What else must you keep in mind? Up to two</legend>${chips('c-alts', 'checkbox', dx, p.alts)}</fieldset></section>
@@ -25,8 +34,8 @@ CT.screens.consult = {
         <p id="c-error" class="error" role="alert"></p><button type="button" class="go" data-act="c-finish">Finish the visit</button></section></div>
       <aside><section class="panel"><h2>Your visit</h2><div id="c-side">${this.side(s)}</div>
         ${doc ? p.hint ? `<blockquote><p>“${t(c.hint)}”</p><footer>${u.esc(doc.name)}</footer></blockquote>` : `<button type="button" class="plain" data-act="c-hint">Ask ${u.esc(doc.name)} for advice (3 min)</button>` : ''}
-        <h3 class="gap">Not today?</h3>${doc ? `<button type="button" class="link" data-act="c-hand">Hand the patient over to ${u.esc(doc.name)}</button><br>` : ''}<button type="button" class="link" data-act="c-away">Send them to another clinic</button>
-        <p class="hint">${doc ? 'A colleague with less skill makes more mistakes, and you answer for them. ' : ''}Sending someone away costs 1 point of reputation.</p>
+        <h3 class="gap">Short of time?</h3><button type="button" class="link" data-act="c-sim">Simulate the rest</button><br><button type="button" class="link" data-act="c-back">Back to the plan</button>
+        <p class="hint">Simulating keeps what you have done, and earns the ${CT.data.xp.simulated} experience of a simulated visit.</p>
         <p class="hint">Fictional patients, for learning. Do not use this to treat anyone.</p></section></aside></div>`;
   },
 
@@ -62,8 +71,9 @@ CT.screens.consult = {
       if (why) { document.getElementById('c-error').textContent = why; return; }
       R.finish(s); return CT.app.changed(true);
     }
-    if (a === 'c-hand') { R.handOver(s); return CT.app.changed(true); }
-    if (a === 'c-away') { R.sendAway(s); return CT.app.changed(true); }
+    if (a === 'c-see') { R.start(s); return CT.app.changed(true); }
+    if (a === 'c-back') { R.pause(s); return CT.app.changed(true); }
+    if (a === 'c-sim') { R.simulate(s); return CT.app.changed(true); }
     if (a === 'c-leave') { R.leave(s); return CT.app.changed(true); }
   },
   input(s, el) {
@@ -86,20 +96,21 @@ CT.screens.consult = {
   },
   tag(p) {
     const h = p.review.harm, name = CT.data.consult.harm[h].name;
-    return `<p><span class="tag ${h ? h > 1 ? 'bad' : '' : 'good'}">${name}</span>${p.how === 'seen' ? ` <span class="tag">${CT.ui.num(p.review.score)} of 100 points</span>` : ''}</p>`;
+    return `<p><span class="tag ${h ? h > 1 ? 'bad' : '' : 'good'}">${name}</span>${p.how === 'simulated' ? ` <span class="tag">${p.by ? 'Simulated, seen by ' + CT.ui.esc(p.by) : 'Simulated'}</span>` : ''}${p.how === 'seen' ? ` <span class="tag">${CT.ui.num(p.review.score)} of 100 points</span>` : ''}</p>`;
   },
   headline(p) {
     const R = CT.rules.consult, c = R.byId(p.id), j = p.review, first = p.name.split(' ')[0];
     if (p.how === 'away') return `${first} goes to another clinic.`;
     if (p.how === 'colleague') return j.harm ? `${p.by} sees ${first}, and misses something.` : `${p.by} takes good care of ${first}.`;
     const dx = CT.data.consult.diagnoses[c.group][c.dx];
+    if (p.how === 'simulated') return p.dx === c.dx ? `Diagnosis: ${this.low(dx)}.` : `Diagnosis: ${this.low(dx)}, missed at first.`;
     return p.dx === c.dx ? `You were right: ${this.low(dx)}.` : `It was ${this.low(dx)}.`;
   },
   // Lower case, except for names and abbreviations.
   low(t) { return /^(Subarachnoid|[A-Z][a-z])/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; },
   outcome(p) {
     const c = CT.rules.consult.byId(p.id), j = p.review;
-    if (!j.harm) return p.dx === c.dx ? c.good : '{name} is safe, even with the wrong name on your note, because the rest of your plan was sound.';
+    if (!j.harm) return p.dx === c.dx ? c.good : '{name} is safe, even with the wrong diagnosis on the note, because the rest of the plan was sound.';
     if (j.failed && j.harm >= c.stakes) return c.worse;
     if (j.reasons.length && c.adviceText && j.reasons[0].text === CT.rules.consult.text(p, c.adviceText)) return '';
     return ['', '{name} gets better, later and with more trouble than necessary.', '{name} recovers, after harm that you could have avoided.', '{name} survives, with damage that will not go away.'][j.harm];
@@ -108,7 +119,7 @@ CT.screens.consult = {
   // Also used by the logbook and the planning screen.
   body(p) {
     const u = CT.ui, R = CT.rules.consult, D = CT.data.consult, c = R.byId(p.id), j = p.review, t = str => u.terms(R.text(p, str));
-    const ends = p.how === 'seen' ? this.outcome(p) : p.how === 'colleague' && !j.harm ? c.good : '';
+    const ends = ['seen', 'simulated'].includes(p.how) ? this.outcome(p) : p.how === 'colleague' && !j.harm ? c.good : '';
     const what = `<section><h3>What happened</h3>${ends && !j.harm ? `<p>${t(ends)}</p>` : ''}${j.reasons.map(r => `<p>${u.esc(r.text)}</p>`).join('')}${ends && j.harm ? `<p>${t(ends)}</p>` : ''}${j.notes.map(n => `<p>${u.esc(n)}</p>`).join('')}
       ${j.effects.length ? `<p class="notes tinted">${j.effects.map(n => `<span>${u.esc(n)}</span>`).join('')}</p>` : ''}</section>`;
     if (p.how === 'away') return what;
@@ -144,9 +155,9 @@ CT.screens.consult = {
       ['Examination', j.parts.exam, 15, j.missedLook.map(k => `<b>${D.exams[k].label}.</b> ${t(R.finding(p, k))}`)],
       ['Tests', j.parts.tests, 15, tests], ['Diagnosis', j.parts.diagnosis, 20, think], ['Treatment', j.parts.treatment, 15, treat], ['Safety and follow-up', j.parts.safety, 15, safety]];
   },
-  card(p) {
+  card(p, open) {
     const u = CT.ui, c = CT.rules.consult.byId(p.id);
     if (!p.done) return '';
-    return `<details class="log visit"><summary><b>${u.esc(p.name)}</b>: ${u.esc(CT.rules.consult.text(p, c.title).toLowerCase())}. ${u.esc(this.headline(p))}</summary>${this.tag(p)}${this.body(p)}</details>`;
+    return `<details class="log visit" ${open ? 'open' : ''}><summary><b>${u.esc(p.name)}</b>: ${u.esc(CT.rules.consult.text(p, c.title).toLowerCase())}. ${u.esc(this.headline(p))}</summary>${this.tag(p)}${this.body(p)}</details>`;
   }
 };

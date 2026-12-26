@@ -42,26 +42,17 @@ const bots = {
     Object.assign(s.choices, { fee: Math.round(m * 1.4), days: 5, hours: 6, marketing: 6000, pay: Math.round(t.living * 1.8), insurance: 'none', premises: 'plaza' });
   }
 };
-// Sees the waiting patient. Each decision is right with this chance.
-const V = CT.rules.consult, SKILL = { solo: 0.85, builder: 0.85, overhire: 0.75, passive: 0.6, careless: 0.4 };
-function see(s, right, seed) {
-  const p = s.consult, c = V.current(s), X = CT.data.consult, src = { rng: seed * 31 + s.month * 977 }, ok = () => CT.rules.random.next(src) < right, any = a => a[Math.floor(CT.rules.random.next(src) * a.length)];
-  if (!p.done) {
-    c.ask.filter(ok).concat('onset').forEach(k => V.ask(s, k)); c.look.filter(ok).concat('vitals').forEach(k => V.examine(s, k)); if (ok() && V.questions(p).includes('meds')) V.ask(s, 'meds');
-    if (c.need < 2 || !ok()) c.test.filter(ok).forEach(k => V.test(s, k));
-    (p.allergy && c.mustAllergic && p.asked.includes('meds') ? c.mustAllergic : c.must).filter(ok).forEach(g => V.toggle(s, 'drugs', g[0]));
-    if (!ok()) { const k = any(Object.keys(X.drugs)); if (!p.drugs.includes(k)) V.toggle(s, 'drugs', k); }
-    c.advise.filter(ok).forEach(k => V.toggle(s, 'advice', k)); p.dx = ok() ? c.dx : any(Object.keys(X.diagnoses[c.group])); V.toggle(s, 'alts', c.alts[0], 2);
-    p.place = V.LEVELS[ok() || ok() ? c.need : Math.max(0, c.need - 1)]; V.finish(s);
-  }
-  V.leave(s);
-}
+// These bots simulate every visit. Add 'manual' to give them the experience of doing it themselves: node tests/balance.js normal manual
+const V = CT.rules.consult, L = CT.rules.skills, WISH = { solo: ['listening', 'word', 'stamina', 'time', 'boundaries', 'practice'], builder: ['leader', 'talent', 'numbers', 'purchasing', 'roles', 'lease'] };
+const MANUAL = process.argv.includes('manual');
+function learn(s, bot) { for (const id of [...(WISH[bot] || []), ...(WISH[bot] ? L.all().map(k => k.id) : [])]) while (L.learn(s, id)); }
+// A good student: the visit goes as well as a simulated one, and earns a visit's experience.
+function see(s) { const p = s.consult; V.simulate(s); p.review.xp += L.earn(s, CT.data.xp.visit + CT.data.xp.visitScore * p.review.score - p.review.xp); }
 function play(bot, cfg, seed, months) {
   const s = CT.rules.state.create({ player: 'Bot', clinic: 'Bot', country: 'MX', state: 'COA', background: 'pharmacy', difficulty: 'normal', savings: 100000, bank: 60000, family: 0, ...cfg }, seed);
   while (s.month < months && s.phase !== 'over') {
     if (s.phase === 'event') CT.rules.events.choose(s, bot === 'careless' ? 0 : s.month % 2 ? 1 : 0);
-    else if (s.phase === 'consult') see(s, SKILL[bot], seed);
-    else if (s.phase === 'plan') { bots[bot](s); s.plan.visits = 50; s.plan.cash = 0; s.plan.priority = 'cash'; CT.rules.month.run(s); }
+    else if (s.phase === 'plan') { if (MANUAL && V.waiting(s)) see(s); learn(s, bot); bots[bot](s); s.plan.visits = 50; s.plan.cash = 0; s.plan.priority = 'cash'; CT.rules.month.run(s); }
     else CT.rules.month.next(s);
   }
   return s;
@@ -77,6 +68,6 @@ if (require.main === module) {
       'sued', String(Math.round(sued.length / N * 100)).padStart(3) + '%', '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
       '| cash k', [5, 11, 23, 47].map(k => { const v = at(k, h => h.closing.cash); return v === '-' ? v : Math.round(v / 1000); }).join('/'), '| team', [11, 23, 47].map(k => at(k, h => h.result.team)).join('/'),
       '| rep', at(23, h => h.closing.reputation), 'energy', at(23, h => h.closing.energy),
-      '| consults', Math.round(med(runs.map(r => { const v = r.history.filter(h => h.consult && h.consult.how === 'seen'); return v.length ? v.reduce((t, h) => t + h.consult.review.score, 0) / v.length : 0; }))), 'harmed', med(runs.map(r => r.cases.harmed)), 'risk', Math.round(med(runs.map(r => r.cases.risk))));
+      '| points m12/48', [11, 47].map(k => med(runs.map(r => { const x = { tree: { xp: r.history.slice(0, k + 1).reduce((t, h) => t + h.xp.reduce((a, b) => a + b.n, 0), 0), learned: {} } }; return L.level(x).points; }))).join('/'), 'harmed', med(runs.map(r => r.cases.harmed)), 'risk', Math.round(med(runs.map(r => r.cases.risk))));
   }
 }

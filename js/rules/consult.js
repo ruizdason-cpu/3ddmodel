@@ -1,4 +1,4 @@
-// Patients you see yourself: picks a case, runs the visit, and turns your choices into an outcome.
+// Patients who need your full attention: picks a case, runs or simulates the visit, and turns the choices into an outcome.
 CT.rules.consult = {
   LEVELS: ['home', 'appointment', 'emergency', 'ambulance'],
   byId(id) { return CT.data.cases.find(c => c.id === id); },
@@ -45,7 +45,7 @@ CT.rules.consult = {
   finding(p, k) { return this.byId(p.id).e[k] || CT.data.consult.exams[k].plain; },
   result(p, k) { return this.byId(p.id).t[k] || CT.data.consult.tests[k].plain; },
 
-  budget(state) { return CT.data.consult.minutes + state.skills.clinical + (this.nurse(state) ? 2 : 0); },
+  budget(state) { return CT.data.consult.minutes + state.skills.clinical + (this.nurse(state) ? 2 : 0) + CT.rules.skills.sum(state, 'minutes'); },
   nurse(state) { return state.staff.some(x => x.role === 'nurse' && !x.off); },
   colleague(state) { return state.staff.filter(x => x.role === 'doctor' && !x.off).sort((a, b) => b.skill - a.skill)[0]; },
   // Whether a test can be done here right now.
@@ -103,7 +103,7 @@ CT.rules.consult = {
 
     // Level of care
     if (urgent && stay) hurt(c.stakes, '{name} needed a hospital that same day.', true);
-    else if (c.need === 3 && level === 2) hurt(1, 'You sent {name} without an ambulance. Nobody could help on the way.');
+    else if (c.need === 3 && level === 2) hurt(1, '{name} went without an ambulance. Nobody could help on the way.');
     else if (level < c.need) hurt(p.advice.includes('follow') ? 1 : c.stakes, '{name} needed specialist care within days.', true);
     // Treatment
     if (!treated && !(urgent && stay)) {
@@ -112,11 +112,11 @@ CT.rules.consult = {
     }
     for (const k of p.drugs) if (c.bad[k]) hurt(c.bad[k][0], c.bad[k][1]);
     if (p.allergy) {
-      for (const k of ['penicillin', 'amoxclav']) if (has(k)) hurt(2, `{name} is allergic to penicillin, and has a severe reaction.${p.asked.includes('meds') ? '' : ' You did not ask about allergies.'}`);
+      for (const k of ['penicillin', 'amoxclav']) if (has(k)) hurt(2, `{name} is allergic to penicillin, and has a severe reaction.${p.asked.includes('meds') ? '' : ' Nobody asked about allergies.'}`);
       if (has('cephalexin')) hurt(1, 'After hives and swelling with penicillin, a first-generation cephalosporin was a gamble. The hives came back.');
     }
     // Time and money
-    if (urgent && p.outside && !(c.startNow && treated)) hurt(Math.min(c.stakes, harm + 1), 'You sent {name} to an outside laboratory first. Those hours mattered.');
+    if (urgent && p.outside && !(c.startNow && treated)) hurt(Math.min(c.stakes, harm + 1), '{name} went to an outside laboratory first. Those hours mattered.');
     if (!urgent && stay && p.spent > p.purse && must.length && treated) hurt(1, `The tests cost ${CT.money(p.spent)}, and {name} could afford about ${CT.money(p.purse)}. There was not enough left for the full treatment.`);
     // Advice that changes the outcome
     if (c.adviceHarm && !p.advice.includes(c.adviceHarm) && level <= c.max && harm < 2) hurt(c.stakes, c.adviceText);
@@ -146,54 +146,75 @@ CT.rules.consult = {
     };
   },
 
+  // From the plan to the visit, and back without losing anything.
+  waiting(state) { return !!state.consult && !state.consult.done; },
+  start(state) { if (state.phase === 'plan' && this.waiting(state)) state.phase = 'consult'; },
+  pause(state) { if (this.busy(state)) state.phase = 'plan'; },
+
   finish(state) {
     const p = state.consult;
     if (!this.busy(state) || this.missing(p)) return;
-    const j = this.judge(state, p), D = CT.data.consult, over = Math.max(0, this.used(state, p) - this.budget(state));
-    const fx = { rep: D.harm[j.harm].rep || (j.score >= 80 ? 2 : j.score >= 60 ? 1 : 0), energy: 0 };
+    const j = this.judge(state, p), over = Math.max(0, this.used(state, p) - this.budget(state)), fx = this.effects(j);
     p.how = 'seen';
     if (p.asked.includes('worry') && !j.harm) fx.rep++;
     if (over) { fx.energy -= Math.ceil(over / 5); j.notes.push(`The visit ran ${over} minutes late, and the waiting room noticed.`); if (over > 10) fx.rep--; }
-    if (j.harm >= 2) fx.energy -= 4;
-    state.cases.total++;
-    if (j.score >= 80 && !j.harm) {
-      state.cases.good++; state.cases.risk = Math.max(0, state.cases.risk - 2);
-      if (state.cases.good % 6 === 0 && state.skills.clinical < 10) { state.skills.clinical++; j.notes.push(`Six more good consults. Your clinical skill is now ${state.skills.clinical}.`); }
-    }
     this.close(state, j, fx);
   },
+  effects(j) { return { rep: CT.data.consult.harm[j.harm].rep || (j.score >= 80 ? 2 : j.score >= 60 ? 1 : 0), energy: j.harm >= 2 ? -4 : 0 }; },
 
-  // Someone else sees the patient: a colleague in your clinic, or another clinic.
-  handOver(state) {
-    const p = state.consult, c = this.current(state), d = this.colleague(state);
-    if (!this.busy(state) || !d) return;
-    const miss = CT.rules.random.next(state) < Math.max(0.03, 0.3 - 0.03 * d.skill) * (d.burnout > 60 ? 1.5 : 1), harm = miss ? Math.min(2, c.stakes) : 0;
-    p.how = 'colleague'; p.by = d.name;
-    this.close(state, { harm, reasons: harm ? [{ harm, text: `${d.name} missed the diagnosis. You are responsible for the clinic, so it is your problem too.` }] : [], notes: [], parts: null, record: true, score: null }, { rep: CT.data.consult.harm[harm].rep, energy: 0 });
+  // How often each step of a simulated visit goes right. The best doctor in the clinic sees the patient.
+  accuracy(state) {
+    const d = this.colleague(state), skill = Math.max(state.skills.clinical, d ? d.skill : 0);
+    return Math.min(0.97, 0.72 + 0.022 * skill + CT.rules.skills.sum(state, 'insight'));
   },
-  sendAway(state) {
-    const p = state.consult;
-    if (!this.busy(state)) return;
-    p.how = 'away';
-    this.close(state, { harm: 0, reasons: [], notes: ['Another clinic sees the patient. You will not know how it ended.'], parts: null, record: true, score: null }, { rep: -1, energy: 0 });
+  // Finishes the visit without you. It keeps whatever you had already done.
+  simulate(state) {
+    if (!this.waiting(state) || !['plan', 'consult'].includes(state.phase)) return;
+    const p = state.consult, c = this.current(state), D = CT.data.consult, d = this.colleague(state), right = this.accuracy(state), phase = state.phase;
+    const roll = () => CT.rules.random.next(state), ok = () => roll() < right, sure = () => roll() < 1 - (1 - right) * 0.45, pick = a => a[Math.floor(roll() * a.length)];
+    const add = (list, k) => { if (!p[list].includes(k)) p[list].push(k); };
+    state.phase = 'consult';
+    c.ask.filter(ok).concat('onset').forEach(k => add('asked', k));
+    if (this.questions(p).includes('meds') && sure()) add('asked', 'meds');
+    c.look.filter(ok).concat('vitals').forEach(k => add('examined', k));
+    for (const k of c.test) if (ok() && p.spent + this.price(state, k) <= p.purse && (c.need < 2 || this.here(state, k) || D.tests[k].quick)) this.test(state, k);
+    const must = p.allergy && c.mustAllergic && p.asked.includes('meds') ? c.mustAllergic : c.must;
+    for (const g of must) if (!g.some(k => p.drugs.includes(k)) && sure()) add('drugs', g[0]);
+    (c.nice || []).filter(ok).forEach(k => add('drugs', k));
+    if (!sure()) add('drugs', pick(Object.keys(D.drugs)));
+    for (const k of c.advise) if (k === c.adviceHarm ? sure() : ok()) add('advice', k);
+    p.dx = p.dx || (ok() ? c.dx : pick(c.alts));
+    if (!p.alts.length && ok()) p.alts.push(c.alts[0]);
+    // Emergencies are always sent to the hospital, so a simulated visit never ends in the worst way.
+    p.place = p.place || this.LEVELS[c.need >= 2 || sure() ? c.need : c.need ? 0 : 1];
+    p.how = 'simulated';
+    p.by = d && d.skill > state.skills.clinical ? d.name : '';
+    const j = this.judge(state, p);
+    this.close(state, j, this.effects(j));
+    state.phase = phase;
+    if (phase === 'plan' && state.month) this.warn(state);
   },
 
   close(state, j, fx) {
-    const p = state.consult, D = CT.data.consult, log = state.cases, h = D.harm[j.harm];
+    const p = state.consult, D = CT.data.consult, log = state.cases, h = D.harm[j.harm], risk = h.risk * (j.record ? 1 : 1.25) * (1 - CT.rules.skills.sum(state, 'records'));
+    log.total++;
+    if (j.score >= 80 && !j.harm) { log.good++; log.risk = Math.max(0, log.risk - 2); }
     j.effects = CT.rules.events.apply(state, { title: p.name }, fx);
     if (j.harm >= 2) log.harmed++;
-    log.risk += h.risk * (j.record ? 1 : 1.25);
-    // The case cannot end the run before a final warning has been shown.
-    if (log.risk >= D.risk.end && !log.finalWarning) log.risk = D.risk.end - 1;
+    log.risk += risk;
+    // A malpractice case needs a final warning first, and a visit that you did yourself.
+    if (log.risk >= D.risk.end && (!log.finalWarning || p.how !== 'seen')) log.risk = D.risk.end - 1;
     log.risk = CT.clamp(log.risk, 0, D.risk.end);
-    if (h.risk) j.effects.push(`Legal risk +${Math.round(h.risk * (j.record ? 1 : 1.25))}`);
+    if (h.risk) j.effects.push(`Legal risk +${Math.round(risk)}`);
     if (h.claim) {
-      const chance = h.complain + (j.record ? 0 : 0.15) - (p.advice.includes('explain') ? 0.1 : 0) - state.skills.people * 0.015;
+      const chance = h.complain + (j.record ? 0 : 0.15) - (p.advice.includes('explain') ? 0.1 : 0) - state.skills.people * 0.015 - CT.rules.skills.sum(state, 'complaints');
       if (CT.rules.random.next(state) < chance) {
         log.claims.push({ month: state.month + 2 + Math.floor(CT.rules.random.next(state) * 8), name: p.name, title: this.text(p, this.byId(p.id).title), harm: j.harm, record: j.record, amount: h.claim });
       }
     }
     p.review = j; p.done = true;
+    j.xp = CT.rules.skills.earn(state, CT.rules.skills.forVisit(p));
+    j.effects.push(`Experience +${j.xp}`);
     if (log.risk >= D.risk.end) state.ended = { type: 'malpractice', month: state.month };
   },
   leave(state) {

@@ -138,3 +138,19 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .parts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px 44px; } .parts .meter { margin: 5px 0 10px; } .tinted span { background: var(--tint); } .gap-s { margin-top: 18px; }
 .visit { border: 0; background: #fdf0cf; border-radius: 6px; padding: 0 clamp(16px, 3vw, 28px); margin-bottom: 10px; } .visit .two { background: #fff; padding: 20px; border-radius: 6px; margin-bottom: 14px; }
 .quiet { background: var(--tint); padding: 14px 20px; border-radius: 6px; max-width: none; }
+
+/* Skills */
+.count { background: var(--gold); color: var(--deep); border-radius: 10px; padding: 1px 8px; font-size: 14px; font-weight: 700; margin-left: 4px; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.xp { display: grid; grid-template-columns: auto minmax(0, 420px); gap: 10px 48px; align-items: end; background: var(--tint); padding: 18px 24px; border-radius: 6px; margin-bottom: 18px; } .xp p { margin: 0; } .xp .big { font: 600 40px/1 var(--head); color: var(--blue); margin-right: 6px; } .xp .meter { height: 9px; background: #fff; }
+.branch { margin: 40px 0; } .branch h3 { font-size: 25px; margin-bottom: 4px; } .branch .tag { vertical-align: middle; }
+.tree { position: relative; } .tree svg { position: absolute; inset: 0; width: 100%; height: 100%; } .tree path { fill: none; stroke: var(--line); stroke-width: 3; vector-effect: non-scaling-stroke; } .tree path.on { stroke: var(--blue); }
+.tree ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px 0; }
+.skill { margin: 0 20px; padding: 14px 16px; border-radius: 6px; border: 2px solid var(--blue); background: #fff; display: flex; flex-direction: column; } .k0 { grid-area: 1 / 1 / 3 / 2; align-self: center; margin-left: 0; } .k1 { grid-area: 1 / 2; } .k2 { grid-area: 2 / 2; } .k3 { grid-area: 1 / 3; } .k4 { grid-area: 2 / 3; } .k5 { grid-area: 1 / 4 / 3 / 5; align-self: center; margin-right: 0; }
+.skill h4 { margin-bottom: 4px; } .skill p { font-size: 15px; line-height: 1.45; margin-bottom: 10px; } .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; min-height: 44px; } .foot .plain { padding: 8px 14px; min-height: 44px; }
+.skill.locked { border: 2px solid var(--line); } .skill.locked h4, .skill.locked p { color: var(--soft); } .skill.full { background: var(--blue); } .skill.full h4, .skill.full p, .skill.full .done { color: #fff; }
+.pips { display: flex; gap: 5px; } .pips i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); } .pips i.on { background: var(--blue); } .full .pips i { border-color: #fff; background: #fff; } .locked .pips i { border-color: #8b92b0; }
+.patient .row { margin-top: 16px; } .patient :focus-visible { box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 860px) {
+  .xp { grid-template-columns: minmax(0, 1fr); } .tree svg { display: none; } .tree ol { display: block; } .skill, .k0, .k5 { margin: 0 0 10px; }
+}
+.debrief > .visit { margin: 16px 0 28px; } .event + .patient, .intro + .patient, .warn + .patient { margin-top: 16px; }

@@ -2,7 +2,7 @@
 CT.screens.equipment = {
   render(s) {
     const u = CT.ui, Q = CT.rules.equipment, K = CT.rules.stock, open = s.phase === 'plan', D = CT.data;
-    const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : 'debrief'} first. You can buy and repair when you plan.`}</p>`;
+    const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can buy and repair when you plan.`}</p>`;
     const own = s.equipment.map(e => { const i = D.equipment[e.type], id = +e.id, c = Q.repairCost(s, e);
       return `<article class="person"><div class="p-who"><h3>${i.name}</h3><p>${i.blurb}</p>${e.broken ? '<p class="error">Out of order.</p>' : ''}</div><div class="p-meters">${CT.screens.team.meter('Condition', e.condition, e.condition < 35 || e.broken)}</div>
         ${open ? `<div class="p-act">${e.broken ? `<button type="button" class="go" data-act="repair" data-id="${id}">Repair for ${CT.money(c)}</button>` : ''}<button type="button" class="link" data-act="sell" data-id="${id}">Sell for ${CT.money(Q.saleValue(s, e))}</button></div>` : ''}</article>`; }).join('');

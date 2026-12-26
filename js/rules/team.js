@@ -125,7 +125,7 @@ CT.rules.team = {
 
   // Usable strength of one person: about 0.5 to 1.2.
   strength(state, p) {
-    return (0.5 + p.skill * 0.07) * (0.6 + 0.4 * p.morale / 100) * (p.burnout > 70 ? 0.85 : 1) * (state.month === p.hired ? 0.75 : 1);
+    return (1 + CT.rules.skills.sum(state, 'team')) * (0.5 + p.skill * 0.07) * (0.6 + 0.4 * p.morale / 100) * (p.burnout > 70 ? 0.85 : 1) * (state.month === p.hired ? 0.75 : 1);
   },
   of(state, role) { return state.staff.filter(p => p.role === role); },
   // Support per doctor. A second receptionist adds little until there is a second doctor.
@@ -146,7 +146,7 @@ CT.rules.team = {
     state.candidates = [];
     for (const role of ['receptionist', 'receptionist', 'nurse', 'nurse', 'administrator', 'doctor']) {
       if (r() > d.roles[role].chance * (urban ? 1 : 0.85)) continue;
-      const skill = 2 + Math.round((r() + r()) * 3.5), reliability = 2 + Math.round((r() + r()) * 4);
+      const skill = 2 + Math.round((r() + r()) * 3.5), reliability = Math.min(10, 2 + Math.round((r() + r()) * 4) + CT.rules.skills.sum(state, 'reliability'));
       let name; do name = pick(d.first) + ' ' + pick(d.last); while (state.candidates.concat(state.staff).some(p => p.name === name));
       const ask = Math.max(this.minimum(state), Math.round(this.market(state, role, skill) * (0.94 + r() * 0.16) / 100) * 100);
       state.candidates.push({ id: ++state.personCount, name, role, skill, reliability, known: false, ask, impression: pick(d.impressions) });
@@ -197,9 +197,10 @@ CT.rules.team = {
     p.salary = salary;
     return true;
   },
-  canTrain(state, p) { return p.skill < 10 && state.month - p.trained >= CT.data.staff.trainingEvery; },
+  trainingCost(state) { return Math.round(CT.data.staff.trainingCost * state.priceIndex * (1 - CT.rules.skills.sum(state, 'training'))); },
+  canTrain(state, p) { return p.skill < 10 && state.month - p.trained >= CT.data.staff.trainingEvery - (CT.rules.skills.sum(state, 'training') ? 1 : 0); },
   train(state, id) {
-    const p = state.staff.find(x => x.id === id), cost = CT.data.staff.trainingCost * state.priceIndex;
+    const p = state.staff.find(x => x.id === id), cost = this.trainingCost(state);
     if (!p || !this.canTrain(state, p) || state.cash < cost) return false;
     CT.rules.finance.post(state, 'training', 'Training for ' + p.name, -cost);
     p.trained = state.month; p.skill++; p.morale = Math.min(100, p.morale + 4);
@@ -236,9 +237,10 @@ CT.rules.team = {
       if (p.sick) { p.morale = CT.clamp(p.morale + CT.data.staff.sickPay[ch.sickPay].morale, 0, 100); news.push(`${p.name} missed ${p.sick} ${p.sick === 1 ? 'day' : 'days'} through illness${ch.sickPay === 'law' ? ', and lost pay for ' + (p.sick > 3 ? 'the first three' : 'the time off') : ''}.`); }
       if (share) p.morale = Math.min(100, p.morale + Math.min(8, share.amount / p.salary * 10));
       p.off = false; p.sick = 0;
-      p.burnout = CT.clamp(p.burnout + Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2, 0, 100);
+      const strain = Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2;
+      p.burnout = CT.clamp(p.burnout + strain * (strain > 0 ? 1 - CT.rules.skills.sum(state, 'workload') : 1), 0, 100);
       const fair = p.salary / this.market(state, p.role, p.skill) - 1;
-      const goal = 63 + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
+      const goal = 63 + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
       p.morale = CT.clamp(p.morale + (goal - p.morale) * 0.28 + (r() - 0.5) * 6, 0, 100);
       const was = p.unhappy;
       p.unhappy = p.morale < 40 ? was + 1 : 0;

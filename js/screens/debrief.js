@@ -5,6 +5,8 @@ CT.screens.debrief = {
     return `<div class="wrap debrief">
       <section class="headline"><h2>${CT.monthName(r.month)}: ${this.headline(r)}</h2></section>
       ${over ? `<div class="warn final"><b>The clinic is bankrupt</b><p>Your cash was below zero for ${u.num(s.negativeMonths)} month-ends in a row, and your creditors have closed you down.</p></div>` : u.warnings(r.warnings)}
+      ${CT.screens.skills.earned(r)}${CT.rules.skills.points(s) && !over ? `<button type="button" class="link" data-act="view" data-view="skills">Spend ${CT.rules.skills.points(s) === 1 ? 'your skill point' : `your ${CT.rules.skills.points(s)} skill points`}</button>` : ''}
+      ${r.consult ? CT.screens.consult.card(r.consult) : ''}
       ${this.body(r)}
       <section class="think"><h3>Think about it</h3><p class="question">${u.esc(r.review.question)}</p>
         <div class="field"><label for="reflection">What will you do differently? (optional, shown to you next month)</label><textarea id="reflection" name="reflection" rows="3" maxlength="600">${u.esc(r.reflection)}</textarea></div>
