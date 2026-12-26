@@ -2,14 +2,19 @@
 CT.save = {
   KEY: 'mi-consultorio-save',
   ok: true,
+  waiting: null,
+  // While someone types or moves a slider: save once they pause. `flush` saves at once if something is waiting.
+  soon(state) { clearTimeout(this.waiting?.timer); this.waiting = { state, timer: setTimeout(() => this.flush(), 400) }; },
+  flush() { if (this.waiting) this.store(this.waiting.state); },
   store(state) {
+    clearTimeout(this.waiting?.timer); this.waiting = null;
     try { localStorage.setItem(this.KEY, JSON.stringify(state)); this.ok = true; } catch (e) { this.ok = false; }
     return this.ok;
   },
   load() {
     try { const t = localStorage.getItem(this.KEY); return t ? this.parse(t).state || null : null; } catch (e) { this.ok = false; return null; }
   },
-  clear() { try { localStorage.removeItem(this.KEY); } catch (e) { this.ok = false; } },
+  clear() { clearTimeout(this.waiting?.timer); this.waiting = null; try { localStorage.removeItem(this.KEY); } catch (e) { this.ok = false; } },
   // Returns { state } or { error }.
   parse(text) {
     let s;

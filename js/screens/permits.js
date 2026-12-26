@@ -51,7 +51,7 @@ CT.screens.permits = {
     const W = CT.rules.law, m = W.missing(s), link = label => `<button type="button" class="plain" data-act="view" data-view="permits">${label}</button>`;
     if (s.law.closed) return `<section class="intro shut"><h2>The clinic is suspended</h2><p>${W.blocking(s).length ? 'No patients until you correct what the inspectors found. Your bills keep arriving.' : 'Everything is corrected, so you can open for the second half of this month.'}</p>${link('Go to Permits')}</section>`;
     if (!m.length || s.month > 2) return '';
-    return `<section class="papers"><p><b>${m.length} permits and rules still to deal with.</b> Inspectors do not come in the first months, so this is the time.</p>${link('Go to Permits')}</section>`;
+    return `<section class="papers"><p><b>${m.length} permits and rules still to deal with.</b> ${s.month < 1 ? 'Inspectors do not come this month, so this is the time.' : 'An inspector can come any month.'}</p>${link('Go to Permits')}</section>`;
   },
 
   // The inspector's report, inside the event.

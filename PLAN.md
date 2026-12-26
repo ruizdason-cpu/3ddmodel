@@ -53,4 +53,4 @@ I started from nothing with the default choices on a computer and a phone, then 
 - [x] **12. How things develop.** Charts for the main numbers, and a report each January.
 - [x] **13. You.** A portrait to choose, seen in the header and at the door of the clinic.
 - [x] **14. More patients.** New consult cases with sources.
-- [ ] **15. Final check.** Lighter saving, the long run again, texts, and the documents.
+- [x] **15. Final check.** Lighter saving, the long run again, texts, and the documents.

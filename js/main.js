@@ -8,6 +8,8 @@ CT.app = {
     document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el?.classList.contains('term')) CT.ui.hideTerm(); if (el) this.act(el); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') CT.ui.hideTerm(); });
     addEventListener('scroll', () => CT.ui.hideTerm(), { passive: true });
+    addEventListener('pagehide', () => CT.save.flush());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) CT.save.flush(); });
     root.addEventListener('click', e => { const f = e.target.closest('#standing > summary'); if (f) CT.screens.play.more = !f.parentNode.open; });
     root.addEventListener('input', e => this.input(e.target));
     document.addEventListener('submit', e => { e.preventDefault(); this.submit(e.target); });
@@ -71,7 +73,7 @@ CT.app = {
     else if (this.view !== 'month') return;
     else if (this.state.phase === 'consult') CT.screens.consult.input(this.state, el);
     else if (this.state.phase === 'plan') CT.screens.play.input(this.state, el);
-    CT.save.store(this.state);
+    CT.save.soon(this.state);
   },
   submit(form) {
     if (form.id === 'start-form') CT.screens.start.submit();

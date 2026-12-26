@@ -2,6 +2,29 @@
 
 Choices made while improving the game without asking, what was tested, and what still needs you.
 
+## What changed
+
+**Phase 5:** five sizes of clinic, 18 departments, students, leadership, politics and a good ending.
+
+**Round 1**
+1. Months are quicker to plan: "same as last month", a forecast worked out for you, and settings you rarely change folded away.
+2. The eleven towns have their own advantages and problems.
+3. Situations that last for months, competitors and a local newspaper.
+4. People on the team have a face, a character and a mood, and you can call a team meeting.
+5. Paint, emblem and motto, how patients book, and what the clinic is known for.
+6. A goal for each year, and awards.
+7. A picture that moves with the weather, the season and the size of the clinic.
+8. Questions about the patients, from your students or for yourself.
+
+**Round 2**
+1. A mentor who says what matters in the first five months, and gives advice later when something goes wrong. A page on how the game works.
+2. Eleven works for the town, such as a garden, an ambulance or a nursing school. They cost real money, help the clinic and appear in the ending.
+3. Six stories in several parts. What you choose comes back months or years later, and the game reminds you what you chose.
+4. Charts for patients, regular patients, reputation, energy and profit, and a report every December.
+5. A portrait of your doctor. It looks tired when you are.
+6. Eight more patients (35 in total): stroke, pulmonary embolism, panic attack, heart failure, hyperthyroidism, measles, kidney stone and urethritis.
+7. Typing and sliders no longer write the whole save each time.
+
 ## Choices
 
 - **The public page was not updated.** It still shows Phase 4. The game in this repository is newer.
@@ -13,3 +36,23 @@ Choices made while improving the game without asking, what was tested, and what 
 - **A goal for the year is optional,** can be changed only in the month you choose it, and missing it costs nothing.
 - **Movement follows the device setting** ("reduce motion") unless you choose On or Off in Save and settings.
 - **Leave for a new baby is twelve weeks for everyone in the game.** The law gives 12 weeks to mothers and only days to fathers. The game keeps it simple.
+- **Works for the town stay in the town where you built them.** If you move, you lose their effects, and they still count in the ending.
+- **The mentor speaks at most once a month** and does not repeat the same advice for seven months. You can turn her off, and back on in Save and settings.
+- **Stories happen once in a run.** Two of them rest on real problems of the region: measles in 2025 and 2026, and arsenic in the wells of La Laguna. The people and numbers are invented.
+- **New patients use diagnoses that were already in the game as wrong answers,** so the right one does not stand out.
+
+## What was tested
+
+- **Rules:** 83 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
+- **Every screen:** 1,141 screens at computer and phone width, including every choice of every event. No errors, nothing cut off or wider than the page.
+- **Old saves:** a Phase 4 save is upgraded at each point of the month, then played on for 14 months.
+- **Difficulty:** thousands of runs. A careful doctor working alone almost never goes bankrupt on Normal (up to 10% on Hard). Growing in the two smallest towns is risky, with about a third bankrupt. Careless play goes bankrupt in about five months on Normal.
+- **Length:** test players reached the big city hospital in Saltillo and Torreón after about ten years. A 150-month save takes about 1 MB, which browsers accept.
+- **Not tested:** real phones, Safari and Firefox. Everything ran in Chromium with a phone-sized window.
+
+## What still needs you
+
+1. **The public page.** It still shows Phase 4. Say so if you want it updated.
+2. **A doctor or teacher to read the consults.** I wrote them from review articles and official pages, mostly from their abstracts or search results. No clinician has checked them. The eight new cases are in `js/data/cases-new.js`.
+3. **Someone who knows the rules in Coahuila,** if you want the permits to be exact. The doubts are listed under "Sources, and what the game simplifies" on the start screen.
+4. **Your own judgment on play.** Test players do not get bored. Tell me which months feel long, and which events you skip.
