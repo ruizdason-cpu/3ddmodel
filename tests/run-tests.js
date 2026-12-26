@@ -594,6 +594,15 @@ test('a save from before Phase 5 is upgraded at any point in the month', () => {
   }
 });
 
+test('every town has advantages, drawbacks and effects the rules use', () => {
+  const T = CT.rules.towns, keys = ['new', 'back', 'leave', 'word', 'supplies', 'hire', 'inspect', 'rival', 'units', 'students'];
+  for (const t of CT.data.towns) { assert(t.traits.every(id => CT.data.townTraits[id]), t.id); assert(T.traits(t).some(x => x.good) && T.traits(t).some(x => x.good === false), t.id + ' is one-sided'); assert(CT.data.townStart[t.start], t.id); }
+  for (const [id, t] of Object.entries(CT.data.townTraits)) { assert(Object.keys(t.fx).every(k => keys.includes(k)), id); assert(!t.season || t.season.length === 12 && Math.abs(t.season.reduce((a, b) => a + b, 0)) < 0.35, id + ' season'); }
+  const far = fresh(cfg({ town: 'cienegas' }), 1), near = fresh(cfg({ town: 'cepeda' }), 1);
+  assert(CT.rules.stock.orderCost(far, 'basics', 10) > CT.rules.stock.orderCost(near, 'basics', 10), 'far towns pay more for supplies');
+  const p = fresh(cfg({ town: 'parras' }), 1); p.month = 7; const august = CT.rules.demand.wanted(p, p.choices).total; p.month = 8; assert(august > CT.rules.demand.wanted(p, p.choices).total, 'harvest');
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

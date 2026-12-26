@@ -5,7 +5,7 @@
 // Everything else is a game estimate: fee (usual private consult price), rent (ordinary local),
 //   living (what a doctor needs to live modestly), flow (possible new patients a month),
 //   priceSense (how strongly patients react to price), marketing (how well advertising works).
-// Fuller pros and cons per town are planned for after Phase 5.
+// Pros and cons with their effects are in town-traits.js.
 CT.data.towns = [
   { id: 'viesca', name: 'Viesca', type: 'rural', people: 3522, municipality: 20305, uninsured: 0.278, over60: 0.127, border: false,
     fee: 230, rent: 3000, living: 9500, flow: 62, priceSense: 3.6, marketing: 0.25,

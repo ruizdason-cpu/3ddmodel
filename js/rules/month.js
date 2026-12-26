@@ -67,9 +67,9 @@ CT.rules.month = {
 
     // People
     const need = CT.rules.state.town(state).living * state.priceIndex;
-    const keep = 0.12 + 0.0042 * satisfaction, leave = (0.055 + Math.max(0, 65 - satisfaction) * 0.0025 + Math.max(0, use - 1) * 0.08) * (1 - CT.rules.skills.sum(state, 'loyal'));
+    const keep = 0.12 + 0.0042 * satisfaction, leave = (0.055 + Math.max(0, 65 - satisfaction) * 0.0025 + Math.max(0, use - 1) * 0.08) * (1 - CT.rules.skills.sum(state, 'loyal')) * CT.rules.towns.fx(state, 'leave');
     state.panel = Math.max(0, state.panel * (1 - Math.min(0.5, leave)) + newSeen * keep);
-    state.reputation = CT.clamp(state.reputation + (satisfaction - state.reputation) * 0.09, 0, 100);
+    state.reputation = CT.clamp(state.reputation + (satisfaction - state.reputation) * 0.09 * CT.rules.towns.fx(state, 'word'), 0, 100);
     state.reputation = CT.clamp(state.reputation + CT.rules.students.close(state, ch), 0, 100);
     state.energy = CT.clamp(state.energy + d.energyChange(state, ch, use), 0, 100);
 

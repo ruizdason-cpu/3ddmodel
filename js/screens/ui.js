@@ -6,6 +6,10 @@ CT.ui = {
   terms(s) {
     return this.esc(s).replace(/\[\[(.+?)\]\]/g, (_, t) => CT.data.glossary[t] ? `<button type="button" class="term" lang="es" data-act="term" data-term="${t}">${t}</button>` : t);
   },
+  // The advantages and drawbacks of a town.
+  traits(town) {
+    return `<ul class="traits">${CT.rules.towns.traits(town).map(t => `<li class="${t.good === null ? 'both' : t.good ? '' : 'con'}"><b><span class="sr">${t.good === null ? 'Both ways: ' : t.good ? 'Advantage: ' : 'Drawback: '}</span>${t.name}</b><small>${t.text}</small></li>`).join('')}</ul>`;
+  },
   term(t) { return this.terms('[[' + t + ']]'); },
 
   segmented(name, legend, options, value, hint) {

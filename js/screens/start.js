@@ -19,6 +19,7 @@ CT.screens.start = {
             ${u.segmented('type', 'Kind of place', [{ value: 'rural', label: 'Rural town' }, { value: 'urban', label: 'City' }], f.type)}
             <div class="field"><label for="town">${f.type === 'rural' ? 'Town' : 'City'}</label><select id="town" name="town">${towns.map(t => `<option value="${t.id}" ${t.id === f.town ? 'selected' : ''}>${t.name}</option>`).join('')}</select></div>
             <div id="town-info">${this.town()}</div>
+            ${this.compare()}
           </section>
           <section><h2>Difficulty</h2>
             ${u.cards('difficulty', 'How forgiving the run is', Object.entries(d.difficulty).map(([k, v]) => ({ value: k, label: v.name, text: v.blurb })), f.difficulty)}
@@ -41,9 +42,14 @@ CT.screens.start = {
   skills(b) { return Object.entries(b.skills).map(([k, v]) => `<span>${CT.data.skills[k].name} <b>${v}</b></span>`).join(''); },
   town() {
     const t = this.current(), fee = CT.money(t.fee);
-    return `<p>${t.note}</p><dl class="facts"><div><dt>People in town</dt><dd>${CT.ui.num(t.people)}</dd></div><div><dt>Without health cover</dt><dd>${CT.pct(t.uninsured)}</dd></div><div><dt>Aged 60 or over</dt><dd>${CT.pct(t.over60)}</dd></div>
+    return `<p><span class="tag">${CT.data.townStart[t.start]}</span> ${t.note}</p>${CT.ui.traits(t)}<dl class="facts"><div><dt>People in town</dt><dd>${CT.ui.num(t.people)}</dd></div><div><dt>Without health cover</dt><dd>${CT.pct(t.uninsured)}</dd></div><div><dt>Aged 60 or over</dt><dd>${CT.pct(t.over60)}</dd></div>
       <div><dt>Usual consult fee</dt><dd>${fee}</dd></div><div><dt>Rent, ordinary local</dt><dd>${CT.money(t.rent)}</dd></div><div><dt>Modest living cost</dt><dd>${CT.money(t.living)}</dd></div></dl>
       <p class="hint">Population figures: INEGI 2020 census (shares are for the whole municipality). Prices are game estimates.${t.border ? ' In the ' + CT.ui.term('Zona Libre de la Frontera Norte') + '.' : ''}</p>`;
+  },
+  // Every town side by side.
+  compare() {
+    const row = t => `<tr><th scope="row">${t.name}</th><td>${CT.data.townStart[t.start].replace(/^A | start$/g, '')}</td><td>${CT.ui.num(t.people)}</td><td>${CT.money(t.fee)}</td><td>${CT.money(t.rent)}</td><td>${CT.money(t.living)}</td><td>${CT.pct(t.uninsured)}</td></tr>`;
+    return `<details class="fold" id="compare"><summary><b>Compare all ${CT.data.towns.length} towns</b></summary><div class="scroll"><table><thead><tr>${['Town', 'Start', 'People', 'Fee', 'Rent', 'Living', 'No cover'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${CT.data.towns.map(row).join('')}</tbody></table></div></details>`;
   },
   sum() {
     const p = CT.rules.state.preview(this.form);

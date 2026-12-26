@@ -145,7 +145,7 @@ CT.rules.team = {
     const r = () => CT.rules.random.next(state), d = CT.data.staff, pick = a => a[Math.floor(r() * a.length)], urban = CT.rules.state.town(state).type === 'urban';
     state.candidates = [];
     for (const role of ['receptionist', 'receptionist', 'nurse', 'nurse', 'administrator', 'doctor']) {
-      if (r() > d.roles[role].chance * (urban ? 1 : 0.85)) continue;
+      if (r() > d.roles[role].chance * (urban ? 1 : 0.85) * CT.rules.towns.fx(state, 'hire')) continue;
       const skill = 2 + Math.round((r() + r()) * 3.5), reliability = Math.min(10, 2 + Math.round((r() + r()) * 4) + CT.rules.skills.sum(state, 'reliability'));
       let name; do name = pick(d.first) + ' ' + pick(d.last); while (state.candidates.concat(state.staff).some(p => p.name === name));
       const ask = Math.max(this.minimum(state), Math.round(this.market(state, role, skill) * (0.94 + r() * 0.16) / 100) * 100);

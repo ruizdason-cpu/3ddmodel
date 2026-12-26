@@ -12,7 +12,7 @@ CT.rules.law = {
     for (const [k, a] of Object.entries(this.data(state).agencies)) { next[k] = state.month + this.between(state, a.first); strikes[k] = 0; }
     return { papers: {}, orders: [], next, strikes, closed: null, since: 0, conduct: 0, finalConduct: false, finalShut: false, fines: 0, visits: 0, clean: 0 };
   },
-  between(state, [a, b]) { const f = CT.rules.politics.factor(state, 'inspect'); a = Math.round(a * f); b = Math.round(b * f); return a + Math.floor(CT.rules.random.next(state) * (b - a + 1)); },
+  between(state, [a, b]) { const f = CT.rules.politics.factor(state, 'inspect') * CT.rules.towns.fx(state, 'inspect'); a = Math.round(a * f); b = Math.round(b * f); return a + Math.floor(CT.rules.random.next(state) * (b - a + 1)); },
 
   // ok | filed | expired | missing
   status(state, item, ch) {

@@ -60,7 +60,7 @@ CT.rules.units = {
   prices(state) { return CT.clamp(CT.rules.state.town(state).fee / 400, 0.78, 1.06); },
   expected(state, u, ch) {
     const d = this.info(u), D = CT.rules.demand, age = Math.min(1, 0.45 + 0.11 * (state.month - u.since)), rep = 0.5 + state.reputation / 120;
-    return d.base * this.market(state) * rep * age * CT.data.budgets[u.budget].patients * (0.72 + 0.5 * u.q / 100) * D.mod(state, 'units') * Math.sqrt(D.mod(state, 'all')) * CT.rules.state.difficulty(state).demand;
+    return d.base * this.market(state) * rep * age * CT.data.budgets[u.budget].patients * (0.72 + 0.5 * u.q / 100) * D.mod(state, 'units') * CT.rules.towns.fx(state, 'units') * Math.sqrt(D.mod(state, 'all')) * CT.rules.state.difficulty(state).demand;
   },
   price(state, u) { return this.info(u).price * this.prices(state) * state.priceIndex * (1 + CT.rules.skills.sum(state, 'units')); },
   fixed(state, u) {

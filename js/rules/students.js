@@ -57,6 +57,6 @@ CT.rules.students = {
     if (!state.students.length) return 0;
     const st = this.style(state, ch), more = 1 + CT.rules.skills.sum(state, 'teaching') + CT.rules.units.sum(state, 'teaching');
     for (const x of state.students) x.learned = Math.min(100, x.learned + st.learn * more * (0.7 + state.skills.clinical * 0.03 + state.skills.people * 0.03));
-    return Math.min(1.6, state.students.length * st.rep * more);
+    return Math.min(1.6, state.students.length * st.rep * more * CT.rules.towns.fx(state, 'students'));
   }
 };

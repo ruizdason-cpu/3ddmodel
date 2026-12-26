@@ -21,7 +21,7 @@ I played fresh runs, looked at every screen on a computer and a phone, and let t
 ### Steps
 
 - [x] **1. Faster, clearer months.** Group the planner, fold away what rarely changes, one-click forecast and supply order, Run button always in reach. Fix the small layout faults.
-- [ ] **2. Towns with pros and cons.** Real effects for each town, shown before choosing, in Growth when moving, and in the monthly results.
+- [x] **2. Towns with pros and cons.** Real effects for each town, shown before choosing, in Growth when moving, and in the monthly results.
 - [ ] **3. A living town.** Situations that last several months and ask for a response, and a rival clinic with its own behavior.
 - [ ] **4. People with character.** Traits that matter, portraits, a team meeting, a shorter Team page, maternity leave and work accidents.
 - [ ] **5. A clinic of your own.** Colors, emblem, motto, how patients book, and what the clinic is known for.

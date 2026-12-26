@@ -7,6 +7,7 @@ CT.screens.growth = {
     const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can build and change departments when you plan.`}</p>`;
     return `<div class="wrap"><h2>Growth</h2>${lock}${this.path(s)}${s.project ? this.project(s, open) : this.next(s, open)}
       ${s.tier >= 2 ? `<section class="gap" id="units"><h2>Departments</h2>${this.units(s, open)}</section>` : ''}
+      <section class="gap"><h2>${CT.rules.state.town(s).name}</h2><p>${CT.rules.state.town(s).note}</p>${CT.ui.traits(CT.rules.state.town(s))}</section>
       <section class="gap"><h2>So far</h2>${this.story(s)}</section></div>`;
   },
 
@@ -36,7 +37,7 @@ CT.screens.growth = {
   offer(s, t, towns, here) {
     const G = CT.rules.growth, P = this.plan, q = G.quote(s, P.town, P.bank), town = CT.data.towns.find(x => x.id === P.town), move = town.id !== here.id, row = (a, b, k) => `<div class="${k || ''}"><dt>${a}</dt><dd>${b}</dd></div>`;
     return `<div class="two even"><div><div class="field"><label for="g-town">Where to build</label><select id="g-town" name="g-town">${towns.map(x => `<option value="${x.id}" ${x.id === P.town ? 'selected' : ''}>${x.name}${x.id === here.id ? ' (stay here)' : ''}, ${CT.money(G.cost(s, t.id, x.id))}</option>`).join('')}</select></div>
-        <p>${move ? `${town.note} The usual consult fee there is ${CT.money(town.fee * s.priceIndex)}, and an ordinary local rents for ${CT.money(town.rent * s.priceIndex)}. About a third of your regular patients would follow you, and you would have to earn your name again.` : 'Your patients and your name stay with you.'}</p>
+        <p>${move ? `${town.note}</p>${CT.ui.traits(town)}<p>The usual consult fee there is ${CT.money(town.fee * s.priceIndex)}, and an ordinary local rents for ${CT.money(town.rent * s.priceIndex)}. About a third of your regular patients would follow you, and you would have to earn your name again.` : 'Your patients and your name stay with you.'}</p>
         ${CT.ui.segmented('g-bank', 'How to pay', [{ value: true, label: `Bank pays ${CT.pct(CT.data.expansion.share)}` }, { value: false, label: 'Pay it all yourself' }], P.bank)}</div>
       <div><dl class="sums">${row('Total cost', CT.money(q.cost))}${q.loan ? row('Paid by the bank', CT.money(q.loan)) : ''}${row('First payment, today', CT.money(q.first), 'total')}${row(`Then each month, for ${q.months} months`, CT.money(q.monthly))}${q.loan ? row(`Loan payment after opening, for ${CT.data.expansion.months / 12} years`, CT.money(q.payment)) : ''}</dl>
         <button type="button" class="go" data-act="g-start" ${s.cash < q.first ? 'disabled' : ''}>Start building</button>${s.cash < q.first ? `<p class="hint">You have ${CT.money(s.cash)} today.</p>` : `<p class="hint">You would keep ${CT.money(s.cash - q.first)}. Your clinic stays open while they build.</p>`}</div></div>`;
