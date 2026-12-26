@@ -7,7 +7,7 @@ CT.screens.growth = {
     const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can build and change departments when you plan.`}</p>`;
     return `<div class="wrap"><h2>Growth</h2>${lock}${this.path(s)}${s.project ? this.project(s, open) : this.next(s, open)}
       ${s.tier >= 2 ? `<section class="gap" id="units"><h2>Departments</h2>${this.units(s, open)}</section>` : ''}
-      ${CT.screens.look.focus(s, open)}${CT.screens.look.section(s, open)}
+      ${CT.screens.works.section(s, open)}${CT.screens.look.focus(s, open)}${CT.screens.look.section(s, open)}
       <section class="gap"><h2>${CT.rules.state.town(s).name}</h2><p>${CT.rules.state.town(s).note}</p>${CT.ui.traits(CT.rules.state.town(s))}</section>
       ${CT.screens.goals.shelf(s)}
       <section class="gap"><h2>So far</h2>${this.story(s)}</section></div>`;

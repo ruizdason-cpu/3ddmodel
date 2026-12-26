@@ -14,6 +14,7 @@ CT.screens.gameover = {
     return `<div class="wrap over"><section class="headline"><h2>${title}</h2><p>${text}</p></section>
       <dl class="facts">${f('You reached', G.name(s))}${f('Level', G.level(s) + ', ' + G.title(s).toLowerCase())}${f('Months open', u.num(r.months))}${f('Patients seen', u.num(r.served))}${r.taught ? f('Students taught', u.num(r.taught)) : ''}${f('Income', CT.money(r.income))}${f('Clinic result before your pay', CT.money(r.result))}${f('Paid to yourself', CT.money(r.pay))}${r.visits ? f('Your own consults', `${r.visits}, average ${u.num(r.score)} of 100`) : ''}</dl>
       ${r.months ? CT.screens.cashChart.html() : ''}
+      ${CT.screens.works.ending(s)}
       ${s.milestones.length > 1 ? `<section><h3>The road here</h3>${CT.screens.growth.story(s)}</section>` : ''}
       ${s.awards.length ? CT.screens.goals.shelf(s) : ''}
       <div class="two even"><section><h3>What cost you the most</h3>${r.causes.length ? `<ol class="causes">${r.causes.map(c => `<li><div class="d-head"><b>${c.title}</b><span>${CT.money(c.amount)}</span></div><div class="c-bar"><i style="width:${c.amount / max * 100}%"></i></div><small>${c.text}</small></li>`).join('')}</ol><p class="hint">Estimates. Some of these overlap.</p>` : '<p>No single choice stands out. The clinic needed more time or more starting cash.</p>'}</section>

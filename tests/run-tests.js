@@ -701,6 +701,17 @@ test('the mentor has something for each of the first months, and advice when it 
   s.guide.on = false; assert(G.now(s) === null);
 });
 
+test('works for the town cost money once and every month, and change the clinic', () => {
+  const W = CT.rules.works, D = CT.rules.demand, s = fresh(cfg({ town: 'torreon' }), 3); s.tier = 5; s.cash = s.opening.cash = 3e8; s.month = 40; s.units = [{ id: 'lab', since: 0, budget: 'standard', q: 60, last: null }]; team(s, 'nurse');
+  assert(!W.start({ ...s, tier: 1 }, 'garden', '') );
+  const see = () => [D.wanted(s, s.choices).total, D.satisfaction(s, s.choices, 0.7), D.energyChange(s, s.choices, 0.7), CT.rules.units.expected(s, s.units[0], s.choices), CT.rules.units.target(s, s.units[0], s.choices), F.knownCosts(s, s.choices).reduce((t, i) => t + i.amount, 0), W.sum(s, 'rep'), W.sum(s, 'morale'), W.sum(s, 'learn')].map(n => n.toFixed(4)).join();
+  for (const id of Object.keys(CT.data.works)) {
+    const before = see(), cash = s.cash; assert(W.start(s, id, 'Ana') && s.cash < cash && !W.start(s, 'garden', '') && !S.problem(s), id + S.problem(s));
+    const w = s.works[s.works.length - 1]; for (let i = 0; i < 12 && w.left > 0; i++) W.open(s); assert(w.left === 0 && see() !== before, id + ' does nothing');
+  }
+  assert(s.milestones.length > 11); s.config.town = 'saltillo'; assert(W.sum(s, 'rep') === 0 && W.keep(s) === 0, 'they stay in the old town');
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

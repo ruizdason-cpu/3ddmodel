@@ -48,7 +48,7 @@ CT.app = {
   },
   scene(s) {
     const town = CT.rules.state.town(s), last = s.history[s.history.length - 1], now = CT.rules.local.now(s);
-    return CT.screens.scene({ look: s.config, name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.filter(p => !p.gone).map(p => p.role), situation: now ? s.local.now.id : '' });
+    return CT.screens.scene({ look: s.config, name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.filter(p => !p.gone).map(p => p.role), situation: now ? s.local.now.id : '', works: CT.rules.works.active(s).map(w => w.id) });
   },
 
   // Call after any change to the run. `top` scrolls to the start of the new screen.
@@ -78,6 +78,7 @@ CT.app = {
     else if (form.id === 'plan-form') CT.screens.play.submit(this.state);
     else if (form.id === 'look-form') CT.screens.look.submit(this.state);
     else if (form.id === 'paste-form') this.load(document.getElementById('paste').value);
+    else if (form.dataset.work) CT.screens.works.submit(this.state, form);
     else if (form.dataset.raise) CT.screens.team.submit(this.state, form);
     else if (form.classList.contains('money-form')) CT.screens.finances.submit(this.state, form);
   },

@@ -103,7 +103,7 @@ CT.rules.finance = {
   },
 
   // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
-  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste', 'units', 'local'],
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste', 'units', 'local', 'works'],
 
   rent(state, premises) {
     return CT.rules.state.town(state).rent * CT.rules.state.country(state).premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent')) * CT.rules.growth.tier(state).rent * CT.rules.politics.factor(state, 'rent');
@@ -114,7 +114,7 @@ CT.rules.finance = {
     const g = CT.rules.growth.tier(state), m = state.month % 12, summer = m >= 4 && m <= 8;
     const items = [
       { cat: 'rent', label: 'Rent', amount: this.rent(state, ch.premises) },
-      { cat: 'utilities', label: 'Power, water, phone', amount: (c.monthly.utilities * (0.6 + 0.4 * ch.days * ch.hours / 40) + (summer ? c.monthly.summerPower : 0) + c.monthly.phone) * k * g.bills },
+      { cat: 'utilities', label: 'Power, water, phone', amount: (c.monthly.utilities * (0.6 + 0.4 * ch.days * ch.hours / 40) + (summer ? c.monthly.summerPower : 0) + c.monthly.phone) * k * g.bills * (1 - CT.rules.works.sum(state, 'bills')) },
       { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k * Math.sqrt(g.bills) * (CT.rules.equipment.has(state, 'computer') ? 0.8 : 1) * (1 - 0.4 * Math.min(1, CT.rules.team.support(state, ch, 'administrator'))) },
       { cat: 'insurance', label: 'Liability insurance', amount: c.insurance[ch.insurance].monthly * k * Math.pow(g.size, 1.5) },
       { cat: 'marketing', label: 'Marketing', amount: ch.marketing },
@@ -122,6 +122,7 @@ CT.rules.finance = {
       ...CT.rules.team.costs(state, ch),
       { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
+    const keep = CT.rules.works.keep(state); if (keep) items.push({ cat: 'works', label: 'Upkeep of what you built for the town', amount: keep });
     items.push(...CT.rules.local.costs(state, ch), ...CT.rules.identity.costs(state, ch));
     if (state.project) items.push({ cat: 'project', label: 'New building: monthly payment', amount: CT.rules.growth.installment(state) });
     if (ch.premises !== state.premises) items.push({ cat: 'moving', label: 'Moving premises', amount: this.movingCost(state, ch.premises) });

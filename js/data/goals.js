@@ -36,6 +36,8 @@ CT.data.awards = [
   { id: 'outlast', name: 'Last one standing', text: 'Outlast a competitor.', test: s => s.outlasted > 0 },
   { id: 'comeback', name: 'Back from the edge', text: 'Climb out of the red after a month below zero.', test: (s, r, h) => h.some(x => x !== r && x.closing.cash < 0) && s.cash > 50000 * s.priceIndex },
   { id: 'open', name: 'Nobody turned away', text: 'Give 300 free consults in all.', test: (s, r, h) => h.reduce((t, r) => t + r.result.free, 0) >= 300 },
+  { id: 'work1', name: 'For everyone', text: 'Finish a work for the town.', test: s => s.works.some(w => w.left <= 0) },
+  { id: 'work5', name: 'More than a clinic', text: 'Finish five works for the town.', test: s => s.works.filter(w => w.left <= 0).length >= 5 },
   { id: 'tier2', name: 'A second floor', text: 'Open a community clinic.', test: s => s.tier >= 2 },
   { id: 'tier3', name: 'Specialists upstairs', text: 'Open a specialty center.', test: s => s.tier >= 3 },
   { id: 'tier4', name: 'Beds and night shifts', text: 'Open a hospital.', test: s => s.tier >= 4 },
