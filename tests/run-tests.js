@@ -1,0 +1,108 @@
+// Rules tests. Usage: node tests/run-tests.js
+const assert = require('assert'), CT = require('./load.js');
+const { state: S, month: M, finance: F, events: E, random: R, demand: D } = CT.rules;
+const cfg = o => ({ player: 'T', clinic: 'T', country: 'MX', state: 'COA', town: 'parras', background: 'pharmacy', difficulty: 'normal', savings: 100000, bank: 60000, family: 20000, ...o });
+const tests = [], test = (name, fn) => tests.push([name, fn]);
+const finite = o => JSON.stringify(o, (k, v) => { if (typeof v === 'number') assert(Number.isFinite(v), 'bad number at ' + k); return v; });
+const pickOf = (a, r) => a[Math.floor(r() * a.length)];
+
+// Plays randomly, using every lever, and calls check(state) after each month.
+function fuzz(seed, months, check) {
+  const src = { rng: seed * 31 + 7 }, r = () => R.next(src);
+  const s = S.create(cfg({ town: pickOf(CT.data.towns, r).id, background: pickOf(CT.data.backgrounds, r).id, difficulty: pickOf(['relaxed', 'normal', 'hard'], r) }), seed);
+  while (s.phase !== 'over' && s.month < months) {
+    if (s.phase === 'event') E.choose(s, Math.floor(r() * E.byId(s.event.id).choices.length));
+    else if (s.phase === 'plan') {
+      if (r() < 0.3) Object.assign(s.choices, { fee: 50 + Math.floor(r() * 60) * 10, days: 4 + Math.floor(r() * 4), hours: 3 + Math.floor(r() * 10), marketing: Math.floor(r() * 20) * 500, pay: Math.floor(r() * 60) * 500, charity: pickOf([0, 0.05, 0.1, 0.2], r), premises: pickOf(['room', 'standard', 'plaza'], r), insurance: pickOf(['none', 'basic', 'broad'], r) });
+      if (r() < 0.2) F.borrow(s, pickOf(['bank', 'financiera'], r), 5000 + Math.floor(r() * 50000));
+      if (r() < 0.2 && s.loans.length) F.repay(s, pickOf(s.loans, r).id, r() * 20000);
+      if (r() < 0.05) F.restructure(s);
+      Object.assign(s.plan, { priority: pickOf(Object.keys(CT.rules.debrief.priorities), r), visits: '80', cash: '50000' });
+      M.run(s); check(s);
+    } else M.next(s);
+  }
+  return s;
+}
+
+test('every peso in the ledger explains the change in cash', () => {
+  for (let i = 1; i <= 300; i++) fuzz(i, 40, s => {
+    const h = s.history[s.history.length - 1];
+    assert.strictEqual(h.opening.cash + h.ledger.reduce((t, l) => t + l.amount, 0), h.closing.cash);
+    if (s.history.length > 1) assert.strictEqual(s.history[s.history.length - 2].closing.cash, h.opening.cash);
+    assert(s.loans.every(l => l.balance > 0) && s.energy >= 0 && s.energy <= 100 && s.reputation >= 0 && s.reputation <= 100);
+    finite(s);
+  });
+});
+test('bankruptcy always follows at least two months of serious cash warnings', () => {
+  let n = 0;
+  for (let i = 1; i <= 600; i++) {
+    const s = fuzz(i, 40, () => {});
+    if (!s.ended) continue;
+    n++;
+    const before = s.history.slice(-3, -1);
+    assert(before.length === 2 && before.every(h => h.warnings.some(w => w.id === 'cash')), 'seed ' + i);
+    assert(before[1].warnings.some(w => w.level === 'final'));
+    finite(CT.rules.debrief.report(s));
+  }
+  assert(n > 50, 'too few bankruptcies to test: ' + n);
+});
+test('a loaded save continues exactly like the original', () => {
+  const s = fuzz(12, 6, () => {}), copy = CT.save.parse(JSON.stringify(s)).state;
+  const go = x => { for (let i = 0; i < 40 && x.phase !== 'over'; i++) x.phase === 'event' ? E.choose(x, 1) : x.phase === 'plan' ? M.run(x) : M.next(x); return JSON.stringify(x); };
+  assert.strictEqual(go(copy), go(s));
+});
+test('damaged saves are refused with a reason', () => {
+  const good = JSON.stringify(fuzz(3, 4, () => {}));
+  for (const t of ['', 'hello', 'null', '[]', '{}', good.slice(0, 200)]) assert(CT.save.parse(t).error);
+  for (const [k, v] of [['version', 9], ['cash', '5'], ['loans', null], ['phase', 'x'], ['choices', {}], ['history', [1]]]) assert(CT.save.parse(JSON.stringify({ ...JSON.parse(good), [k]: v })).error, k);
+});
+test('RESICO tax matches the table in the law', () => {
+  const s = S.create(cfg(), 1);
+  for (const [income, tax] of [[25000, 250], [25001, 275.011], [50000, 550], [83333, 1249.995], [200000, 4000], [300000, 7500]]) assert(Math.abs(F.incomeTax(s, income, 0) - tax) < 0.01, income);
+});
+test('income over the yearly limit leaves RESICO', () => {
+  const s = S.create(cfg(), 1); s.yearIncome = 4999999; M.run(s);
+  assert.strictEqual(s.regime, 'general');
+});
+test('loans are fully repaid on schedule', () => {
+  const s = S.create(cfg({ savings: 160000 }), 1);
+  for (let i = 0; i < 24; i++) F.payLoans(s);
+  assert(!s.loans.some(l => l.lender === 'family') && s.loans.length === 1);
+  for (let i = 0; i < 12; i++) F.payLoans(s);
+  assert.strictEqual(s.loans.length, 0);
+});
+test('interest-only months do not shorten the loan, and work once', () => {
+  const s = S.create(cfg({ family: 0 }), 1);
+  assert(F.restructure(s) && !F.restructure(s));
+  for (let i = 0; i < 4; i++) F.payLoans(s);
+  assert(s.loans[0].balance === 60000 && s.loans[0].monthsLeft === 36);
+});
+test('lenders refuse what they should', () => {
+  const s = S.create(cfg(), 1);
+  assert(!F.borrow(s, 'bank', 5000) && !F.borrow(s, 'financiera', 60001) && !F.borrow(s, 'financiera', NaN) && !F.borrow(s, 'financiera', -5000) && F.borrow(s, 'financiera', 60000) && !F.borrow(s, 'financiera', 5000));
+});
+test('every event choice and outcome applies cleanly', () => {
+  for (const ev of CT.data.events) for (const ch of ev.choices) for (const o of ch.outcomes || [ch]) {
+    const s = S.create(cfg(), 5); s.history.push({}); s.event = { id: ev.id };
+    assert(o.result && o.effects, ev.id);
+    E.apply(s, ev, o.effects); finite(s);
+    for (const l of [o.effects.later, o.effects.later2]) if (l && l.event) assert(E.byId(l.event));
+    for (const t of (ev.text + ch.label + o.result).matchAll(/\[\[(.+?)\]\]/g)) assert(CT.data.glossary[t[1]], t[1]);
+  }
+});
+test('insurance pays its share of a claim', () => {
+  for (const [id, own] of [['none', 38000], ['basic', 13300], ['broad', 1900]]) {
+    const s = S.create(cfg(), 1), before = s.cash; s.insurance = id;
+    E.apply(s, { title: 'x' }, { claim: 38000 });
+    assert.strictEqual(before - s.cash, own);
+  }
+});
+test('you cannot open with less than the setup cost', () => assert.throws(() => S.create(cfg({ savings: 60000, bank: 0, family: 0 }), 1)));
+test('every town and background can be played', () => {
+  for (const t of CT.data.towns) for (const b of CT.data.backgrounds) { const s = S.create(cfg({ town: t.id, background: b.id }), 1); M.run(s); finite(s); assert(s.history[0].result.seen > 20); }
+});
+
+let failed = 0;
+for (const [name, fn] of tests) { try { fn(); console.log('ok    ' + name); } catch (e) { failed++; console.log('FAIL  ' + name + '\n      ' + e.stack.split('\n').slice(0, 4).join('\n      ')); } }
+console.log(failed ? `${failed} failed` : `All ${tests.length} passed`);
+process.exit(failed ? 1 : 0);

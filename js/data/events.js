@@ -1,0 +1,139 @@
+// Monthly situations. {1234} in text becomes a peso amount scaled for inflation and difficulty.
+// effects: cash, claim (insurance pays part), rep, energy, panel (share gained or lost),
+//   mods [{ label, target: 'new'|'all'|'capacity', factor, months }], later { in, event } or { in, cash, label }, flag
+// A choice has `effects`, or `outcomes` with a probability p for each.
+CT.data.events = [
+  { id: 'minisplit', title: 'The minisplit dies', when: s => s.month % 12 >= 4 && s.month % 12 <= 8, weight: 3,
+    text: 'It is 41 °C outside and the [[minisplit]] in your consulting room has stopped. The technician says the compressor is failing.',
+    choices: [
+      { label: 'Replace it for {11500}', effects: { cash: -11500, rep: 1 }, result: 'Expensive, but the room is cool by the afternoon and nobody thinks about it again.' },
+      { label: 'Patch it for {3200}', outcomes: [
+        { p: 0.5, effects: { cash: -3200 }, result: 'The repair holds. You saved a good deal of money.' },
+        { p: 0.5, effects: { cash: -3200, rep: -1, later: { in: 2, event: 'minisplit2' } }, result: 'It runs, noisily. The technician does not promise how long.' }] },
+      { label: 'Use fans until autumn', effects: { rep: -3, energy: -8, mods: [{ label: 'Hot waiting room', target: 'all', factor: 0.9, months: 2 }] }, result: 'You save the money. Older patients start asking for early appointments, or go elsewhere.' }
+    ] },
+  { id: 'minisplit2', title: 'The patched minisplit gives out', scheduled: true,
+    text: 'The cheap repair lasted eight weeks. Now the compressor is finished.',
+    choices: [
+      { label: 'Replace it for {12500}', effects: { cash: -12500 }, result: 'In the end you paid twice. A cheap repair is a bet, and this one lost.' },
+      { label: 'Go without', effects: { rep: -3, energy: -6, mods: [{ label: 'Hot waiting room', target: 'all', factor: 0.92, months: 2 }] }, result: 'You keep the cash and lose some comfort, yours included.' }
+    ] },
+  { id: 'cannotpay', title: 'Doña Lupita cannot pay', weight: 3,
+    text: 'Doña Lupita, 71, has diabetes and has missed two checkups. She admits she cannot afford them. Her whole street comes to you.',
+    choices: [
+      { label: 'See her free this year', effects: { rep: 3, cash: -900, panel: 0.02 }, result: 'She cries, then sends her daughter with tamales. The street hears about it, and so do two others who cannot pay.' },
+      { label: 'Agree small weekly payments', effects: { rep: 1, energy: -2 }, result: 'She pays about half of it, slowly. She keeps her dignity, and you keep track of one more account.' },
+      { label: 'Refer her to the public health center', effects: { rep: -2 }, result: 'It is a reasonable referral, though the bus takes an hour. You do not hear whether she went.' }
+    ] },
+  { id: 'pharmacy', title: 'A discount pharmacy opens nearby', weight: 3, when: s => s.month >= 2,
+    text: 'It has a [[consultorio]] beside the counter with very cheap consults. By Friday there is a queue at its door.',
+    choices: [
+      { label: 'Spend {4500} telling people what you offer', effects: { cash: -4500, mods: [{ label: 'New pharmacy competitor', target: 'new', factor: 0.92, months: 3 }] }, result: 'You talk about follow-up and unhurried visits. You lose some of the quick colds and keep the patients who need continuity.' },
+      { label: 'Match them with a half-price month', effects: { mods: [{ label: 'New pharmacy competitor', target: 'new', factor: 1.05, months: 1 }, { label: 'Half-price promotion', target: 'fee', factor: 0.6, months: 1 }] }, result: 'The waiting room fills. Your fee income this month will not. They can keep their price low longer than you can.' },
+      { label: 'Carry on as before', effects: { mods: [{ label: 'New pharmacy competitor', target: 'new', factor: 0.8, months: 3 }] }, result: 'Fewer new faces for a while. The novelty should wear off.' }
+    ] },
+  { id: 'falsenote', title: 'A favor for an important patient', weight: 2, when: s => s.month >= 2 && !s.flags.falseNote,
+    text: 'The owner of a packing plant wants a [[justificante]] for a nephew who was not ill. He mentions, casually, that he recommends doctors to 60 employees.',
+    choices: [
+      { label: 'Refuse politely', effects: { rep: 1, mods: [{ label: 'Lost referrals from the plant', target: 'new', factor: 0.93, months: 2 }] }, result: 'He smiles and leaves. Fewer of his people come. Your secret is that there is no secret.' },
+      { label: 'Offer to examine the nephew first', effects: { energy: -2 }, result: 'The nephew never shows up. The owner understands the message, and nobody loses face.' },
+      { label: 'Write the note', effects: { flag: 'falseNote', mods: [{ label: 'Referrals from the plant', target: 'new', factor: 1.15, months: 3 }], later: { in: 4, event: 'falsenote2' } }, result: 'Sixty employees are a lot of patients. The note has your name and signature on it.' }
+    ] },
+  { id: 'falsenote2', title: 'The note comes back', scheduled: true,
+    text: 'The plant is in a labour dispute, and a lawyer has your false [[justificante]]. She asks you to confirm that you examined the nephew that day.',
+    choices: [
+      { label: 'Admit it and pay for a lawyer', effects: { cash: -14000, rep: -5, energy: -5 }, result: 'It costs you money and pride. The matter is closed, and you have a rule you will not break again.' },
+      { label: 'Insist the note is true', outcomes: [
+        { p: 0.4, effects: { energy: -10 }, result: 'They let it go. You sleep badly for a month.' },
+        { p: 0.6, effects: { cash: -32000, rep: -12, energy: -10 }, result: 'The nephew was on camera at a football match. You settle, and the story spreads.' }] }
+    ] },
+  { id: 'feria', title: 'Invitation to a feria de salud', weight: 3,
+    text: 'The municipality wants a doctor at its [[feria de salud]] on Saturday and Sunday. It is unpaid, and hundreds of people will come.',
+    choices: [
+      { label: 'Go both days', effects: { rep: 3, energy: -9, panel: 0.05, mods: [{ label: 'People met at the health fair', target: 'new', factor: 1.12, months: 2 }] }, result: 'You take 190 blood pressures and lose your voice. People now greet you in the street.' },
+      { label: 'Send {1800} in printed materials', effects: { cash: -1800, rep: 1 }, result: 'Your name is on the leaflets. A few people keep them.' },
+      { label: 'Decline and rest', effects: { energy: 5 }, result: 'You sleep until ten. Another doctor\'s banner is in the photographs.' }
+    ] },
+  { id: 'rep', title: 'A sales rep with an envelope', weight: 2, when: s => s.month >= 1,
+    text: 'A drug company rep offers {6500} a month in "consulting fees". In return, you would favor one brand that costs patients three times more than the generic.',
+    choices: [
+      { label: 'Take the money', effects: { cash: 6500, rep: -2, panel: -0.03, mods: [{ label: 'Patients facing costlier prescriptions', target: 'all', factor: 0.95, months: 4 }] }, result: 'Easy money. Patients notice what the prescriptions cost, and some do not fill them.' },
+      { label: 'Decline', effects: { rep: 1 }, result: 'The rep shrugs and leaves pens. You prescribe what you would have prescribed.' },
+      { label: 'Accept only free samples for poor patients', effects: { rep: 1, energy: -1 }, result: 'It helps some people. You notice that you now remember that brand first, which is what samples are for.' }
+    ] },
+  { id: 'surge', title: 'Half the town has a cough', weight: 4, when: s => [10, 11, 0, 1].includes(s.month % 12),
+    text: 'A bad respiratory virus is going around. People are waiting on the pavement.',
+    choices: [
+      { label: 'Stay late every night', effects: { energy: -14, rep: 2, mods: [{ label: 'Respiratory surge', target: 'all', factor: 1.25, months: 1 }, { label: 'Late nights', target: 'capacity', factor: 1.25, months: 1 }] }, result: 'You will see everyone. You will also feel it by the end of the month.' },
+      { label: 'Take the sickest first and book the rest', effects: { rep: 1, energy: -4, mods: [{ label: 'Respiratory surge', target: 'all', factor: 1.12, months: 1 }] }, result: 'Some people grumble about being triaged. The ones who needed you first got you first.' },
+      { label: 'Keep normal hours', effects: { rep: -1, mods: [{ label: 'Respiratory surge', target: 'all', factor: 1.05, months: 1 }] }, result: 'You protect your energy. Some people find another door open.' }
+    ] },
+  { id: 'uncle', title: 'Your uncle needs his money', weight: 3, when: s => s.month >= 3 && s.loans.some(l => l.lender === 'family' && l.balance > 5000),
+    text: 'His truck broke down, and the truck is his job. He lent you money without asking for a signature. He asks if you could return {9000} early.',
+    choices: [
+      { label: 'Pay him {9000} now', effects: { repayFamily: 9000, energy: 3 }, result: 'Your debt to him shrinks by the same amount. He tells the whole family you can be trusted.' },
+      { label: 'Explain and offer half', effects: { repayFamily: 4500 }, result: 'He nods for a little too long. He will manage.' },
+      { label: 'Say you cannot', effects: { energy: -9 }, result: 'Sunday lunch is quiet. You keep the cash and carry the weight.' }
+    ] },
+  { id: 'company', title: 'Forty checkups, paid later', weight: 3, when: s => s.month >= 2,
+    text: 'A company wants 40 employee checkups this month for {9200} in total. They pay 60 days after your [[CFDI]].',
+    choices: [
+      { label: 'Accept their terms', effects: { cash: -1100, energy: -4, mods: [{ label: 'Company checkups', target: 'capacity', factor: 0.86, months: 1 }], later: { in: 2, cash: 9200, label: 'Company checkups paid' } }, result: 'You have earned the money, and you do not have it. Your supplies are paid today and their transfer comes in two months.' },
+      { label: 'Ask for half in advance', outcomes: [
+        { p: 0.6, effects: { cash: 3500, energy: -4, mods: [{ label: 'Company checkups', target: 'capacity', factor: 0.86, months: 1 }], later: { in: 2, cash: 4600, label: 'Company checkups, second half' } }, result: 'They agree without fuss. Payment terms can be negotiated, and usually nobody tells you.' },
+        { p: 0.4, effects: {}, result: 'Their purchasing department says no and calls the next doctor on the list.' }] },
+      { label: 'Decline', effects: {}, result: 'You keep your hours free for your own patients.' }
+    ] },
+  { id: 'complaint', title: 'A formal complaint', weight: s => s.energy < 40 ? 7 : 2, when: s => s.month >= 3,
+    text: 'A family says you missed early signs of appendicitis. The patient recovered after surgery elsewhere. They want {38000} and an explanation.',
+    choices: [
+      { label: 'Meet them, explain and apologize', outcomes: [
+        { p: 0.65, effects: { energy: -5, rep: 1 }, result: 'It is the hardest hour of the year. They mostly wanted someone to listen. They drop the claim.' },
+        { p: 0.35, effects: { claim: 38000, energy: -6 }, result: 'They thank you for your honesty and still claim.' }] },
+      { label: 'Settle straight away', effects: { claim: 38000 }, result: 'It is over quickly.' },
+      { label: 'Fight it with a lawyer', outcomes: [
+        { p: 0.5, effects: { cash: -12000, energy: -9 }, result: 'You win. The lawyer is the only one who enjoyed it.' },
+        { p: 0.5, effects: { cash: -12000, claim: 38000, energy: -11, rep: -5 }, result: 'You lose, and now you pay the lawyer too.' }] }
+    ] },
+  { id: 'landlord', title: 'The landlord knocks', weight: 2, when: s => s.month >= 5,
+    text: 'He has "received another offer". He wants a one-off {8500} to respect your current rent until the end of the lease.',
+    choices: [
+      { label: 'Pay it', effects: { cash: -8500 }, result: 'You keep the premises and the feeling that he will be back.' },
+      { label: 'Show him the lease and negotiate', outcomes: [
+        { p: 0.65, effects: { energy: -2 }, result: 'There was no other offer. He asks about his knee on the way out.' },
+        { p: 0.35, effects: { cash: -11000, energy: -4 }, result: 'He gets a lawyer, and you end up paying more than he first asked.' }] },
+      { label: 'Offer to repaint the front for {4000}', effects: { cash: -4000, rep: 1 }, result: 'His building looks better, and so does your clinic. Both of you can tell the story as a win.' }
+    ] },
+  { id: 'radio', title: 'An hour on local radio', weight: 2,
+    text: 'The station offers you a weekly health hour for a month. They would like {2800}, or they will let you do it free if you also take calls on air.',
+    choices: [
+      { label: 'Pay and prepare a script', effects: { cash: -2800, energy: -2, mods: [{ label: 'Radio program', target: 'new', factor: 1.14, months: 2 }] }, result: 'Clear and professional. New patients say they recognize your voice.' },
+      { label: 'Do it free and take calls', outcomes: [
+        { p: 0.7, effects: { energy: -5, rep: 2, mods: [{ label: 'Radio program', target: 'new', factor: 1.16, months: 2 }] }, result: 'You are warm, funny and quick. The phones light up.' },
+        { p: 0.3, effects: { energy: -6, rep: -2 }, result: 'A caller asks about a miracle cure, and your annoyance is clearly audible.' }] },
+      { label: 'Decline', effects: {}, result: 'You keep the hour for patients who are in the room.' }
+    ] },
+  { id: 'sat', title: 'A letter from the SAT', weight: 2, when: s => s.month >= 4,
+    text: 'The [[SAT]] says some of your [[CFDI]] do not match your declaration. You have ten working days.',
+    choices: [
+      { label: 'Pay your accountant {3600} to fix it', effects: { cash: -3600 }, result: 'It was a duplicated invoice. It is solved in an afternoon.' },
+      { label: 'Fix it yourself', outcomes: [
+        { p: s => 0.25 + s.skills.business * 0.07, effects: { energy: -5 }, result: 'Two evenings and a lot of coffee. You now understand your own invoices.' },
+        { p: null, effects: { cash: -8200, energy: -7 }, result: 'You correct the wrong month. The accountant fixes both, plus the fine.' }] },
+      { label: 'Leave it for later', effects: { cash: -9800 }, result: 'Later arrives with a fine and surcharges.' }
+    ] },
+  { id: 'burnout', title: 'You read the same line four times', weight: 12, when: s => s.energy < 35,
+    text: 'You are standing in front of a patient and cannot remember why they came. You are exhausted.',
+    choices: [
+      { label: 'Close for a week', effects: { energy: 24, mods: [{ label: 'Clinic closed for a week', target: 'capacity', factor: 0.75, months: 1 }, { label: 'Clinic closed for a week', target: 'all', factor: 0.8, months: 1 }] }, result: 'The world does not end. You remember what being rested feels like.' },
+      { label: 'Take the afternoons off for a month', effects: { energy: 13, mods: [{ label: 'No afternoons', target: 'capacity', factor: 0.7, months: 1 }, { label: 'No afternoons', target: 'all', factor: 0.9, months: 1 }] }, result: 'You lose some patients and some of the headache.' },
+      { label: 'Push through', effects: { energy: -5, rep: -2 }, result: 'You finish the day. You double-check a dose and find it was wrong.' }
+    ] },
+  { id: 'colleague', title: 'An offer to share your clinic', weight: 2, when: s => s.month >= 6,
+    text: 'A nutritionist wants to use your room two afternoons a week and pay you {2600} a month for three months.',
+    choices: [
+      { label: 'Accept', effects: { cash: 2600, mods: [{ label: 'Room shared two afternoons', target: 'capacity', factor: 0.88, months: 3 }], later: { in: 1, cash: 2600, label: 'Nutritionist\'s rent' }, later2: { in: 2, cash: 2600, label: 'Nutritionist\'s rent' } }, result: 'Steady money for hours you were not filling. If you were filling them, it is a different story.' },
+      { label: 'Refer patients to each other instead', effects: { rep: 1, mods: [{ label: 'Referrals from the nutritionist', target: 'new', factor: 1.06, months: 3 }] }, result: 'No rent, but her patients start to appear in your waiting room.' },
+      { label: 'Decline', effects: {}, result: 'Your room stays yours.' }
+    ] }
+];

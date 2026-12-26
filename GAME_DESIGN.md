@@ -38,3 +38,16 @@ PHASES
 3. Patient consults.
 4. Permits, inspections, shutdowns, then the second country.
 5. Levels, facility tiers, students, leadership and political events..
+
+---
+
+# Decisions made after the first questions
+
+*The text above is the original description, unchanged. These answers take priority where they differ.*
+
+1. **First country:** Mexico. The USA follows in Phase 4.
+2. **Language:** mainly English, with official Mexican terms in Spanish and explained in the game.
+3. **Location:** choosing Mexico means Coahuila only. The player picks a city or town there. Towns get fuller pros and cons (rural against urban, and other factors) once the rest of the game is complete.
+4. **Length and difficulty:** 5 to 10 minutes per month and about 10 game years to reach the big city hospital. On normal difficulty, careless play goes bankrupt within the first year, after at least two months of warnings.
+5. **Consults (Phase 3):** the player is a medical student. Use realistic cases with real differentials, test choices and drug classes.
+6. **Friend:** each person plays their own run. Runs can be shared as save files.

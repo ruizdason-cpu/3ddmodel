@@ -1,0 +1,95 @@
+// Compares the plan with the month, and writes the report at the end of a run.
+CT.rules.debrief = {
+  priorities: {
+    grow:  { name: 'Grow the clinic', test: 'Regular patients up by at least 5%', ok: r => r.closing.panel >= r.opening.panel * 1.05 && r.closing.panel > 0 },
+    cash:  { name: 'Protect my cash', test: 'End with at least as much cash, without new loans', ok: r => r.result.cashChange - r.result.borrowed >= 0 },
+    debt:  { name: 'Pay down debt', test: 'Total debt down by at least 4%', ok: r => r.opening.debt > 0 && r.closing.debt <= r.opening.debt * 0.96 },
+    trust: { name: 'Build reputation', test: 'Reputation up by at least 2 points', ok: r => r.closing.reputation - r.opening.reputation >= 2 },
+    rest:  { name: 'Look after myself', test: 'Energy up, or already at 80 or more', ok: r => r.closing.energy > r.opening.energy || r.closing.energy >= 80 }
+  },
+
+  grade(plan, actual, scale) {
+    const off = Math.abs(actual - plan) / Math.max(1, scale);
+    return off <= 0.1 ? 'close' : off <= 0.25 ? 'fair' : 'far';
+  },
+
+  review(r) {
+    const visits = +r.plan.visits, cash = +r.plan.cash, x = r.result;
+    const flow = x.income + x.operating + x.pay;   // size of the month's money, to judge the cash forecast fairly
+    const p = this.priorities[r.plan.priority];
+    return {
+      visits: { plan: visits, actual: x.seen, grade: this.grade(visits, x.seen, x.seen) },
+      cash: { plan: cash, actual: r.closing.cash, grade: this.grade(cash, r.closing.cash, flow) },
+      priority: p ? { id: r.plan.priority, met: !!p.ok(r) } : null,
+      question: this.question(r)
+    };
+  },
+
+  // One management question, picked from what stood out most.
+  question(r) {
+    const x = r.result, luck = r.drivers.find(d => d.id === 'luck'), turned = r.drivers.find(d => d.id === 'turned');
+    if (r.closing.cash < 0) return 'If you could only pay some of your bills this month, which would you pay first, and who would you talk to?';
+    if (x.clinicResult > 0 && x.cashChange < 0) return 'The clinic made a profit and your cash still fell. Where did the difference go?';
+    if (turned && turned.visits <= -8) return 'You turned people away. Would you raise your fee, open longer, or accept it? What does each one cost?';
+    if (r.closing.energy < 40) return 'You are part of the clinic\'s equipment. What would you tell a colleague working your hours?';
+    if (x.seen < x.capacity * 0.4) return 'Most of your open hours were empty. Is that a price problem, a visibility problem, or just an early month?';
+    if (luck && Math.abs(luck.visits) > x.seen * 0.09) return 'Luck moved this month a lot. Would you make the same choices again?';
+    if (x.free > 0) return 'You gave some care away. Who should decide how much a small clinic can afford to give?';
+    if (r.plan.visits !== '' && this.grade(+r.plan.visits, x.seen, x.seen) === 'far') return 'Your forecast was far off. What did you assume that turned out to be wrong?';
+    return 'Which single choice this month mattered most, and how do you know?';
+  },
+
+  // The end-of-run report: what cost the most, and what happened after each warning.
+  report(state) {
+    const h = state.history, sum = fn => h.reduce((t, r) => t + fn(r), 0), causes = [];
+    const add = (amount, title, text) => { if (amount >= 2000) causes.push({ amount: Math.round(amount), title, text }); };
+    const over = sum(r => Math.max(0, r.result.pay - r.result.living)), overMonths = h.filter(r => r.result.pay > r.result.living).length;
+    add(over, 'You paid yourself more than you needed', `In ${overMonths} of ${h.length} months your own pay was above a modest living cost.`);
+    add(sum(r => r.result.interest), 'Interest and late charges', 'Money paid to lenders that bought you time, and nothing else.');
+    add(sum(r => Math.max(0, rent(r) - r.result.standardRent)), 'Expensive premises', 'Rent above the price of an ordinary local.');
+    function rent(r) { return -r.ledger.filter(l => l.cat === 'rent').reduce((t, l) => t + l.amount, 0); }
+    const visitCost = (id, r) => { const d = r.drivers.find(x => x.id === id); return d && d.visits < 0 ? -d.visits * r.result.fee : 0; };
+    add(sum(r => {
+      if (r.result.fee <= r.result.marketFee) return 0;
+      const lost = visitCost('price', r) / r.result.fee, extra = r.result.paid * (r.result.fee - r.result.marketFee);
+      return Math.max(0, lost * r.result.marketFee - extra);
+    }), 'Your fee was too high', 'Income lost to patients who stayed away, after counting the extra you earned per visit.');
+    add(sum(r => r.result.fee < r.result.marketFee ? Math.max(0, r.result.paid * (r.result.marketFee - r.result.fee) - Math.max(0, (r.drivers.find(x => x.id === 'price') || { visits: 0 }).visits) * r.result.fee) : 0),
+      'Your fee was too low', 'What the usual local fee would have earned, after counting the extra patients a low fee brought.');
+    add(sum(r => visitCost('hours', r)), 'Short opening hours', 'Patients who could not find you open.');
+    add(sum(r => visitCost('turned', r)), 'Patients turned away', 'Demand you could not serve.');
+    add(sum(r => r.result.free * r.result.fee), 'Free care', 'Consults you chose to give away. It built reputation, and it was still a cost.');
+    add(-sum(r => Math.min(0, r.result.events)), 'Surprises and claims', state.totals.claims ? `Including ${CT.money(state.totals.claims)} in patient claims that insurance did not cover.` : 'Repairs, fines and other bills from monthly events.');
+    causes.sort((a, b) => b.amount - a.amount);
+
+    const warned = [];
+    h.forEach((r, i) => {
+      const serious = r.warnings.filter(w => w.level !== 'note');
+      if (!serious.length) return;
+      const n = h[i + 1];
+      warned.push({ month: r.month, titles: serious.map(w => w.title), level: serious.some(w => w.level === 'final') ? 'final' : 'warning', reply: n ? this.changes(r, n) : null });
+    });
+    const f = h.filter(r => r.review && r.plan.visits !== '');
+    return {
+      months: h.length, seen: sum(r => r.result.seen), income: sum(r => r.result.income), pay: sum(r => r.result.pay),
+      result: sum(r => r.result.clinicResult), causes: causes.slice(0, 4), warned: warned.slice(-6),
+      met: h.filter(r => r.review && r.review.priority && r.review.priority.met).length,
+      forecast: f.length ? f.reduce((t, r) => t + Math.abs(+r.plan.visits - r.result.seen) / Math.max(1, r.result.seen), 0) / f.length : null
+    };
+  },
+
+  // What the player changed between two months, in words.
+  changes(a, b) {
+    const x = a.choices, y = b.choices, c = CT.data.countries.MX, out = [];
+    const dir = (p, q) => q > p ? 'raised' : 'cut';
+    if (x.fee !== y.fee) out.push(`${dir(x.fee, y.fee)} your fee to ${CT.money(y.fee)}`);
+    if (x.pay !== y.pay) out.push(`${dir(x.pay, y.pay)} your pay to ${CT.money(y.pay)}`);
+    if (x.marketing !== y.marketing) out.push(`${dir(x.marketing, y.marketing)} marketing to ${CT.money(y.marketing)}`);
+    if (x.days * x.hours !== y.days * y.hours) out.push(`${dir(x.days * x.hours, y.days * y.hours)} your hours to ${y.days * y.hours} a week`);
+    if (x.premises !== y.premises) out.push(`moved to "${c.premises[y.premises].name}"`);
+    if (x.insurance !== y.insurance) out.push(`changed insurance to ${c.insurance[y.insurance].name.toLowerCase()}`);
+    if (x.charity !== y.charity) out.push(`${dir(x.charity, y.charity)} free care to ${CT.pct(y.charity)}`);
+    if (b.result.borrowed) out.push(`borrowed ${CT.money(b.result.borrowed)}`);
+    return out;
+  }
+};

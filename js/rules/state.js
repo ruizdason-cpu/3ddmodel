@@ -1,0 +1,69 @@
+// Creates and checks the saved state of a run.
+CT.rules.state = {
+  VERSION: 1,
+  town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
+  difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
+  background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
+
+  setupItems(config) {
+    const town = CT.data.towns.find(t => t.id === config.town), c = CT.data.countries.MX, k = CT.data.difficulty[config.difficulty].costs;
+    return [...c.setup.map(i => ({ label: i.label, cost: Math.round(i.cost * k) })),
+      { label: 'Deposit on the premises', cost: Math.round(town.rent * k) }];
+  },
+
+  // Numbers for the start screen, before a run exists.
+  preview(config) {
+    const f = CT.rules.finance, bg = CT.data.backgrounds.find(b => b.id === config.background);
+    const items = this.setupItems(config), setup = items.reduce((t, i) => t + i.cost, 0);
+    const rate = f.bankRate(bg.skills.business);
+    return { items, setup, rate, cash: config.savings + config.bank + config.family - setup,
+      payment: Math.round(f.payment(config.bank, rate, 36) + f.payment(config.family, 0, 24)) };
+  },
+
+  create(config, seed) {
+    const bg = CT.data.backgrounds.find(b => b.id === config.background), p = this.preview(config);
+    if (p.cash < 0) throw new Error('Not enough money to open');
+    const town = CT.data.towns.find(t => t.id === config.town), o = CT.data.startOptions;
+    const state = {
+      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'plan',
+      cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
+      energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, priceIndex: 1,
+      premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
+      taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
+      event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0 }, ended: null,
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none' }
+    };
+    if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
+    if (config.family) CT.rules.finance.makeLoan(state, 'family', config.family, 24, 0);
+    state.startCash = p.cash;
+    this.open(state);
+    return state;
+  },
+
+  // Snapshot at the start of a month, and a blank plan.
+  open(state) {
+    state.ledger = [];
+    state.opening = { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: CT.rules.finance.totalDebt(state) };
+    state.plan = { priority: '', visits: '', cash: '', intention: '', risk: '' };
+  },
+
+  // Returns a problem as text, or '' if the save can be loaded.
+  problem(s) {
+    const num = v => typeof v === 'number' && isFinite(v), obj = v => v && typeof v === 'object' && !Array.isArray(v);
+    if (!obj(s) || !obj(s.config)) return 'This is not a save from this game.';
+    if (s.version !== this.VERSION) return 'This save comes from a different version of the game.';
+    if (!this.town(s) || !this.background(s) || !Object.hasOwn(CT.data.difficulty, s.config.difficulty)) return 'This save uses a town, background or difficulty the game does not know.';
+    if (![s.cash, s.month, s.reputation, s.energy, s.panel, s.rng, s.priceIndex, s.taxDue, s.negativeMonths, s.graceMonths].every(num)) return 'This save has damaged numbers.';
+    if (![s.loans, s.mods, s.scheduled, s.ledger, s.history, s.warnings, s.notices].every(Array.isArray)) return 'This save is incomplete.';
+    if (![s.choices, s.plan, s.opening, s.skills, s.flags, s.eventSeen, s.totals].every(obj)) return 'This save is incomplete.';
+    if (!['event', 'plan', 'debrief', 'over'].includes(s.phase)) return 'This save is incomplete.';
+    const c = CT.data.countries.MX, ch = s.choices;
+    if (![ch.fee, ch.days, ch.hours, ch.marketing, ch.pay, ch.charity].every(num) || !Object.hasOwn(c.premises, ch.premises) || !Object.hasOwn(c.insurance, ch.insurance) ||
+      !Object.hasOwn(c.premises, s.premises) || !Object.hasOwn(c.insurance, s.insurance)) return 'This save has damaged choices.';
+    if (s.event && !CT.rules.events.byId(s.event.id)) return 'This save has an event the game does not know.';
+    if (s.phase === 'event' && !s.event || s.phase === 'debrief' && !s.history.length || s.phase === 'over' && !s.ended) return 'This save is incomplete.';
+    if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
+    if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';
+    return '';
+  }
+};
