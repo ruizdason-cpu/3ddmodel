@@ -7,6 +7,7 @@ CT.screens.team = {
     const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can hire and manage people when you plan.`}</p>`;
     const total = s.staff.reduce((t, p) => t + p.salary + T.social(s, p.salary), 0);
     return `<div class="wrap"><h2>Team</h2>${lock}
+      ${this.crew(s)}
       <p>${s.staff.length ? `You employ ${s.staff.length} of the ${place.people} people your premises can hold. They cost <b>${CT.money(total)}</b> a month with contributions.` : `You work alone. Your premises can hold ${place.people} employees.`}
         In ${T.year(s)} the legal working week is ${week.hours} hours, plus up to ${week.overtime} of overtime at double pay.</p>
       ${s.staff.length && s.sharingDue ? `<p>In June you pay your team <b>${CT.money(s.sharingDue.amount)}</b>, their share of last year's profit (${u.term('PTU')}).</p>` : ''}
@@ -16,8 +17,36 @@ CT.screens.team = {
       ${this.students(s, open)}
       <h2 class="gap" id="hiring">Looking for work in ${CT.MONTHS[s.month % 12]}</h2>
       <p>Salaries are before contributions. New people next month. Checking references takes a little of your energy, and shows how reliable someone is.</p>
-      ${s.candidates.length ? `<div class="people">${s.candidates.map(c => this.candidate(s, c, open)).join('')}</div>` : '<p>Nobody suitable is looking this month.</p>'}
+      ${s.candidates.length ? `<div class="people">${this.sorted(s).map(c => this.candidate(s, c, open)).join('')}</div>` : '<p>Nobody suitable is looking this month.</p>'}
       <details class="about"><summary>What each role does</summary><dl class="roles">${Object.values(d.roles).map(r => `<div><dt>${r.name}</dt><dd>${r.blurb}</dd></div>`).join('')}</dl></details></div>`;
+  },
+
+  // Who the clinic needs, who it has, and what the difference does to everyone.
+  crew(s) {
+    const C = CT.rules.crew, u = CT.ui, R = CT.data.staff.roles, now = C.now(s), fx = C.effects(s, s.choices), total = C.count(C.needs(s)), level = C.level(now.pressure), G = CT.rules.growth;
+    if (!total && !s.staff.length) return `<section class="crew"><h3>The team you need: nobody yet</h3><p>With ${u.num(s.panel)} regular patients, one doctor can do it all, and a salary would sink the clinic. The first person starts to pay off at about ${C.firstAt(s)} regular patients.</p></section>`;
+    const rows = C.roles.filter(r => C.round(now.roles[r].need) || now.roles[r].people).map(r => {
+      const x = now.roles[r], need = C.round(x.need), more = C.round(x.short), state = more ? 'short' : 'full';
+      return `<li class="${state}"><span>${R[r].name}</span><b>${x.people} of ${need}</b><em>${more && x.people >= need ? 'Stretched' : more ? `${more} more` : x.people > need ? 'Extra' : 'Enough'}</em></li>`;
+    }).join('');
+    const bad = [`see ${CT.pct(1 - fx.capacity)} fewer patients`, `lose ${Math.round(Math.min(CT.data.staff.crew.effects.energyMost, now.gap * CT.data.staff.crew.effects.energy))} more energy each month`]; if (s.units.length) bad.push(`have ${CT.pct(now.pressure * CT.data.staff.crew.effects.flow)} fewer patients in your departments`);
+    const most = C.roles.filter(r => C.round(now.roles[r].short)).length, alone = !s.staff.length;
+    const text = alone ? { none: 'You can still manage alone. The first employee will soon pay off.', some: 'You still manage alone, with some work left undone.', high: 'This is getting too big for one person. You tire faster, and patients who cannot reach you stop coming.', severe: 'One person cannot run this. You are wearing out, and patients leave because nobody has time for them.' }[level]
+      : { none: most ? 'The team copes. One more would make it easier.' : total ? 'You have the people this clinic needs.' : 'Nobody has more work than they can do.', some: 'The team is a little short, and everyone does some extra.', high: 'There are too few people for this much work. Everyone is under stress, burns out faster and is likelier to leave.', severe: 'This clinic is running on far too few people. Burnout is climbing fast, and anyone may leave.' }[level];
+    const t = now.team, tick = (ok, label) => `<li class="${ok ? 'ok' : ''}"><i aria-hidden="true"></i><span><span class="sr">${ok ? 'Done: ' : 'Not yet: '}</span>${label}</span></li>`, led = s.units.length - CT.rules.units.yours(s).length;
+    return `<section class="crew ${level}"><h3>The team you need: ${total || 'nobody yet'}${total ? ` ${total === 1 ? 'person' : 'people'}` : ''}</h3><p>${text}${level === 'none' ? '' : ` You ${bad.length > 2 ? bad.slice(0, -1).join(', ') : bad[0]} and ${bad[bad.length - 1]}.`}</p>
+      <ul class="crew-rows">${rows}</ul>
+      ${t.weight > 0 ? `<h4>Working together: ${Math.round(t.score * 100)} of 100</h4><p>${t.score > 0.8 ? 'A large team that works as one. Departments do better, and people like it here.' : 'A large team without order gets in its own way, and part of its work is lost.'}</p>
+      <ul class="checks one">${tick(t.admin > 0.75, 'An administrator who organizes the work')}${s.units.length ? tick(t.led === 1, `Departments led by your team: ${led} of ${s.units.length}`) : ''}${tick(t.met, 'A team meeting this month or last month')}</ul>` : ''}</section>`;
+  },
+  // The people you need most come first.
+  sorted(s) { const x = CT.rules.crew.now(s).roles; return s.candidates.slice().sort((a, b) => CT.rules.crew.round(x[b.role].short) - CT.rules.crew.round(x[a.role].short)); },
+  // What hiring this person would do in an ordinary month.
+  worth(s, c) {
+    const f = CT.rules.crew.forecast(s, c), n = Math.round(f.visits / 5) * 5, energy = Math.round(f.energy), round = x => Math.round(x / 500) * 500;
+    if (f.idle) return '<p class="worth late"><b>Could not see patients yet.</b> Your premises need a free consulting room with a working exam room set.</p>';
+    const head = !f.early ? 'You need this person.' : CT.rules.crew.round(CT.rules.crew.needs(s)[c.role]) ? 'You have enough of these.' : 'Too early for this.';
+    return `<p class="worth ${f.early ? 'late' : 'now'}"><b>${head}</b> Next month: ${n > 0 ? `about ${n} more visits` : 'no more visits'}${energy ? `, ${CT.ui.num(Math.abs(energy))} ${energy > 0 ? 'more' : 'less'} energy for you` : ''}, and <span class="lots">${CT.signed(round(f.net))}</span> after the salary. In half a year: about <b class="lots">${CT.signed(round(f.laterNet))}</b> a month.${!f.early && f.laterNet < -500 ? ' Not for the money: without them, everyone else wears out.' : ''}</p>`;
   },
 
   // A portrait drawn from the name, so it never changes. The mouth follows morale.
@@ -66,7 +95,7 @@ CT.screens.team = {
   candidate(s, c, open) {
     const u = CT.ui, T = CT.rules.team, id = +c.id, full = T.room(s, c.role), low = T.offerFor(s, c, -0.1), high = T.offerFor(s, c, 0.1);
     return `<article class="cand"><div class="c-head">${this.face(c)}<div><h3>${u.esc(c.name)}</h3><p>${CT.data.staff.roles[c.role].name}. ${u.esc(c.impression)}</p></div></div>${this.meter('Skill', c.skill * 10)}
-      <p class="ref">${c.known ? T.reference(c) : 'References not checked.'}</p>${this.trait(s, c)}<p>Asks for <b>${CT.money(c.ask)}</b> a month (${CT.money(c.ask + T.social(s, c.ask))} with contributions).</p>
+      <p class="ref">${c.known ? T.reference(c) : 'References not checked.'}</p>${this.trait(s, c)}<p>Asks for <b>${CT.money(c.ask)}</b> a month (${CT.money(c.ask + T.social(s, c.ask))} with contributions).</p>${c.refused || !open || full ? '' : this.worth(s, c)}
       ${c.refused ? '<p>Took another job.</p>' : !open ? '' : full ? `<p class="hint">${full}</p>` : `<div class="p-act">${c.known ? '' : `<button type="button" class="link" data-act="check" data-id="${id}">Check references</button>`}
         <button type="button" class="go" data-act="hire" data-id="${id}" data-offer="0">Hire at ${CT.money(c.ask)}</button>
         <div class="row">${low < c.ask ? `<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="-0.1">Offer ${CT.money(low)}</button>` : ''}<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="0.1">Offer ${CT.money(high)}</button></div></div>`}</article>`;

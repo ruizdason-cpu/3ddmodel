@@ -35,7 +35,7 @@ function old(s, version) { s.version = version; for (const k of ['tier', 'since'
 // A clinic at a given tier with everything it could need.
 function grown(tier, o) {
   const s = fresh(cfg({ town: 'torreon', savings: 160000 }), 3); Object.assign(s, { tier, month: 60, since: 30, cash: 5e7, reputation: 90, panel: 1500, energy: 90, ...o }); s.opening.cash = s.cash; L.earn(s, 9000);
-  for (const r of ['nurse', 'nurse', 'doctor', 'doctor', 'administrator', 'receptionist', 'doctor', 'nurse']) if (!T.room(s, r)) team(s, r, { hired: 20 });
+  for (const r of ['nurse', 'nurse', 'doctor', 'doctor', 'administrator', 'receptionist', 'doctor', 'nurse', 'nurse', 'receptionist']) if (!T.room(s, r)) team(s, r, { hired: 20 });
   s.choices.waste = 'pickup'; W.fileAll(s); s.law.papers.licencia = { status: 'ok', ready: 60, until: 71 }; if (tier >= 3) { s.law.papers.sanitaria = { status: 'ok', ready: 60, until: 0 }; }
   s.history = [1, 2, 3].map(() => ({ month: 59, result: { clinicResult: 2e6, income: 4e6, operating: 1e6, use: 0.8 }, choices: {}, warnings: [], drivers: [], ledger: [], plan: {} }));
   return s;
@@ -258,6 +258,26 @@ test('neglected staff show it at least a month before they resign', () => {
     }
   }
   assert(quits > 20, 'quits ' + quits);
+});
+test('a new clinic needs nobody, and more patients and bigger buildings need more people', () => {
+  const C = CT.rules.crew, s = fresh(cfg(), 1); assert(C.count(C.needs(s)) === 0 && C.now(s).pressure === 0 && C.effects(s, s.choices).capacity === 1 && C.effects(s, s.choices).energy === 0);
+  let last = -1; for (const p of [0, 200, 400, 600, 900, 1500, 4000]) { const x = C.needs(s, 1, p), n = C.roles.reduce((a, r) => a + x[r], 0); assert(n >= last - 1e-9, 'panel ' + p); last = n; }
+  last = 0; for (const t of CT.data.tiers) { const needs = C.needs(s, t.id, 5000), sum = C.roles.reduce((a, r) => a + needs[r], 0); assert(sum > last && sum <= CT.data.staff.places.plaza.people + t.people && needs.doctor <= CT.data.staff.places.plaza.rooms + t.rooms - 1, t.name); last = sum; if (t.need) assert(C.needs(s, t.id, t.need.panel).nurse >= 0.5); }
+  assert(C.firstAt(s) > 300 && C.firstAt(s) < 600); const c = s.candidates.find(x => x.role === 'receptionist') || { ...s.candidates[0], role: 'receptionist' }, f = C.forecast(s, c); assert(f.early && f.net < 0 && f.laterNet < 0); finite(f);
+});
+test('too few people wear out the doctor and the team, and more of them leave', () => {
+  const C = CT.rules.crew, look = (keep, seed) => { const s = grown(4, { panel: 900 }); s.rng = seed; s.choices.premises = s.premises = 'plaza'; s.choices.fee = D.marketFee(s) * 2; for (let i = 0; i < 4; i++) Q.buy(s, 'exam'); s.staff = s.staff.slice(0, keep); s.staff.forEach(p => { p.leads = null; }); const quit = s.totals.quit; let burn = 0, n = 0;
+    for (let i = 0; i < 10 && s.phase !== 'over'; i++) { calm(s); s.phase = 'plan'; s.event = null; s.consult = null; s.energy = 70; s.panel = 900; s.cash = 5e7; s.met = s.month; M.run(s); s.staff.forEach(p => { burn += p.burnout; n++; }); M.next(s); } return { burn: burn / Math.max(1, n), quit: s.totals.quit - quit }; };
+  let few = { burn: 0, quit: 0 }, full = { burn: 0, quit: 0 }; for (let i = 1; i <= 12; i++) { const a = look(3, i), b = look(10, i); few.burn += a.burn / 12; few.quit += a.quit / 3; full.burn += b.burn / 12; full.quit += b.quit / 10; }
+  assert(few.burn > full.burn + 15 && few.quit > full.quit * 2, JSON.stringify({ few, full }));
+  const s = grown(4), alone = { ...s, staff: [] }, a = C.effects(s, s.choices), b = C.effects(alone, s.choices); assert(b.capacity < a.capacity && b.energy < a.energy && b.quality < a.quality && b.quit > a.quit && D.capacity(alone, s.choices) < D.capacity(s, s.choices));
+});
+test('a large team works better with an administrator, leaders and meetings', () => {
+  const C = CT.rules.crew, s = grown(4); U.open(s, 'lab'); U.open(s, 'imaging'); s.units.forEach(u => { for (const p of s.staff) if (p.leads === u.id) p.leads = null; }); s.met = -1; const loose = C.together(s, s.choices); s.met = s.month; U.setHead(s, 'lab', s.staff.find(p => p.role === 'nurse').id); const tight = C.together(s, s.choices);
+  assert(loose.weight > 0.5 && tight.score > loose.score + 0.3 && C.together({ ...s, staff: s.staff.slice(0, 3) }, s.choices).weight === 0); const x = C.effects(s, s.choices); s.met = -1; const y = C.effects(s, s.choices); assert(x.flow >= y.flow && x.pressure <= y.pressure);
+});
+test('a second doctor never lowers the number of people who want to come', () => {
+  const s = grown(3); s.staff = s.staff.filter(p => p.role !== 'doctor'); Q.buy(s, 'exam'); Q.buy(s, 'exam'); const one = D.wanted(s, s.choices).total; team(s, 'doctor', { hired: 20 }); assert(T.doctorsWorking(s, s.choices).length === 1 && D.wanted(s, s.choices).total > one);
 });
 test('worn equipment breaks more often than maintained equipment', () => {
   const count = plan => { let n = 0; for (let i = 1; i <= 150; i++) { const s = fresh(cfg(), i); for (let m = 0; m < 48; m++) { Q.close(s, plan, 0.9); if (s.equipment[0].broken) { n++; Q.repair(s, s.equipment[0].id); } } } return n; };

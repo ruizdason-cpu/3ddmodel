@@ -18,7 +18,7 @@ CT.data.guide = {
       { text: 'Try some marketing. The first pesos do the most.', at: 'marketing', done: s => s.choices.marketing > 0 } ] },
     { say: 'People are starting to say your name. Decide what they say after it.', steps: [
       { text: 'Choose what you want to be known for.', view: 'growth', done: s => !!s.focus },
-      { text: 'If the waiting room is full, look for a receptionist.', view: 'team', done: s => s.staff.length > 0 },
+      { text: 'Do not hire anyone yet. A salary now would sink you. Team shows when the clinic needs its first person.', view: 'team' },
       { text: 'Read how last month\'s visits were won and lost, in the logbook.', view: 'logbook' } ] },
     { say: 'You are still open. Half of the new ones are not. Now look further than next month.', steps: [
       { text: 'See what your clinic needs to grow.', view: 'growth' },
@@ -29,12 +29,14 @@ CT.data.guide = {
   // The first that applies is given. last is the record of last month.
   advice: [
     { id: 'tired', when: s => s.energy < 35, say: 'You look terrible. A tired doctor is slow, makes mistakes and scares the staff. Work less, or pay yourself better.', at: 'hours' },
-    { id: 'full', when: (s, r) => r.result.use > 1.05 && r.result.use < 90, say: 'You turned people away last month. Someone at the desk, a nurse, a longer day or a higher fee: each solves it in a different way.', view: 'team' },
+    { id: 'full', when: (s, r) => r.result.use > 1.05 && r.result.use < 90, say: 'You turned people away last month. A longer day, a higher fee or another person: Team shows whether the clinic can feed one yet.', view: 'team' },
     { id: 'empty', when: (s, r) => s.month > 5 && r.result.use < 0.55 && s.tier < 3, say: 'You sat waiting half of the month. Think about the fee, some marketing, or shorter hours that cost less.', at: 'marketing' },
     { id: 'dear', when: (s, r) => r.result.fee > r.result.marketFee * 1.25 && r.result.use < 0.85, say: 'Your fee is well above the others, and there is room in your day. Those two facts know each other.', at: 'fee' },
     { id: 'cheap', when: (s, r) => r.result.fee < r.result.marketFee * 0.88 && r.result.use > 0.9, say: 'You are full, and cheaper than everyone. You can raise the fee a little and lose almost nobody.', at: 'fee' },
     { id: 'mood', when: s => s.staff.length > 1 && s.staff.reduce((t, p) => t + p.morale, 0) / s.staff.length < 52, say: 'Your people have stopped talking when you walk in. Call a meeting, and listen more than you speak.', view: 'team' },
-    { id: 'alone', when: (s, r) => s.month > 9 && !s.staff.length && s.cash > 90000, say: 'You are doing everything yourself, and doing it well. That is exactly what will stop you from growing.', view: 'team' },
+    { id: 'alone', when: s => !s.staff.length && CT.rules.crew.count(CT.rules.crew.needs(s)) > 0 && s.cash > 60000, say: 'It was right to start alone. Now the telephone rings while you examine, and nobody answers it. It is time for your first employee.', view: 'team' },
+    { id: 'crew', when: s => s.staff.length > 0 && CT.rules.crew.pressure(s) > 0.2, say: 'You have more clinic than people. They will not complain. They will simply leave, one by one, and then it gets worse.', view: 'team' },
+    { id: 'order', when: s => { const t = CT.rules.crew.together(s, s.choices); return t.weight > 0.3 && t.score < 0.6; }, say: 'So many people, and nobody knows who does what. Meet with them, let someone lead each department, and find a good administrator.', view: 'team' },
     { id: 'cash', when: s => s.month > 14 && s.cash > 700000 * s.tier * s.priceIndex && !s.project && s.tier < 5, say: 'That is a lot of money doing nothing. Is it waiting for a bigger clinic, or are you afraid of one?', view: 'growth' },
     { id: 'gives', when: s => s.tier >= 2 && s.cash > 900000 * s.tier * s.priceIndex && !s.works.some(w => w.left > 0) && s.works.length < 11, say: 'You have more than this clinic needs. What would you like this town to remember you for?', view: 'growth' },
     { id: 'debt', when: s => s.cash > 200000 && s.loans.some(l => l.rate > 0.3), say: 'You are paying a moneylender while your own money sleeps in the bank. Pay that one off first.', view: 'finances' },
@@ -50,6 +52,7 @@ CT.data.help = [
   ['Cash and profit', 'Profit is what the clinic earns. Cash is what is in the bank today. Loans, equipment and last month\'s tax move cash without changing profit. Clinics close because they run out of cash.'],
   ['Reputation and regular patients', 'Satisfied patients come back and send others. Reputation moves slowly in both directions. Long waits, high fees and a tired doctor lower satisfaction.'],
   ['Your energy', 'Long weeks, a full waiting room and low pay wear you down. Below 40 you work more slowly. At 5 you collapse.'],
+  ['Your team', 'At the start you work alone, and a salary would sink you. More regular patients and bigger buildings need more people. Team shows who is missing. With too few, everyone burns out faster and is likelier to leave. A large team also needs an administrator, a leader in each department and regular meetings.'],
   ['Growing', 'Finished months, met priorities, close forecasts and visits give experience. Experience gives skill points and raises your level. Growth shows what the next kind of clinic asks for.'],
   ['Saving', 'The run saves itself in this browser. Export a file in Save and settings to keep a copy or to move to another computer.']
 ];

@@ -35,6 +35,26 @@ CT.data.staff = {
 
   places: { room: { rooms: 1, people: 2 }, standard: { rooms: 2, people: 4 }, plaza: { rooms: 3, people: 6 } },
 
+  // The team a clinic needs. tiers: people that come with the building. patients: one more for every `each` regular patients above `from`.
+  crew: {
+    tiers: [
+      { receptionist: 0, nurse: 0, administrator: 0, doctor: 0 },
+      { receptionist: 0.4, nurse: 0.5, administrator: 0.2, doctor: 0.2 },
+      { receptionist: 0.7, nurse: 1.2, administrator: 0.8, doctor: 0.6 },
+      { receptionist: 1, nurse: 2, administrator: 1, doctor: 1.2 },
+      { receptionist: 1.4, nurse: 3, administrator: 1.1, doctor: 2 } ],
+    patients: { receptionist: { from: 240, each: 300 }, nurse: { from: 300, each: 340 }, administrator: { from: 600, each: 1500 }, doctor: { from: 420, each: 460 } },
+    later: 6,         // months ahead that the estimate for a candidate looks
+    fill: 0.88,       // the need never passes this share of the largest premises
+    typical: 0.66,    // strength of an ordinary employee over a year, with its sick days and vacations. Counts as one person
+    absorb: 0.4, absorbShare: 0.08,   // the part of the work that you, and the team, can take on without noticing
+    // Working together: what an administrator, led departments and meetings are worth, and what a large team loses without them.
+    // bonus: what a large team that works together adds, in department patients and quality, morale and your own energy.
+    together: { admin: 0.45, led: 0.3, met: 0.25, from: 4, over: 6, loss: 0.3, bonus: { flow: 0.12, quality: 5, morale: 6, energy: 3 } },
+    // capacity and energy: for each person missing. The others: at full pressure.
+    effects: { capacity: 0.1, capacityMost: 0.5, energy: 5, energyMost: 24, satisfaction: 16, returning: 0.5, quality: 26, flow: 0.5, strain: 34, morale: 40, quit: 1.6, mistakes: 1.2 }
+  },
+
   first: ['Ana', 'Luis', 'María José', 'Jorge', 'Fernanda', 'Raúl', 'Guadalupe', 'Iván', 'Rosario', 'Héctor', 'Paola', 'Sergio', 'Itzel', 'Tomás', 'Verónica', 'Ángel', 'Lucero', 'Ramiro', 'Citlali', 'Mauricio'],
   last: ['Treviño', 'De la Cruz', 'Cárdenas', 'Villarreal', 'Ríos', 'Montemayor', 'Saucedo', 'Flores', 'Valdés', 'Rangel', 'Ibarra', 'Aguirre', 'Lozano', 'Salas', 'Esquivel', 'Padilla'],
   impressions: ['Arrived ten minutes early.', 'Asked good questions about your patients.', 'Talked mostly about the last boss.', 'Has a very polished CV.', 'Seemed nervous, then warmed up.', 'Wants to know about the hours first.', 'Knows half the neighborhood.', 'Was quiet, with very neat paperwork.'],

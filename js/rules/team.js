@@ -144,7 +144,7 @@ CT.rules.team = {
     if (p.burnout > 60) return 'tired';
     if (h.overtime > 4) return 'overtime';
     if (p.leave && p.leaveBy - state.month <= 3) return 'vacation';
-    if (last && last.result.use > 1.05 && p.hired < state.month) return 'busy';
+    if (last && p.hired < state.month && (last.result.use > 1.05 || CT.rules.crew.pressure(state) > 0.2)) return 'busy';
     if (state.energy < 30) return 'leader';
     if (p.morale < 45) return 'low';
     return p.hired === state.month ? 'new' : p.morale >= 68 ? 'good' : 'fine';
@@ -152,8 +152,9 @@ CT.rules.team = {
   mood(state, p) { const list = CT.data.staff.moods[this.mind(state, p)]; return list[(p.id + state.month) % list.length]; },
   of(state, role) { return state.staff.filter(p => p.role === role); },
   // Support per doctor. A second receptionist adds little until there is a second doctor.
-  support(state, ch, role) {
-    const list = this.of(state, role), doctors = role === 'administrator' ? 1 : this.doctorsWorking(state, ch).length + 1;
+  // whole: for the clinic instead of each doctor. The person at the desk brings patients to all of them.
+  support(state, ch, role, whole) {
+    const list = this.of(state, role), doctors = whole || role === 'administrator' ? 1 : this.doctorsWorking(state, ch).length + 1;
     const total = list.reduce((t, p) => t + this.strength(state, p) * this.presence(ch, p), 0) * this.hours(state, ch).cover / doctors;
     return total <= 1 ? total : Math.min(1.35, 1 + (total - 1) * 0.35);
   },
@@ -167,7 +168,9 @@ CT.rules.team = {
   refresh(state) {
     const r = () => CT.rules.random.next(state), d = CT.data.staff, pick = a => a[Math.floor(r() * a.length)], urban = CT.rules.state.town(state).type === 'urban';
     state.candidates = [];
-    for (const role of ['receptionist', 'receptionist', 'nurse', 'nurse', 'administrator', 'doctor']) {
+    // Word gets around when a larger clinic is short of people: up to four more come to ask.
+    const short = CT.rules.crew.now(state).roles, more = state.tier < 2 ? [] : CT.rules.crew.roles.flatMap(k => Array(CT.rules.crew.round(short[k].short)).fill(k)).slice(0, 4);
+    for (const role of ['receptionist', 'receptionist', 'nurse', 'nurse', 'administrator', 'doctor', ...more]) {
       if (r() > d.roles[role].chance * (urban ? 1 : 0.85) * CT.rules.towns.fx(state, 'hire')) continue;
       const skill = 2 + Math.round((r() + r()) * 3.5), reliability = Math.min(10, 2 + Math.round((r() + r()) * 4) + CT.rules.skills.sum(state, 'reliability'));
       let name; do name = pick(d.first) + ' ' + pick(d.last); while (state.candidates.concat(state.staff).some(p => p.name === name));
@@ -257,11 +260,11 @@ CT.rules.team = {
 
   // End of month: mistakes, morale, burnout and people leaving. Returns news lines.
   close(state, ch, use) {
-    const news = [], r = () => CT.rules.random.next(state), h = this.hours(state, ch);
+    const news = [], r = () => CT.rules.random.next(state), h = this.hours(state, ch), crew = CT.rules.crew.effects(state, ch);
     for (const p of state.staff.slice()) {
       const kind = this.trait(p);
       if (p.gone) { p.morale = CT.clamp(p.morale + 1, 0, 100); p.burnout = Math.max(0, p.burnout - 20); p.sick = 0; p.off = false; continue; }
-      const risk = (0.012 + p.burnout * 0.0012 + Math.max(0, 6 - p.reliability) * 0.01 + Math.max(0, 5 - p.skill) * 0.008) * (kind.mistakes || 1);
+      const risk = (0.012 + p.burnout * 0.0012 + Math.max(0, 6 - p.reliability) * 0.01 + Math.max(0, 5 - p.skill) * 0.008) * (kind.mistakes || 1) * crew.mistakes;
       if (r() < risk) {
         const list = CT.data.staff.mistakes[p.role], m = list[Math.floor(r() * list.length)];
         const notes = CT.rules.events.apply(state, { title: 'Mistake by ' + p.name }, m.effects);
@@ -272,16 +275,16 @@ CT.rules.team = {
       if (p.sick) { p.morale = CT.clamp(p.morale + CT.data.staff.sickPay[ch.sickPay].morale, 0, 100); news.push(`${p.name} missed ${p.sick} ${p.sick === 1 ? 'day' : 'days'} through illness${ch.sickPay === 'law' ? ', and lost pay for ' + (p.sick > 3 ? 'the first three' : 'the time off') : ''}.`); }
       if (share) p.morale = Math.min(100, p.morale + Math.min(8, share.amount / p.salary * 10));
       p.off = false; p.sick = 0;
-      const strain = Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2;
+      const strain = Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2 + crew.strain;
       p.burnout = CT.clamp(p.burnout + strain * (strain > 0 ? (1 - CT.rules.skills.sum(state, 'workload')) * (kind.strain || 1) : 1), 0, 100);
       const fair = p.salary / this.market(state, p.role, p.skill) - 1 - (kind.asks || 0);
-      const goal = 63 + CT.rules.works.sum(state, 'morale') + (kind.own || 0) + CT.clamp(this.traits(state, 'team', p), -6, 6) + CT.rules.units.week(state, ch).morale + (p.leads ? 2 : 0) + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
+      const goal = 63 + crew.morale + CT.rules.works.sum(state, 'morale') + (kind.own || 0) + CT.clamp(this.traits(state, 'team', p), -6, 6) + CT.rules.units.week(state, ch).morale + (p.leads ? 2 : 0) + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
       p.morale = CT.clamp(p.morale + (goal - p.morale) * 0.28 + (r() - 0.5) * 6, 0, 100);
       const was = p.unhappy;
-      p.unhappy = p.morale < 40 ? was + 1 : 0;
-      if (was && p.unhappy && r() < (0.22 + (40 - p.morale) / 55 + (6 - p.reliability) * 0.02) * (kind.quit || 1)) {
+      p.unhappy = p.morale < 40 || p.burnout > 85 ? was + 1 : 0;
+      if (was && p.unhappy && r() < (0.22 + Math.max(0, 40 - p.morale) / 55 + (6 - p.reliability) * 0.02) * (kind.quit || 1) * crew.quit) {
         this.leave(state, p);
-        news.push(`${p.name} resigned. ${fair < -0.07 ? 'Another employer pays better.' : p.burnout > 60 ? 'The workload was too much.' : 'They no longer felt valued.'}`);
+        news.push(`${p.name} resigned. ${fair < -0.07 ? 'Another employer pays better.' : crew.pressure > 0.2 ? 'There were too few people for the work.' : p.burnout > 60 ? 'The workload was too much.' : 'They no longer felt valued.'}`);
         continue;
       }
       if (kind.learns && p.skill < 10 && r() < 0.1) { p.skill++; news.push(`${p.name} studied in the evenings. Skill is now ${p.skill * 10}.`); }

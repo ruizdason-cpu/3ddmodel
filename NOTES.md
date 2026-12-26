@@ -37,10 +37,19 @@ Choices made while improving the game without asking, what was tested, and what 
 3. Classic is the earlier indigo and white look. The colors are in `css/themes.css` and the picker is in `js/screens/theme.js`.
 4. Checked in Chromium, not on a real phone: a text contrast check on the screens and notices of each colorway, the playthrough at four widths, and the 83 rule tests. One faint hint line in Classic's intro box is as it was before.
 
+**The team a clinic needs**
+1. A new clinic needs nobody, and hiring in the first months sinks it. Regular patients and bigger buildings create work, and from about 450 regular patients you need a first employee. A big city hospital needs about 13 or 14.
+2. With too few people you see fewer patients, tire faster and lose regulars. The team burns out faster, makes more mistakes, is unhappier and is likelier to resign. Departments do worse too.
+3. From five employees on, working together counts: an administrator, a leader from the team in each department, and a meeting every two months or less. Without them part of the work is lost.
+4. Team shows who you need and who you have. Each candidate comes with an estimate for next month and for half a year ahead. There is also a warning, advice from the mentor and a line in the final report.
+5. A second doctor used to lower the number of patients who came. That was a mistake in the rules, and now each doctor brings some.
+6. The building requirements follow the same need: 1 employee and 320 regular patients for a community clinic, 4 employees for a specialty center, 7 for a small hospital, 10 for a big one.
+7. The rules are in `js/rules/crew.js`, and all their numbers are in `crew` in `js/data/staff.js`.
+
 ## Choices
 
 - **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.
-- **Phase 5 length:** a strong test player reaches the big city hospital after about 115 to 145 months, depending on the town. Very small towns are much harder to grow from, on purpose.
+- **Phase 5 length:** a strong test player reaches the big city hospital after about 95 to 145 months, depending on the town. Very small towns are much harder to grow from, on purpose.
 - **Forecasts stay in the game** because comparing a plan with reality is the learning goal. They are just quicker to fill in.
 - **No new save version for small additions.** The save is now version 8. Older saves are upgraded, and anything missing gets its ordinary value (`fill` in `js/rules/state.js`).
 - **Rivals, situations and headlines are fictional.** No real clinic or pharmacy chain is named.
@@ -55,10 +64,11 @@ Choices made while improving the game without asking, what was tested, and what 
 
 ## What was tested
 
-- **Rules:** 83 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
+- **Rules:** 87 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
 - **Every screen:** 1,141 screens at computer and phone width, including every choice of every event. No errors, nothing cut off or wider than the page.
 - **Old saves:** a Phase 4 save is upgraded at each point of the month, then played on for 14 months.
 - **Difficulty:** thousands of runs. A careful doctor working alone almost never goes bankrupt on Normal (up to 10% on Hard). Growing in the two smallest towns is risky, with about a third bankrupt. Careless play goes bankrupt in about five months on Normal.
+- **Teams:** 24 runs of ten years for each way of playing. Hiring from the fifth month: all bankrupt. Always alone: 2 bankrupt, and never past the first clinic. The fewest people the next building allows: 18 bankrupt, none at the big hospital. Hiring who the game says you need: 12 bankrupt, 7 at the big hospital. Growing is still a real risk.
 - **Length:** test players reached the big city hospital in Saltillo and Torreón after about ten years. A 150-month save takes about 1 MB, which browsers accept.
 - **Not tested:** real phones, Safari and Firefox. Everything ran in Chromium with a phone-sized window.
 

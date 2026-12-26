@@ -28,7 +28,7 @@ CT.rules.growth = {
     add(`Level ${need.level}`, `you are level ${this.level(state)}`, this.level(state) >= need.level);
     add(`Reputation of ${need.reputation}`, `now ${Math.round(state.reputation)}`, state.reputation >= need.reputation);
     add(`${n(need.panel)} regular patients`, `now ${n(state.panel)}`, state.panel >= need.panel);
-    add(`A team of ${need.staff}`, `now ${state.staff.length}`, state.staff.length >= need.staff);
+    add(need.staff === 1 ? 'Your first employee' : `A team of ${need.staff}`, `now ${state.staff.length}`, state.staff.length >= need.staff);
     if (need.units) add(`${need.units} departments open`, `now ${state.units.length}`, state.units.length >= need.units);
     if (need.quality) add(`Average department quality of ${need.quality}`, `now ${Math.round(CT.rules.units.quality(state) || 0)}`, state.units.length > 0 && CT.rules.units.quality(state) >= need.quality);
     const p = this.profit(state), goal = need.profit * state.priceIndex;

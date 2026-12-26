@@ -73,6 +73,8 @@ CT.rules.debrief = {
     add(shut.reduce((t, r) => t + (1 - r.result.open) * r.result.standardRent * 4, 0), 'Months suspended', `A rough estimate of the income lost in the ${shut.length === 1 ? 'month' : shut.length + ' months'} when the clinic was suspended.`);
     const idle = h.filter(r => r.result.team && r.result.use < 0.5);
     add(idle.reduce((t, r) => t + r.result.payroll, 0), 'A team bigger than your demand', `Payroll in the ${idle.length} months when less than half of your capacity was used.`);
+    const thin = h.filter(r => r.result.crew > 0.2);
+    add(thin.reduce((t, r) => t + r.result.crew * r.result.income * 0.5, 0), 'A team too small for the clinic', `A rough estimate for the ${thin.length === 1 ? 'month' : thin.length + ' months'} when too few people did too much work.${state.totals.quit ? ` ${state.totals.quit === 1 ? 'One person' : state.totals.quit + ' people'} resigned.` : ''}`);
     add(sum(r => cost(r, 'severance')), 'Dismissals and final pay', 'Severance and final payments when people left.');
     add(sum(r => cost(r, 'repair')), 'Repairs', 'Breakdowns are likelier when equipment is worn and has no maintenance.');
     add(sum(r => (r.result.missed || 0) + (r.result.emergency || 0)), 'Running out of supplies', 'Income lost, and the extra you paid for emergency supplies.');

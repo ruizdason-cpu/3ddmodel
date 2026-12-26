@@ -29,10 +29,15 @@ CT.rules.warnings = {
       if (e.broken) add('broken' + e.id, e.type === 'exam' ? 'warning' : 'note', name + ' is out of order', e.type === 'exam' ? 'Without a working set, a doctor sees far fewer patients. Repair or replace it in Equipment.' : 'It earns nothing until you repair or replace it in Equipment.');
       else if (e.condition < 35) add('worn' + e.id, 'note', name + ' is worn out', 'A breakdown is getting likely. Better maintenance slows the wear.');
     }
+    if (h.length) {
+      const C = CT.rules.crew, crew = C.now(state), level = C.level(crew.pressure), names = C.roles.filter(r => C.round(crew.roles[r].short)).sort((a, b) => crew.roles[b].short - crew.roles[a].short).map(r => CT.data.staff.roles[r][C.round(crew.roles[r].short) > 1 ? 'plural' : 'name'].toLowerCase());
+      if (names.length && level !== 'none' && level !== 'some') add('crew', level === 'severe' ? 'warning' : 'note', state.staff.length ? 'Too few people for this much work' : 'This is getting too big for one person',
+        `${state.staff.length ? 'Your team burns out faster and is likelier to leave, and you' : 'You'} see fewer patients and tire sooner. Missing most: ${names.slice(0, 2).join(' and ')}. See who you need in Team.`);
+    }
     const unhappy = state.staff.filter(p => p.unhappy);
     if (unhappy.length > 2) add('unhappyall', 'warning', `${unhappy.length} people are thinking of leaving`, `${unhappy.map(p => p.name).join(', ')}. When this many want to go at once, the cause is usually the workload, the pay or you being too tired to lead.`);
     for (const p of state.staff) {
-      if (p.unhappy && unhappy.length < 3) add('unhappy' + p.id, 'warning', p.name + ' is thinking of leaving', 'Morale is very low. Talk, look at the pay and the workload, or accept that they may resign.');
+      if (p.unhappy && unhappy.length < 3) add('unhappy' + p.id, 'warning', p.name + ' is thinking of leaving', (p.burnout > 85 ? 'They are exhausted. ' : 'Morale is very low. ') + 'Talk, look at the pay and the workload, or accept that they may resign.');
       else if (p.burnout > 60) add('burnout' + p.id, 'note', p.name + ' is burning out', 'Mistakes are more likely. Shorter hours or another pair of hands would help.');
     }
     if (last && last.result.payroll > 0 && last.result.income > 0 && last.result.payroll / last.result.income > 0.5) add('payroll', 'warning', 'Payroll is taking over half your income', `Staff cost ${CT.pct(last.result.payroll / last.result.income)} of what you earned last month. Rent, supplies, loans and your own pay come out of the rest.`);

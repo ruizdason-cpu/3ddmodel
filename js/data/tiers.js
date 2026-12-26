@@ -6,16 +6,16 @@ CT.data.tiers = [
   { id: 1, name: 'Rural clinic', city: 'City clinic', rooms: 0, people: 0, slots: 0, students: 1, flow: 1, rent: 1, bills: 1, size: 1, papers: 1, bank: 1,
     blurb: 'One doctor, one door and a town that is getting to know you.' },
   { id: 2, name: 'Community clinic', rooms: 1, people: 4, slots: 2, students: 2, flow: 1.25, rent: 1.8, bills: 1.8, size: 1.2, papers: 1.5, bank: 2, cost: 260000, months: 2, xp: 60,
-    need: { months: 10, level: 5, reputation: 55, panel: 220, staff: 2, profit: 0 }, minPeople: 0,
+    need: { months: 10, level: 5, reputation: 55, panel: 320, staff: 1, profit: 0 }, minPeople: 0,
     blurb: 'More consulting rooms, and space for two departments such as a pharmacy or a laboratory.' },
   { id: 3, name: 'Specialty center', rooms: 2, people: 6, slots: 4, students: 3, flow: 1.45, rent: 4, bills: 3.5, size: 1.6, papers: 2.5, bank: 5, cost: 1400000, months: 4, xp: 120,
     need: { months: 12, level: 9, reputation: 65, panel: 450, staff: 4, units: 2, quality: 50, profit: 30000 }, minPeople: 30000,
     blurb: 'Specialists, imaging and day surgery. It needs a town of 30,000 people or more.' },
   { id: 4, name: 'Small hospital', rooms: 3, people: 8, slots: 7, students: 5, flow: 1.7, rent: 8, bills: 7, size: 2.2, papers: 4, bank: 12, cost: 8500000, months: 6, xp: 200,
-    need: { months: 15, level: 13, reputation: 70, panel: 650, staff: 6, units: 4, quality: 58, profit: 110000 }, minPeople: 150000,
+    need: { months: 15, level: 13, reputation: 70, panel: 650, staff: 7, units: 4, quality: 58, profit: 110000 }, minPeople: 150000,
     blurb: 'Beds, an emergency room and operating theaters, open day and night. It needs a city of 150,000 or more.' },
   { id: 5, name: 'Big city hospital', rooms: 4, people: 10, slots: 10, students: 8, flow: 2, rent: 14, bills: 12, size: 3, papers: 6, bank: 25, cost: 22000000, months: 9, xp: 400,
-    need: { months: 18, level: 17, reputation: 75, panel: 850, staff: 8, units: 7, quality: 65, profit: 380000 }, minPeople: 600000,
+    need: { months: 18, level: 17, reputation: 75, panel: 850, staff: 10, units: 7, quality: 65, profit: 380000 }, minPeople: 600000,
     blurb: 'Intensive care, oncology and a residency program, in Torreón or Saltillo. This is where you have been going since the first day.' }
 ];
 // Bank financing for a new building.

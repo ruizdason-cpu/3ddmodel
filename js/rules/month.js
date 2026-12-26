@@ -34,7 +34,7 @@ CT.rules.month = {
       return { label: `${count} ${s.name.toLowerCase()}`, amount: Math.round(count * s.price * (1 - ch.charity)) };
     });
     const satisfaction = CT.clamp(d.satisfaction(state, ch, use) - (missing.length ? 3 : 0) - (1 - share) * 25, 5, 98);
-    const drivers = d.drivers(state, ch, wanted, seen, share);
+    const drivers = d.drivers(state, ch, wanted, seen, share), crew = Math.round(CT.rules.crew.pressure(state, ch) * 100) / 100;   // before anyone leaves
 
     // Money
     const late = state.opening.cash < 0 ? -state.opening.cash * c.lateRate : 0;
@@ -68,8 +68,7 @@ CT.rules.month = {
 
     // People
     const need = CT.rules.state.town(state).living * state.priceIndex;
-    const keep = 0.12 + 0.0042 * satisfaction, leave = (0.055 + Math.max(0, 65 - satisfaction) * 0.0025 + Math.max(0, use - 1) * 0.08) * (1 - CT.rules.skills.sum(state, 'loyal')) * CT.rules.towns.fx(state, 'leave');
-    state.panel = Math.max(0, state.panel * (1 - Math.min(0.5, leave)) + newSeen * keep);
+    state.panel = d.nextPanel(state, satisfaction, use, newSeen);
     state.reputation = CT.clamp(state.reputation + (satisfaction - state.reputation) * 0.09 * CT.rules.towns.fx(state, 'word'), 0, 100);
     state.reputation = CT.clamp(state.reputation + CT.rules.students.close(state, ch) + CT.rules.works.sum(state, 'rep'), 0, 100);
     state.energy = CT.clamp(state.energy + d.energyChange(state, ch, use), 0, 100);
@@ -88,7 +87,7 @@ CT.rules.month = {
       ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
-      result: { seen, open: share, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, units: units.units, unitIncome: units.income, unitCost: units.cost, tier: state.tier, students: state.students.length, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
+      result: { seen, open: share, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, units: units.units, unitIncome: units.income, unitCost: units.cost, tier: state.tier, students: state.students.length, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, crew, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
         marketFee: d.marketFee(state), fee: d.charged(state, ch), living: Math.round(need), standardRent: Math.round(CT.rules.state.town(state).rent * state.priceIndex * diff.costs),
         clinicResult: income - operating - interest - newTax, pay: ch.pay,
         borrowed: sum('borrowed'), extraRepaid: -sum('extraRepayment'), events: sum('event') + sum('claim') + sum('scheduled') + sum('fine'),

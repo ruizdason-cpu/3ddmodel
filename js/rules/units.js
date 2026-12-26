@@ -51,7 +51,7 @@ CT.rules.units = {
   week(state, ch) { return CT.data.week[state.tier >= 2 ? (ch || state.choices).week : 'doctor']; },
   // Where quality is heading with this leader and budget.
   target(state, u, ch) {
-    const K = CT.rules.skills, s = state.skills, p = this.head(state, u.id), n = this.yours(state).length, base = CT.data.budgets[u.budget].quality + CT.rules.works.sum(state, 'quality') + this.sum(state, 'quality') + this.week(state, ch).quality * (p ? 0.5 : 1);
+    const K = CT.rules.skills, s = state.skills, p = this.head(state, u.id), n = this.yours(state).length, base = CT.data.budgets[u.budget].quality + CT.rules.works.sum(state, 'quality') + this.sum(state, 'quality') + this.week(state, ch).quality * (p ? 0.5 : 1) + CT.rules.crew.effects(state, ch).quality;
     const lead = p ? 34 + p.skill * 2.7 + (p.reliability - 5) * 1.6 + (p.morale - 60) * 0.16 - Math.max(0, p.burnout - 50) * 0.2 + K.sum(state, 'heads') : 36 + (s.clinical + s.people + s.business) * 1.05 - Math.max(0, n - 2) * 4 - Math.max(0, 40 - state.energy) * 0.3;
     return CT.clamp(base + lead, 5, 98);
   },
@@ -60,7 +60,7 @@ CT.rules.units = {
   prices(state) { return CT.clamp(CT.rules.state.town(state).fee / 400, 0.78, 1.06); },
   expected(state, u, ch) {
     const d = this.info(u), D = CT.rules.demand, age = Math.min(1, 0.45 + 0.11 * (state.month - u.since)), rep = 0.5 + state.reputation / 120;
-    return d.base * this.market(state) * rep * age * CT.data.budgets[u.budget].patients * (0.72 + 0.5 * u.q / 100) * D.mod(state, 'units') * (1 + CT.rules.works.sum(state, 'units')) * CT.rules.towns.fx(state, 'units') * Math.sqrt(D.mod(state, 'all') * CT.rules.local.fx(state, ch, 'all')) * CT.rules.state.difficulty(state).demand;
+    return d.base * this.market(state) * rep * age * CT.data.budgets[u.budget].patients * (0.72 + 0.5 * u.q / 100) * D.mod(state, 'units') * (1 + CT.rules.works.sum(state, 'units')) * CT.rules.towns.fx(state, 'units') * Math.sqrt(D.mod(state, 'all') * CT.rules.local.fx(state, ch, 'all')) * CT.rules.crew.effects(state, ch).flow * CT.rules.state.difficulty(state).demand;
   },
   price(state, u) { return this.info(u).price * this.prices(state) * state.priceIndex * (1 + CT.rules.skills.sum(state, 'units')); },
   fixed(state, u) {
