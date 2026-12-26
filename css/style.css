@@ -254,3 +254,9 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .work-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-bottom: 14px; } .work-list .notes span { background: #fff; } .works { list-style: none; margin: 0 0 20px; padding: 0; } .works li { border-left: 5px solid #2a9d8f; padding: 4px 0 4px 16px; margin-bottom: 12px; } .works .notes { margin: 6px 0 0; } .left li { font-size: 18px; margin-bottom: 6px; }
 
 .earlier { font-size: 15px; border-left: 4px solid currentColor; padding-left: 12px; opacity: .85; }
+
+/* Trends and the report of the year */
+.plot.small { height: 160px; } .trends > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 6px 30px; margin-bottom: 20px; } .trends .chart { margin: 0 0 12px; min-width: 0; }
+.year { border-top: 5px solid var(--gold); background: #fffaf0; border-radius: 6px; padding: 24px 26px; margin-bottom: 26px; } .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 0 0 24px; } .tiles dt { color: var(--soft); font-size: 15px; } .tiles dd { margin: 0; font-size: 24px; font-weight: 700; color: var(--deep); } .tiles small { display: block; color: var(--soft); } .year .question { margin: 18px 0 0; }
+@media (max-width: 700px) { .year { padding: 18px 16px; } }
+.year .c-bar i { background: var(--blue); } .d-head b { min-width: 0; } @media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } .tiles dd { font-size: 21px; } }

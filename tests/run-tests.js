@@ -728,6 +728,17 @@ test('anyone an event sends to you has a real role and trait', () => {
   for (const e of CT.data.events) for (const c of e.choices) for (const o of c.outcomes || [c]) { const x = o.effects && o.effects.candidate; if (x) assert(Object.hasOwn(CT.data.staff.roles, x.role) && Object.hasOwn(CT.data.staff.traits, x.trait), e.id); }
 });
 
+test('the report of the year adds up to the months', () => {
+  const s = fresh(cfg({ town: 'monclova', cash: 90000 }), 5), Y = CT.rules.year;
+  for (let i = 0; i < 24; i++) { s.cash = Math.max(s.cash, 50000); s.negativeMonths = 0; skip(s); s.energy = Math.max(s.energy, 30); M.run(s); if (i < 23) M.next(s); }
+  const one = Y.report(s, 11), two = Y.report(s, 23), h = s.history;
+  assert(one.first && one.visits.before === null && two.visits.before === one.visits.now && two.months === 12);
+  assert(one.visits.now === h.slice(0, 12).reduce((t, r) => t + r.result.seen, 0));
+  assert(Math.abs(two.costs.reduce((t, c) => t + c[1], 0) + h.slice(12).flatMap(r => r.ledger).filter(l => l.amount < 0).reduce((t, l) => t + l.amount, 0)) < 1);
+  assert(!two.costs.some(c => c[0] === 'Other') && two.question && two.best.result.clinicResult >= two.worst.result.clinicResult, two.costs.map(c => c[0]).join());
+  assert(two.year === 2028 && Y.report(s, 40) === null);
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

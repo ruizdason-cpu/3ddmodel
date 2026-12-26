@@ -13,7 +13,7 @@ CT.screens.gameover = {
       : [`You closed ${clinic} in ${when}.`, `You left with ${CT.money(s.cash)} in cash and ${CT.money(CT.rules.finance.totalDebt(s))} in debt.`];
     return `<div class="wrap over"><section class="headline"><h2>${title}</h2><p>${text}</p></section>
       <dl class="facts">${f('You reached', G.name(s))}${f('Level', G.level(s) + ', ' + G.title(s).toLowerCase())}${f('Months open', u.num(r.months))}${f('Patients seen', u.num(r.served))}${r.taught ? f('Students taught', u.num(r.taught)) : ''}${f('Income', CT.money(r.income))}${f('Clinic result before your pay', CT.money(r.result))}${f('Paid to yourself', CT.money(r.pay))}${r.visits ? f('Your own consults', `${r.visits}, average ${u.num(r.score)} of 100`) : ''}</dl>
-      ${r.months ? CT.screens.cashChart.html() : ''}
+      ${r.months ? CT.screens.cashChart.html() + CT.screens.cashChart.trends(s) : ''}
       ${CT.screens.works.ending(s)}
       ${s.milestones.length > 1 ? `<section><h3>The road here</h3>${CT.screens.growth.story(s)}</section>` : ''}
       ${s.awards.length ? CT.screens.goals.shelf(s) : ''}
