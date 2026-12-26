@@ -8,7 +8,7 @@ CT.screens.parts = {
     consult: [['Interview', '.consult .patient, #v-interview'], ['Examine', '#v-examine, .consult > div > .warn'], ['Tests', '#v-tests'], ['Diagnosis', '#v-diagnosis'], ['Treatment', '#v-treatment'], ['Finish', '#v-finish, .consult > aside']],
     review: [['What happened', '.two > section:not(.panel, .full)'], ['Why', '.two > .panel'], ['Your score', '.two > .full']],
     debrief: [['Year', '.year'], ['Results', '.debrief > .two > section:not(:last-child)'], ['Money', '.debrief > .two > section:last-child'], ['Next', '.think'], ['Summary', '.debrief > :not(.headline, .two)']],
-    growth: [['Next step', '.xp, .path, .next, .think'], ['Departments', '#units'], ['Town', '#works, #here'], ['Identity', '#focus, #look'], ['Awards', '#awards'], ['So far', '#so-far']],
+    growth: [['Next step', '.xp, .path, .next, .think'], ['Open more', '#new-units'], ['Departments', '#units > :not(#new-units)'], ['Town', '#works, #here'], ['Identity', '#focus, #look'], ['Awards', '#awards'], ['So far', '#so-far']],
     team: [['Hire', '#hiring, #hiring ~ *'], ['Students', '#pupils'], ['People', 'main > .wrap > :not(h2, .warn)']],
     equipment: [['For sale', '#for-sale'], ['On the shelf', '#shelf'], ['Yours', 'main > .wrap > :not(h2, .warn)']],
     permits: [['To do', '#to-file, main > .wrap > .row'], ['Every month', '#monthly'], ['Where you stand', '#standings'], ['Folder', '#folder']],
@@ -16,9 +16,19 @@ CT.screens.parts = {
     finances: [['Cash', '.finances > .chart'], ['Trends', '.trends'], ['Loans', '.finances > .two'], ['Months', '#accounts']]
   },
   // The order of the buttons, where it differs from the order of the rules.
-  order: { plan: ['News', 'Patient'], debrief: ['Summary'], team: ['People', 'Students'], equipment: ['Yours'] },
+  order: { plan: ['News', 'Patient'], growth: ['Next step', 'Departments'], debrief: ['Summary'], team: ['People', 'Students'], equipment: ['Yours'] },
   chosen: {},   // the open part of each screen, until the page closes
   key: '', list: [],
+
+  // Long lists on a phone: each block is .brief and hides what is marked .extra until its button is pressed.
+  opened: new Set(),
+  brief(id) { return 'brief' + (this.opened.has(id) ? ' open' : ''); },
+  more(id, label, what) { return `<button type="button" class="link small more-btn" data-act="more" data-k="${id}" aria-expanded="${this.opened.has(id)}" aria-label="${CT.ui.esc(label + ': ' + what)}">${label}</button>`; },
+  toggle(el) {
+    const id = el.dataset.k, on = !this.opened.has(id);
+    on ? this.opened.add(id) : this.opened.delete(id);
+    el.closest('.brief').classList.toggle('open', on); el.setAttribute('aria-expanded', on);
+  },
 
   // The month screen starts again at its first part when the month or the phase changes.
   mount(s, view) {
@@ -41,8 +51,8 @@ CT.screens.parts = {
   paint() {
     const now = this.list.includes(this.chosen[this.key]) ? this.chosen[this.key] : this.list[0], next = this.list[this.list.indexOf(now) + 1];
     document.querySelectorAll('main [data-part]').forEach(el => el.classList.toggle('off', el.dataset.part !== now));
-    // The month screen is two blocks with their own space around them. One with nothing open goes away.
-    document.querySelectorAll('main > .wrap:not(.parts-next)').forEach(w => w.classList.toggle('off', w.id === 'plan-form' ? !w.querySelector('[data-part]:not(.off)') : [...w.children].every(x => x.classList.contains('off'))));
+    // The month screen is two blocks with their own space around them, and so are the departments. One with nothing open goes away.
+    document.querySelectorAll('main > .wrap:not(.parts-next), #units').forEach(w => w.classList.toggle('off', w.id === 'plan-form' ? !w.querySelector('[data-part]:not(.off)') : [...w.children].every(x => x.classList.contains('off'))));
     const bar = document.querySelector('.parts-bar');
     for (const b of bar.children) { const on = b.dataset.to === now; on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); if (on) bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2; }
     const go = document.querySelector('.parts-next'); go.hidden = !next;

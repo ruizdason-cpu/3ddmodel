@@ -91,6 +91,7 @@ CT.app = {
   act(el) {
     const s = this.state, a = el.dataset.act;
     if (a === 'term') return CT.ui.showTerm(el);
+    if (a === 'more') return CT.screens.parts.toggle(el);
     if (a === 'part') return CT.screens.parts.go(el.dataset.to);
     if (a === 'view') { this.view = el.dataset.view; if (el.dataset.to) CT.screens.parts.chosen[this.view] = el.dataset.to; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }

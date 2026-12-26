@@ -29,10 +29,11 @@ CT.screens.permits = {
     const when = i.kind === 'held' ? '' : st === 'filed' ? `Arrives in ${CT.MONTHS[p.ready % 12]}.` : p && p.until ? `${st === 'expired' ? 'Expired at the end of' : 'Valid until the end of'} ${CT.monthName(+p.until)}.` : '';
     const facts = [block.length ? cost ? CT.money(cost) : 'free' : '', i.months ? (i.months === 1 ? 'ready next month' : `takes ${i.months} months`) : 'ready at once', i.renew ? `renew every ${i.renew === 12 ? 'year' : i.renew === 24 ? 'two years' : i.renew === 36 ? 'three years' : i.renew + ' months'}` : '', i.place ? 'tied to this address' : ''].filter(Boolean).join(', ');
     const needsAct = i.kind !== 'held' && (!W.good(s, i) || renew);
-    return `<article class="person" id="p-${i.id}" tabindex="-1"><div class="p-who"><h3>${u.esc(i.name)}</h3><p lang="${W.data(s).lang || 'es'}">${u.esc(i.term)}</p></div>
-      <div><p>${u.terms(i.text)}</p></div>
-      <div class="p-act"><p><span class="tag ${tone}">${label}</span>${!W.good(s, i) && i.grave ? W.optional(s, i) ? ' <span class="tag">Only for surgery, births or dialysis</span>' : ' <span class="tag bad">Serious if found</span>' : ''}</p>${when ? `<p>${when}</p>` : ''}
-        ${needsAct ? (open ? block.length ? `<p>First: ${block.map(b => b.name.toLowerCase()).join(' and ')}.</p>` : `<button type="button" class="plain" data-act="p-file" data-k="${i.id}">${renew || st === 'expired' ? 'Renew' : i.kind === 'paper' ? 'File' : 'Set up'}${cost ? ' for ' + CT.money(cost) : ', free'}</button>` : '') + `<p class="hint">${facts[0].toUpperCase() + facts.slice(1)}.</p>` : ''}</div></article>`;
+    const B = CT.screens.parts;
+    return `<article class="person permit ${B.brief('p-' + i.id)}" id="p-${i.id}" tabindex="-1"><div class="p-who"><h3>${u.esc(i.name)}</h3><p class="extra" lang="${W.data(s).lang || 'es'}">${u.esc(i.term)}</p></div>
+      <div class="extra"><p>${u.terms(i.text)}</p></div>
+      <div class="p-act"><p class="p-tags"><span class="tag ${tone}">${label}</span>${!W.good(s, i) && i.grave ? W.optional(s, i) ? ' <span class="tag">Only for surgery, births or dialysis</span>' : ' <span class="tag bad">Serious if found</span>' : ''}</p>${when ? `<p class="p-line">${when}</p>` : ''}
+        ${needsAct ? (open ? block.length ? `<p class="p-line">First: ${block.map(b => b.name.toLowerCase()).join(' and ')}.</p>` : `<button type="button" class="plain" data-act="p-file" data-k="${i.id}">${renew || st === 'expired' ? 'Renew' : i.kind === 'paper' ? 'File' : 'Set up'}${cost ? ' for ' + CT.money(cost) : ', free'}</button>` : '') + `<p class="hint extra">${facts[0].toUpperCase() + facts.slice(1)}.</p>` : ''}${B.more('p-' + i.id, 'Details', u.esc(i.name))}</div></article>`;
   },
 
   practice(s, p, open) {

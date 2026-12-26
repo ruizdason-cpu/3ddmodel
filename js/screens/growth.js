@@ -54,24 +54,25 @@ CT.screens.growth = {
 
   units(s, open) {
     const U = CT.rules.units, G = CT.rules.growth, slots = G.tier(s).slots, D = CT.data.units, q = U.quality(s), yours = U.yours(s).length;
-    const shop = Object.keys(D).filter(id => !U.get(s, id) && D[id].tier <= s.tier + 1);
+    const shop = Object.keys(D).filter(id => !U.get(s, id) && D[id].tier <= s.tier + 1), shut = shop.filter(id => U.blocked(s, id)).length, B = CT.screens.parts;
     return `<p>${s.units.length ? `${s.units.length} of ${slots} spaces in use, with ${CT.ui.num(U.staffCount(s))} people working in them. Average quality is <b>${Math.round(q)}</b> of 100. ${yours ? `You lead ${yours === s.units.length ? yours === 1 ? 'it' : 'all of them' : yours} yourself${yours > 2 ? ', and that is more than one person can do well' : ''}.` : 'Your team leads all of them.'}` : `You have space for ${slots}. Each department has its own team, costs money every month and brings its own patients.`}</p>
       ${s.units.map(x => this.unit(s, x, open)).join('')}
-      <h3 class="gap-s">Departments you could open</h3><div class="people">${shop.map(id => this.shop(s, id, open)).join('')}</div>`;
+      <div id="new-units"><h3 class="gap-s">Departments you could open</h3><div class="${B.brief('u-shut')}"><div class="people shop">${shop.map(id => this.shop(s, id, open)).join('')}</div>${shut ? B.more('u-shut', `${shut} you cannot open yet`, 'departments') : ''}</div></div>`;
   },
   unit(s, x, open) {
     const U = CT.rules.units, u = CT.ui, d = D(x.id), h = U.head(s, x.id), l = x.last, goal = U.target(s, x, s.choices), net = l ? l.income - l.cost : 0;
     function D(id) { return CT.data.units[id]; }
-    return `<article class="person" id="u-${x.id}"><div class="p-who"><h3>${d.name}</h3><p lang="es">${d.term}</p>${l ? `<p>${u.num(l.patients)} patients last month. It ${net >= 0 ? 'earned' : 'lost'} <b class="${net < 0 ? 'neg' : ''}">${CT.money(Math.abs(net))}</b>, from ${CT.money(l.income)} of income.</p>` : `<p>${d.blurb}</p><p>It opens this month.</p>`}${s.month - x.since < 5 && l ? '<p class="hint">Still new, so patients are finding it.</p>' : ''}</div>
-      <div class="p-meters">${CT.screens.team.meter('Quality', x.q, x.q < 40)}<p class="hint">${Math.abs(goal - x.q) < 4 ? 'Steady with this leader and budget.' : goal > x.q ? `Improving toward ${Math.round(goal)}.` : `Falling toward ${Math.round(goal)}.`}</p></div>
-      ${open ? `<div class="p-act"><div class="field"><label for="head-${x.id}">Led by</label><select id="head-${x.id}" name="head-${x.id}"><option value="">You</option>${U.leaders(s).map(p => `<option value="${+p.id}" ${h === p ? 'selected' : ''}>${u.esc(p.name)}, ${CT.data.staff.roles[p.role].name.toLowerCase()}, skill ${p.skill * 10}${p.leads && p.leads !== x.id ? ` (leads ${D(p.leads).name.toLowerCase()})` : ''}</option>`).join('')}</select></div>
+    return `<article class="person unit ${CT.screens.parts.brief('u-' + x.id)}" id="u-${x.id}"><div class="p-who"><h3>${d.name}</h3><p class="extra" lang="es">${d.term}</p>${l ? `<p class="phone-line result">${CT.signed(net)}</p>` : ''}<p class="phone-line">${l ? `${u.num(l.patients)} patients. ` : 'Opens this month. '}Quality ${u.num(x.q)}${Math.abs(goal - x.q) < 4 ? '' : `, ${goal > x.q ? 'rising' : '<b class="neg">falling</b>'} toward ${Math.round(goal)}`}.</p>${l ? `<p class="extra">${u.num(l.patients)} patients last month. It ${net >= 0 ? 'earned' : 'lost'} <b class="${net < 0 ? 'neg' : ''}">${CT.money(Math.abs(net))}</b>, from ${CT.money(l.income)} of income.</p>` : `<p class="extra">${d.blurb}</p><p class="wide-line">It opens this month.</p>`}${s.month - x.since < 5 && l ? '<p class="hint extra">Still new, so patients are finding it.</p>' : ''}</div>
+      <div class="p-meters extra">${CT.screens.team.meter('Quality', x.q, x.q < 40)}<p class="hint">${Math.abs(goal - x.q) < 4 ? 'Steady with this leader and budget.' : goal > x.q ? `Improving toward ${Math.round(goal)}.` : `Falling toward ${Math.round(goal)}.`}</p></div>
+      ${CT.screens.parts.more('u-' + x.id, `Led by ${h ? u.esc(h.name) : 'you'}, ${CT.data.budgets[x.budget].name.toLowerCase()} budget`, d.name)}${open ? `<div class="p-act extra"><div class="field"><label for="head-${x.id}">Led by</label><select id="head-${x.id}" name="head-${x.id}"><option value="">You</option>${U.leaders(s).map(p => `<option value="${+p.id}" ${h === p ? 'selected' : ''}>${u.esc(p.name)}, ${CT.data.staff.roles[p.role].name.toLowerCase()}, skill ${p.skill * 10}${p.leads && p.leads !== x.id ? ` (leads ${D(p.leads).name.toLowerCase()})` : ''}</option>`).join('')}</select></div>
         ${u.segmented('budget-' + x.id, 'Budget', Object.entries(CT.data.budgets).map(([k, b]) => ({ value: k, label: b.name })), x.budget, `${CT.data.budgets[x.budget].blurb} Fixed costs of ${CT.money(U.fixed(s, x))} a month.`)}
-        <button type="button" class="link" data-act="u-shut" data-k="${x.id}">Close it</button></div>` : `<div><p>Led by ${h ? u.esc(h.name) : 'you'}. ${CT.data.budgets[x.budget].name} budget.</p></div>`}</article>`;
+        <button type="button" class="link" data-act="u-shut" data-k="${x.id}">Close it</button></div>` : `<div class="extra"><p>Led by ${h ? u.esc(h.name) : 'you'}. ${CT.data.budgets[x.budget].name} budget.</p></div>`}</article>`;
   },
   shop(s, id, open) {
     const U = CT.rules.units, d = CT.data.units[id], cost = U.openCost(s, id), why = U.blocked(s, id), f = U.forecast(s, id);
-    return `<article class="cand ${why ? 'dim' : ''}"><h3>${d.name}</h3><p>${d.blurb}</p><p>${d.price ? `At full speed here: about ${CT.ui.num(Math.round(f.patients / 5) * 5)} patients a month, and ${CT.money(Math.round(f.net / 1000) * 1000)} after its own costs.` : `It costs about ${CT.money(-Math.round(f.net / 1000) * 1000)} a month.`}</p>
-      ${why ? `<p class="hint">${why}</p>` : ''}${open && !why ? `<button type="button" class="plain" data-act="u-open" data-k="${id}" ${s.cash < cost ? 'disabled' : ''}>Open for ${CT.money(cost)}</button>${s.cash < cost ? '<p class="hint">More than your cash today.</p>' : ''}` : `<p><b>${CT.money(cost)}</b> to open</p>`}</article>`;
+    const n = Math.round(f.patients / 5) * 5, net = Math.round(f.net / 1000) * 1000, B = CT.screens.parts;
+    return `<article class="cand ${why ? 'dim' : ''} ${B.brief('s-' + id)}"><h3>${d.name}</h3><p class="phone-line">${d.price ? `${CT.ui.num(n)} patients,<br>${CT.signed(net)} a month` : `Costs about ${CT.money(-net)} a month`}</p><p class="extra">${d.blurb}</p><p class="wide-line">${d.price ? `At full speed here: about ${CT.ui.num(Math.round(f.patients / 5) * 5)} patients a month, and ${CT.money(Math.round(f.net / 1000) * 1000)} after its own costs.` : `It costs about ${CT.money(-Math.round(f.net / 1000) * 1000)} a month.`}</p>
+      ${why ? `<p class="hint">${why}</p>` : ''}${open && !why ? `<button type="button" class="plain" data-act="u-open" data-k="${id}" ${s.cash < cost ? 'disabled' : ''}>Open for ${CT.money(cost)}</button>${s.cash < cost ? '<p class="hint">More than your cash today.</p>' : ''}` : `<p class="cost"><b>${CT.money(cost)}</b> to open</p>`}${B.more('s-' + id, 'Details', d.name)}</article>`;
   },
 
   story(s) {
@@ -80,11 +81,11 @@ CT.screens.growth = {
 
   // On the planning screen: the step that matters now.
   card(s) {
-    const G = CT.rules.growth, link = l => `<button type="button" class="plain" data-act="view" data-view="growth">${l}</button>`;
+    const G = CT.rules.growth, link = (l, to = 'Next step') => `<button type="button" class="plain" data-act="view" data-view="growth" data-to="${to}">${l}</button>`;
     if (s.project) return `<section class="papers"><p><b>Your ${G.data(s.project.tier).name.toLowerCase()} opens in ${CT.MONTHS[(s.month + Math.max(1, +s.project.left)) % 12]}.</b> This month you pay the builder ${CT.money(G.installment(s))}.</p>${link('See the project')}</section>`;
     if (s.tier < 5 && G.ready(s)) return `<section class="papers"><p><b>You are ready for a ${G.data(s.tier + 1).name.toLowerCase()}.</b> Compare towns, costs and a bank loan.</p>${link('Plan the move')}</section>`;
     const free = G.tier(s).slots - s.units.length;
-    if (s.tier >= 2 && free > 0 && Object.keys(CT.data.units).some(id => CT.rules.units.canOpen(s, id))) return `<section class="papers"><p><b>You have space for ${free === 1 ? 'one more department' : free + ' more departments'}.</b></p>${link('Choose a department')}</section>`;
+    if (s.tier >= 2 && free > 0 && Object.keys(CT.data.units).some(id => CT.rules.units.canOpen(s, id))) return `<section class="papers"><p><b>You have space for ${free === 1 ? 'one more department' : free + ' more departments'}.</b></p>${link('Choose a department', 'Open more')}</section>`;
     if (G.canRetire(s)) return `<section class="papers"><p><b>Your hospital has completed its first year.</b> You can hand it over, or keep going.</p>${link('See Growth')}</section>`;
     return '';
   },
@@ -97,11 +98,11 @@ CT.screens.growth = {
     if (a === 'g-cancel-yes') { G.cancel(s); CT.ui.closeDialog(); }
     if (a === 'g-retire') return CT.app.ask('Hand over the hospital?', 'The run ends here, with the story of how you built it.', 'g-retire-yes', 'Hand it over');
     if (a === 'g-retire-yes') { CT.ui.closeDialog(); if (G.retire(s)) CT.app.view = 'month'; return CT.app.changed(true); }
-    if (a === 'u-open' && U.open(s, k)) CT.ui.say(`${CT.data.units[k].name} is open. Choose who leads it.`);
+    if (a === 'u-open' && U.open(s, k)) { CT.screens.parts.opened.add('u-' + k); CT.ui.say(`${CT.data.units[k].name} is open. Choose who leads it.`); }
     if (a === 'u-shut') return s.units.some(x => CT.data.units[x.id].needs === k) ? CT.ui.say(`Another department needs ${CT.data.units[k].name.toLowerCase()}. Close that one first.`) : CT.app.ask(`Close ${CT.data.units[k].name.toLowerCase()}?`, `Severance and leases cost ${CT.money(U.closeCost(s, k))}, and your team will notice.`, 'u-shut-yes', 'Close it', 0, k);
     if (a === 'u-shut-yes') { U.shut(s, k); CT.ui.closeDialog(); }
     CT.app.changed();
-    if (a === 'u-open') document.getElementById('u-' + k)?.scrollIntoView({ block: 'center' });
+    if (a === 'u-open') { const x = document.getElementById('u-' + k); CT.screens.parts.reveal(x); x?.scrollIntoView({ block: 'center' }); }
   },
   input(s, el) {
     if (CT.screens.look.input(s, el)) return;

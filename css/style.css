@@ -267,7 +267,7 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .me [name=cut] + span, .me [name=extra] + span { padding-left: 12px; }
 
 /* On a phone: the tabs stay at the top, the numbers take one line, and long screens open one part at a time (js/screens/parts.js) */
-.phone, .parts-bar, .parts-next { display: none; }
+.phone, .phone-line, .more-btn, .parts-bar, .parts-next { display: none; }
 @media (max-width: 860px) {
   .wide { display: none; } .phone { display: inline; }
   html { scroll-padding-top: 104px; }
@@ -282,7 +282,16 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
   .parts-bar { display: flex; position: sticky; top: 50px; z-index: 5; overflow-x: auto; scrollbar-width: none; background: #fff; border-bottom: 1px solid var(--line); padding: 0 8px; }
   .parts-bar button { flex: 1 0 auto; background: none; border: 0; border-bottom: 3px solid transparent; min-height: 46px; padding: 8px 7px; font-size: 15px; color: var(--soft); white-space: nowrap; } .parts-bar [aria-current] { color: var(--deep); font-weight: 650; border-color: var(--red); }
   main .off { display: none; } #plan-form, .consult { row-gap: 0; }
-  #to-file .person { gap: 6px; padding: 16px 0; }
+  /* Permits and departments: one short row each, and the rest on request */
+  .phone-line { display: block; } .wide-line { display: none; }
+  .more-btn { display: inline-block; min-height: 44px; padding: 8px 0; } .more-btn::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 4px 3px 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); } .more-btn[aria-expanded=true]::after { transform: translateY(4px) rotate(225deg); }
+  .brief:not(.open) > .extra, .brief:not(.open) > div > .extra { display: none; }
+  .permit, .people > .cand.brief { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; } .permit { padding: 12px 0 6px; } .permit > .p-who, .permit > .p-act { display: contents; }
+  .brief h3 { font-size: 17px; margin: 0; } .brief p { margin: 0; } .brief.open p { margin-bottom: 6px; }
+  .permit h3 { grid-area: 1 / 1; } .permit .plain { grid-area: 1 / 2; min-height: 44px; padding: 8px 12px; } .permit .p-tags { grid-area: 2 / 1; } .permit .p-tags .tag { font-size: 13px; padding: 1px 8px; } .permit .more-btn { grid-area: 2 / 2; justify-self: end; } .permit .extra, .permit .p-line { grid-column: 1 / -1; }
+  .unit { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0 2px; } .unit > .p-who { display: contents; } .unit > *, .unit > .p-who > * { grid-column: 1 / -1; } .unit h3 { grid-area: 1 / 1; } .unit .result { grid-area: 1 / 2; font-weight: 650; } .unit .more-btn { justify-self: start; }
+  .shop { gap: 8px; } .people > .cand.brief { padding: 12px 14px 4px; } .cand.brief > * { grid-column: 1 / -1; } .cand.brief > h3 { grid-area: 1 / 1; } .cand.brief > .plain, .cand.brief > .cost { grid-area: 1 / 2; min-height: 44px; padding: 8px 12px; } .cand.brief > .cost { min-height: 0; padding: 0; } .cand.brief > .phone-line { grid-area: 2 / 1; font-size: 15px; line-height: 1.35; } .cand.brief > .more-btn { grid-area: 2 / 2; justify-self: end; } #new-units .gap-s { margin-top: 0; }
+  .brief:not(.open) > .shop > .dim { display: none; }
   .parts-next { display: block; padding-top: 0; padding-bottom: 32px; } .parts-next button { width: 100%; }
   main > .wrap { padding-top: 20px; padding-bottom: 20px; } main > .parts-next { padding-top: 0; } main .gap { margin-top: 20px; }
   main { min-height: calc(100vh - 105px); min-height: calc(100svh - 105px); }
