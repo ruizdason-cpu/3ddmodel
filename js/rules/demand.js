@@ -16,7 +16,7 @@ CT.rules.demand = {
   // Expected visits before luck. `neutral` switches single causes off so the debrief can measure them.
   wanted(state, ch, neutral) {
     neutral = neutral || {};
-    const c = CT.data.countries.MX, t = CT.rules.state.town(state), d = CT.rules.state.difficulty(state), K = CT.rules.skills;
+    const c = CT.rules.state.country(state), t = CT.rules.state.town(state), d = CT.rules.state.difficulty(state), K = CT.rules.skills;
     const price = neutral.price ? 1 : this.priceFactor(state, this.charged(state, ch));
     const adverts = neutral.marketing ? 0 : t.marketing * (1 - Math.exp(-ch.marketing / (2600 * state.priceIndex))) * (1 + K.sum(state, 'adverts'));
     const aware = 0.42 + 0.0085 * state.reputation + adverts;
@@ -40,7 +40,7 @@ CT.rules.demand = {
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
     const own = ch.days * ch.hours * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
     const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
-    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity'));
+    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity') * CT.rules.law.paperTime(state, ch) * CT.rules.law.openShare(state));
   },
   // Visits an hour for each doctor.
   speed(state, ch) {
@@ -49,7 +49,7 @@ CT.rules.demand = {
   },
 
   satisfaction(state, ch, use) {
-    const c = CT.data.countries.MX, s = state.skills, t = CT.rules.state.town(state);
+    const c = CT.rules.state.country(state), s = state.skills, t = CT.rules.state.town(state);
     const ratio = this.charged(state, ch) / (t.fee * state.priceIndex);
     const docs = CT.rules.team.doctorsWorking(state, ch), clinical = docs.reduce((t, p) => t + p.skill, s.clinical) / (docs.length + 1);
     const others = state.staff.filter(p => p.role === 'receptionist' || p.role === 'nurse');
@@ -73,7 +73,7 @@ CT.rules.demand = {
   },
 
   // What caused this month's visits, in visits gained or lost against a neutral choice.
-  drivers(state, ch, actualWanted, seen) {
+  drivers(state, ch, actualWanted, seen, share) {
     const base = this.wanted(state, ch).total, out = [];
     const add = (id, label, text, n) => { n = Math.round(n); if (Math.abs(n) >= 2) out.push({ id, label, text, visits: n }); };
     const fee = this.charged(state, ch), market = this.marketFee(state), gap = Math.round((fee / market - 1) * 100);
@@ -86,7 +86,8 @@ CT.rules.demand = {
     add('season', 'Time of year', `Outside your control, but predictable.`, base - this.wanted(state, ch, { season: 1 }).total);
     const names = [...new Set(state.mods.filter(m => m.target === 'new' || m.target === 'all').map(m => m.label))];
     add('mods', 'Recent events', names.join(', ') + '.', base - this.wanted(state, ch, { mods: 1 }).total);
-    add('luck', 'Luck', 'Random variation. Do not take credit or blame for this part.', actualWanted - base);
+    if (share < 1) add('closed', 'Suspended by inspectors', share ? 'You could open for only half of the month.' : 'The clinic stayed closed.', -base * (1 - share));
+    add('luck', 'Luck', 'Random variation. Do not take credit or blame for this part.', actualWanted - base * share);
     add('turned', 'Turned away', 'People wanted to come and you had no time left.', seen - actualWanted);
     return out.sort((a, b) => Math.abs(b.visits) - Math.abs(a.visits));
   }

@@ -196,11 +196,11 @@ CT.rules.consult = {
   },
 
   close(state, j, fx) {
-    const p = state.consult, D = CT.data.consult, log = state.cases, h = D.harm[j.harm], risk = h.risk * (j.record ? 1 : 1.25) * (1 - CT.rules.skills.sum(state, 'records'));
+    const p = state.consult, D = CT.data.consult, log = state.cases, h = D.harm[j.harm], risk = h.risk * (j.record ? 1 : 1.25) * (1 - CT.rules.skills.sum(state, 'records')) * (CT.rules.law.complete(state) ? 0.8 : 1);
     log.total++;
     if (j.score >= 80 && !j.harm) { log.good++; log.risk = Math.max(0, log.risk - 2); }
     j.effects = CT.rules.events.apply(state, { title: p.name }, fx);
-    if (j.harm >= 2) log.harmed++;
+    if (j.harm >= 2) { log.harmed++; CT.rules.law.complaint(state, 2); }
     log.risk += risk;
     // A malpractice case needs a final warning first, and a visit that you did yourself.
     if (log.risk >= D.risk.end && (!log.finalWarning || p.how !== 'seen')) log.risk = D.risk.end - 1;

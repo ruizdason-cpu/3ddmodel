@@ -29,6 +29,8 @@ CT.rules.debrief = {
   question(r) {
     const x = r.result, luck = r.drivers.find(d => d.id === 'luck'), turned = r.drivers.find(d => d.id === 'turned');
     if (r.consult && r.consult.review && r.consult.review.harm >= 2) return 'A patient came to harm this month. Which question, or which decision, would have changed it?';
+    if (x.open < 1) return 'The clinic was suspended. When did you first know about the problem, and what did waiting cost?';
+    if (r.ledger.some(l => l.cat === 'fine')) return 'You paid a fine this month. What would it have cost to be ready?';
     if (r.closing.cash < 0) return 'If you could only pay some of your bills this month, which would you pay first, and who would you talk to?';
     if (x.team && x.use < 0.5) return 'Your team was busy less than half the time. Are you paying for today\'s patients or for the ones you hope to have?';
     if (r.news && r.news.some(n => n.includes('resigned'))) return 'Someone left. What were the signs, and when did you first see them?';
@@ -65,7 +67,10 @@ CT.rules.debrief = {
     add(sum(r => visitCost('hours', r)), 'Short opening hours', 'Patients who could not find you open.');
     add(sum(r => visitCost('turned', r)), 'Patients turned away', 'Demand you could not serve.');
     add(sum(r => r.result.free * r.result.fee), 'Free care', 'Consults you chose to give away. It built reputation, and it was still a cost.');
-    add(-sum(r => Math.min(0, r.result.events)), 'Surprises and claims', state.totals.claims ? `Including ${CT.money(state.totals.claims)} in patient claims that insurance did not cover.` : 'Repairs, fines and other bills from monthly events.');
+    add(-sum(r => Math.min(0, r.result.events + cost(r, 'fine'))), 'Surprises and claims', state.totals.claims ? `Including ${CT.money(state.totals.claims)} in patient claims that insurance did not cover.` : 'Repairs, fines and other bills from monthly events.');
+    add(sum(r => cost(r, 'fine')), 'Fines', 'Paid to inspectors, for things you could have filed or fixed for less.');
+    const shut = h.filter(r => r.result.open < 1);
+    add(shut.reduce((t, r) => t + (1 - r.result.open) * r.result.standardRent * 4, 0), 'Months suspended', `A rough estimate of the income lost in the ${shut.length === 1 ? 'month' : shut.length + ' months'} when the clinic was suspended.`);
     const idle = h.filter(r => r.result.team && r.result.use < 0.5);
     add(idle.reduce((t, r) => t + r.result.payroll, 0), 'A team bigger than your demand', `Payroll in the ${idle.length} months when less than half of your capacity was used.`);
     add(sum(r => cost(r, 'severance')), 'Dismissals and final pay', 'Severance and final payments when people left.');
@@ -86,10 +91,12 @@ CT.rules.debrief = {
       const serious = r.warnings.filter(w => w.level !== 'note');
       if (!serious.length) return;
       const n = h[i + 1];
-      warned.push({ month: r.month, titles: serious.map(w => w.title), level: serious.some(w => w.level === 'final') ? 'final' : 'warning', reply: n ? this.changes(r, n) : null });
+      warned.push({ month: r.month, titles: serious.map(w => w.title), level: serious.some(w => w.level === 'final') ? 'final' : 'warning', reply: n ? this.changes(state, r, n) : null });
     });
     const f = h.filter(r => r.review && r.plan.visits !== '');
+    const L = state.law;
     return {
+      law: { fines: L.fines, visits: L.visits, clean: L.clean, closed: shut.length, conduct: L.conduct, missing: state.phase === 'over' ? CT.rules.law.missing(state).map(i => i.name) : [] },
       visits: scored.length, score: scored.length ? scored.reduce((t, v) => t + v.p.review.score, 0) / scored.length : null, right: scored.filter(v => v.p.dx === CT.rules.consult.byId(v.p.id).dx).length, harmed: harmed.slice(-6),
       months: h.length, seen: sum(r => r.result.seen), income: sum(r => r.result.income), pay: sum(r => r.result.pay),
       result: sum(r => r.result.clinicResult), causes: causes.slice(0, 4), warned: warned.slice(-6),
@@ -99,8 +106,8 @@ CT.rules.debrief = {
   },
 
   // What the player changed between two months, in words.
-  changes(a, b) {
-    const x = a.choices, y = b.choices, c = CT.data.countries.MX, out = [];
+  changes(state, a, b) {
+    const x = a.choices, y = b.choices, c = CT.rules.state.country(state), out = [];
     const dir = (p, q) => q > p ? 'raised' : 'cut';
     if (x.fee !== y.fee) out.push(`${dir(x.fee, y.fee)} your fee to ${CT.money(y.fee)}`);
     if (x.pay !== y.pay) out.push(`${dir(x.pay, y.pay)} your pay to ${CT.money(y.pay)}`);
@@ -111,6 +118,9 @@ CT.rules.debrief = {
     if (x.charity !== y.charity) out.push(`${dir(x.charity, y.charity)} free care to ${CT.pct(y.charity)}`);
     if (x.maintenance && x.maintenance !== y.maintenance) out.push(`changed maintenance to ${CT.data.maintenance[y.maintenance].name.toLowerCase()}`);
     if (x.sickPay && x.sickPay !== y.sickPay) out.push(`changed sick pay to ${CT.data.staff.sickPay[y.sickPay].name.toLowerCase()}`);
+    for (const i of CT.rules.law.practices(state)) if (x[i.id] && x[i.id] !== y[i.id]) out.push(`changed ${i.name.toLowerCase()} to ${i.options[y[i.id]].name.toLowerCase()}`);
+    const papers = -b.ledger.filter(l => l.cat === 'permits').reduce((t, l) => t + l.amount, 0);
+    if (papers) out.push(`spent ${CT.money(papers)} on permits`);
     const p = a.result.team || 0, q = b.result.team || 0;
     if (p !== q) out.push(q > p ? `grew your team to ${q}` : `cut your team to ${q}`);
     if (b.result.borrowed) out.push(`borrowed ${CT.money(b.result.borrowed)}`);

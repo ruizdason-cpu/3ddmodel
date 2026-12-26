@@ -1,7 +1,9 @@
 // Rules tests. Usage: node tests/run-tests.js, or node tests/run-tests.js 2/4 for the second of four parts.
 const assert = require('assert'), CT = require('./load.js');
-const { team: T, stock: K, equipment: Q, state: S, month: M, finance: F, events: E, random: R, demand: D, consult: V, skills: L } = CT.rules;
+const { team: T, stock: K, equipment: Q, state: S, month: M, finance: F, events: E, random: R, demand: D, consult: V, skills: L, law: W } = CT.rules;
 const cfg = o => ({ player: 'T', clinic: 'T', country: 'MX', state: 'COA', town: 'parras', background: 'pharmacy', difficulty: 'normal', savings: 100000, bank: 60000, family: 20000, ...o });
+// The new-game settings each country is tested with.
+const COUNTRIES = [{ country: 'MX' }];
 const tests = [], test = (name, fn) => tests.push([name, fn]);
 const finite = o => JSON.stringify(o, (k, v) => { if (typeof v === 'number') assert(Number.isFinite(v), 'bad number at ' + k); return v; });
 const pickOf = (a, r) => a[Math.floor(r() * a.length)];
@@ -25,8 +27,10 @@ function visit(s, r, well) {
   }
   assert(p.done); V.leave(s);
 }
+// For tests about other things: inspectors stay away, and your record stays clean.
+function calm(s) { for (const k in s.law.next) s.law.next[k] = 999; s.law.closed = null; s.law.conduct = 0; s.law.orders = []; if (s.event && s.event.id === 'inspection' && !s.event.done) { s.event = null; s.phase = 'plan'; } }
 // Plays one step without thinking.
-function step(s) { if (s.phase === 'plan' && V.waiting(s)) V.start(s); else if (s.phase === 'event') E.choose(s, 0); else if (s.phase === 'consult') visit(s, null, true); else if (s.phase === 'plan') M.run(s); else M.next(s); }
+function step(s) { calm(s); if (s.phase === 'plan' && V.waiting(s)) V.start(s); else if (s.phase === 'event') E.choose(s, 0); else if (s.phase === 'consult') visit(s, null, true); else if (s.phase === 'plan') M.run(s); else M.next(s); }
 
 // Adds one employee with the given role, whoever is looking for work.
 function team(s, role, o) { s.staff.push({ id: ++s.personCount, name: 'P' + s.personCount, role, skill: 6, reliability: 8, known: true, salary: T.market(s, role, 6), hired: s.month, morale: 70, burnout: 0, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0, ...o }); return s.staff[s.staff.length - 1]; }
@@ -36,12 +40,15 @@ function fuzz(seed, months, check, well) {
   const src = { rng: seed * 31 + 7 }, r = () => R.next(src);
   const s = S.create(cfg({ town: pickOf(CT.data.towns, r).id, background: pickOf(CT.data.backgrounds, r).id, difficulty: pickOf(['relaxed', 'normal', 'hard'], r) }), seed);
   while (s.phase !== 'over' && s.month < months) {
-    if (s.phase === 'event') E.choose(s, Math.floor(r() * E.byId(s.event.id).choices.length));
+    if (s.phase === 'event') E.choose(s, Math.floor(r() * E.choices(s).length));
     else if (s.phase === 'consult') visit(s, r, well === undefined ? r() < 0.6 : well);
     else if (s.phase === 'plan' && V.waiting(s) && r() < 0.5) { V.start(s); if (r() < 0.2) V.pause(s); }
     else if (s.phase === 'plan') {
       for (const k of L.all()) if (r() < 0.2) L.learn(s, k.id);
       if (r() < 0.3) Object.assign(s.choices, { fee: 50 + Math.floor(r() * 60) * 10, days: 4 + Math.floor(r() * 4), hours: 3 + Math.floor(r() * 10), marketing: Math.floor(r() * 20) * 500, pay: Math.floor(r() * 60) * 500, charity: pickOf([0, 0.05, 0.1, 0.2], r), premises: pickOf(['room', 'standard', 'plaza'], r), insurance: pickOf(['none', 'basic', 'broad'], r) });
+      for (const i of W.items(s)) if (r() < 0.15) W.file(s, i.id);
+      for (const i of W.practices(s)) if (r() < 0.2) s.choices[i.id] = pickOf(Object.keys(i.options), r);
+      s.choices.defy = !!s.law.closed && r() < 0.3;
       if (r() < 0.2) F.borrow(s, pickOf(['bank', 'financiera'], r), 5000 + Math.floor(r() * 50000));
       if (r() < 0.2 && s.loans.length) F.repay(s, pickOf(s.loans, r).id, r() * 20000);
       if (r() < 0.05) F.restructure(s);
@@ -60,7 +67,7 @@ function fuzz(seed, months, check, well) {
 }
 
 // A run that starts at the plan, and a way past events and patients, for tests about other things.
-const skip = s => { if (['event', 'consult', 'plan'].includes(s.phase)) { s.event = null; s.consult = null; s.phase = 'plan'; } };
+const skip = s => { calm(s); if (['event', 'consult', 'plan'].includes(s.phase)) { s.event = null; s.consult = null; s.phase = 'plan'; } };
 const fresh = (c, seed) => { const s = S.create(c, seed); skip(s); return s; };
 
 test('every peso in the ledger explains the change in cash', () => {
@@ -123,9 +130,10 @@ test('lenders refuse what they should', () => {
   assert(!F.borrow(s, 'bank', 5000) && !F.borrow(s, 'financiera', 60001) && !F.borrow(s, 'financiera', NaN) && !F.borrow(s, 'financiera', -5000) && F.borrow(s, 'financiera', 60000) && !F.borrow(s, 'financiera', 5000));
 });
 test('every event choice and outcome applies cleanly', () => {
-  for (const ev of CT.data.events) for (const ch of ev.choices) for (const o of ch.outcomes || [ch]) {
+  for (const ev of CT.data.events) for (const ch of [...ev.choices, ...(ev.clean || [])]) for (const o of ch.outcomes || [ch]) {
     const s = fresh(cfg({ savings: 160000 }), 5); s.history.push({}); s.month = 5;
     for (let i = 0; i < 2; i++) { team(s, 'nurse'); s.staff[i].hired = 0; }
+    if (ev.id === 'inspection') s.law.next.health = 0;
     s.event = E.open(s, ev.id);
     assert(o.result && o.effects, ev.id);
     E.apply(s, ev, o.effects); finite(s);
@@ -333,6 +341,7 @@ test('a malpractice ending always follows a final warning', () => {
     const s = S.create(cfg({ savings: 160000 }), i); let final = false;
     const bad = () => { const p = s.consult, c = V.current(s), src = { rng: s.month + i }; V.ask(s, 'onset'); p.dx = Object.keys(CT.data.consult.diagnoses[c.group])[0]; p.place = 'home'; if (R.next(src) < 0.5) V.toggle(s, 'drugs', 'nsaid'); V.finish(s); if (!s.ended) V.leave(s); };
     while (!s.ended && s.month < 60) {
+      calm(s);
       if (s.phase === 'event') E.choose(s, 0); else if (s.phase === 'plan' && V.waiting(s)) V.start(s); else if (s.phase === 'consult') { bad(); } else if (s.phase === 'plan') { s.cash = 100000; s.opening.cash = 100000; M.run(s); s.negativeMonths = 0; } else M.next(s);
       if (!s.ended && s.warnings.some(w => w.id === 'legal' && w.level === 'final')) final = true;
     }
@@ -369,7 +378,7 @@ test('simulating is the default, and the months move on without touching a patie
   for (let i = 1; i <= 25; i++) {
     const s = S.create(cfg({ savings: 160000 }), i); let sims = 0;
     assert(s.phase === 'plan' && V.waiting(s));
-    while (s.month < 36) { if (s.phase === 'event') E.choose(s, 0); else if (s.phase === 'plan') { s.cash = 90000; s.opening.cash = 90000; M.run(s); s.negativeMonths = 0; s.ended = null; const h = s.history[s.history.length - 1]; if (h.consult) { assert(h.consult.how === 'simulated'); sims++; } } else { assert(s.phase === 'debrief'); M.next(s); } }
+    while (s.month < 36) { calm(s); if (s.phase === 'event') E.choose(s, 0); else if (s.phase === 'plan') { s.cash = 90000; s.opening.cash = 90000; M.run(s); s.negativeMonths = 0; s.ended = null; const h = s.history[s.history.length - 1]; if (h.consult) { assert(h.consult.how === 'simulated'); sims++; } } else { assert(s.phase === 'debrief'); M.next(s); } }
     assert(sims > 20); assert(!S.problem(s), S.problem(s)); finite(s);
   }
 });
@@ -429,6 +438,92 @@ test('a save from before the consults is brought up to date', () => {
 });
 test('every month of a long run can be saved and loaded', () => {
   for (let i = 1; i <= 25; i++) fuzz(i, 30, s => { const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); });
+});
+
+// --- Permits, inspections and your license ---
+const kept = (s, all) => { if (all) { s.choices.waste = Object.keys(W.data(s).waste.options)[1]; s.choices.records = 'complete'; } W.fileAll(s); };
+const rich = s => { s.cash = 200000; s.opening.cash = 200000; s.negativeMonths = 0; };
+// Plays with plenty of money. plan(s) runs before each month, and pick(s) answers events.
+function run(seed, months, plan, pick, check, c) {
+  const s = S.create(cfg({ savings: 160000, ...c }), seed);
+  while (!s.ended && s.month < months) { if (s.phase === 'event') E.choose(s, pick(s)); else if (s.phase === 'consult') { V.simulate(s); V.leave(s); } else if (s.phase === 'plan') { rich(s); plan(s); M.run(s); if (check) check(s); s.negativeMonths = 0; } else M.next(s); }
+  return s;
+}
+const honest = s => { const i = E.choices(s).findIndex(c => !(c.outcomes || [c]).some(o => (o.effects.conduct || 0) > 0 || /bribe|caught/.test(o.effects.inspect))); return Math.max(0, i); };
+test('every paper can be filed, arrives, expires when it should and can be renewed', () => {
+  for (const c of COUNTRIES) {
+    const s = fresh(cfg({ savings: 160000, ...c }), 1), items = W.items(s).filter(i => ['paper', 'setup'].includes(i.kind));
+    assert(items.length >= 6); for (const i of items) { assert(!W.good(s, i)); assert(i.missing && i.text && W.data(s).agencies[i.agency], i.id); }
+    const later = items.find(i => i.needs); if (later) assert(!W.file(s, later.id), 'needs other papers first');
+    assert.strictEqual(W.fileable(s).length, items.length); const cost = W.fileable(s).reduce((t, i) => t + W.cost(s, i), 0), cash = s.cash;
+    assert.strictEqual(W.fileAll(s), items.length); assert(Math.abs(cash - s.cash - cost) < 1); assert.strictEqual(W.missing(s).filter(i => !i.options).length, 0); assert.strictEqual(W.fileAll(s), 0);
+    const slow = Math.max(...items.map(i => i.months || 0)); for (let i = 0; i < slow; i++) { rich(s); M.run(s); M.next(s); skip(s); }
+    for (const i of items) assert.strictEqual(W.status(s, i), 'ok', i.id);
+    const year = items.find(i => i.renew), until = s.law.papers[year.id].until; let told = false;
+    while (s.month <= until) { rich(s); M.run(s); M.next(s); skip(s); told = told || s.notices.some(n => n.includes(year.name) && n.includes('expires')); if (s.month === until - 5) assert(!W.file(s, year.id), 'too early to renew'); }
+    assert(told, 'no reminder'); assert.strictEqual(W.status(s, year), 'expired'); assert(W.cost(s, year) > 0 && W.file(s, year.id) && W.good(s, year));
+  }
+});
+test('renewing early keeps the remaining months, and an administrator does it for you', () => {
+  const s = fresh(cfg({ savings: 160000 }), 1); kept(s);
+  while (s.month < 11) { rich(s); M.run(s); M.next(s); skip(s); }
+  const until = s.law.papers.pc.until; assert(W.file(s, 'pc')); assert.strictEqual(s.law.papers.pc.until, until + 12); assert(!W.file(s, 'pc'));
+  team(s, 'administrator'); for (let i = 0; i < 40; i++) { rich(s); s.staff.forEach(p => { p.morale = 90; }); M.run(s); M.next(s); skip(s); if (s.staff.length) assert(W.good(s, W.item(s, 'licencia'))); }
+});
+test('moving voids the papers of the old address, and only those', () => {
+  const s = fresh(cfg({ savings: 160000 }), 1); kept(s); s.choices.premises = 'room'; assert(W.movedList(s).length >= 4); M.run(s);
+  for (const i of W.items(s)) assert.strictEqual(W.good(s, i), !i.place, i.id);
+});
+test('a clinic that keeps its papers in order passes every inspection', () => {
+  for (const c of COUNTRIES) for (let i = 1; i <= 25; i++) {
+    const s = run(i, 60, s => kept(s, true), honest, s => { assert(!s.law.closed); assert.strictEqual(s.law.fines, 0); }, c);
+    assert(!s.ended, JSON.stringify(s.ended)); assert(s.law.visits >= 5 && s.law.clean === s.law.visits, `${s.law.clean} of ${s.law.visits}`); assert(!s.warnings.some(w => /^(shut|order|papers|license|closed)/.test(w.id)));
+  }
+});
+test('a permanent closure always follows warnings, a suspension and a final notice', () => {
+  for (const c of COUNTRIES) {
+    let n = 0;
+    for (let i = 1; i <= 60; i++) {
+      const seen = new Set(), fix = i % 3;   // some fix just enough to open again, and then let it slide
+      const s = run(i, 70, s => { if (fix && s.law.closed) kept(s, true); else if (fix && s.month % 5 === 0) { s.choices.waste = 'none'; for (const k of W.items(s)) if (k.grave) delete s.law.papers[k.id]; } }, () => 0, s => { s.warnings.forEach(w => seen.add(w.level + w.id)); s.law.conduct = 0; }, c);
+      if (!s.ended) continue;
+      assert.strictEqual(s.ended.type, 'shutdown'); n++;
+      assert(seen.has('warningpapers') || seen.has('notepapers')); assert([...seen].some(x => x.startsWith('final')), 'seed ' + i); assert(s.history.some(h => h.warnings.some(w => w.level === 'final')));
+      const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); const rep = CT.rules.debrief.report(s); finite(rep); assert(rep.law.fines > 0 && rep.causes.some(x => x.title === 'Fines'));
+    }
+    assert(n > 25, 'too few to test: ' + n);
+  }
+});
+test('a suspended clinic earns nothing, opens for half a month once corrected, and then fully', () => {
+  const s = fresh(cfg({ savings: 160000 }), 4); rich(s); s.month = 3; s.law.next.health = 3; s.event = E.open(s, 'inspection'); s.phase = 'event'; E.choose(s, 0);
+  assert.strictEqual(s.law.closed, 'health'); assert(s.cash < 200000 && !s.consult); s.opening.cash = s.cash + s.law.fines; s.phase = 'plan'; M.run(s);
+  let h = s.history[s.history.length - 1]; assert(h.result.seen === 0 && h.result.open === 0 && h.warnings.some(w => w.id === 'closed'));
+  M.next(s); assert(!s.consult); s.event = null; s.phase = 'plan'; kept(s, true); assert(!W.blocking(s).length); M.run(s); h = s.history[s.history.length - 1]; assert(h.result.open === 0.5 && h.result.seen > 0 && h.news.some(t => t.includes('open again'))); assert.strictEqual(s.law.closed, null);
+  M.next(s); s.event = null; s.phase = 'plan'; M.run(s); assert.strictEqual(s.history[s.history.length - 1].result.open, 1);
+});
+test('losing your license always follows a final warning, and honest answers never risk it', () => {
+  for (const c of COUNTRIES) {
+    let n = 0;
+    const worst = s => { const score = c => Math.max(...(c.outcomes || [c]).map(o => (o.effects.conduct || 0) + (/bribe|caught/.test(o.effects.inspect) ? 20 : 0))), list = E.choices(s).map(score); return list.indexOf(Math.max(...list)); };
+    for (let i = 1; i <= 80; i++) {
+      let final = false; const s = run(i, 100, s => { s.choices.defy = !!s.law.closed; if (s.law.closed && s.month % 2) kept(s, true); }, worst, s => { if (!s.ended && s.warnings.some(w => w.id === 'license' && w.level === 'final')) final = true; }, c);
+      if (s.ended && s.ended.type === 'license') { n++; assert(final, 'seed ' + i); const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); finite(CT.rules.debrief.report(s)); }
+    }
+    assert(n > 20, 'too few to test: ' + n);
+    for (let i = 1; i <= 20; i++) assert.strictEqual(run(i, 60, s => kept(s, true), honest, null, c).law.conduct, 0);
+  }
+});
+test('a complaint or serious harm brings the health inspectors sooner', () => {
+  const s = fresh(cfg(), 2); s.law.next.health = 30; s.insurance = 'basic'; s.phase = 'debrief'; s.history.push({ result: {} }); s.cases.claims.push({ month: 1, name: 'Ana Reyna', title: 'A visit', harm: 3, record: true, amount: 9000 });
+  M.next(s); assert.strictEqual(s.law.next.health, s.month + 1);
+});
+test('a save from before permits is upgraded at any point in the month', () => {
+  for (let i = 1; i <= 25; i++) for (const phase of ['event', 'plan', 'debrief', 'over']) {
+    const s = S.create(cfg({ savings: 160000 }), i); while (s.month < 60 && (s.month < i % 9 + 1 || s.phase !== phase) && !s.ended) { if (phase !== 'over') rich(s); step(s); }
+    s.version = 5; delete s.law; delete s.choices.waste; delete s.choices.records; delete s.choices.defy; for (const h of s.history) { delete h.result.open; for (const k of ['waste', 'records', 'defy']) delete h.choices[k]; }
+    const x = CT.save.parse(JSON.stringify(s)); assert(!x.error, x.error); assert(W.good(x.state, W.item(x.state, 'aviso')) && Math.min(...Object.values(x.state.law.next)) >= x.state.month + 3); finite(CT.rules.debrief.report(x.state));
+    for (let k = 0; k < 30 && x.state.phase !== 'over'; k++) { if (x.state.phase === 'event') E.choose(x.state, 0); else if (x.state.phase === 'plan') M.run(x.state); else M.next(x.state); finite(x.state); assert(!S.problem(x.state)); }
+  }
 });
 
 let failed = 0;

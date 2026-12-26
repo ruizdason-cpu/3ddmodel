@@ -49,6 +49,29 @@ CT.data.sources.push(
   { id: 'salaries', kind: 'secondary', checked: '2026-12-26', title: 'Job listings for Saltillo and Torreón, 2026', url: 'https://mx.computrabajo.com/trabajo-de-enfermera-en-saltillo',
     use: 'Nurses at about $10,000 to $15,000 a month, receptionists at $10,000 to $12,000, general doctors at $12,000 to $20,000. No figures were found for administrators.' }
 );
+CT.data.sources.push(
+  { id: 'lgs', kind: 'official', checked: '2026-12-26', title: 'Ley General de Salud, arts. 47, 83, 200 Bis, 315 and 416 to 427 (last reform DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGS.pdf',
+    use: 'The aviso de funcionamiento, your degree and license on display, and the ladder of sanctions: warning, fine, temporary or permanent closure. Closure for serious danger, for defying orders and for a third offence.' },
+  { id: 'aviso', kind: 'official', checked: '2026-12-26', title: 'Agreement that simplifies COFEPRIS procedures, signed 3 July 2025 (DOF)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5762119',
+    use: 'Procedure COFEPRIS-05-036: the notice of operation and responsible physician is one online form.' },
+  { id: 'avisoFree', kind: 'secondary', checked: '2026-12-26', title: 'El Siglo de Torreón, 2026: Regulación Sanitaria warns and fines businesses for missing papers', url: 'https://www.elsiglodetorreon.com.mx/noticia/2026/aplica-regulacion-sanitaria-apercibimientos-y-multas-a-comercios-por-falta-de-documentacion-y-malas-practicas.html',
+    use: 'The aviso is free, its absence is one of the most common faults in Coahuila, and inspectors give a period to correct. Read from search results.' },
+  { id: 'nom005', kind: 'official', checked: '2026-12-26', title: 'NOM-005-SSA3-2018 (DOF 09-07-2020, in force)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5596456',
+    use: 'A general consultorio needs separate areas for interview and exam, a sink nearby and an emergency kit.' },
+  { id: 'nom004', kind: 'official', checked: '2026-12-26', title: 'NOM-004-SSA3-2012, clinical records (DOF 15-10-2012, in force)', url: 'https://platiica.economia.gob.mx/normalizacion/nom-004-ssa3-2012/',
+    use: 'What a clinical record must contain.' },
+  { id: 'nom087', kind: 'official', checked: '2026-12-26', title: 'NOM-087-SEMARNAT-SSA1-2002, biohazard waste (DOF 17-02-2003)', url: 'https://imss.gob.mx/sites/all/statics/profesionalesSalud/investigacionSalud/cbis/nom-087-semarnat-ssa1-2002.pdf',
+    use: 'Waste categories, and 30 days of storage at most for the smallest generators.' },
+  { id: 'lgpgir', kind: 'official', checked: '2026-12-26', title: 'Ley General para la Prevención y Gestión Integral de los Residuos, art. 48', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPGIR.pdf',
+    use: 'Microgenerators of hazardous waste must register with the state or city authority.' },
+  { id: 'saltillo', kind: 'official', checked: '2026-12-26', title: 'Ley de Ingresos del Municipio de Saltillo 2026 (Periódico Oficial, 23-12-2025)', url: 'https://documentostransparencia.saltillo.gob.mx/transparenciaMSC/Articulo_65/1.-_I.-_El_marco_normativo_aplicable/04.LEYES/-LEY%20DE%20INGRESOS%202026.pdf',
+    use: 'Land-use certificate $853 up to 200 m², plus $290, $98 and $97 for feasibility, file and visit. Operating license by the same table, renewed for 10%. Civil protection: $185, $93 and $174.' },
+  { id: 'lfpdppp', kind: 'official', checked: '2026-12-26', title: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares (new law, DOF 20-03-2025, last reform 14-11-2025)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf',
+    use: 'Privacy notices, and fines from 100 UMA.' },
+  { id: 'uma', kind: 'official', checked: '2026-12-26', title: 'INEGI, UMA 2026', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf', use: 'The unit for fines: $117.31 a day in 2026.' },
+  { id: 'cpf', kind: 'official', checked: '2026-12-26', title: 'Código Penal Federal, arts. 187, 222, 228 and 250', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf',
+    use: 'Breaking official seals, bribery, suspension from a profession, and practicing without a license.' }
+);
 CT.data.simplified = [
   'Equipment prices, wear, supply prices, shelf lives and how often patients need each service are game estimates.',
   'Profit sharing: the first year is exempt, as the labor law says for new businesses. The SAT leaflet mentions only companies there, so an accountant might disagree.',
@@ -70,5 +93,11 @@ CT.data.simplified = [
   'Consults: in the visits you do yourself, what happens to a patient depends only on your choices, and chance decides only whether someone complains. In a simulated visit, chance and your clinical skill decide how each step goes. Simulated visits always recognize an emergency, and cannot end the run.',
   'Skills: experience, skill points and what each skill does are game assumptions.',
   'Consults: time, test prices, the size of claims and your legal risk are game estimates. A real malpractice case takes years, and a study by the CONAMED found about nine months between the event and the complaint.',
-  'Permits, inspections and your cédula profesional are assumed to be in order until Phase 4.'
+  'Permits: Saltillo\'s 2026 city fees are used for every town in Coahuila. Small towns may charge less, or ask for other papers.',
+  'Permits: processing times, the price of the extinguisher and signs, the waste contract, the exam area and the privacy notice are game estimates.',
+  'Permits: the law asks for the aviso de funcionamiento 30 days before opening. The game lets you file it in your first months.',
+  'Permits: which office registers small generators of biohazard waste in Coahuila, and what it costs, could not be confirmed. The game makes it free.',
+  'Permits: controlled prescriptions, X-rays, advertising permits, the IMSS employer registration and city sign permits are left out. A sanitary license (licencia sanitaria) is needed for surgery and arrives with the bigger clinics.',
+  'Inspections: how often inspectors come, what counts as serious and how fast sanctions grow are game rules based on the Ley General de Salud. Real fines can be far higher: up to 2,000 UMA (about $234,000) for a missing aviso.',
+  'Your license: Mexican law allows a judge to suspend a doctor from one month to two years, and for good after a repeat offence. The game turns this into a risk from 0 to 100.'
 ];

@@ -4,7 +4,7 @@ CT.screens.finances = {
     const u = CT.ui, f = CT.rules.finance, open = s.phase === 'plan';
     const loans = s.loans.map(l => { const d = f.loanDue(l); return `<tr><th scope="row">${u.esc(l.name)}</th><td>${CT.money(l.balance)}</td><td>${CT.pct(l.rate, 1)}</td><td>${CT.money(d.interest + d.principal)}${l.interestOnly > 0 ? `<small> interest only, ${u.num(l.interestOnly)} left</small>` : ''}</td><td>${u.num(l.monthsLeft)}</td></tr>`; }).join('');
     const offer = id => {
-      const o = f.offer(s, id), info = CT.data.countries.MX.loans[id], start = Math.min(o.max, 20000);
+      const o = f.offer(s, id), info = CT.rules.state.country(s).loans[id], start = Math.min(o.max, 20000);
       return `<div class="offer"><h4>${id === 'bank' ? 'Bank' : `Quick loan from a ${u.term('financiera')}`}</h4><p>${o.max ? `Up to ${CT.money(o.max)} at ` : ''}${CT.pct(o.rate, 1)} a year over ${o.months} months. ${o.why}</p>
         ${o.max && open ? `<form class="money-form" data-loan="${id}"><label for="amt-${id}">Amount, up to ${CT.money(o.max)}</label><div><input type="number" id="amt-${id}" min="5000" max="${o.max}" step="1000" value="${start}"><button type="submit">Borrow</button></div><p class="hint" id="cost-${id}">${this.cost(o, start)}</p></form>` : ''}</div>`;
     };

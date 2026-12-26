@@ -17,12 +17,12 @@ CT.rules.finance = {
     const r = annualRate / 12;
     return r === 0 ? payment * months : payment * (1 - Math.pow(1 + r, -months)) / r;
   },
-  bankRate(business) {
-    const b = CT.data.countries.MX.loans.bank;
+  bankRate(country, business) {
+    const b = CT.data.countries[country].loans.bank;
     return b.baseRate - b.perBusinessPoint * business;
   },
   makeLoan(state, lender, amount, months, rate) {
-    const info = CT.data.countries.MX.loans[lender];
+    const info = CT.rules.state.country(state).loans[lender];
     state.loans.push({ id: ++state.loanCount, lender, name: info.name, balance: Math.round(amount), rate, monthsLeft: months, interestOnly: 0 });
   },
   loanDue(loan) {
@@ -49,14 +49,14 @@ CT.rules.finance = {
 
   // What a lender would offer today, and why.
   offer(state, lender) {
-    const info = CT.data.countries.MX.loans[lender];
+    const info = CT.rules.state.country(state).loans[lender];
     if (lender === 'financiera') {
       const open = state.loans.filter(l => l.lender === lender).reduce((t, l) => t + l.balance, 0);
       if (state.negativeMonths >= state.graceMonths - 1) return { max: 0, rate: info.rate, months: info.months, why: 'You are on final notice, and they will not lend.' };
       const max = Math.floor(Math.max(0, info.max - open) / 5000) * 5000;
       return { max, rate: info.rate, months: info.months, why: max ? 'No questions asked. That is the warning sign.' : 'You have reached their limit.' };
     }
-    const rate = this.bankRate(state.skills.business);
+    const rate = this.bankRate(state.config.country, state.skills.business);
     const out = { max: 0, rate, months: info.months, why: '' };
     if (state.history.length < 3) { out.why = 'The bank wants to see at least three months of accounts.'; return out; }
     if (state.cash < 0 || state.negativeMonths > 0) { out.why = 'The bank will not lend while you have unpaid bills.'; return out; }
@@ -73,7 +73,7 @@ CT.rules.finance = {
     amount = Math.floor(amount);
     if (!(amount >= 5000) || amount > o.max) return false;
     this.makeLoan(state, lender, amount, o.months, o.rate);
-    this.post(state, 'borrowed', CT.data.countries.MX.loans[lender].name + ': received', amount);
+    this.post(state, 'borrowed', CT.rules.state.country(state).loans[lender].name + ': received', amount);
     return true;
   },
   repay(state, loanId, amount) {
@@ -96,21 +96,21 @@ CT.rules.finance = {
   },
 
   incomeTax(state, income, profit) {
-    const tax = CT.data.countries.MX.tax;
+    const tax = CT.rules.state.country(state).tax;
     if (state.regime === 'general') return Math.max(0, profit) * tax.generalRegimeRate;
     const row = tax.resicoMonthly.find(b => income <= b.upTo) || tax.resicoMonthly[tax.resicoMonthly.length - 1];
     return income * row.rate;
   },
 
   // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
-  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training'],
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste'],
 
   rent(state, premises) {
-    return CT.rules.state.town(state).rent * CT.data.countries.MX.premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent'));
+    return CT.rules.state.town(state).rent * CT.rules.state.country(state).premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent'));
   },
   // Bills you can predict before the month starts, given your choices.
   knownCosts(state, ch) {
-    const c = CT.data.countries.MX, k = state.priceIndex * CT.rules.state.difficulty(state).costs;
+    const c = CT.rules.state.country(state), k = state.priceIndex * CT.rules.state.difficulty(state).costs;
     const m = state.month % 12, summer = m >= 4 && m <= 8;
     const items = [
       { cat: 'rent', label: 'Rent', amount: this.rent(state, ch.premises) },
@@ -118,6 +118,7 @@ CT.rules.finance = {
       { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k * (CT.rules.equipment.has(state, 'computer') ? 0.8 : 1) * (1 - 0.4 * Math.min(1, CT.rules.team.support(state, ch, 'administrator'))) },
       { cat: 'insurance', label: 'Liability insurance', amount: c.insurance[ch.insurance].monthly * k },
       { cat: 'marketing', label: 'Marketing', amount: ch.marketing },
+      { cat: 'waste', label: 'Biohazard waste pickup', amount: CT.rules.law.wasteCost(state, ch) },
       ...CT.rules.team.costs(state, ch),
       { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
@@ -126,6 +127,6 @@ CT.rules.finance = {
   },
   movingCost(state, premises) {
     const town = CT.rules.state.town(state);
-    return Math.round((town.rent * CT.data.countries.MX.premises[premises].rent + 9000) * state.priceIndex);
+    return Math.round((town.rent * CT.rules.state.country(state).premises[premises].rent + 9000) * state.priceIndex);
   }
 };

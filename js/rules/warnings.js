@@ -34,11 +34,28 @@ CT.rules.warnings = {
       else if (p.burnout > 60) add('burnout' + p.id, 'note', p.name + ' is burning out', 'Mistakes are more likely. Shorter hours or another pair of hands would help.');
     }
     if (last && last.result.payroll > 0 && last.result.income > 0 && last.result.payroll / last.result.income > 0.5) add('payroll', 'warning', 'Payroll is taking over half your income', `Staff cost ${CT.pct(last.result.payroll / last.result.income)} of what you earned last month. Rent, supplies, loans and your own pay come out of the rest.`);
+    this.law(state, add);
     const risk = state.cases.risk, R = CT.data.consult.risk;
     if (risk >= R.final) add('legal', 'final', 'A malpractice case is building against you', 'Several patients were harmed, and lawyers are comparing their stories. One more serious mistake could close the clinic for good. Take the time each patient needs, refer when you are not sure, and let the months pass without harm.');
     else if (risk >= R.warning) add('legal', 'warning', 'Your legal risk is high', `It stands at ${Math.round(risk)} of ${R.end}. Avoidable harm to patients raises it, and at ${R.end} a malpractice case ends the run. Careful consults and a complete record bring it down.`);
     else if (risk >= R.note) add('legal', 'note', 'Your legal risk is rising', `It stands at ${Math.round(risk)} of ${R.end}. It falls a little every month without harm.`);
     if (h.length >= 2 && state.insurance === 'none') add('insurance', 'note', 'You have no liability insurance', 'One claim could cost several months of income, and you would pay all of it.');
     return out;
+  },
+
+  // Papers, orders, suspensions and your license.
+  law(state, add) {
+    const W = CT.rules.law, L = state.law, d = W.data(state), C = W.CONDUCT, names = list => list.map(i => i.name.toLowerCase()).join(', ');
+    if (L.closed) { const b = W.blocking(state), late = b.length && state.month - L.since >= 2; if (late) L.finalShut = true; add('closed', late ? 'final' : 'warning', 'Your clinic is suspended', b.length ? `You cannot open until you correct this in Permits: ${names(b)}.${late ? ' If you keep ignoring the order this month, the closure becomes permanent.' : ''}` : 'Everything is corrected. You can open for the second half of this month.'); }
+    for (const [k, a] of Object.entries(d.agencies)) {
+      const open = L.orders.filter(o => o.agency === k), todo = open.map(o => W.item(state, o.id)).filter(i => i && !W.good(state, i));
+      if (L.strikes[k] >= 2 && k !== 'data') { L.finalShut = true; add('shut' + k, 'final', 'One more sanction can close the clinic for good', `${a.name} have sanctioned you ${L.strikes[k] === 2 ? 'twice' : 'three times'}. If they find another serious problem, the closure is permanent. ${W.missing(state, k).length ? `Correct this now in Permits: ${names(W.missing(state, k))}.` : 'Your papers are in order today. Keep them that way.'}`); }
+      else if (todo.length && k !== L.closed) add('order' + k, 'warning', 'You have an order to comply with', `${a.name} will be back after ${CT.MONTHS[open[0].due % 12]}. Still to correct in Permits: ${names(todo)}.`);
+    }
+    const grave = W.missing(state).filter(i => i.grave && !L.orders.some(o => o.id === i.id));
+    if (state.month >= 1 && grave.length) add('papers', grave.length > 1 && state.month >= 2 ? 'warning' : 'note', 'You are working without papers you need', `Missing: ${names(grave)}. An inspector can come any month, and could fine or suspend you. File them in Permits.`);
+    if (L.conduct >= C.final) { L.finalConduct = true; add('license', 'final', 'You could lose your license', 'Too much of what you have signed, paid or hidden is now on record. One more serious act could end your right to practice.'); }
+    else if (L.conduct >= C.warning) add('license', 'warning', 'Your license is at risk', `The risk stands at ${Math.round(L.conduct)} of ${C.end}. False documents, bribes and working behind the seals raise it. It falls slowly while you stay out of trouble.`);
+    else if (L.conduct >= C.note) add('license', 'note', 'Someone is asking about you', `The risk to your license stands at ${Math.round(L.conduct)} of ${C.end}.`);
   }
 };

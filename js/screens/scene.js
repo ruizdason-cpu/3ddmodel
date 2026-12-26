@@ -45,6 +45,7 @@ CT.screens.scene = function (o) {
       ${o.premises === 'room' ? win(p.x + 26, 56) : win(p.x + 24, p.w * 0.3) + win(p.x + p.w * 0.66, p.w * 0.27)}
       <rect x="${door}" y="${top + 56}" width="36" height="${p.h - 34}" fill="#7a3f2a"/><rect x="${door + 5}" y="${top + 62}" width="26" height="30" fill="#f6dfa7"/><circle cx="${door + 30}" cy="${top + 104}" r="2.500" fill="#f2b431"/>
       <path d="M${door + 18} ${top + 69}v16m-8-8h16" stroke="#e4572e" stroke-width="5"/>
+      ${o.shut ? `<g transform="rotate(-9 ${door + 18} ${top + 100})"><rect x="${door - 22}" y="${top + 90}" width="80" height="19" fill="#fff" stroke="#a62f0e" stroke-width="3"/><text x="${door + 18}" y="${top + 104}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#a62f0e">${o.shut}</text></g>` : ''}
       ${o.unpaid ? `<g transform="rotate(-6 ${door + 18} ${top + 108})"><rect x="${door + 1}" y="${top + 98}" width="34" height="22" fill="#ff7fb0"/><path d="M${door + 6} ${top + 105}h24m-24 7h17" stroke="#5a1230" stroke-width="3"/></g>` : ''}
     </g>
     ${crew}${people}

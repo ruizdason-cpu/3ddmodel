@@ -30,10 +30,10 @@ CT.data.countries = {
     },
     lateRate: 0.04,               // estimate: monthly charge on unpaid bills
 
-    setup: [                      // estimates; Phase 4 replaces the paperwork with real permits
+    setup: [                      // estimates. Permits are filed and paid during the game
       { label: 'Basic exam equipment', cost: 45000 },
       { label: 'Paint, furniture and sign', cost: 20000 },
-      { label: 'Paperwork and accountant', cost: 8000 },
+      { label: 'Accountant and tax registration', cost: 3000 },
       { label: 'First supplies', cost: 4500 }
     ],
 

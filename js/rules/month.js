@@ -3,21 +3,21 @@ CT.rules.month = {
   run(state) {
     if (state.phase !== 'plan') return;
     CT.rules.consult.simulate(state);   // the default for a patient you did not see yourself
-    const f = CT.rules.finance, d = CT.rules.demand, c = CT.data.countries.MX;
+    const f = CT.rules.finance, d = CT.rules.demand, c = CT.rules.state.country(state), law = CT.rules.law, share = law.openShare(state);
     const ch = { ...state.choices, order: { ...state.choices.order } }, diff = CT.rules.state.difficulty(state);
     const known = f.knownCosts(state, ch), team = CT.rules.team, stock = CT.rules.stock;
     const orders = stock.orders(state, ch);
     stock.receive(state, orders);
-    if (ch.premises !== state.premises) state.panel *= 0.94;   // some regulars do not follow you
+    if (ch.premises !== state.premises) { state.panel *= 0.94; law.moved(state); }   // some regulars do not follow you
     state.premises = ch.premises;
     state.insurance = ch.insurance;
 
     // Patients
     const base = d.wanted(state, ch);
-    const wanted = Math.max(0, base.total * (1 + CT.rules.random.spread(state) * diff.noise * 1.6));
+    const wanted = Math.max(0, base.total * (1 + CT.rules.random.spread(state) * diff.noise * 1.6) * share);
     const capacity = d.capacity(state, ch);
     const seen = Math.round(Math.min(wanted, capacity));
-    const use = capacity ? wanted / capacity : 2;
+    const use = capacity ? wanted / capacity : share ? 2 : 0;
     const free = Math.round(seen * ch.charity), paid = seen - free;
     const newSeen = wanted ? base.newcomers / base.total * seen : 0;
 
@@ -32,8 +32,8 @@ CT.rules.month = {
       if (s.supply) used[s.supply] = count;
       return { label: `${count} ${s.name.toLowerCase()}`, amount: Math.round(count * s.price * (1 - ch.charity)) };
     });
-    const satisfaction = CT.clamp(d.satisfaction(state, ch, use) - (missing.length ? 3 : 0), 5, 98);
-    const drivers = d.drivers(state, ch, wanted, seen);
+    const satisfaction = CT.clamp(d.satisfaction(state, ch, use) - (missing.length ? 3 : 0) - (1 - share) * 25, 5, 98);
+    const drivers = d.drivers(state, ch, wanted, seen, share);
 
     // Money
     const late = state.opening.cash < 0 ? -state.opening.cash * c.lateRate : 0;
@@ -53,7 +53,7 @@ CT.rules.month = {
     if (missing.length) news.push(`You ran out of supplies: ${missing.join(', ')} short. That was about ${CT.money(missed)} of lost income.`);
     if (short) news.push(`You ran out of basic supplies and paid double for ${short}.`);
     const expired = stock.expire(state), staffThisMonth = state.staff.map(p => ({ ...p }));
-    news.push(...expired.news, ...CT.rules.equipment.close(state, ch.maintenance, use), ...team.close(state, ch, use));
+    news.push(...expired.news, ...CT.rules.equipment.close(state, ch.maintenance, use), ...team.close(state, ch, use), ...law.close(state));
     const operating = -f.RUNNING.reduce((t, cat) => t + sum(cat), 0);
     const interest = -sum('interest') - sum('late');
     team.recordSharing({ sharing: state.sharing, staff: staffThisMonth }, income - operating - sum('sharing') - (state.regime === 'general' ? interest : 0));
@@ -84,14 +84,14 @@ CT.rules.month = {
       ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
-      result: { seen, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
+      result: { seen, open: share, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
         marketFee: d.marketFee(state), fee: d.charged(state, ch), living: Math.round(need), standardRent: Math.round(CT.rules.state.town(state).rent * state.priceIndex * diff.costs),
         clinicResult: income - operating - interest - newTax, pay: ch.pay,
-        borrowed: sum('borrowed'), extraRepaid: -sum('extraRepayment'), events: sum('event') + sum('claim') + sum('scheduled'),
+        borrowed: sum('borrowed'), extraRepaid: -sum('extraRepayment'), events: sum('event') + sum('claim') + sum('scheduled') + sum('fine'),
         cashChange: state.cash - state.opening.cash }
     };
     state.history.push(record);
-    if (state.negativeMonths >= state.graceMonths) state.ended = { type: 'bankruptcy', month: state.month };
+    if (state.negativeMonths >= state.graceMonths && !state.ended) state.ended = { type: 'bankruptcy', month: state.month };
     if (state.ended) state.warnings = []; else CT.rules.consult.warn(state);
     record.warnings = state.warnings.slice();
     record.review = CT.rules.debrief.review(record);
@@ -105,12 +105,13 @@ CT.rules.month = {
     if (state.phase !== 'debrief') return;
     if (state.ended) { state.phase = 'over'; return; }
     state.month++;
-    if (state.month % 12 === 0) { state.priceIndex *= 1 + CT.data.countries.MX.inflation; state.yearIncome = 0; }
+    if (state.month % 12 === 0) { state.priceIndex *= 1 + CT.rules.state.country(state).inflation; state.yearIncome = 0; }
     CT.rules.state.open(state);
     state.choices.order = {};
     CT.rules.team.refresh(state);
     state.notices = [];
     CT.rules.team.open(state);
+    CT.rules.law.open(state);
     if (state.month % 12 === 0) CT.rules.team.closeYear(state);
     if (state.history[state.history.length - 1].result.ill) state.notices.push('You collapsed from exhaustion. Your own doctor has ordered two weeks of rest, so the clinic is closed for half of this month.');
     if (state.month % 12 === 0) state.notices.push('New year: rent, bills and the usual local consult fee all rose about 4%. Your own fee did not.');
@@ -128,7 +129,7 @@ CT.rules.month = {
     const id = CT.rules.events.pick(state);
     state.event = id ? CT.rules.events.open(state, id) : null;
     state.cases.risk = Math.max(0, state.cases.risk - CT.data.consult.risk.decay);
-    state.consult = CT.rules.consult.open(state);
+    state.consult = state.law.closed ? null : CT.rules.consult.open(state);
     state.phase = id ? 'event' : 'plan';
   },
 

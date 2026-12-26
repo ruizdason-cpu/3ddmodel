@@ -1,12 +1,13 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 5,
+  VERSION: 6,
+  country(state) { return CT.data.countries[state.config.country]; },
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
   background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
 
   setupItems(config) {
-    const town = CT.data.towns.find(t => t.id === config.town), c = CT.data.countries.MX, k = CT.data.difficulty[config.difficulty].costs;
+    const town = CT.data.towns.find(t => t.id === config.town), c = CT.data.countries[config.country], k = CT.data.difficulty[config.difficulty].costs;
     return [...c.setup.map(i => ({ label: i.label, cost: Math.round(i.cost * k) })),
       { label: 'Deposit on the premises', cost: Math.round(town.rent * k) }];
   },
@@ -15,7 +16,7 @@ CT.rules.state = {
   preview(config) {
     const f = CT.rules.finance, bg = CT.data.backgrounds.find(b => b.id === config.background);
     const items = this.setupItems(config), setup = items.reduce((t, i) => t + i.cost, 0);
-    const rate = f.bankRate(bg.skills.business);
+    const rate = f.bankRate(config.country, bg.skills.business);
     return { items, setup, rate, cash: config.savings + config.bank + config.family - setup,
       payment: Math.round(f.payment(config.bank, rate, 36) + f.payment(config.family, 0, 24)) };
   },
@@ -32,8 +33,9 @@ CT.rules.state = {
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law' }
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false }
     };
+    state.law = CT.rules.law.blank(state);
     this.equip(state, 100);
     if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
     if (config.family) CT.rules.finance.makeLoan(state, 'family', config.family, 24, 0);
@@ -50,7 +52,7 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s)))); },
+  upgrade(s) { return this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s))))); },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -99,6 +101,17 @@ CT.rules.state = {
     return s;
   },
 
+  // Adds permits and inspections. The basic papers count as filed at the opening, and inspectors wait a few months.
+  fromFive(s) {
+    if (!s || s.version !== 5 || !s.config || !Array.isArray(s.notices) || !s.choices || !this.town(s) || typeof s.month !== 'number') return s;
+    s.version = 6; s.config.country = 'MX';
+    Object.assign(s.choices, { waste: 'none', records: 'quick', defy: false });
+    s.law = CT.rules.law.blank(s);
+    for (const id of ['aviso', 'uso', 'pc', 'licencia']) { const i = CT.rules.law.item(s, id); s.law.papers[id] = { status: 'ok', ready: s.month, until: i.renew ? s.month + i.renew - 1 : 0 }; }
+    s.notices.push('Phase 4 has arrived: permits and inspections. Your basic papers count as filed, and the rest is waiting in the new Permits tab. No inspector comes for at least three months.');
+    return s;
+  },
+
   // Snapshot at the start of a month, and a blank plan.
   open(state) {
     state.ledger = [];
@@ -111,14 +124,14 @@ CT.rules.state = {
     const num = v => typeof v === 'number' && isFinite(v), obj = v => v && typeof v === 'object' && !Array.isArray(v);
     if (!obj(s) || !obj(s.config)) return 'This is not a save from this game.';
     if (s.version !== this.VERSION) return 'This save comes from a different version of the game.';
-    if (!this.town(s) || !this.background(s) || !Object.hasOwn(CT.data.difficulty, s.config.difficulty)) return 'This save uses a town, background or difficulty the game does not know.';
+    if (!Object.hasOwn(CT.data.countries, s.config.country) || !this.town(s) || !this.background(s) || !Object.hasOwn(CT.data.difficulty, s.config.difficulty)) return 'This save uses a town, background or difficulty the game does not know.';
     if (![s.cash, s.month, s.reputation, s.energy, s.panel, s.rng, s.priceIndex, s.taxDue, s.negativeMonths, s.graceMonths].every(num)) return 'This save has damaged numbers.';
     if (![s.loans, s.mods, s.scheduled, s.ledger, s.history, s.warnings, s.notices].every(Array.isArray)) return 'This save is incomplete.';
     if (![s.choices, s.plan, s.opening, s.skills, s.flags, s.eventSeen, s.totals].every(obj)) return 'This save is incomplete.';
     if (!['event', 'consult', 'plan', 'debrief', 'over'].includes(s.phase)) return 'This save is incomplete.';
     if (!Object.keys(CT.data.skills).every(k => num(s.skills[k])) || !obj(s.tree) || !num(s.tree.xp) || s.tree.xp < 0 || s.tree.xp > 1e6 || !obj(s.tree.learned) ||
       !Object.entries(s.tree.learned).every(([k, v]) => { const x = CT.rules.skills.byId(k); return x && Number.isInteger(v) && v > 0 && v <= x.ranks; })) return 'This save has damaged skills.';
-    const c = CT.data.countries.MX, ch = s.choices;
+    const c = this.country(s), ch = s.choices;
     if (![ch.fee, ch.days, ch.hours, ch.marketing, ch.pay, ch.charity].every(num) || !Object.hasOwn(c.premises, ch.premises) || !Object.hasOwn(c.insurance, ch.insurance) ||
       !Object.hasOwn(c.premises, s.premises) || !Object.hasOwn(c.insurance, s.insurance)) return 'This save has damaged choices.';
     const D = CT.data, arrays = [s.staff, s.candidates, s.equipment, s.stock];
@@ -137,7 +150,12 @@ CT.rules.state = {
       !Array.isArray(s.cases.claims) || !s.cases.claims.every(x => this.claimOk(x))) return 'This save has damaged patient records.';
     if (s.consult !== null && !this.consultOk(s.consult) || s.phase === 'consult' && !s.consult || !s.history.every(h => !h.consult || this.consultOk(h.consult))) return 'This save has a damaged consult.';
     if (ev && ev.patient && !this.claimOk(s.event.claim)) return 'This save has an event about a patient it does not know.';
-    if (s.ended && !['bankruptcy', 'malpractice', 'closed'].includes(s.ended.type)) return 'This save is incomplete.';
+    if (s.ended && !['bankruptcy', 'malpractice', 'shutdown', 'license', 'closed'].includes(s.ended.type)) return 'This save is incomplete.';
+    const L = s.law, W = CT.rules.law, A = this.country(s) && this.country(s).law && this.country(s).law.agencies;
+    if (!A || !obj(L) || !obj(L.papers) || !Object.values(L.papers).every(p => obj(p) && ['filed', 'ok'].includes(p.status) && num(p.ready) && num(p.until)) || !Array.isArray(L.orders) || !L.orders.every(o => obj(o) && Object.hasOwn(A, o.agency) && num(o.due) && typeof o.id === 'string') ||
+      !obj(L.next) || !obj(L.strikes) || !Object.keys(A).every(k => num(L.next[k]) && num(L.strikes[k])) || L.closed !== null && !Object.hasOwn(A, L.closed) || ![L.since, L.conduct, L.fines, L.visits, L.clean].every(num) ||
+      !W.practices(s).every(i => Object.hasOwn(i.options, ch[i.id]))) return 'This save has damaged permits.';
+    if (s.event && s.event.id === 'inspection' && !(obj(s.event.visit) && Object.hasOwn(A, s.event.visit.agency) && Array.isArray(s.event.visit.found) && num(s.event.visit.strikes))) return 'This save has a damaged inspection.';
     if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
     if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';
     return '';

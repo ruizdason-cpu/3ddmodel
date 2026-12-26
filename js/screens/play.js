@@ -2,19 +2,19 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : this.event(s)}${s.phase !== 'plan' ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {
     if (!s.event) return s.month === 0 ? `<section class="intro"><h2>Opening month</h2><p>The paint is dry and the sign is up. Set your fee, hours and pay, write down what you expect, then run the month. New clinics start slowly, so plan for that.</p></section>` : '';
     const u = CT.ui, ev = CT.rules.events.byId(s.event.id), t = str => u.terms(CT.rules.events.text(s, str));
-    if (s.event.done) return `<section class="event done"><h2>${u.esc(s.event.title || ev.title)}</h2><p>You chose: <b>${u.esc(s.event.choice)}</b></p><p>${u.esc(s.event.result)}</p>${s.event.notes.length ? `<p class="notes">${s.event.notes.map(n => `<span>${u.esc(n)}</span>`).join('')}</p>` : ''}</section>`;
-    return `<section class="event"><h2>${t(ev.title)}</h2><p>${t(ev.text)}</p><div class="options">${ev.choices.map((c, i) => `<button type="button" data-act="event" data-i="${i}">${t(c.label)}</button>`).join('')}</div>
+    if (s.event.done) return `<section class="event done"><h2>${u.esc(s.event.title || ev.title)}</h2><p>You chose: <b>${u.esc(s.event.choice)}</b></p><p>${u.esc(s.event.result)}</p>${s.event.notes.length ? `<p class="notes">${s.event.notes.map(n => `<span>${u.esc(n)}</span>`).join('')}</p>` : ''}${CT.screens.permits.report(s)}</section>`;
+    return `<section class="event"><h2>${t(ev.title)}</h2><p>${t(ev.text)}</p>${CT.screens.permits.report(s)}<div class="options">${CT.rules.events.choices(s).map((c, i) => `<button type="button" data-act="event" data-i="${i}">${t(c.label)}</button>`).join('')}</div>
       <p class="hint">You have ${CT.money(s.cash)}. Decide this first. Then plan the month.</p></section>`;
   },
 
   planner(s) {
-    const u = CT.ui, c = CT.data.countries.MX, ch = s.choices, town = CT.rules.state.town(s), market = CT.rules.demand.marketFee(s);
+    const u = CT.ui, c = CT.rules.state.country(s), ch = s.choices, town = CT.rules.state.town(s), market = CT.rules.demand.marketFee(s);
     const k = s.priceIndex * CT.rules.state.difficulty(s).costs, living = Math.round(town.living * s.priceIndex);
     const last = s.history[s.history.length - 1];
     return `<form id="plan-form" class="wrap two" novalidate><div>
@@ -26,7 +26,7 @@ CT.screens.play = {
         ${u.range('marketing', 'Marketing', ch.marketing, 0, Math.max(10000, ch.marketing), 500, CT.money(ch.marketing), 'Posters, social media and radio spots. The first pesos do the most.')}
         ${u.segmented('insurance', `Liability insurance (<span lang="es">responsabilidad civil</span>)`, Object.entries(c.insurance).map(([id, i]) => ({ value: id, label: `${i.name} ${i.monthly ? CT.money(i.monthly * k) : ''}` })), ch.insurance, c.insurance[ch.insurance].blurb)}
         ${u.segmented('charity', 'Free consults for people who cannot pay', [0, 0.05, 0.1, 0.2].map(v => ({ value: v, label: v ? CT.pct(v) : 'None' })), ch.charity, 'Free care builds trust. It also uses your time and supplies.')}
-        ${u.cards('premises', 'Premises', Object.entries(c.premises).map(([id, p]) => ({ value: id, label: p.name, text: `${p.blurb} Rent ${CT.money(CT.rules.finance.rent(s, id))}.${id !== s.premises ? ` Moving costs ${CT.money(CT.rules.finance.movingCost(s, id))}.` : ''}` })), ch.premises)}
+        ${u.cards('premises', 'Premises', Object.entries(c.premises).map(([id, p]) => ({ value: id, label: p.name, text: `${p.blurb} Rent ${CT.money(CT.rules.finance.rent(s, id))}.${id !== s.premises ? ` Moving costs ${CT.money(CT.rules.finance.movingCost(s, id))}${CT.rules.law.movedList(s).length ? ', and a new address needs new permits' : ''}.` : ''}` })), ch.premises)}
         ${u.segmented('maintenance', 'Equipment maintenance', Object.entries(CT.data.maintenance).map(([id, x]) => ({ value: id, label: `${x.name} ${x.rate ? CT.money(CT.rules.equipment.maintenanceCost(s, id)) : ''}` })), ch.maintenance, CT.data.maintenance[ch.maintenance].blurb)}
       </section>
       <section id="supplies">${this.supplies(s)}</section>
@@ -75,7 +75,7 @@ CT.screens.play = {
     return list.length ? `<p><b>Coming up:</b> ${list.join(', and ')}.</p>` : '';
   },
   known(s) {
-    const u = CT.ui, f = CT.rules.finance, c = CT.data.countries.MX, ch = s.choices, items = f.knownCosts(s, ch);
+    const u = CT.ui, f = CT.rules.finance, c = CT.rules.state.country(s), ch = s.choices, items = f.knownCosts(s, ch);
     const orders = CT.rules.stock.orders(s, ch).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
     const loans = f.debtService(s), late = s.opening.cash < 0 ? -s.opening.cash * c.lateRate : 0;
     const rows = [...items.map(i => [i.label, i.amount]), ['Supply orders', orders], ['Your own pay', ch.pay], ['Loan payments', loans], ['Income tax for last month', s.taxDue], ['Late charges', late]].filter(r => Math.round(r[1]));
@@ -113,7 +113,7 @@ CT.screens.play = {
     if (!(k in ch)) return;
     ch[k] = ['premises', 'insurance', 'maintenance'].includes(k) ? el.value : +el.value;
     if (out) out.textContent = k === 'hours' ? ch.hours : CT.money(ch[k]);
-    if (k === 'insurance') hint.textContent = CT.data.countries.MX.insurance[ch.insurance].blurb;
+    if (k === 'insurance') hint.textContent = CT.rules.state.country(s).insurance[ch.insurance].blurb;
     if (k === 'maintenance') hint.textContent = CT.data.maintenance[ch.maintenance].blurb;
     if (['days', 'hours', 'premises'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
     document.getElementById('known').innerHTML = this.known(s);

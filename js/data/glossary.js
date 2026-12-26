@@ -14,7 +14,7 @@ CT.data.glossary = {
   'servicio social': 'The year of community service medical graduates complete before getting their title.',
   'pasante': 'A medical graduate doing their servicio social.',
   'justificante': 'A doctor\'s note excusing someone from work or school.',
-  'cédula profesional': 'The federal license number that lets you practice. It arrives as a system in Phase 4.',
+  'cédula profesional': 'The federal license number that lets you practice. A judge can suspend it.',
   'feria de salud': 'A community health fair with free checks and talks.',
   'responsabilidad civil': 'Professional liability insurance, which pays claims made against you.',
   'expediente clínico': 'The clinical record. The norm NOM-004-SSA3-2012 says what it must contain, and it is your main defense if someone complains.',
@@ -22,6 +22,9 @@ CT.data.glossary = {
   'CONAMED': 'Comisión Nacional de Arbitraje Médico. It hears complaints between patients and health services, first through conciliation.',
   'queja': 'A formal complaint by a patient.',
   'Línea de la Vida': 'A free national helpline for mental health and addictions, open day and night: 800 911 2000.',
+  'aviso de funcionamiento': 'The notice that tells the health authority where you work, what services you offer and who is responsible. It is free.',
+  'responsable sanitario': 'The professional who answers to the health authority for what happens in a clinic.',
+  'mordida': 'Literally "a bite". A bribe to an official. Giving one is a crime, and so is asking for one.',
   'minisplit': 'A wall-mounted air conditioner.',
   'Zona Libre de la Frontera Norte': 'The northern border zone, with a higher minimum wage and tax incentives.'
 };

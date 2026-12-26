@@ -19,7 +19,7 @@ CT.app = {
     const s = this.state, root = document.getElementById('app');
     CT.ui.hideTerm();
     if (!s) { root.innerHTML = CT.screens.start.render(); document.title = 'Mi Consultorio'; return; }
-    const S = CT.screens, body = this.view === 'finances' ? S.finances.render(s) : this.view === 'logbook' ? S.logbook.render(s) : this.view === 'team' ? S.team.render(s) : this.view === 'equipment' ? S.equipment.render(s) : this.view === 'skills' ? S.skills.render(s)
+    const S = CT.screens, body = this.view === 'finances' ? S.finances.render(s) : this.view === 'logbook' ? S.logbook.render(s) : this.view === 'team' ? S.team.render(s) : this.view === 'equipment' ? S.equipment.render(s) : this.view === 'skills' ? S.skills.render(s) : this.view === 'permits' ? S.permits.render(s)
       : s.phase === 'over' ? S.gameover.render(s) : s.phase === 'debrief' ? S.debrief.render(s) : S.play.render(s);
     root.innerHTML = this.header(s) + `<main>${body}</main>`;
     document.title = `${s.config.clinic}, ${CT.monthName(s.month)}`;
@@ -27,12 +27,12 @@ CT.app = {
   },
 
   header(s) {
-    const u = CT.ui, points = CT.rules.skills.points(s), town = CT.rules.state.town(s), last = s.history[s.history.length - 1];
+    const u = CT.ui, points = CT.rules.skills.points(s), papers = s.phase === 'over' ? 0 : CT.rules.law.missing(s).length, town = CT.rules.state.town(s), last = s.history[s.history.length - 1];
     const stat = (label, value, bar, bad) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd>${value}</dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
     const tab = (id, label) => `<button type="button" data-act="view" data-view="${id}" ${this.view === id ? 'aria-current="page"' : ''}>${label}</button>`;
     return `<header class="top"><div class="bar"><div class="who"><h1>${u.esc(s.config.clinic)}</h1><p>Dr. ${u.esc(s.config.player)}, ${town.name}</p></div>
-      <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and load</button></nav></div>
-      ${CT.screens.scene({ name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, staff: s.staff.map(p => p.role) })}
+      <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and load</button></nav></div>
+      ${CT.screens.scene({ name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.map(p => p.role) })}
       <div class="sarape"></div>
       <dl class="stats">${stat('Month', CT.monthName(s.month))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0)}${stat('Reputation', u.num(s.reputation), s.reputation)}${stat('Your energy', u.num(s.energy), s.energy, s.energy < 40)}${stat('Regular patients', u.num(s.panel))}</dl>
       ${CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and load to keep a copy of your run.</p>'}</header>`;
@@ -52,6 +52,7 @@ CT.app = {
     if (el.name === 'reflection') this.state.history[this.state.history.length - 1].reflection = el.value;
     else if (this.view === 'finances') return CT.screens.finances.input(this.state, el);
     else if (this.view === 'team') CT.screens.team.input(this.state, el);
+    else if (this.view === 'permits') CT.screens.permits.input(this.state, el);
     else if (this.view !== 'month') return;
     else if (this.state.phase === 'consult') CT.screens.consult.input(this.state, el);
     else if (this.state.phase === 'plan') CT.screens.play.input(this.state, el);
@@ -71,6 +72,7 @@ CT.app = {
     if (a === 'view') { this.view = el.dataset.view; this.render(); return this.toTop(); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
+    if (a.startsWith('p-')) return CT.screens.permits.act(s, a, el);
     if (a === 'learn') return CT.screens.skills.act(s, el);
     if (a === 'next') { CT.rules.month.next(s); return this.changed(true); }
     if (a === 'restructure') { if (CT.rules.finance.restructure(s)) CT.ui.say('Your lenders agreed to four months of interest-only payments.'); return this.changed(); }
@@ -109,7 +111,7 @@ CT.app = {
     const before = this.state, view = this.view;
     this.state = r.state; this.view = 'month';
     // Draw every screen once: a save that breaks one of them is rejected.
-    try { for (const v of ['finances', 'logbook', 'team', 'equipment', 'skills', 'month']) { this.view = v; this.render(); } } catch (e) {
+    try { for (const v of ['finances', 'logbook', 'team', 'equipment', 'skills', 'permits', 'month']) { this.view = v; this.render(); } } catch (e) {
       this.state = before; this.view = view; this.render();
       return this.menu('This save is damaged and could not be opened.');
     }

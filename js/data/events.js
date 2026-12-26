@@ -39,15 +39,15 @@ CT.data.events = [
     choices: [
       { label: 'Refuse politely', effects: { rep: 1, mods: [{ label: 'Lost referrals from the plant', target: 'new', factor: 0.93, months: 2 }] }, result: 'He smiles and leaves. Fewer of his people come. Your secret is that there is no secret.' },
       { label: 'Offer to examine the nephew first', effects: { energy: -2 }, result: 'The nephew never shows up. The owner understands the message, and nobody loses face.' },
-      { label: 'Write the note', effects: { flag: 'falseNote', mods: [{ label: 'Referrals from the plant', target: 'new', factor: 1.15, months: 3 }], later: { in: 4, event: 'falsenote2' } }, result: 'Sixty employees are a lot of patients. The note has your name and signature on it.' }
+      { label: 'Write the note', effects: { flag: 'falseNote', conduct: 15, mods: [{ label: 'Referrals from the plant', target: 'new', factor: 1.15, months: 3 }], later: { in: 4, event: 'falsenote2' } }, result: 'Sixty employees are a lot of patients. The note has your name and signature on it.' }
     ] },
   { id: 'falsenote2', title: 'The note comes back', scheduled: true,
     text: 'The plant is in a labour dispute, and a lawyer has your false [[justificante]]. She asks you to confirm that you examined the nephew that day.',
     choices: [
-      { label: 'Admit it and pay for a lawyer', effects: { cash: -14000, rep: -5, energy: -5 }, result: 'It costs you money and pride. The matter is closed, and you have a rule you will not break again.' },
+      { label: 'Admit it and pay for a lawyer', effects: { cash: -14000, rep: -5, energy: -5, conduct: 5 }, result: 'It costs you money and pride. The matter is closed, and you have a rule you will not break again.' },
       { label: 'Insist the note is true', outcomes: [
         { p: 0.4, effects: { energy: -10 }, result: 'They let it go. You sleep badly for a month.' },
-        { p: 0.6, effects: { cash: -32000, rep: -12, energy: -10 }, result: 'The nephew was on camera at a football match. You settle, and the story spreads.' }] }
+        { p: 0.6, effects: { cash: -32000, rep: -12, energy: -10, conduct: 35 }, result: 'The nephew was on camera at a football match. You settle, and the story spreads.' }] }
     ] },
   { id: 'feria', title: 'Invitation to a feria de salud', weight: 3,
     text: 'The municipality wants a doctor at its [[feria de salud]] on Saturday and Sunday. It is unpaid, and hundreds of people will come.',
@@ -59,7 +59,7 @@ CT.data.events = [
   { id: 'rep', title: 'A sales rep with an envelope', weight: 2, when: s => s.month >= 1,
     text: 'A drug company rep offers {6500} a month in "consulting fees". In return, you would favor one brand that costs patients three times more than the generic.',
     choices: [
-      { label: 'Take the money', effects: { cash: 6500, rep: -2, panel: -0.03, mods: [{ label: 'Patients facing costlier prescriptions', target: 'all', factor: 0.95, months: 4 }] }, result: 'Easy money. Patients notice what the prescriptions cost, and some do not fill them.' },
+      { label: 'Take the money', effects: { cash: 6500, conduct: 10, rep: -2, panel: -0.03, mods: [{ label: 'Patients facing costlier prescriptions', target: 'all', factor: 0.95, months: 4 }] }, result: 'Easy money. Patients notice what the prescriptions cost, and some do not fill them.' },
       { label: 'Decline', effects: { rep: 1 }, result: 'The rep shrugs and leaves pens. You prescribe what you would have prescribed.' },
       { label: 'Accept only free samples for poor patients', effects: { rep: 1, energy: -1 }, result: 'It helps some people. You notice that you now remember that brand first, which is what samples are for.' }
     ] },
@@ -194,7 +194,7 @@ CT.data.events = [
       { label: 'Write it down, retrain, and keep it internal', effects: { cash: -1500, staff: { skill: 1, morale: 3 } }, result: 'It will not happen that way again. The patient still does not know, and you do.' },
       { label: 'Agree to say nothing', outcomes: [
         { p: 0.6, effects: { energy: -4, staff: { morale: 2 } }, result: 'Nothing happens. Your team has learned what the rule is.' },
-        { p: 0.4, effects: { claim: 24000, rep: -8, energy: -5 }, result: 'The other patient asked where their injection was. By Friday, everyone knew.' }] }
+        { p: 0.4, effects: { claim: 24000, rep: -8, energy: -5, conduct: 15 }, result: 'The other patient asked where their injection was. By Friday, everyone knew.' }] }
     ] },
   { id: 'power', title: 'The power is out', weight: 5, when: s => CT.rules.stock.onHand(s, 'vaccines') > 0,
     text: 'The whole block has been dark for two hours, and the company says "by tonight". Your vaccine refrigerator is getting warmer.',

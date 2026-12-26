@@ -7,6 +7,12 @@ function order(s, margin) {
   for (const i of K.items(s)) s.choices.order[i] = Math.max(0, Math.ceil((need[i] || 0) * margin - K.onHand(s, i)));
 }
 const best = (s, role) => s.candidates.filter(c => c.role === role).sort((a, b) => (b.skill + b.reliability * 0.7) - (a.skill + a.reliability * 0.7))[0];
+// Files the serious papers first, and the rest when there is money.
+const W = CT.rules.law;
+function papers(s) {
+  s.choices.waste = Object.keys(W.data(s).waste.options)[1]; s.choices.records = s.energy > 50 ? 'complete' : s.choices.records;
+  for (const i of W.items(s)) if (i.grave || s.cash > 20000 || s.law.orders.length) W.file(s, i.id);
+}
 const bots = {
   // Alone, watches cash, market price, moderate everything.
   solo(s) {
@@ -15,6 +21,7 @@ const bots = {
     if (s.cash < 15000 && s.history.length >= 3) { const o = CT.rules.finance.offer(s, 'bank'); if (o.max >= 30000) CT.rules.finance.borrow(s, 'bank', 30000); }
     if (s.cash < 0) { s.choices.pay = Math.round(t.living * 0.6); CT.rules.finance.restructure(s); }
     for (const e of s.equipment) if (e.broken && s.cash > Q.repairCost(s, e)) Q.repair(s, e.id);
+    papers(s);
     order(s, 1.2);
   },
   // Like solo, and grows the team and equipment when busy and able to pay.
@@ -62,10 +69,10 @@ if (require.main === module) {
   const N = 40, only = process.argv[2];
   for (const difficulty of only ? [only] : ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots)) for (const town of ['viesca', 'cepeda', 'parras', 'monclova', 'saltillo']) {
     const runs = Array.from({ length: N }, (_, i) => play(bot, { town, difficulty }, i * 7919 + 1, 48));
-    const dead = runs.filter(r => r.ended && r.ended.type === 'bankruptcy'), sued = runs.filter(r => r.ended && r.ended.type === 'malpractice'), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
+    const dead = runs.filter(r => r.ended && r.ended.type === 'bankruptcy'), shut = runs.filter(r => r.ended && ['shutdown', 'license'].includes(r.ended.type)), sued = runs.filter(r => r.ended && r.ended.type === 'malpractice'), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
     const at = (k, fn) => { const a = runs.filter(r => r.history[k]).map(r => fn(r.history[k])); return a.length ? Math.round(med(a)) : '-'; };
     console.log(difficulty.padEnd(8), bot.padEnd(9), town.padEnd(9), 'bankrupt', String(Math.round(dead.length / N * 100)).padStart(3) + '%', 'month', String(dead.length ? med(dead.map(r => r.ended.month + 1)) : '-').padStart(3),
-      'sued', String(Math.round(sued.length / N * 100)).padStart(3) + '%', '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
+      'sued', String(Math.round(sued.length / N * 100)).padStart(3) + '%', 'shut', String(Math.round(shut.length / N * 100)).padStart(3) + '%', '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
       '| cash k', [5, 11, 23, 47].map(k => { const v = at(k, h => h.closing.cash); return v === '-' ? v : Math.round(v / 1000); }).join('/'), '| team', [11, 23, 47].map(k => at(k, h => h.result.team)).join('/'),
       '| rep', at(23, h => h.closing.reputation), 'energy', at(23, h => h.closing.energy),
       '| points m12/48', [11, 47].map(k => med(runs.map(r => { const x = { tree: { xp: r.history.slice(0, k + 1).reduce((t, h) => t + h.xp.reduce((a, b) => a + b.n, 0), 0), learned: {} } }; return L.level(x).points; }))).join('/'), 'harmed', med(runs.map(r => r.cases.harmed)), 'risk', Math.round(med(runs.map(r => r.cases.risk))));
