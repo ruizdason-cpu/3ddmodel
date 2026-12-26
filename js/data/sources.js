@@ -106,7 +106,7 @@ CT.data.simplified = [
   'Consults: every patient is fictional, and each case is a clean version of one illness. Real patients are messier, and real guidelines have more exceptions.',
   'Consults: drug classes only, without doses or full contraindications. They are for learning to reason, and not for treating anyone.',
   'Consults: the medical content comes from the sources below, plus general medical knowledge for the patients\' stories and test values. No doctor has reviewed it. The Mexican clinical practice guidelines (GPC) were not read directly.',
-  'Consults: in the visits you do yourself, what happens to a patient depends only on your choices, and chance decides only whether someone complains. In a simulated visit, chance and your clinical skill decide how each step goes. Simulated visits always recognize an emergency, and cannot end the run.',
+  'Consults: in the visits you do yourself, what happens to a patient depends only on your choices, and chance decides only whether someone complains. In a simulated visit, chance and your clinical skill decide how each step goes. Simulated visits always recognize an emergency, cannot end the run and do not bring complaints. The fees you give up are a game rule.',
   'Skills: experience, skill points and what each skill does are game assumptions.',
   'Consults: time, test prices, the size of claims and your legal risk are game estimates. A real malpractice case takes years, and a study by the CONAMED found about nine months between the event and the complaint.',
   'Permits: Saltillo\'s 2026 city fees are used for every town in Coahuila. Small towns may charge less, or ask for other papers.',

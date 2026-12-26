@@ -401,8 +401,8 @@ test('every case can be simulated, from the plan or halfway through a visit', ()
   const D = CT.data.consult; let harmed = 0, n = 0;
   for (const c of CT.data.cases) for (let i = 1; i <= 60; i++) {
     const s = patient(c.id, { purse: 800, allergy: !!c.allergy && i % 2 === 0, ...(i % 3 ? {} : { asked: ['onset', 'worry'] }) }, { background: 'rural' }); s.rng = i * 7919; s.phase = i % 3 ? 'plan' : 'consult'; s.cases.risk = 95; s.cases.finalWarning = true;
-    const phase = s.phase; V.simulate(s); const j = s.consult.review;
-    assert(s.consult.done && s.consult.how === 'simulated' && s.phase === phase && !s.ended && s.cases.risk < 100, c.id); assert(j.harm < 3, c.id + ' ' + j.reasons.map(r => r.text)); assert.strictEqual(j.xp, 10);
+    const phase = s.phase, rep = s.reputation; V.simulate(s); const j = s.consult.review;
+    assert(s.consult.done && s.consult.how === 'simulated' && s.phase === phase && !s.ended && s.cases.risk < 100, c.id); assert(j.harm < 3, c.id + ' ' + j.reasons.map(r => r.text)); assert.strictEqual(j.xp, 0); assert(s.reputation === rep && !s.cases.claims.length, c.id);
     assert(D.harm[j.harm] && S.consultOk(s.consult)); n++; if (j.harm > 1) harmed++;
   }
   assert(harmed / n < 0.1, 'simulated visits harm too often: ' + harmed / n); console.log(`   simulated visits with avoidable harm: ${(harmed / n * 100).toFixed(1)}%`);
@@ -421,6 +421,22 @@ test('a visit you do yourself earns more experience than a simulated one', () =>
     assert(s.consult.how === 'seen' && s.tree.xp === s.consult.review.xp && s.tree.xp >= lo && s.tree.xp <= hi, `${well} ${s.tree.xp}`);
     assert(s.phase === 'plan'); const before = s.tree.xp; M.run(s); const h = s.history[0]; assert.strictEqual(s.tree.xp - before + h.consult.review.xp, h.xp.reduce((t, x) => t + x.n, 0));
   }
+});
+test('a simulated visit costs part of the fees, and one you do yourself costs nothing', () => {
+  const run = see => { const s = S.create(cfg(), 7); if (see) { V.start(s); visit(s, null, true); } else V.simulate(s); s.reputation = 40; s.rng = 99; const keeps = V.keeps(s); M.run(s); return { r: s.history[0].result, keeps, xp: s.history[0].xp }; };
+  const a = run(true), b = run(false); assert(a.keeps === 1 && b.keeps === 0.95 && a.r.paid === b.r.paid && Math.abs(b.r.consults - a.r.consults * 0.95) < 2 && !b.xp.some(x => x.label.includes('visit')));
+  const s = S.create(cfg(), 7); assert(V.keeps(s) === 0.95, 'not seen yet'); s.consult = null; assert(V.keeps(s) === 1);
+});
+test('a bad visit always lowers reputation, and usually loses a regular patient', () => {
+  let lost = 0, n = 0; for (const c of CT.data.cases) for (let i = 1; i <= 8; i++) {
+    const s = patient(c.id); s.rng = CT.data.cases.indexOf(c) * 977 + i * 131; s.panel = 100; s.reputation = 50; V.ask(s, 'worry'); s.consult.dx = Object.keys(CT.data.consult.diagnoses[c.group]).find(k => k !== c.dx); s.consult.place = 'home'; V.finish(s); const j = s.consult.review;
+    assert(V.bad(j) === (j.harm > 0 || j.score < 50)); if (!V.bad(j)) continue; assert(s.reputation < 50, c.id + ' ' + j.score); assert([99, 100].includes(s.panel) && (s.panel === 99) === j.effects.includes('A regular patient lost')); assert(S.consultOk(s.consult)); n++; lost += 100 - s.panel;
+  }
+  assert(n > 100 && lost / n > 0.65 && lost / n < 0.85, n + ' ' + lost / n);
+  const s = S.create(cfg(), 2), rep = s.reputation, panel = s.panel; V.start(s); visit(s, null, true); assert(s.reputation > rep && s.panel === panel);
+});
+test('there is never more than one case in a month', () => {
+  let both = 0, asked = 0; for (let i = 1; i <= 15; i++) { const s = S.create(cfg({ savings: 160000 }), i); while (s.month < 30 && !s.ended) { if (s.phase === 'plan') { s.cash = 90000; s.opening.cash = 90000; if (s.quiz.q) { asked++; if (s.consult) both++; } } step(s); s.negativeMonths = 0; } } assert(both === 0 && asked > 10, both + ' ' + asked);
 });
 test('you can pause a visit and come back without losing anything', () => {
   const s = S.create(cfg(), 4); V.start(s); V.ask(s, 'onset'); V.pause(s); assert(s.phase === 'plan' && V.waiting(s)); V.start(s); assert(s.phase === 'consult' && s.consult.asked.length === 1);
@@ -566,8 +582,8 @@ test('each tier needs what it says, and nothing less opens the next one', () => 
 });
 test('a new building is paid in full, opens on time, and the loan starts then', () => {
   for (const bank of [false, true]) {
-    const s = grown(2, { cash: 3e7 }); U.open(s, 'lab'); U.open(s, 'pharmacy'); s.units.forEach(u => { u.q = 80; }); const q = G.quote(s, 'saltillo', bank); assert(G.start(s, 'saltillo', bank)); assert(!G.start(s, 'saltillo', bank)); s.staff.forEach(p => { p.morale = 90; }); const crew = s.staff.length, regulars = s.panel;
-    let paid = 0, n = 0; while (s.tier === 2 && n < 12) { calm(s); s.phase = 'plan'; s.event = null; s.consult = null; const left = s.project.left; M.run(s); paid -= s.ledger.filter(l => l.cat === 'project').reduce((t, l) => t + l.amount, 0); if (!s.project || s.project.left < left) n++; s.staff.forEach(p => { p.morale = 90; }); s.panel = regulars; M.next(s); }
+    const s = grown(2, { cash: 3e7 }); U.open(s, 'lab'); U.open(s, 'pharmacy'); s.units.forEach(u => { u.q = 80; }); const q = G.quote(s, 'saltillo', bank); assert(G.start(s, 'saltillo', bank)); assert(!G.start(s, 'saltillo', bank)); s.staff.forEach(p => { p.morale = 90; p.burnout = 5; }); const crew = s.staff.length, regulars = s.panel;
+    let paid = 0, n = 0; while (s.tier === 2 && n < 12) { calm(s); s.phase = 'plan'; s.event = null; s.consult = null; const left = s.project.left; M.run(s); paid -= s.ledger.filter(l => l.cat === 'project').reduce((t, l) => t + l.amount, 0); if (!s.project || s.project.left < left) n++; s.staff.forEach(p => { p.morale = 90; p.burnout = 5; }); s.panel = regulars; M.next(s); }
     assert.strictEqual(n, q.months); assert(Math.abs(paid - q.own) <= n, paid + ' ' + q.own); assert(s.tier === 3 && s.config.town === 'saltillo' && s.panel < regulars * 0.35 && s.staff.length === crew);
     const loan = s.loans.find(l => l.lender === 'expansion'); assert(bank ? loan.balance === q.loan : !loan); assert(s.event.id === 'opened' && !W.good(s, W.item(s, 'aviso')) && Math.min(s.law.next.health, s.law.next.city) >= s.month + 3); assert(!S.problem(s)); finite(s);
   }
@@ -707,7 +723,7 @@ test('questions are built from the cases, have one right answer, and teach', () 
     if (kind === 'apart') { apart++; const words = b.options.map(o => { const [id, k] = o.split(':'); return Q.byId(id).ddx[k]; }); assert(new Set(words).size === words.length, c.id + ' repeats an option'); }
   }
   assert(apart > 60);
-  s.students = [{ id: 900, name: 'Eva', learned: 10, until: 9 }]; s.month = 4; Q.open(s); const q = s.quiz.q; assert(q && q.student === 900); s.phase = 'plan'; const xp = s.tree.xp;
+  s.students = [{ id: 900, name: 'Eva', learned: 10, until: 9 }]; s.month = 4; s.consult = null; Q.open(s); const q = s.quiz.q; assert(q && q.student === 900); s.phase = 'plan'; const xp = s.tree.xp;
   assert(Q.answer(s, Q.right(q)) && s.quiz.right === 1 && s.students[0].learned === 18 && s.tree.xp > xp && !Q.answer(s, 'look'), 'once');
   Q.open(s); s.phase = 'plan'; assert(Q.answer(s, 'look') && s.quiz.total === 1, 'looking it up is not wrong');
 });

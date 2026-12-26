@@ -4,7 +4,7 @@ CT.data.guide = {
   name: 'Dr. Socorro Villaseñor', job: 'ran a clinic for forty years and now grows roses',
   months: [
     { say: 'Every clinic loses money at first. People do not know you yet. Do not panic, and do not fall asleep.', steps: [
-      { text: 'Meet your first patient, or let the visit be simulated.', at: 'patient', done: s => !!s.consult && s.consult.done },
+      { text: 'Meet your first patient. You can simulate the visit, for less money and no experience.', at: 'patient', done: s => !!s.consult && s.consult.done },
       { text: 'File your papers while inspectors still leave you alone.', view: 'permits', done: s => CT.rules.law.items(s).filter(i => i.kind !== 'held').some(i => CT.rules.law.good(s, i)) },
       { text: 'Look at how many visits pay your bills. It is under "What you know".', at: 'known' },
       { text: 'Write down what you expect, then run the month. A wrong guess costs nothing.', at: 'plan', done: s => !!s.plan.priority && s.plan.visits !== '' } ] },
@@ -48,7 +48,7 @@ CT.data.guide = {
 CT.data.help = [
   ['What you are trying to do', 'Open a small clinic, keep it alive, and turn it into a big city hospital over about ten years. You can also stay small and do it well. The clinic ends if cash stays below zero for too long, if patients keep being harmed, or if inspectors or a judge close it. You always get warnings first.'],
   ['A month', 'Something happens and you decide what to do. A patient comes who needs your full attention. You set your choices, write down what you expect, and run the month. The debrief shows what happened and why.'],
-  ['Patients you see yourself', 'Seeing the patient earns more experience than letting the visit be simulated. You ask, examine, order tests, prescribe and decide. Both ways move the game forward.'],
+  ['Patients you see yourself', 'At most one patient a month needs you. You ask, examine, order tests, prescribe and decide. A good visit earns experience and reputation. A bad one costs reputation, and usually a regular patient. You can simulate the visit instead: no experience, no change to your reputation, and 5% less in consult fees that month.'],
   ['Cash and profit', 'Profit is what the clinic earns. Cash is what is in the bank today. Loans, equipment and last month\'s tax move cash without changing profit. Clinics close because they run out of cash.'],
   ['Reputation and regular patients', 'Satisfied patients come back and send others. Reputation moves slowly in both directions. Long waits, high fees and a tired doctor lower satisfaction.'],
   ['Your energy', 'Long weeks, a full waiting room and low pay wear you down. Below 40 you work more slowly. At 5 you collapse.'],

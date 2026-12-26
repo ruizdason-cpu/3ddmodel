@@ -156,11 +156,17 @@ CT.rules.consult = {
     if (!this.busy(state) || this.missing(p)) return;
     const j = this.judge(state, p), over = Math.max(0, this.used(state, p) - this.budget(state)), fx = this.effects(j);
     p.how = 'seen';
-    if (p.asked.includes('worry') && !j.harm) fx.rep++;
+    if (p.asked.includes('worry') && !this.bad(j)) fx.rep++;
+    if (this.bad(j)) {
+      if (state.panel >= 1 && CT.rules.random.next(state) < CT.data.consult.bad.leaves) { state.panel--; p.left = true; }
+    } else for (const x of state.students) x.learned = Math.min(100, x.learned + CT.data.questions.learned.look);   // they watch you work
     if (over) { fx.energy -= Math.ceil(over / 5); j.notes.push(`The visit ran ${over} minutes late, and the waiting room noticed.`); if (over > 10) fx.rep--; }
     this.close(state, j, fx);
   },
-  effects(j) { return { rep: CT.data.consult.harm[j.harm].rep || (j.score >= 80 ? 2 : j.score >= 60 ? 1 : 0), energy: j.harm >= 2 ? -4 : 0 }; },
+  bad(j) { return j.harm > 0 || j.score < CT.data.consult.bad.score; },
+  effects(j) { return { rep: this.bad(j) ? Math.min(CT.data.consult.bad.rep, CT.data.consult.harm[j.harm].rep) : j.score >= 80 ? 2 : j.score >= 60 ? 1 : 0, energy: j.harm >= 2 ? -4 : 0 }; },
+  // Share of the month's consult fees you keep: all of them, unless this month's visit is or will be simulated.
+  keeps(state) { const p = state.consult; return p && (!p.done || p.how === 'simulated') ? 1 - CT.data.consult.handover : 1; },
 
   // How often each step of a simulated visit goes right. The best doctor in the clinic sees the patient.
   accuracy(state) {
@@ -190,7 +196,7 @@ CT.rules.consult = {
     p.how = 'simulated';
     p.by = d && d.skill > state.skills.clinical ? d.name : '';
     const j = this.judge(state, p);
-    this.close(state, j, this.effects(j));
+    this.close(state, j, {});   // no change to your reputation: you were not there
     state.phase = phase;
     if (phase === 'plan' && state.month) this.warn(state);
   },
@@ -200,13 +206,14 @@ CT.rules.consult = {
     log.total++;
     if (j.score >= 80 && !j.harm) { log.good++; log.risk = Math.max(0, log.risk - 2); }
     j.effects = CT.rules.events.apply(state, { title: p.name }, fx);
-    if (j.harm >= 2) { log.harmed++; CT.rules.law.complaint(state, 2); }
+    if (p.left) j.effects.push('A regular patient lost');
+    if (j.harm >= 2) { log.harmed++; if (p.how === 'seen') CT.rules.law.complaint(state, 2); }
     log.risk += risk;
     // A malpractice case needs a final warning first, and a visit that you did yourself.
     if (log.risk >= D.risk.end && (!log.finalWarning || p.how !== 'seen')) log.risk = D.risk.end - 1;
     log.risk = CT.clamp(log.risk, 0, D.risk.end);
     if (h.risk) j.effects.push(`Legal risk +${Math.round(risk)}`);
-    if (h.claim) {
+    if (h.claim && p.how === 'seen') {
       const chance = h.complain + (j.record ? 0 : 0.15) - (p.advice.includes('explain') ? 0.1 : 0) - state.skills.people * 0.015 - CT.rules.skills.sum(state, 'complaints');
       if (CT.rules.random.next(state) < chance) {
         log.claims.push({ month: state.month + 2 + Math.floor(CT.rules.random.next(state) * 8), name: p.name, title: this.text(p, this.byId(p.id).title), harm: j.harm, record: j.record, amount: h.claim });
@@ -214,7 +221,7 @@ CT.rules.consult = {
     }
     p.review = j; p.done = true;
     j.xp = CT.rules.skills.earn(state, CT.rules.skills.forVisit(p));
-    j.effects.push(`Experience +${j.xp}`);
+    j.effects.push(...(p.how === 'seen' ? [`Experience +${j.xp}`] : ['No experience', 'Reputation unchanged', `Consult fees −${CT.pct(D.handover)} this month`]));
     if (log.risk >= D.risk.end) state.ended = { type: 'malpractice', month: state.month };
   },
   leave(state) {

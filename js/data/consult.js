@@ -140,5 +140,8 @@ CT.data.consult = {
     { name: 'Avoidable harm', risk: 14, rep: -4, claim: 30000, complain: 0.35 },
     { name: 'Serious harm', risk: 30, rep: -8, claim: 95000, complain: 0.65 }
   ],
+  // A visit you do yourself goes badly below this score, or when the patient is harmed. rep: at least this much reputation lost. leaves: chance that a regular patient goes elsewhere.
+  bad: { score: 50, rep: -2, leaves: 0.75 },
+  handover: 0.05,         // share of the month's consult fees that you give up when the visit is simulated
   risk: { decay: 1.5, note: 25, warning: 50, final: 75, end: 100 }
 };

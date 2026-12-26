@@ -1,4 +1,4 @@
-// A clinical question each month, from a student or a colleague.
+// A clinical question from a student or a colleague, in a month when no patient needs you. One case a month is enough.
 // state.quiz { q, right, total, seen }. q: { kind 'spot' or 'apart', id, alt, options, from, line, student, sex, age, answer }
 CT.rules.questions = {
   blank() { return { q: null, right: 0, total: 0, seen: {} }; },
@@ -18,6 +18,7 @@ CT.rules.questions = {
   open(state) {
     const Q = CT.data.questions, z = state.quiz, r = () => CT.rules.random.next(state), pick = a => a[Math.floor(r() * a.length)];
     z.q = null;
+    if (state.consult) return;
     const student = state.students.length ? pick(state.students) : null;
     if (!student && r() > Q.chance) return;
     // Half of the time it is about the last patient, so that it comes back once more.

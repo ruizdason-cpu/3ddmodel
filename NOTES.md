@@ -46,6 +46,13 @@ Choices made while improving the game without asking, what was tested, and what 
 6. The building requirements follow the same need: 1 employee and 320 regular patients for a community clinic, 4 employees for a specialty center, 7 for a small hospital, 10 for a big one.
 7. The rules are in `js/rules/crew.js`, and all their numbers are in `crew` in `js/data/staff.js`.
 
+**One case a month**
+1. A month brings one patient or one question from a student or colleague, never both. About three months in four bring a patient.
+2. A visit goes badly when the patient is harmed or you score under 50. It always lowers reputation, by 2 to 8 points, and three times in four a regular patient leaves.
+3. A simulated visit earns no experience, does not touch your reputation, and costs 5% of that month's consult fees. It can still add legal risk, but it brings no complaint. The card shows the cost before you choose. Running the month without seeing the patient counts as simulating.
+4. Students learn a little when they watch you do a visit well, because there are fewer questions now.
+5. The numbers are `bad` and `handover` in `js/data/consult.js`.
+
 ## Choices
 
 - **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.
@@ -64,11 +71,12 @@ Choices made while improving the game without asking, what was tested, and what 
 
 ## What was tested
 
-- **Rules:** 87 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
+- **Rules:** 90 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
 - **Every screen:** 1,141 screens at computer and phone width, including every choice of every event. No errors, nothing cut off or wider than the page.
 - **Old saves:** a Phase 4 save is upgraded at each point of the month, then played on for 14 months.
 - **Difficulty:** thousands of runs. A careful doctor working alone almost never goes bankrupt on Normal (up to 10% on Hard). Growing in the two smallest towns is risky, with about a third bankrupt. Careless play goes bankrupt in about five months on Normal.
 - **Teams:** 24 runs of ten years for each way of playing. Hiring from the fifth month: all bankrupt. Always alone: 2 bankrupt, and never past the first clinic. The fewest people the next building allows: 18 bankrupt, none at the big hospital. Hiring who the game says you need: 12 bankrupt, 7 at the big hospital. Growing is still a real risk.
+- **Visits:** 110 runs of four years with the same careful solo doctor. Seeing every patient well: 10% bankrupt, about 729,000 pesos and level 18. Simulating every visit: 27% bankrupt, about 490,000 and level 9. A cut of 10% was tried first, and it bankrupted 42%.
 - **Length:** test players reached the big city hospital in Saltillo and Torreón after about ten years. A 150-month save takes about 1 MB, which browsers accept.
 - **Not tested:** real phones, Safari and Firefox. Everything ran in Chromium with a phone-sized window.
 

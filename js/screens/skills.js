@@ -5,7 +5,7 @@ CT.screens.skills = {
     return `<div class="wrap"><h2>Skills</h2>
       <div class="xp"><p><b class="big">${n}</b> ${n === 1 ? 'skill point' : 'skill points'} to spend</p>
         <div><p>${u.num(L.have)} of ${u.num(L.need)} experience to the next point</p><i class="meter"><i style="width:${CT.clamp(L.have / L.need * 100, 0, 100)}%"></i></i></div></div>
-      <p>A finished month earns ${X.month}, plus ${X.priority} for meeting your priority and ${X.forecast} for each close forecast. A simulated visit earns ${X.simulated}. A visit you do yourself earns ${X.visit} to ${K.best()}, depending on how well you do it. You cannot take a skill back, so choose with your clinic in mind.</p>
+      <p>A finished month earns ${X.month}, plus ${X.priority} for meeting your priority and ${X.forecast} for each close forecast. A visit you do yourself earns ${X.visit} to ${K.best()}, depending on how well you do it. A simulated visit earns nothing. You cannot take a skill back, so choose with your clinic in mind.</p>
       ${CT.data.tree.map(b => this.branch(s, b)).join('')}</div>`;
   },
   branch(s, b) {

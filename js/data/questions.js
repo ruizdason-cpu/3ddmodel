@@ -1,6 +1,6 @@
 // Clinical questions from students and colleagues. They are built from the consult cases, so there are no new medical claims here.
 CT.data.questions = {
-  chance: 0.65,                       // of a colleague writing, in a month without students
+  chance: 0.65,                       // of a colleague writing, in a month without students or a patient
   xp: { right: 15, wrong: 5, look: 8 },
   learned: { right: 8, wrong: 1, look: 5 },   // added to what the student has learned
   // Hints in the cases that do not tell two illnesses apart. They are never the answer, or a wrong option.

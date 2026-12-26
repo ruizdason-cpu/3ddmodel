@@ -2,7 +2,7 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s) + CT.screens.guide.render(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}${s.phase === 'plan' ? CT.screens.questions.render(s) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s) + CT.screens.guide.render(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? `<p class="quiet">Nobody needs your full attention this month, so there is no consult.${s.quiz.q ? ' There is only a question.' : ''} The next patient comes next month.</p>` : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}${s.phase === 'plan' && !s.consult ? CT.screens.questions.render(s) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   earlier(s) { const e = CT.rules.events.earlier(s); return e ? `<p class="earlier">${CT.monthName(e.month)}, ${CT.ui.esc(e.title)}. You chose: ${CT.ui.esc(e.choice)}</p>` : ''; },
@@ -30,7 +30,7 @@ CT.screens.play = {
     const rows = [...f.knownCosts(s, ch).map(i => [i.label, i.amount]), ['Supply orders', orders], ['Your own pay', ch.pay], ['Loan payments', f.debtService(s)], ['Income tax for last month', s.taxDue], ['Late charges', s.opening.cash < 0 ? -s.opening.cash * c.lateRate : 0]].filter(r => Math.round(r[1]));
     const net = s.units.reduce((t, x) => { const n = U.expected(s, x, ch) * CT.rules.law.openShare(s); return t + n * U.price(s, x) - n * U.each(s, x) - U.fixed(s, x); }, 0);
     const fee = CT.rules.demand.charged(s, ch), extra = CT.rules.equipment.services(s, ch, 100).reduce((t, x) => t + x.count * x.price, 0) / 100;
-    return { rows, net, total: rows.reduce((t, r) => t + r[1], 0) - net, fee, each: (fee + extra) * (1 - ch.charity) };
+    return { rows, net, total: rows.reduce((t, r) => t + r[1], 0) - net, fee, each: (fee * CT.rules.consult.keeps(s) + extra) * (1 - ch.charity) };
   },
 
   planner(s) {

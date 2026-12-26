@@ -38,7 +38,7 @@ CT.rules.month = {
 
     // Money
     const late = state.opening.cash < 0 ? -state.opening.cash * c.lateRate : 0;
-    const consults = f.post(state, 'income', `${paid} paid consults`, paid * d.charged(state, ch));
+    const consults = f.post(state, 'income', `${paid} paid consults`, paid * d.charged(state, ch)) + f.post(state, 'income', 'Fees given up for the simulated visit', -paid * d.charged(state, ch) * (1 - CT.rules.consult.keeps(state)));
     for (const s of sold) services += f.post(state, 'income', s.label, s.amount);
     services += state.consult ? state.consult.earned : 0;   // already in the ledger since the visit
     const units = CT.rules.units.run(state, ch, share), income = consults + services + units.income;
@@ -100,7 +100,7 @@ CT.rules.month = {
     record.review = CT.rules.debrief.review(record);
     record.xp = CT.rules.skills.forMonth(record);
     record.xp.forEach(x => CT.rules.skills.earn(state, x.n));
-    if (state.consult) record.xp.push({ label: state.consult.how === 'seen' ? 'A visit you did yourself' : 'A simulated visit', n: state.consult.review.xp });
+    if (state.consult && state.consult.review.xp) record.xp.push({ label: 'A visit you did yourself', n: state.consult.review.xp });
     if (!state.ended) CT.rules.goals.close(state, record);
     state.phase = 'debrief';
   },

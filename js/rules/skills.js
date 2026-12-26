@@ -43,6 +43,6 @@ CT.rules.skills = {
     if (close) out.push({ label: close > 1 ? 'Two close forecasts' : 'A close forecast', n: X.forecast * close });
     return out;
   },
-  forVisit(p) { return p.how === 'seen' ? Math.round(CT.data.xp.visit + CT.data.xp.visitScore * p.review.score) : CT.data.xp.simulated; },
+  forVisit(p) { return p.how === 'seen' ? Math.round(CT.data.xp.visit + CT.data.xp.visitScore * p.review.score) : 0; },
   best() { return CT.data.xp.visit + CT.data.xp.visitScore * 100; }
 };

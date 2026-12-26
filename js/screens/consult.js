@@ -4,8 +4,15 @@ CT.screens.consult = {
   waiting(s) {
     const u = CT.ui, R = CT.rules.consult, p = s.consult, c = R.current(s), X = CT.data.xp, t = str => u.terms(R.text(p, str)), begun = p.asked.length || p.examined.length;
     return `<section class="patient"><h2>${t(c.title)}</h2><p><b>${u.esc(p.name)}</b>, ${u.num(p.age)} ${p.age === 1 ? 'year' : 'years'} old</p><blockquote><p>“${t(c.says)}”</p></blockquote>
-      <p>This visit is simulated when you run the month, for ${X.simulated} experience. See the patient yourself to earn ${X.visit} to ${CT.rules.skills.best()}.</p>
+      <p>This is the only patient who needs you this month. See them yourself to earn ${X.visit} to ${CT.rules.skills.best()} experience and build your name. A bad visit costs reputation, and usually a regular patient.</p>
+      <p class="hint">Simulated, it earns no experience and leaves your reputation as it is. You give up ${CT.pct(CT.data.consult.handover)} of this month's consult fees${this.price(s)}. The same happens if you run the month without seeing the patient.</p>
       <div class="row"><button type="button" class="go" data-act="c-see">${begun ? 'Continue the visit' : 'See the patient yourself'}</button><button type="button" class="plain" data-act="c-sim">Simulate it now</button></div></section>`;
+  },
+
+  // What simulating costs at today's choices, once there is something to go by.
+  price(s) {
+    const D = CT.rules.demand, ch = s.choices, n = Math.min(D.wanted(s, ch).total, D.capacity(s, ch)), cost = Math.round(n * D.charged(s, ch) * (1 - ch.charity) * CT.data.consult.handover / 100) * 100;
+    return cost && s.history.length ? `, about ${CT.money(cost)}` : '';
   },
 
   render(s) {
@@ -35,7 +42,7 @@ CT.screens.consult = {
       <aside><section class="panel"><h2>Your visit</h2><div id="c-side">${this.side(s)}</div>
         ${doc ? p.hint ? `<blockquote><p>“${t(c.hint)}”</p><footer>${u.esc(doc.name)}</footer></blockquote>` : `<button type="button" class="plain" data-act="c-hint">Ask ${u.esc(doc.name)} for advice (3 min)</button>` : ''}
         <h3 class="gap">Short of time?</h3><button type="button" class="link" data-act="c-sim">Simulate the rest</button><br><button type="button" class="link" data-act="c-back">Back to the plan</button>
-        <p class="hint">Simulating keeps what you have done, and earns the ${CT.data.xp.simulated} experience of a simulated visit.</p>
+        <p class="hint">Simulating keeps what you have done. It earns no experience, leaves your reputation as it is, and costs ${CT.pct(CT.data.consult.handover)} of this month's consult fees.</p>
         <p class="hint">Fictional patients, for learning. Do not use this to treat anyone.</p></section></aside></div>`;
   },
 

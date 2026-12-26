@@ -3,7 +3,7 @@
 // effect: what one rank adds. The rules read it with CT.rules.skills.sum(state, key).
 CT.data.xp = {
   month: 10, priority: 5, forecast: 5,          // running a month, meeting your priority, each close forecast
-  simulated: 10, visit: 15, visitScore: 0.35,   // a simulated visit; one you do yourself, plus this much per point
+  visit: 15, visitScore: 0.35,                  // a visit you do yourself, plus this much per point. A simulated one earns nothing
   first: 60, step: 10                           // experience for the first skill point, and how much more each one costs
 };
 CT.data.tree = [
