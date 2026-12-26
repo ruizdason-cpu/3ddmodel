@@ -42,10 +42,25 @@ const bots = {
     Object.assign(s.choices, { fee: Math.round(m * 1.4), days: 5, hours: 6, marketing: 6000, pay: Math.round(t.living * 1.8), insurance: 'none', premises: 'plaza' });
   }
 };
+// Sees the waiting patient. Each decision is right with this chance.
+const V = CT.rules.consult, SKILL = { solo: 0.85, builder: 0.85, overhire: 0.75, passive: 0.6, careless: 0.4 };
+function see(s, right, seed) {
+  const p = s.consult, c = V.current(s), X = CT.data.consult, src = { rng: seed * 31 + s.month * 977 }, ok = () => CT.rules.random.next(src) < right, any = a => a[Math.floor(CT.rules.random.next(src) * a.length)];
+  if (!p.done) {
+    c.ask.filter(ok).concat('onset').forEach(k => V.ask(s, k)); c.look.filter(ok).concat('vitals').forEach(k => V.examine(s, k)); if (ok() && V.questions(p).includes('meds')) V.ask(s, 'meds');
+    if (c.need < 2 || !ok()) c.test.filter(ok).forEach(k => V.test(s, k));
+    (p.allergy && c.mustAllergic && p.asked.includes('meds') ? c.mustAllergic : c.must).filter(ok).forEach(g => V.toggle(s, 'drugs', g[0]));
+    if (!ok()) { const k = any(Object.keys(X.drugs)); if (!p.drugs.includes(k)) V.toggle(s, 'drugs', k); }
+    c.advise.filter(ok).forEach(k => V.toggle(s, 'advice', k)); p.dx = ok() ? c.dx : any(Object.keys(X.diagnoses[c.group])); V.toggle(s, 'alts', c.alts[0], 2);
+    p.place = V.LEVELS[ok() || ok() ? c.need : Math.max(0, c.need - 1)]; V.finish(s);
+  }
+  V.leave(s);
+}
 function play(bot, cfg, seed, months) {
   const s = CT.rules.state.create({ player: 'Bot', clinic: 'Bot', country: 'MX', state: 'COA', background: 'pharmacy', difficulty: 'normal', savings: 100000, bank: 60000, family: 0, ...cfg }, seed);
   while (s.month < months && s.phase !== 'over') {
     if (s.phase === 'event') CT.rules.events.choose(s, bot === 'careless' ? 0 : s.month % 2 ? 1 : 0);
+    else if (s.phase === 'consult') see(s, SKILL[bot], seed);
     else if (s.phase === 'plan') { bots[bot](s); s.plan.visits = 50; s.plan.cash = 0; s.plan.priority = 'cash'; CT.rules.month.run(s); }
     else CT.rules.month.next(s);
   }
@@ -56,11 +71,12 @@ if (require.main === module) {
   const N = 40, only = process.argv[2];
   for (const difficulty of only ? [only] : ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots)) for (const town of ['viesca', 'cepeda', 'parras', 'monclova', 'saltillo']) {
     const runs = Array.from({ length: N }, (_, i) => play(bot, { town, difficulty }, i * 7919 + 1, 48));
-    const dead = runs.filter(r => r.ended), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
+    const dead = runs.filter(r => r.ended && r.ended.type === 'bankruptcy'), sued = runs.filter(r => r.ended && r.ended.type === 'malpractice'), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
     const at = (k, fn) => { const a = runs.filter(r => r.history[k]).map(r => fn(r.history[k])); return a.length ? Math.round(med(a)) : '-'; };
     console.log(difficulty.padEnd(8), bot.padEnd(9), town.padEnd(9), 'bankrupt', String(Math.round(dead.length / N * 100)).padStart(3) + '%', 'month', String(dead.length ? med(dead.map(r => r.ended.month + 1)) : '-').padStart(3),
-      '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
+      'sued', String(Math.round(sued.length / N * 100)).padStart(3) + '%', '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
       '| cash k', [5, 11, 23, 47].map(k => { const v = at(k, h => h.closing.cash); return v === '-' ? v : Math.round(v / 1000); }).join('/'), '| team', [11, 23, 47].map(k => at(k, h => h.result.team)).join('/'),
-      '| rep', at(23, h => h.closing.reputation), 'energy', at(23, h => h.closing.energy));
+      '| rep', at(23, h => h.closing.reputation), 'energy', at(23, h => h.closing.energy),
+      '| consults', Math.round(med(runs.map(r => { const v = r.history.filter(h => h.consult && h.consult.how === 'seen'); return v.length ? v.reduce((t, h) => t + h.consult.review.score, 0) / v.length : 0; }))), 'harmed', med(runs.map(r => r.cases.harmed)), 'risk', Math.round(med(runs.map(r => r.cases.risk))));
   }
 }

@@ -56,7 +56,7 @@ CT.screens.start = {
   about() {
     const u = CT.ui;
     return `<details class="wrap about"><summary>Sources, and what the game simplifies</summary><p>All amounts are Mexican pesos. This is a game, not legal, tax or medical advice.</p><h3>Simplified or not confirmed</h3><ul>${CT.data.simplified.map(s => `<li>${s}</li>`).join('')}</ul>
-      <h3>Sources</h3><ul>${CT.data.sources.map(s => `<li><a href="${u.esc(s.url)}" target="_blank" rel="noopener">${u.esc(s.title)}</a> (${s.kind}, checked ${s.checked}). ${u.esc(s.use)}</li>`).join('')}</ul></details>`;
+      <h3>Sources</h3><ul>${[...CT.data.sources, ...CT.data.medicalSources].map(s => `<li><a href="${u.esc(s.url)}" target="_blank" rel="noopener">${u.esc(s.title)}</a> (${s.kind}, checked ${s.checked}). ${u.esc(s.use)}</li>`).join('')}</ul></details>`;
   },
 
   input(el) {

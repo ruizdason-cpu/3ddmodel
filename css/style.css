@@ -127,3 +127,13 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
   .stats { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); justify-content: stretch; }
 }
 @media (max-width: 520px) { .order { grid-template-columns: minmax(0, 1fr); } .pair { grid-template-columns: minmax(0, 1fr); } h2 { font-size: 25px; } .compare td, .compare th { padding-right: 8px; } .compare td { font-size: 15px; } }
+
+/* Consults */
+.patient { background: var(--deep); color: #fff; padding: 24px clamp(18px, 3vw, 32px); border-radius: 6px; } .patient blockquote { background: none; padding: 0; } .patient blockquote p { font: 22px/1.35 var(--head); color: #fff; } .patient h2, .patient .hint { color: #fff; }
+.clock { position: sticky; top: 0; z-index: 3; background: #fff; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 12px 0; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .clock .meter { margin: 0; height: 9px; } .clock .late i { background: var(--red); }
+.asks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; } .asks button { text-align: left; background: #fff; border: 1px solid #8b92b0; border-radius: 6px; padding: 9px 13px; min-height: 58px; font-weight: 600; line-height: 1.35; } .asks button:hover { border-color: var(--blue); background: var(--tint); } .asks small { display: block; font-weight: 400; }
+.found { margin-bottom: 16px; } .found > div { padding: 9px 14px; border-left: 4px solid var(--blue); background: var(--tint); margin-bottom: 6px; } .found dt { font-size: 14px; color: var(--soft); } .found dd { max-width: 68ch; }
+.drugs { margin-bottom: 14px; } .consult .seg span { padding: 8px 12px; } .consult .field > .check { display: flex; font-weight: 400; margin: 0; } .consult .check input { flex: none; }
+.draft dt { font-size: 14px; color: var(--soft); } .draft dd { font-weight: 600; margin-bottom: 8px; } .panel .plain { width: 100%; } .panel h3.gap { margin-top: 24px; }
+.parts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px 44px; } .parts .meter { margin: 5px 0 10px; } .tinted span { background: var(--tint); } .gap-s { margin-top: 18px; }
+.visit { border: 0; background: #fdf0cf; border-radius: 6px; padding: 0 clamp(16px, 3vw, 28px); margin-bottom: 10px; } .visit .two { background: #fff; padding: 20px; border-radius: 6px; margin-bottom: 14px; }

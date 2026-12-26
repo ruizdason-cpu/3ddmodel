@@ -38,6 +38,7 @@ CT.rules.month = {
     const late = state.opening.cash < 0 ? -state.opening.cash * c.lateRate : 0;
     const consults = f.post(state, 'income', `${paid} paid consults`, paid * d.charged(state, ch));
     for (const s of sold) services += f.post(state, 'income', s.label, s.amount);
+    services += state.consult ? state.consult.earned : 0;   // already in the ledger since the visit
     const income = consults + services;
     for (const k of known) f.post(state, k.cat, k.label, -k.amount);
     f.post(state, 'late', 'Late charges on unpaid bills', -late);
@@ -78,7 +79,7 @@ CT.rules.month = {
     }
 
     const record = {
-      month: state.month, plan: { ...state.plan }, choices: ch, event: state.event ? { ...state.event } : null,
+      month: state.month, plan: { ...state.plan }, choices: ch, event: state.event ? { ...state.event } : null, consult: state.consult,
       ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
@@ -90,7 +91,7 @@ CT.rules.month = {
     };
     state.history.push(record);
     if (state.negativeMonths >= state.graceMonths) state.ended = { type: 'bankruptcy', month: state.month };
-    state.warnings = state.ended ? [] : CT.rules.warnings.check(state);
+    if (state.ended) state.warnings = []; else CT.rules.consult.warn(state);
     record.warnings = state.warnings.slice();
     record.review = CT.rules.debrief.review(record);
     state.phase = 'debrief';
@@ -122,7 +123,9 @@ CT.rules.month = {
     state.scheduled = state.scheduled.filter(x => !x.label || x.month > state.month);
     const id = CT.rules.events.pick(state);
     state.event = id ? CT.rules.events.open(state, id) : null;
-    state.phase = id ? 'event' : 'plan';
+    state.cases.risk = Math.max(0, state.cases.risk - CT.data.consult.risk.decay);
+    state.consult = CT.rules.consult.open(state);
+    state.phase = id ? 'event' : state.consult ? 'consult' : 'plan';
   },
 
   close(state) { state.ended = { type: 'closed', month: state.month }; state.phase = 'over'; }

@@ -4,12 +4,17 @@ CT.rules.events = {
   scale(state, n) { return Math.round(n * state.priceIndex * CT.rules.state.difficulty(state).eventCost / 50) * 50; },
   text(state, str) {
     const e = state.event || {};
+    if (e.claim) str = str.replace(/\{claim\}/g, CT.money(this.scale(state, e.claim.amount))).replace(/\{about\}/g, () => e.claim.title.toLowerCase());
     return str.replace(/\{(\d+)\}/g, (_, n) => CT.money(this.scale(state, +n))).replace(/\{name\}/g, () => e.name || '').replace(/\{other\}/g, () => e.otherName || '');
   },
   people(state, ev) { return ev.staff ? state.staff.filter(p => ev.staff(p, state)) : []; },
   // The saved record of an event, with the people it is about.
   open(state, id) {
     const ev = this.byId(id), out = { id, done: false }, r = n => Math.floor(CT.rules.random.next(state) * n);
+    if (ev.patient) {
+      out.claim = CT.rules.consult.settle(state) || { name: 'A patient', title: 'A visit', harm: 2, record: false, amount: 30000 };
+      out.name = out.claim.name;
+    }
     if (ev.staff) {
       const list = this.people(state, ev), p = list[r(list.length)];
       out.who = p.id; out.name = p.name;
@@ -20,6 +25,7 @@ CT.rules.events = {
 
   pick(state) {
     if (state.month === 0) return null;
+    if (CT.rules.consult.claimDue(state)) return 'queja';
     const due = state.scheduled.find(x => x.event && x.month <= state.month);
     if (due) { state.scheduled.splice(state.scheduled.indexOf(due), 1); return due.event; }
     if (CT.rules.random.next(state) > CT.rules.state.difficulty(state).eventChance) return null;
@@ -51,14 +57,15 @@ CT.rules.events = {
     state.event.result = this.text(state, hit.result);
     state.event.notes = notes;
     state.eventSeen[ev.id] = state.month;
-    state.phase = 'plan';
+    state.phase = state.consult && !state.consult.done ? 'consult' : 'plan';
   },
 
   apply(state, ev, fx) {
     const f = CT.rules.finance, notes = [];
     if (fx.cash) { const a = f.post(state, 'event', ev.title, this.scale(state, fx.cash)); notes.push(CT.signed(a) + ' cash'); }
-    if (fx.claim) {
-      const total = this.scale(state, fx.claim), cover = CT.data.countries.MX.insurance[state.insurance].cover;
+    const about = fx.claimCase && state.event && state.event.claim;
+    if (fx.claim || about) {
+      const total = this.scale(state, about ? about.amount * fx.claimCase : fx.claim), cover = CT.data.countries.MX.insurance[state.insurance].cover;
       const own = Math.round(total * (1 - cover));
       f.post(state, 'claim', 'Patient claim', -own);
       state.totals.claims += own;
@@ -76,6 +83,7 @@ CT.rules.events = {
     }
     if (fx.rep) { state.reputation = CT.clamp(state.reputation + fx.rep, 0, 100); notes.push(`Reputation ${fx.rep > 0 ? '+' : '−'}${Math.abs(fx.rep)}`); }
     if (fx.energy) { state.energy = CT.clamp(state.energy + fx.energy, 0, 100); notes.push(`Energy ${fx.energy > 0 ? '+' : '−'}${Math.abs(fx.energy)}`); }
+    if (fx.risk) { state.cases.risk = CT.clamp(state.cases.risk + fx.risk, 0, CT.data.consult.risk.end - 1); notes.push(`Legal risk ${fx.risk > 0 ? '+' : '−'}${Math.abs(fx.risk)}`); }
     if (fx.panel) { state.panel = Math.max(0, state.panel * (1 + fx.panel)); notes.push(fx.panel > 0 ? 'More regular patients' : 'Fewer regular patients'); }
     for (const [key, id] of [['staff', state.event?.who], ['other', state.event?.other]]) {
       const x = fx[key], p = x && state.staff.find(y => y.id === id);

@@ -2,15 +2,15 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${this.event(s)}</div>${s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${this.event(s)}${s.phase === 'plan' && s.consult && s.consult.done ? CT.screens.consult.card(s.consult) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {
-    if (!s.event) return s.month === 0 ? `<section class="intro"><h2>Opening month</h2><p>The paint is dry and the sign is up. Set your fee, hours and pay, write down what you expect, then run the month. New clinics start slowly, so plan for that.</p></section>` : '';
+    if (!s.event) return s.month === 0 ? `<section class="intro"><h2>Opening month</h2><p>The paint is dry and the sign is up. ${s.phase === 'consult' ? 'Someone is already in the waiting room. See your first patient, then plan the month.' : 'Set your fee, hours and pay, write down what you expect, then run the month.'} New clinics start slowly, so plan for that.</p></section>` : '';
     const u = CT.ui, ev = CT.rules.events.byId(s.event.id), t = str => u.terms(CT.rules.events.text(s, str));
     if (s.event.done) return `<section class="event done"><h2>${u.esc(s.event.title || ev.title)}</h2><p>You chose: <b>${u.esc(s.event.choice)}</b></p><p>${u.esc(s.event.result)}</p>${s.event.notes.length ? `<p class="notes">${s.event.notes.map(n => `<span>${u.esc(n)}</span>`).join('')}</p>` : ''}</section>`;
     return `<section class="event"><h2>${t(ev.title)}</h2><p>${t(ev.text)}</p><div class="options">${ev.choices.map((c, i) => `<button type="button" data-act="event" data-i="${i}">${t(c.label)}</button>`).join('')}</div>
-      <p class="hint">You have ${CT.money(s.cash)}. Decide this first, then plan the month.</p></section>`;
+      <p class="hint">You have ${CT.money(s.cash)}. Decide this first.${s.consult ? ' Then there is a patient waiting.' : ' Then plan the month.'}</p></section>`;
   },
 
   planner(s) {

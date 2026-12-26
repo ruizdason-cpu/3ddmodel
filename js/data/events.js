@@ -1,5 +1,5 @@
 // Monthly situations. {1234} in text becomes a peso amount scaled for inflation and difficulty.
-// effects: cash, claim (insurance pays part), rep, energy, panel (share gained or lost),
+// effects: cash, claim (insurance pays part), claimCase (share of the claim in a queja), risk (legal risk), rep, energy, panel (share gained or lost),
 //   mods [{ label, target: 'new'|'all'|'capacity'|'fee'|'supplies', factor, months }], later { in, event } or { in, cash, label }, flag,
 //   staff and other { pay, morale, burnout, skill, leave }, addStock, loseStock, addEquipment
 // An event with `staff` is about one employee who passes that test: {name}. With `other`, a second one: {other}.
@@ -87,7 +87,7 @@ CT.data.events = [
       { label: 'Decline', effects: {}, result: 'You keep your hours free for your own patients.' }
     ] },
   { id: 'complaint', title: 'A formal complaint', weight: s => s.energy < 40 ? 7 : 2, when: s => s.month >= 3,
-    text: 'A family says you missed early signs of appendicitis. The patient recovered after surgery elsewhere. They want {38000} and an explanation.',
+    text: 'A family says that early signs of appendicitis were missed in a short routine visit. The patient recovered after surgery elsewhere. They want {38000} and an explanation.',
     choices: [
       { label: 'Meet them, explain and apologize', outcomes: [
         { p: 0.65, effects: { energy: -5, rep: 1 }, result: 'It is the hardest hour of the year. They mostly wanted someone to listen. They drop the claim.' },
@@ -96,6 +96,17 @@ CT.data.events = [
       { label: 'Fight it with a lawyer', outcomes: [
         { p: 0.5, effects: { cash: -12000, energy: -9 }, result: 'You win. The lawyer is the only one who enjoyed it.' },
         { p: 0.5, effects: { cash: -12000, claim: 38000, energy: -11, rep: -5 }, result: 'You lose, and now you pay the lawyer too.' }] }
+    ] },
+  { id: 'queja', title: 'A complaint from {name}', scheduled: true, patient: true,
+    text: '{name} has filed a [[queja]] with the medical arbitration commission ([[CONAMED]]) about your consult, “{about}”. The family asks for {claim}. The commission wants to see your [[expediente clínico]].',
+    choices: [
+      { label: 'Go to conciliation and offer a fair settlement', effects: { claimCase: 0.6, energy: -4, risk: -8 }, result: 'Two mornings around a table. You settle for less than they asked, and it does not go to court.' },
+      { label: 'Apologize, explain and offer to pay for the follow-up care', outcomes: [
+        { p: s => 0.3 + s.skills.people * 0.03, effects: { cash: -6000, energy: -5, risk: -6, rep: 1 }, result: 'It is a hard conversation, and an honest one. They accept, and withdraw the complaint.' },
+        { p: null, effects: { claimCase: 0.8, energy: -6, risk: -3 }, result: 'They thank you for saying it aloud. They still need the money.' }] },
+      { label: 'Defend the care you gave, with a lawyer and your record', outcomes: [
+        { p: s => s.event.claim && s.event.claim.record ? (s.event.claim.harm > 2 ? 0.4 : 0.6) : 0.15, effects: { cash: -12000, energy: -8 }, result: 'The record shows what you asked, what you found and what you advised. The complaint is dismissed.' },
+        { p: null, effects: { cash: -12000, claimCase: 1, energy: -10, rep: -4, risk: 6 }, result: 'The experts read your notes and side with the family. What is not written down did not happen.' }] }
     ] },
   { id: 'landlord', title: 'The landlord knocks', weight: 2, when: s => s.month >= 5,
     text: 'He has "received another offer". He wants a one-off {8500} to respect your current rent until the end of the lease.',

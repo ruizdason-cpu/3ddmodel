@@ -53,6 +53,7 @@ CT.app = {
     else if (this.view === 'finances') return CT.screens.finances.input(this.state, el);
     else if (this.view === 'team') CT.screens.team.input(this.state, el);
     else if (this.view !== 'month') return;
+    else if (this.state.phase === 'consult') CT.screens.consult.input(this.state, el);
     else if (this.state.phase === 'plan') CT.screens.play.input(this.state, el);
     CT.save.store(this.state);
   },
@@ -69,6 +70,7 @@ CT.app = {
     if (a === 'term') return CT.ui.showTerm(el);
     if (a === 'view') { this.view = el.dataset.view; this.render(); return this.toTop(); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
+    if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
     if (a === 'next') { CT.rules.month.next(s); return this.changed(true); }
     if (a === 'restructure') { if (CT.rules.finance.restructure(s)) CT.ui.say('Your lenders agreed to four months of interest-only payments.'); return this.changed(); }
     if (['check', 'hire', 'talk', 'train', 'rest', 'dismiss', 'dismiss-yes'].includes(a)) return CT.screens.team.act(s, a, el);

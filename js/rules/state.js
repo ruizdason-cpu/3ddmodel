@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 3,
+  VERSION: 4,
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
   background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
@@ -25,13 +25,13 @@ CT.rules.state = {
     if (p.cash < 0) throw new Error('Not enough money to open');
     const town = CT.data.towns.find(t => t.id === config.town), o = CT.data.startOptions;
     const state = {
-      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'plan',
+      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'consult',
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
       energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
-      event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
+      cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
       choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law' }
     };
     this.equip(state, 100);
@@ -39,6 +39,7 @@ CT.rules.state = {
     if (config.family) CT.rules.finance.makeLoan(state, 'family', config.family, 24, 0);
     state.startCash = p.cash;
     this.open(state);
+    state.consult = CT.rules.consult.open(state);
     return state;
   },
 
@@ -49,7 +50,7 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromTwo(this.fromOne(s)); },
+  upgrade(s) { return this.fromThree(this.fromTwo(this.fromOne(s))); },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -77,6 +78,14 @@ CT.rules.state = {
     return s;
   },
 
+  // Adds the patients you see yourself. They begin the month after.
+  fromThree(s) {
+    if (!s || s.version !== 3 || !Array.isArray(s.notices)) return s;
+    Object.assign(s, { version: 4, cases: CT.rules.consult.blank(), consult: null });
+    s.notices.push('Phase 3 has arrived: from next month, some patients need your full attention. You will interview, examine, test, diagnose and treat them yourself.');
+    return s;
+  },
+
   // Snapshot at the start of a month, and a blank plan.
   open(state) {
     state.ledger = [];
@@ -93,7 +102,7 @@ CT.rules.state = {
     if (![s.cash, s.month, s.reputation, s.energy, s.panel, s.rng, s.priceIndex, s.taxDue, s.negativeMonths, s.graceMonths].every(num)) return 'This save has damaged numbers.';
     if (![s.loans, s.mods, s.scheduled, s.ledger, s.history, s.warnings, s.notices].every(Array.isArray)) return 'This save is incomplete.';
     if (![s.choices, s.plan, s.opening, s.skills, s.flags, s.eventSeen, s.totals].every(obj)) return 'This save is incomplete.';
-    if (!['event', 'plan', 'debrief', 'over'].includes(s.phase)) return 'This save is incomplete.';
+    if (!['event', 'consult', 'plan', 'debrief', 'over'].includes(s.phase)) return 'This save is incomplete.';
     const c = CT.data.countries.MX, ch = s.choices;
     if (![ch.fee, ch.days, ch.hours, ch.marketing, ch.pay, ch.charity].every(num) || !Object.hasOwn(c.premises, ch.premises) || !Object.hasOwn(c.insurance, ch.insurance) ||
       !Object.hasOwn(c.premises, s.premises) || !Object.hasOwn(c.insurance, s.insurance)) return 'This save has damaged choices.';
@@ -109,8 +118,27 @@ CT.rules.state = {
     if (s.event && !ev) return 'This save has an event the game does not know.';
     if (s.phase === 'event' && ev && ev.staff && !s.staff.some(p => p.id === s.event.who)) return 'This save has an event about someone who is not on the team.';
     if (s.phase === 'event' && !s.event || s.phase === 'debrief' && !s.history.length || s.phase === 'over' && !s.ended) return 'This save is incomplete.';
+    if (!obj(s.cases) || !num(s.cases.risk) || !num(s.cases.good) || !num(s.cases.total) || !num(s.cases.harmed) || !obj(s.cases.seen) || !Object.values(s.cases.seen).every(num) ||
+      !Array.isArray(s.cases.claims) || !s.cases.claims.every(x => this.claimOk(x))) return 'This save has damaged patient records.';
+    if (s.consult !== null && !this.consultOk(s.consult) || s.phase === 'consult' && !s.consult || !s.history.every(h => !h.consult || this.consultOk(h.consult))) return 'This save has a damaged consult.';
+    if (ev && ev.patient && !this.claimOk(s.event.claim)) return 'This save has an event about a patient it does not know.';
+    if (s.ended && !['bankruptcy', 'malpractice', 'closed'].includes(s.ended.type)) return 'This save is incomplete.';
     if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
     if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';
     return '';
+  },
+
+  claimOk(x) { return !!x && [x.amount, x.harm].every(v => typeof v === 'number' && isFinite(v)) && typeof x.name === 'string' && typeof x.title === 'string'; },
+  // A consult only holds ids that the game knows, so the screens can look them up safely.
+  consultOk(p) {
+    const D = CT.data.consult, c = p && CT.rules.consult.byId(p.id), ids = (list, set) => Array.isArray(list) && list.every(k => typeof k === 'string' && Object.hasOwn(set, k));
+    if (!c || typeof p.name !== 'string' || !['F', 'M'].includes(p.sex) || ![p.age, p.purse, p.spent, p.earned, p.extra].every(v => typeof v === 'number' && isFinite(v))) return false;
+    const dx = D.diagnoses[c.group];
+    if (!ids(p.asked, D.questions) || !ids(p.examined, D.exams) || !ids(p.tested, D.tests) || !ids(p.drugs, D.drugs) || !ids(p.advice, D.advice) || !ids(p.alts, dx)) return false;
+    if (p.dx && !Object.hasOwn(dx, p.dx) || p.place && !Object.hasOwn(D.places, p.place)) return false;
+    if (!p.done) return true;
+    const j = p.review, texts = a => Array.isArray(a) && a.every(t => typeof t === 'string');
+    return !!j && Object.hasOwn(D.harm, j.harm) && Array.isArray(j.reasons) && j.reasons.every(r => r && typeof r.text === 'string') && texts(j.notes) && texts(j.effects) && ['seen', 'colleague', 'away'].includes(p.how) &&
+      (p.how !== 'seen' || !!j.parts && Object.values(j.parts).every(v => typeof v === 'number') && typeof j.score === 'number' && ids(j.missedAsk, D.questions) && ids(j.missedLook, D.exams) && ids(j.missingTests, D.tests) && ids(j.waste, D.tests) && ids(j.useless, D.drugs) && ids(j.missedAdvice, D.advice));
   }
 };

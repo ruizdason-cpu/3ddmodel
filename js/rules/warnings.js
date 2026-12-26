@@ -34,6 +34,10 @@ CT.rules.warnings = {
       else if (p.burnout > 60) add('burnout' + p.id, 'note', p.name + ' is burning out', 'Mistakes are more likely. Shorter hours or another pair of hands would help.');
     }
     if (last && last.result.payroll > 0 && last.result.income > 0 && last.result.payroll / last.result.income > 0.5) add('payroll', 'warning', 'Payroll is taking over half your income', `Staff cost ${CT.pct(last.result.payroll / last.result.income)} of what you earned last month. Rent, supplies, loans and your own pay come out of the rest.`);
+    const risk = state.cases.risk, R = CT.data.consult.risk;
+    if (risk >= R.final) add('legal', 'final', 'A malpractice case is building against you', 'Several patients were harmed, and lawyers are comparing their stories. One more serious mistake could close the clinic for good. Take the time each patient needs, refer when you are not sure, and let the months pass without harm.');
+    else if (risk >= R.warning) add('legal', 'warning', 'Your legal risk is high', `It stands at ${Math.round(risk)} of ${R.end}. Avoidable harm to patients raises it, and at ${R.end} a malpractice case ends the run. Careful consults and a complete record bring it down.`);
+    else if (risk >= R.note) add('legal', 'note', 'Your legal risk is rising', `It stands at ${Math.round(risk)} of ${R.end}. It falls a little every month without harm.`);
     if (h.length >= 2 && state.insurance === 'none') add('insurance', 'note', 'You have no liability insurance', 'One claim could cost several months of income, and you would pay all of it.');
     return out;
   }

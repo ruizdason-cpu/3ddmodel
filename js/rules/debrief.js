@@ -28,6 +28,7 @@ CT.rules.debrief = {
   // One management question, picked from what stood out most.
   question(r) {
     const x = r.result, luck = r.drivers.find(d => d.id === 'luck'), turned = r.drivers.find(d => d.id === 'turned');
+    if (r.consult && r.consult.review && r.consult.review.harm >= 2) return 'A patient came to harm this month. Which question, or which decision, would have changed it?';
     if (r.closing.cash < 0) return 'If you could only pay some of your bills this month, which would you pay first, and who would you talk to?';
     if (x.team && x.use < 0.5) return 'Your team was busy less than half the time. Are you paying for today\'s patients or for the ones you hope to have?';
     if (r.news && r.news.some(n => n.includes('resigned'))) return 'Someone left. What were the signs, and when did you first see them?';
@@ -74,6 +75,12 @@ CT.rules.debrief = {
     function cost(r, cat) { return -r.ledger.filter(l => l.cat === cat).reduce((t, l) => t + l.amount, 0); }
     causes.sort((a, b) => b.amount - a.amount);
 
+    // Your own patients: how the consults went, and who came to harm.
+    const visits = h.filter(r => r.consult && r.consult.done).map(r => ({ month: r.month, p: r.consult }));
+    if (state.consult && state.consult.done && !visits.some(v => v.month === state.month)) visits.push({ month: state.month, p: state.consult });
+    const scored = visits.filter(v => v.p.how === 'seen');
+    const harmed = visits.filter(v => v.p.review.harm >= 2).map(v => ({ month: v.month, name: v.p.name, title: CT.rules.consult.text(v.p, CT.rules.consult.byId(v.p.id).title), level: v.p.review.harm, text: v.p.review.reasons[0] ? v.p.review.reasons[0].text : '' }));
+
     const warned = [];
     h.forEach((r, i) => {
       const serious = r.warnings.filter(w => w.level !== 'note');
@@ -83,6 +90,7 @@ CT.rules.debrief = {
     });
     const f = h.filter(r => r.review && r.plan.visits !== '');
     return {
+      visits: scored.length, score: scored.length ? scored.reduce((t, v) => t + v.p.review.score, 0) / scored.length : null, right: scored.filter(v => v.p.dx === CT.rules.consult.byId(v.p.id).dx).length, harmed: harmed.slice(-6),
       months: h.length, seen: sum(r => r.result.seen), income: sum(r => r.result.income), pay: sum(r => r.result.pay),
       result: sum(r => r.result.clinicResult), causes: causes.slice(0, 4), warned: warned.slice(-6),
       met: h.filter(r => r.review && r.review.priority && r.review.priority.met).length,

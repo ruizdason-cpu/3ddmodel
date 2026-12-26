@@ -1,4 +1,4 @@
-// Where the real-world figures come from. kind: official | secondary | none
+// Where the real-world figures come from. kind: official | review (medical review article) | study | secondary | none
 CT.data.sources = [
   { id: 'lisr', kind: 'official', checked: '2026-12-26',
     title: 'Ley del Impuesto sobre la Renta, art. 113-E (last reform DOF 13-11-2026)',
@@ -64,5 +64,10 @@ CT.data.simplified = [
   'A new graduate can get a small bank loan at the start. In real life that is hard without a credit history or guarantor.',
   'Loan rates leave out fees and any IVA on interest.',
   '"Rural" here means a town under 50,000 people. INEGI\'s own definition is under 2,500.',
+  'Consults: every patient is fictional, and each case is a clean version of one illness. Real patients are messier, and real guidelines have more exceptions.',
+  'Consults: drug classes only, without doses or full contraindications. They are for learning to reason, and not for treating anyone.',
+  'Consults: the medical content comes from the sources below, plus general medical knowledge for the patients\' stories and test values. No doctor has reviewed it. The Mexican clinical practice guidelines (GPC) were not read directly.',
+  'Consults: what happens to a patient depends only on your choices. Chance decides only whether someone complains.',
+  'Consults: time, test prices, the size of claims and your legal risk are game estimates. A real malpractice case takes years, and a study by the CONAMED found about nine months between the event and the complaint.',
   'Permits, inspections and your cédula profesional are assumed to be in order until Phase 4.'
 ];

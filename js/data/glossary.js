@@ -17,6 +17,11 @@ CT.data.glossary = {
   'cédula profesional': 'The federal license number that lets you practice. It arrives as a system in Phase 4.',
   'feria de salud': 'A community health fair with free checks and talks.',
   'responsabilidad civil': 'Professional liability insurance, which pays claims made against you.',
+  'expediente clínico': 'The clinical record. The norm NOM-004-SSA3-2012 says what it must contain, and it is your main defense if someone complains.',
+  'jurisdicción sanitaria': 'The regional office of the state health ministry. Doctors notify certain diseases there.',
+  'CONAMED': 'Comisión Nacional de Arbitraje Médico. It hears complaints between patients and health services, first through conciliation.',
+  'queja': 'A formal complaint by a patient.',
+  'Línea de la Vida': 'A free national helpline for mental health and addictions, open day and night: 800 911 2000.',
   'minisplit': 'A wall-mounted air conditioner.',
   'Zona Libre de la Frontera Norte': 'The northern border zone, with a higher minimum wage and tax incentives.'
 };
