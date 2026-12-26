@@ -1,6 +1,8 @@
 // Monthly situations. {1234} in text becomes a peso amount scaled for inflation and difficulty.
 // effects: cash, claim (insurance pays part), rep, energy, panel (share gained or lost),
-//   mods [{ label, target: 'new'|'all'|'capacity', factor, months }], later { in, event } or { in, cash, label }, flag
+//   mods [{ label, target: 'new'|'all'|'capacity'|'fee'|'supplies', factor, months }], later { in, event } or { in, cash, label }, flag,
+//   staff and other { pay, morale, burnout, skill, leave }, addStock, loseStock, addEquipment
+// An event with `staff` is about one employee who passes that test: {name}. With `other`, a second one: {other}.
 // A choice has `effects`, or `outcomes` with a probability p for each.
 CT.data.events = [
   { id: 'minisplit', title: 'The minisplit dies', when: s => s.month % 12 >= 4 && s.month % 12 <= 8, weight: 3,
@@ -135,5 +137,82 @@ CT.data.events = [
       { label: 'Accept', effects: { cash: 2600, mods: [{ label: 'Room shared two afternoons', target: 'capacity', factor: 0.88, months: 3 }], later: { in: 1, cash: 2600, label: 'Nutritionist\'s rent' }, later2: { in: 2, cash: 2600, label: 'Nutritionist\'s rent' } }, result: 'Steady money for hours you were not filling. If you were filling them, it is a different story.' },
       { label: 'Refer patients to each other instead', effects: { rep: 1, mods: [{ label: 'Referrals from the nutritionist', target: 'new', factor: 1.06, months: 3 }] }, result: 'No rent, but her patients start to appear in your waiting room.' },
       { label: 'Decline', effects: {}, result: 'Your room stays yours.' }
+    ] },
+
+  // --- Staff, equipment and supplies (Phase 2) ---
+  { id: 'raise', title: 'Someone asks for a raise', weight: 4, staff: (p, s) => s.month - p.hired >= 4,
+    text: '{name} closes the door and sits down. Prices have gone up, and {name} would like 10% more.',
+    choices: [
+      { label: 'Agree to 10%', effects: { staff: { pay: 0.1, morale: 16 } }, result: '{name} thanks you and goes back to work. Next month\'s payroll will be higher, and so will every month after it.' },
+      { label: 'Offer 5% and training', effects: { cash: -1900, staff: { pay: 0.05, morale: 9, skill: 1 } }, result: 'It is not what {name} asked for. It is a plan, though, and {name} accepts it.' },
+      { label: 'Say no for now, and explain the numbers', effects: { energy: -2, staff: { morale: -9 } }, result: '{name} listens. You showed the accounts, which few bosses do. The answer was still no.' }
+    ] },
+  { id: 'poach', title: 'IMSS is hiring', weight: 3, staff: p => p.role === 'nurse' || p.role === 'doctor',
+    text: '{name} has been offered a permanent post at the [[IMSS]] clinic: better benefits, a pension, fixed hours. {name} wanted to tell you first.',
+    choices: [
+      { label: 'Match it with a 12% raise', outcomes: [
+        { p: 0.8, effects: { staff: { pay: 0.12, morale: 12 } }, result: '{name} stays. You both know what it cost.' },
+        { p: 0.2, effects: { staff: { leave: true } }, result: '{name} is grateful, and takes the pension.' }] },
+      { label: 'Ask what would make staying worth it', outcomes: [
+        { p: (s, p) => 0.1 + p.morale / 125, effects: { energy: -2, staff: { morale: 8 } }, result: '{name} wants Fridays to end at five and to be listened to. You can do both. {name} stays.' },
+        { p: null, effects: { energy: -2, staff: { leave: true } }, result: 'It was a good conversation, and it came six months too late. {name} leaves.' }] },
+      { label: 'Congratulate them and let them go', effects: { rep: 1, staff: { leave: true } }, result: 'You organize a cake. {name} will send you patients from the other side of the counter.' }
+    ] },
+  { id: 'childcare', title: 'A sick child at home', weight: 3, staff: p => true,
+    text: '{name}\'s daughter has pneumonia and there is nobody else to stay with her. {name} asks for a week off.',
+    choices: [
+      { label: 'Give a paid week', effects: { energy: -4, staff: { morale: 18 }, mods: [{ label: 'Short-staffed for a week', target: 'capacity', factor: 0.94, months: 1 }] }, result: 'You answer the phone yourself for five days. {name} does not forget it, and neither do the others.' },
+      { label: 'Give an unpaid week', effects: { energy: -3, staff: { morale: -3 }, mods: [{ label: 'Short-staffed for a week', target: 'capacity', factor: 0.94, months: 1 }] }, result: 'It is a normal answer. {name} counts the lost pay at the end of the month.' },
+      { label: 'Say you cannot spare anyone', effects: { rep: -1, staff: { morale: -24, burnout: 10 } }, result: '{name} comes to work and spends the week looking at the phone.' }
+    ] },
+  { id: 'friction', title: 'Two people, one waiting room', weight: 4, staff: p => true, when: s => s.staff.length >= 2, other: true,
+    text: '{name} says {other} leaves work for everyone else. {other} says {name} gives orders without being anyone\'s boss. Patients have started to notice.',
+    choices: [
+      { label: 'Sit down with both and divide the tasks in writing', effects: { energy: -5, staff: { morale: 7 }, other: { morale: 7 } }, result: 'Neither gets everything. For the first time, it is clear who does what.' },
+      { label: 'Side with {name}', effects: { staff: { morale: 10 }, other: { morale: -20 } }, result: '{name} may well have been right. {other} stops offering opinions.' },
+      { label: 'Tell them to sort it out', outcomes: [
+        { p: 0.35, effects: { staff: { morale: 3 }, other: { morale: 3 } }, result: 'They do, over coffee. You were lucky.' },
+        { p: 0.65, effects: { rep: -2, staff: { morale: -12 }, other: { morale: -12 } }, result: 'They sort it out by not speaking. The appointment book suffers.' }] }
+    ] },
+  { id: 'confession', title: '{name} made a mistake', weight: 3, staff: p => p.role === 'nurse' || p.role === 'doctor',
+    text: '{name} tells you a patient got another patient\'s injection yesterday. The patient feels fine and does not know. Nobody else saw it.',
+    choices: [
+      { label: 'Call the patient and tell the truth', outcomes: [
+        { p: 0.75, effects: { rep: 1, energy: -4, staff: { morale: 4 } }, result: 'The patient is angry, then relieved that you called. You check them for free. {name} was in the room when you made the call.' },
+        { p: 0.25, effects: { claim: 9000, energy: -5, staff: { morale: 2 } }, result: 'The patient thanks you for calling and asks for compensation.' }] },
+      { label: 'Write it down, retrain, and keep it internal', effects: { cash: -1500, staff: { skill: 1, morale: 3 } }, result: 'It will not happen that way again. The patient still does not know, and you do.' },
+      { label: 'Agree to say nothing', outcomes: [
+        { p: 0.6, effects: { energy: -4, staff: { morale: 2 } }, result: 'Nothing happens. Your team has learned what the rule is.' },
+        { p: 0.4, effects: { claim: 24000, rep: -8, energy: -5 }, result: 'The other patient asked where their injection was. By Friday, everyone knew.' }] }
+    ] },
+  { id: 'power', title: 'The power is out', weight: 5, when: s => CT.rules.stock.onHand(s, 'vaccines') > 0,
+    text: 'The whole block has been dark for two hours, and the company says "by tonight". Your vaccine refrigerator is getting warmer.',
+    choices: [
+      { label: 'Rent a generator for {2600}', effects: { cash: -2600 }, result: 'It is loud, ugly and worth it. The temperature never leaves the safe range.' },
+      { label: 'Drive the vaccines to the hospital', effects: { energy: -5, rep: 1 }, result: 'A colleague makes space on a shelf. You owe a favor, which is how small towns work.' },
+      { label: 'Keep the door closed and wait', outcomes: [
+        { p: 0.5, effects: {}, result: 'The power returns at six. The thermometer reads seven degrees, inside the limit.' },
+        { p: 0.5, effects: { loseStock: 'vaccines' }, result: 'It comes back the next morning. The vaccines have been warm all night and must be thrown away.' }] }
+    ] },
+  { id: 'bargain', title: 'A very good price', weight: 3, when: s => s.month >= 2,
+    text: 'A supplier has 120 injection doses at {1800}, about a third of the usual price. They expire in three months, counting this one.',
+    choices: [
+      { label: 'Buy them for {1800}', effects: { cash: -1800, addStock: { item: 'injectables', qty: 120, cost: 15, life: 3 } }, result: 'The box fills half a shelf. It was only a bargain if you can use them in time.' },
+      { label: 'Buy a third for {700}', effects: { cash: -700, addStock: { item: 'injectables', qty: 40, cost: 17, life: 3 } }, result: 'He sighs and opens the box.' },
+      { label: 'Pass', effects: {}, result: 'You buy what you need, when you need it.' }
+    ] },
+  { id: 'used', title: 'A retiring colleague', weight: 2, when: s => s.month >= 4 && !s.equipment.some(e => e.type === 'ecg'),
+    text: 'An old cardiologist is closing after 40 years. The electrocardiograph is yours for {13000}. It works, and it has seen a great deal.',
+    choices: [
+      { label: 'Buy it for {13000}', effects: { cash: -13000, addEquipment: { type: 'ecg', condition: 52 } }, result: 'The cardiologist shows you a trick with the cable. A used machine costs less now and more later.' },
+      { label: 'Ask for a full service first, and pay {17000}', effects: { cash: -17000, addEquipment: { type: 'ecg', condition: 78 } }, result: 'A technician replaces the leads and the battery. You know what you are buying.' },
+      { label: 'Decline', effects: {}, result: 'You wish your colleague a good retirement.' }
+    ] },
+  { id: 'shortage', title: 'Suppliers are running short', weight: 3, when: s => s.month >= 3,
+    text: 'A factory strike has cut supplies across the north. Prices will be about 35% higher for the next two months.',
+    choices: [
+      { label: 'Pay the higher prices', effects: { mods: [{ label: 'Supply shortage', target: 'supplies', factor: 1.35, months: 2 }] }, result: 'You keep the brands you trust. What you already have on the shelf is suddenly worth more.' },
+      { label: 'Switch to a cheaper brand', effects: { rep: -2, mods: [{ label: 'Cheaper supplies', target: 'supplies', factor: 1.08, months: 2 }] }, result: 'The gloves tear and the gauze is thin. Patients notice more than you expected.' },
+      { label: 'Order together with two other clinics', effects: { energy: -4, mods: [{ label: 'Shared supply order', target: 'supplies', factor: 1.12, months: 2 }] }, result: 'It takes nine phone calls. Together, you are a customer worth keeping.' }
     ] }
 ];

@@ -20,6 +20,8 @@ CT.screens.scene = function (o) {
     const x = p.x + p.w + 26 + i * 34, s = i % 3 === 2 ? 0.72 : 1, y = 292;
     return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="6" cy="1" rx="17" ry="4" fill="#000" opacity=".16"/><path d="M-6 0v-24h5V0zM2 0v-24h5V0z" fill="#2c3357"/><path d="M-9-22c0-16 2-23 9.500-23S10-38 10-22z" fill="${shirts[i]}"/><circle cx=".5" cy="-54" r="8.500" fill="${['#b9774f', '#8d5636', '#d19a70'][i % 3]}"/>${i % 2 ? '<path d="M-14-57h29l-7-3c0-8-14-8-15 0z" fill="#f3e2b3"/>' : '<path d="M-8-55c0-12 17-12 17 0-5-5-11-5-17 0z" fill="#2b1c18"/>'}</g>`;
   }).join('');
+  const uniform = { receptionist: '#c2378b', nurse: '#fff', administrator: '#565c78', doctor: '#2a9d8f' };
+  const crew = (o.staff || []).slice(0, 6).map((role, i) => `<g transform="translate(${p.x - 26 - i * 32} 292)"><ellipse cx="0" cy="1" rx="16" ry="4" fill="#000" opacity=".16"/><path d="M-6 0v-24h5V0zM2 0v-24h5V0z" fill="${role === 'nurse' ? '#dfe5ff' : '#2c3357'}"/><path d="M-9-20c0-18 2-25 9.500-25S10-38 10-20z" fill="${uniform[role]}"/>${role === 'nurse' || role === 'doctor' ? '<path d="M3-38v7m-3.500-3.500h7" stroke="#e4572e" stroke-width="2.500"/>' : ''}<circle cx=".5" cy="-54" r="8.500" fill="${['#8d5636', '#d19a70', '#b9774f'][i % 3]}"/><path d="${i % 2 ? 'M-8-55c0-12 17-12 17 0-5-5-11-5-17 0z' : 'M-9-48c-2-20 21-20 19 0l-4-7c-4-3-8-3-11 0z'}" fill="#2b1c18"/></g>`).join('');
   return `<svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(o.name)}, a small clinic on a street in ${esc(o.town)}">
     <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
     <rect width="1200" height="320" fill="url(#sky)"/>
@@ -45,6 +47,6 @@ CT.screens.scene = function (o) {
       <path d="M${door + 18} ${top + 69}v16m-8-8h16" stroke="#e4572e" stroke-width="5"/>
       ${o.unpaid ? `<g transform="rotate(-6 ${door + 18} ${top + 108})"><rect x="${door + 1}" y="${top + 98}" width="34" height="22" fill="#ff7fb0"/><path d="M${door + 6} ${top + 105}h24m-24 7h17" stroke="#5a1230" stroke-width="3"/></g>` : ''}
     </g>
-    ${people}
+    ${crew}${people}
   </svg>`;
 };

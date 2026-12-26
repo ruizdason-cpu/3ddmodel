@@ -1,16 +1,44 @@
 // Plays many runs with simple strategies. Usage: node tests/balance.js
 const CT = require('./load.js');
+const T = CT.rules.team, K = CT.rules.stock, Q = CT.rules.equipment, D = CT.rules.demand;
+// Orders enough for the expected visits plus a margin.
+function order(s, margin) {
+  const visits = Math.min(D.wanted(s, s.choices).total, D.capacity(s, s.choices)), need = K.need(s, s.choices, visits);
+  for (const i of K.items(s)) s.choices.order[i] = Math.max(0, Math.ceil((need[i] || 0) * margin - K.onHand(s, i)));
+}
+const best = (s, role) => s.candidates.filter(c => c.role === role).sort((a, b) => (b.skill + b.reliability * 0.7) - (a.skill + a.reliability * 0.7))[0];
 const bots = {
-  careful(s) {   // watches cash, prices at market, moderate everything
-    const m = CT.rules.demand.marketFee(s), t = CT.rules.state.town(s);
-    Object.assign(s.choices, { fee: m, days: 5, hours: s.energy < 45 ? 7 : 8, marketing: 2500, pay: Math.round(t.living * s.priceIndex), insurance: 'basic', premises: 'standard' });
-    if (s.month === 0) s.choices.hours = 8;
+  // Alone, watches cash, market price, moderate everything.
+  solo(s) {
+    const m = D.marketFee(s), t = CT.rules.state.town(s);
+    Object.assign(s.choices, { fee: m, days: 5, hours: s.energy < 45 ? 7 : 8, marketing: 2500, pay: Math.round(t.living * s.priceIndex), insurance: 'basic', premises: 'standard', maintenance: 'basic' });
     if (s.cash < 15000 && s.history.length >= 3) { const o = CT.rules.finance.offer(s, 'bank'); if (o.max >= 30000) CT.rules.finance.borrow(s, 'bank', 30000); }
     if (s.cash < 0) { s.choices.pay = Math.round(t.living * 0.6); CT.rules.finance.restructure(s); }
+    for (const e of s.equipment) if (e.broken && s.cash > Q.repairCost(s, e)) Q.repair(s, e.id);
+    order(s, 1.2);
   },
-  passive(s) { },  // never changes the opening defaults
-  careless(s) {  // nice premises, high fee, high pay, no insurance, first option in every event
-    const m = CT.rules.demand.marketFee(s), t = CT.rules.state.town(s);
+  // Like solo, and grows the team and equipment when busy and able to pay.
+  builder(s) {
+    bots.solo(s);
+    const last = s.history[s.history.length - 1], use = last ? last.result.use : 0, has = r => T.of(s, r).length, spare = s.cash - 45000 * s.priceIndex;
+    const hire = role => { const c = best(s, role); if (c && !T.room(s, role)) T.hire(s, c.id, 0); };
+    if (!has('receptionist') && use > 0.72 && spare > 0) hire('receptionist');
+    else if (has('receptionist') && !has('nurse') && use > 0.62 && spare > 15000) hire('nurse');
+    else if (has('nurse') && !has('doctor') && use > 0.85 && spare > 80000) { if (s.equipment.filter(e => e.type === 'exam').length < 2) Q.buy(s, 'exam'); hire('doctor'); }
+    for (const [type, keep] of [['lab', 20000], ['nebulizer', 25000], ['computer', 40000], ['procedures', 50000], ['ecg', 60000], ['fridge', 60000], ['ultrasound', 60000]])
+      if (last && last.result.seen > 95 && Q.canBuy(s, type) && s.cash > Q.price(s, type) + 25000 + keep) { Q.buy(s, type); break; }
+    for (const p of s.staff) { if (p.morale < 55) T.talk(s, p.id); if (p.salary < T.market(s, p.role, p.skill) * 0.97) T.raise(s, p.id, T.market(s, p.role, p.skill)); }
+    order(s, 1.2);
+  },
+  // Hires two people on opening day.
+  overhire(s) {
+    bots.solo(s);
+    if (s.month === 0) for (const role of ['receptionist', 'nurse', 'receptionist', 'nurse']) { const c = best(s, role); if (c && s.staff.length < 2) T.hire(s, c.id, 0); }
+    order(s, 1.2);
+  },
+  passive(s) { },   // never changes the opening defaults or orders supplies
+  careless(s) {     // nice premises, high fee, high pay, no insurance, first option in every event
+    const m = D.marketFee(s), t = CT.rules.state.town(s);
     Object.assign(s.choices, { fee: Math.round(m * 1.4), days: 5, hours: 6, marketing: 6000, pay: Math.round(t.living * 1.8), insurance: 'none', premises: 'plaza' });
   }
 };
@@ -23,18 +51,16 @@ function play(bot, cfg, seed, months) {
   }
   return s;
 }
-module.exports = { play, bots };
+module.exports = { play, bots, order, best };
 if (require.main === module) {
-  const N = 60;
-  for (const difficulty of ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots)) {
-    for (const town of ['viesca', 'cepeda', 'cienegas', 'parras', 'monclova', 'torreon', 'saltillo']) {
-      const runs = Array.from({ length: N }, (_, i) => play(bot, { town, difficulty }, i * 7919 + 1, 36));
-      const dead = runs.filter(r => r.ended), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
-      const at = (k, fn) => { const a = runs.filter(r => r.history[k]).map(r => fn(r.history[k])); return a.length ? Math.round(med(a)) : '-'; };
-      console.log(difficulty.padEnd(8), bot.padEnd(9), town.padEnd(9), 'bankrupt', String(Math.round(dead.length / N * 100)).padStart(3) + '%',
-        'median month', String(dead.length ? med(dead.map(r => r.ended.month + 1)) : '-').padStart(3),
-        '| visits m1/6/12/24', [0, 5, 11, 23].map(k => at(k, h => h.result.seen)).join('/'), '| cash m3/6/12/24', [2, 5, 11, 23].map(k => at(k, h => h.closing.cash)).join('/'),
-        '| rep12', at(11, h => h.closing.reputation), 'en12', at(11, h => h.closing.energy));
-    }
+  const N = 40, only = process.argv[2];
+  for (const difficulty of only ? [only] : ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots)) for (const town of ['viesca', 'cepeda', 'parras', 'monclova', 'saltillo']) {
+    const runs = Array.from({ length: N }, (_, i) => play(bot, { town, difficulty }, i * 7919 + 1, 48));
+    const dead = runs.filter(r => r.ended), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
+    const at = (k, fn) => { const a = runs.filter(r => r.history[k]).map(r => fn(r.history[k])); return a.length ? Math.round(med(a)) : '-'; };
+    console.log(difficulty.padEnd(8), bot.padEnd(9), town.padEnd(9), 'bankrupt', String(Math.round(dead.length / N * 100)).padStart(3) + '%', 'month', String(dead.length ? med(dead.map(r => r.ended.month + 1)) : '-').padStart(3),
+      '| visits m1/12/24/48', [0, 11, 23, 47].map(k => at(k, h => h.result.seen)).join('/'), '| use%', [11, 23, 47].map(k => at(k, h => h.result.use * 100)).join('/'),
+      '| cash k', [5, 11, 23, 47].map(k => { const v = at(k, h => h.closing.cash); return v === '-' ? v : Math.round(v / 1000); }).join('/'), '| team', [11, 23, 47].map(k => at(k, h => h.result.team)).join('/'),
+      '| rep', at(23, h => h.closing.reputation), 'energy', at(23, h => h.closing.energy));
   }
 }

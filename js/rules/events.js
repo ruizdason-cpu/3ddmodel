@@ -2,14 +2,28 @@
 CT.rules.events = {
   byId(id) { return CT.data.events.find(e => e.id === id); },
   scale(state, n) { return Math.round(n * state.priceIndex * CT.rules.state.difficulty(state).eventCost / 50) * 50; },
-  text(state, str) { return str.replace(/\{(\d+)\}/g, (_, n) => CT.money(this.scale(state, +n))); },
+  text(state, str) {
+    const e = state.event || {};
+    return str.replace(/\{(\d+)\}/g, (_, n) => CT.money(this.scale(state, +n))).replace(/\{name\}/g, () => e.name || '').replace(/\{other\}/g, () => e.otherName || '');
+  },
+  people(state, ev) { return ev.staff ? state.staff.filter(p => ev.staff(p, state)) : []; },
+  // The saved record of an event, with the people it is about.
+  open(state, id) {
+    const ev = this.byId(id), out = { id, done: false }, r = n => Math.floor(CT.rules.random.next(state) * n);
+    if (ev.staff) {
+      const list = this.people(state, ev), p = list[r(list.length)];
+      out.who = p.id; out.name = p.name;
+      if (ev.other) { const rest = state.staff.filter(x => x !== p), o = rest[r(rest.length)]; out.other = o.id; out.otherName = o.name; }
+    }
+    return out;
+  },
 
   pick(state) {
     if (state.month === 0) return null;
     const due = state.scheduled.find(x => x.event && x.month <= state.month);
     if (due) { state.scheduled.splice(state.scheduled.indexOf(due), 1); return due.event; }
     if (CT.rules.random.next(state) > CT.rules.state.difficulty(state).eventChance) return null;
-    const pool = CT.data.events.filter(e => !e.scheduled && (!e.when || e.when(state)) &&
+    const pool = CT.data.events.filter(e => !e.scheduled && (!e.when || e.when(state)) && (!e.staff || this.people(state, e).length) &&
       (state.eventSeen[e.id] === undefined || state.month - state.eventSeen[e.id] > (e.id === 'burnout' ? 2 : 8)));
     const weight = e => typeof e.weight === 'function' ? e.weight(state) : e.weight;
     let roll = CT.rules.random.next(state) * pool.reduce((t, e) => t + weight(e), 0);
@@ -25,15 +39,16 @@ CT.rules.events = {
       let roll = CT.rules.random.next(state);
       hit = choice.outcomes[choice.outcomes.length - 1];
       for (const o of choice.outcomes) {
-        const p = typeof o.p === 'function' ? o.p(state) : o.p;
+        const p = typeof o.p === 'function' ? o.p(state, state.staff.find(p => p.id === state.event.who)) : o.p;
         if (p === null || roll < p) { hit = o; break; }
         roll -= p;
       }
     }
-    const notes = this.apply(state, ev, hit.effects || {});
+    state.event.title = this.text(state, ev.title);
+    const notes = this.apply(state, { title: state.event.title }, hit.effects || {});
     state.event.done = true;
     state.event.choice = this.text(state, choice.label);
-    state.event.result = hit.result;
+    state.event.result = this.text(state, hit.result);
     state.event.notes = notes;
     state.eventSeen[ev.id] = state.month;
     state.phase = 'plan';
@@ -62,6 +77,18 @@ CT.rules.events = {
     if (fx.rep) { state.reputation = CT.clamp(state.reputation + fx.rep, 0, 100); notes.push(`Reputation ${fx.rep > 0 ? '+' : '−'}${Math.abs(fx.rep)}`); }
     if (fx.energy) { state.energy = CT.clamp(state.energy + fx.energy, 0, 100); notes.push(`Energy ${fx.energy > 0 ? '+' : '−'}${Math.abs(fx.energy)}`); }
     if (fx.panel) { state.panel = Math.max(0, state.panel * (1 + fx.panel)); notes.push(fx.panel > 0 ? 'More regular patients' : 'Fewer regular patients'); }
+    for (const [key, id] of [['staff', state.event?.who], ['other', state.event?.other]]) {
+      const x = fx[key], p = x && state.staff.find(y => y.id === id);
+      if (!p) continue;
+      if (x.pay) { p.salary = Math.round(p.salary * (1 + x.pay) / 50) * 50; notes.push(`${p.name} now earns ${CT.money(p.salary)}`); }
+      if (x.skill && p.skill < 10) { p.skill += x.skill; notes.push(`${p.name}: skill +${x.skill}`); }
+      if (x.morale) { p.morale = CT.clamp(p.morale + x.morale, 0, 100); notes.push(`${p.name}: morale ${x.morale > 0 ? 'up' : 'down'}`); }
+      if (x.burnout) p.burnout = CT.clamp(p.burnout + x.burnout, 0, 100);
+      if (x.leave) { CT.rules.team.leave(state, p); notes.push(`${p.name} left the team`); }
+    }
+    if (fx.addStock) { const a = fx.addStock; CT.rules.stock.add(state, a.item, a.qty, a.cost, a.life); notes.push(`${a.qty} ${CT.data.supplies[a.item].name.toLowerCase()} added to your stock`); }
+    if (fx.loseStock) { const v = CT.rules.stock.discard(state, fx.loseStock); notes.push(`${CT.money(v)} of ${CT.data.supplies[fx.loseStock].name.toLowerCase()} lost`); }
+    if (fx.addEquipment) { CT.rules.equipment.add(state, fx.addEquipment.type, fx.addEquipment.condition); notes.push(`${CT.data.equipment[fx.addEquipment.type].name} added`); }
     if (fx.flag) state.flags[fx.flag] = state.month;
     for (const m of fx.mods || []) { state.mods.push({ label: m.label, target: m.target, factor: m.factor, months: m.months }); }
     for (const l of [fx.later, fx.later2]) if (l) {

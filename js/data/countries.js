@@ -30,13 +30,14 @@ CT.data.countries = {
     },
     lateRate: 0.04,               // estimate: monthly charge on unpaid bills
 
-    setup: [                      // estimates; Phases 2 and 4 replace these with real choices
+    setup: [                      // estimates; Phase 4 replaces the paperwork with real permits
       { label: 'Basic exam equipment', cost: 45000 },
       { label: 'Paint, furniture and sign', cost: 20000 },
-      { label: 'Paperwork and accountant', cost: 8000 }
+      { label: 'Paperwork and accountant', cost: 8000 },
+      { label: 'First supplies', cost: 4500 }
     ],
 
-    monthly: { utilities: 1500, summerPower: 900, accountant: 1600, phone: 600, suppliesPerVisit: 28 }, // estimates
+    monthly: { utilities: 1500, summerPower: 900, accountant: 1600, phone: 600 }, // estimates
 
     insurance: {                  // premiums: estimate inside the range in 'rcPremiums'; cover shares: estimate
       none:  { name: 'None', monthly: 0, cover: 0, blurb: 'You pay every claim yourself.' },
@@ -45,9 +46,9 @@ CT.data.countries = {
     },
 
     premises: {                   // estimates
-      room:     { name: 'Back-street room', rent: 0.65, demand: 0.86, quality: -4, blurb: 'Cheap and hard to find.' },
-      standard: { name: 'Ordinary local', rent: 1, demand: 1, quality: 0, blurb: 'A normal shopfront.' },
-      plaza:    { name: 'Facing the plaza', rent: 1.75, demand: 1.17, quality: 5, blurb: 'Everyone walks past it.' }
+      room:     { name: 'Back-street room', rent: 0.65, demand: 0.86, quality: -4, blurb: 'Cheap and hard to find. One consulting room, 2 employees at most.' },
+      standard: { name: 'Ordinary local', rent: 1, demand: 1, quality: 0, blurb: 'A normal shopfront. Two consulting rooms, 4 employees at most.' },
+      plaza:    { name: 'Facing the plaza', rent: 1.75, demand: 1.17, quality: 5, blurb: 'Everyone walks past it. Three consulting rooms, 6 employees at most.' }
     },
 
     // Share of an average month's visits. Estimate: busier in the respiratory season.

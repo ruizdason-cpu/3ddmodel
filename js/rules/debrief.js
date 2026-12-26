@@ -29,6 +29,10 @@ CT.rules.debrief = {
   question(r) {
     const x = r.result, luck = r.drivers.find(d => d.id === 'luck'), turned = r.drivers.find(d => d.id === 'turned');
     if (r.closing.cash < 0) return 'If you could only pay some of your bills this month, which would you pay first, and who would you talk to?';
+    if (x.team && x.use < 0.5) return 'Your team was busy less than half the time. Are you paying for today\'s patients or for the ones you hope to have?';
+    if (r.news && r.news.some(n => n.includes('resigned'))) return 'Someone left. What were the signs, and when did you first see them?';
+    if (x.expired > 800) return 'You threw supplies away. Was the discount worth it, or was the forecast wrong?';
+    if (x.missed > 1500) return 'You ran out of something patients wanted. How would you set a minimum stock level?';
     if (x.clinicResult > 0 && x.cashChange < 0) return 'The clinic made a profit and your cash still fell. Where did the difference go?';
     if (turned && turned.visits <= -8) return 'You turned people away. Would you raise your fee, open longer, or accept it? What does each one cost?';
     if (r.closing.energy < 40) return 'You are part of the clinic\'s equipment. What would you tell a colleague working your hours?';
@@ -47,7 +51,7 @@ CT.rules.debrief = {
     add(over, 'You paid yourself more than you needed', `In ${overMonths} of ${h.length} months your own pay was above a modest living cost.`);
     add(sum(r => r.result.interest), 'Interest and late charges', 'Money paid to lenders that bought you time, and nothing else.');
     add(sum(r => Math.max(0, rent(r) - r.result.standardRent)), 'Expensive premises', 'Rent above the price of an ordinary local.');
-    function rent(r) { return -r.ledger.filter(l => l.cat === 'rent').reduce((t, l) => t + l.amount, 0); }
+    function rent(r) { return cost(r, 'rent'); }
     const visitCost = (id, r) => { const d = r.drivers.find(x => x.id === id); return d && d.visits < 0 ? -d.visits * r.result.fee : 0; };
     add(sum(r => {
       if (r.result.fee <= r.result.marketFee) return 0;
@@ -60,6 +64,13 @@ CT.rules.debrief = {
     add(sum(r => visitCost('turned', r)), 'Patients turned away', 'Demand you could not serve.');
     add(sum(r => r.result.free * r.result.fee), 'Free care', 'Consults you chose to give away. It built reputation, and it was still a cost.');
     add(-sum(r => Math.min(0, r.result.events)), 'Surprises and claims', state.totals.claims ? `Including ${CT.money(state.totals.claims)} in patient claims that insurance did not cover.` : 'Repairs, fines and other bills from monthly events.');
+    const idle = h.filter(r => r.result.team && r.result.use < 0.5);
+    add(idle.reduce((t, r) => t + r.result.payroll, 0), 'A team bigger than your demand', `Payroll in the ${idle.length} months when less than half of your capacity was used.`);
+    add(sum(r => cost(r, 'severance')), 'Dismissals and final pay', 'Severance and final payments when people left.');
+    add(sum(r => cost(r, 'repair')), 'Repairs', 'Breakdowns are likelier when equipment is worn and has no maintenance.');
+    add(sum(r => (r.result.missed || 0) + (r.result.emergency || 0)), 'Running out of supplies', 'Income lost, and the extra you paid for emergency supplies.');
+    add(state.totals.waste, 'Supplies thrown away', 'Stock that expired or was lost when it got warm.');
+    function cost(r, cat) { return -r.ledger.filter(l => l.cat === cat).reduce((t, l) => t + l.amount, 0); }
     causes.sort((a, b) => b.amount - a.amount);
 
     const warned = [];
@@ -89,6 +100,9 @@ CT.rules.debrief = {
     if (x.premises !== y.premises) out.push(`moved to "${c.premises[y.premises].name}"`);
     if (x.insurance !== y.insurance) out.push(`changed insurance to ${c.insurance[y.insurance].name.toLowerCase()}`);
     if (x.charity !== y.charity) out.push(`${dir(x.charity, y.charity)} free care to ${CT.pct(y.charity)}`);
+    if (x.maintenance && x.maintenance !== y.maintenance) out.push(`changed maintenance to ${CT.data.maintenance[y.maintenance].name.toLowerCase()}`);
+    const p = a.result.team || 0, q = b.result.team || 0;
+    if (p !== q) out.push(q > p ? `grew your team to ${q}` : `cut your team to ${q}`);
     if (b.result.borrowed) out.push(`borrowed ${CT.money(b.result.borrowed)}`);
     return out;
   }

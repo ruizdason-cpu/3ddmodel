@@ -24,6 +24,16 @@ CT.rules.warnings = {
     if (state.energy < 20) add('energy', 'warning', 'You are burning out', 'You see fewer patients and make more mistakes, and complaints are more likely. If your energy reaches 5 you will collapse and the clinic will close for two weeks. Cut your hours, or pay yourself enough to live on.');
     else if (state.energy < 40) add('energy', 'note', 'You are tired', 'Below 40 energy you work more slowly and patients notice. Fewer hours or proper pay for yourself would help.');
     if (state.reputation < 22) add('rep', 'note', 'People are talking', 'Your reputation is low, so fewer new patients come.');
+    for (const e of state.equipment) {
+      const name = CT.data.equipment[e.type].name;
+      if (e.broken) add('broken' + e.id, e.type === 'exam' ? 'warning' : 'note', name + ' is out of order', e.type === 'exam' ? 'Without a working set, a doctor sees far fewer patients. Repair or replace it in Equipment.' : 'It earns nothing until you repair or replace it in Equipment.');
+      else if (e.condition < 35) add('worn' + e.id, 'note', name + ' is worn out', 'A breakdown is getting likely. Better maintenance slows the wear.');
+    }
+    for (const p of state.staff) {
+      if (p.unhappy) add('unhappy' + p.id, 'warning', p.name + ' is thinking of leaving', 'Morale is very low. Talk, look at the pay and the workload, or accept that they may resign.');
+      else if (p.burnout > 60) add('burnout' + p.id, 'note', p.name + ' is burning out', 'Mistakes are more likely. Shorter hours or another pair of hands would help.');
+    }
+    if (last && last.result.payroll > 0 && last.result.income > 0 && last.result.payroll / last.result.income > 0.5) add('payroll', 'warning', 'Payroll is taking over half your income', `Staff cost ${CT.pct(last.result.payroll / last.result.income)} of what you earned last month. Rent, supplies, loans and your own pay come out of the rest.`);
     if (h.length >= 2 && state.insurance === 'none') add('insurance', 'note', 'You have no liability insurance', 'One claim could cost several months of income, and you would pay all of it.');
     return out;
   }

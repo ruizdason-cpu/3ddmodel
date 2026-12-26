@@ -1,0 +1,59 @@
+// Your team, and the people looking for work this month.
+CT.screens.team = {
+  meter(label, value, bad) { return `<div class="tm ${bad ? 'bad' : ''}"><span>${label}</span><i class="meter"><i style="width:${CT.clamp(+value || 0, 0, 100)}%"></i></i><b>${CT.ui.num(value)}</b></div>`; },
+
+  render(s) {
+    const u = CT.ui, T = CT.rules.team, d = CT.data.staff, open = s.phase === 'plan', place = d.places[s.choices.premises], week = T.legalWeek(s);
+    const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : 'debrief'} first. You can hire and manage people when you plan.`}</p>`;
+    const total = s.staff.reduce((t, p) => t + p.salary + T.social(s, p.salary), 0);
+    return `<div class="wrap"><h2>Team</h2>${lock}
+      <p>${s.staff.length ? `You employ ${s.staff.length} of the ${place.people} people your premises can hold. They cost <b>${CT.money(total)}</b> a month with contributions.` : `You work alone. Your premises can hold ${place.people} employees.`}
+        In ${T.year(s)} the legal working week is ${week.hours} hours, plus up to ${week.overtime} of overtime at double pay.</p>
+      ${s.staff.map(p => this.person(s, p, open)).join('')}
+      <h2 class="gap">Looking for work in ${CT.MONTHS[s.month % 12]}</h2>
+      <p>Salaries are before contributions. New people next month. Checking references takes a little of your energy, and shows how reliable someone is.</p>
+      ${s.candidates.length ? `<div class="people">${s.candidates.map(c => this.candidate(s, c, open)).join('')}</div>` : '<p>Nobody suitable is looking this month.</p>'}
+      <details class="about"><summary>What each role does</summary><dl class="roles">${Object.values(d.roles).map(r => `<div><dt>${r.name}</dt><dd>${r.blurb}</dd></div>`).join('')}</dl></details></div>`;
+  },
+
+  person(s, p, open) {
+    const u = CT.ui, T = CT.rules.team, role = CT.data.staff.roles[p.role], market = T.market(s, p.role, p.skill), id = +p.id;
+    const gap = p.salary / market - 1, idle = p.role === 'doctor' && !T.doctorsWorking(s, s.choices).includes(p);
+    const trial = T.onTrial(s, p), cost = CT.money(CT.data.staff.trainingCost * s.priceIndex);
+    return `<article class="person"><div class="p-who"><h3>${u.esc(p.name)}</h3><p>${role.name}, ${s.month === p.hired ? 'first month' : u.num(s.month - p.hired) + ' months with you'}</p>
+        <p><b>${CT.money(p.salary)}</b> a month, ${CT.money(p.salary + T.social(s, p.salary))} with contributions. ${gap < -0.05 ? `Others here pay about ${CT.money(market)} for this skill.` : gap > 0.05 ? 'That is above the local market.' : 'That is the going rate.'}</p>
+        ${p.known ? `<p>${T.reference(p).replace('References are', 'Track record:').replace(': excellent:', ': excellent,')}</p>` : ''}
+        ${idle ? `<p class="error">Cannot see patients: there is no free consulting room with a working exam room set.</p>` : ''}${p.unhappy ? '<p class="error">Thinking of leaving.</p>' : ''}</div>
+      <div class="p-meters">${this.meter('Skill', p.skill * 10)}${this.meter('Morale', p.morale, p.morale < 40)}${this.meter('Burnout', p.burnout, p.burnout > 60)}</div>
+      ${open ? `<div class="p-act"><button type="button" class="plain" data-act="talk" data-id="${id}" ${p.talked === s.month ? 'disabled' : ''}>${p.talked === s.month ? 'You talked this month' : 'Talk one to one'}</button>
+        <button type="button" class="plain" data-act="train" data-id="${id}" ${T.canTrain(s, p) && s.cash >= CT.data.staff.trainingCost * s.priceIndex ? '' : 'disabled'}>Train for ${cost}</button>
+        <form class="money-form" data-raise="${id}"><label for="raise-${id}">New salary</label><div><input type="number" id="raise-${id}" min="${p.salary}" step="100" value="${Math.round(Math.max(p.salary * 1.05, market) / 100) * 100}"><button type="submit">Raise</button></div></form>
+        <button type="button" class="link" data-act="dismiss" data-id="${id}">Dismiss (${trial ? 'on trial' : CT.money(T.severance(s, p))})</button></div>` : ''}</article>`;
+  },
+
+  candidate(s, c, open) {
+    const u = CT.ui, T = CT.rules.team, id = +c.id, full = T.room(s, c.role), low = T.offerFor(s, c, -0.1), high = T.offerFor(s, c, 0.1);
+    return `<article class="cand"><h3>${u.esc(c.name)}</h3><p>${CT.data.staff.roles[c.role].name}. ${u.esc(c.impression)}</p>${this.meter('Skill', c.skill * 10)}
+      <p class="ref">${c.known ? T.reference(c) : 'References not checked.'}</p><p>Asks for <b>${CT.money(c.ask)}</b> a month (${CT.money(c.ask + T.social(s, c.ask))} with contributions).</p>
+      ${c.refused ? '<p>Took another job.</p>' : !open ? '' : full ? `<p class="hint">${full}</p>` : `<div class="p-act">${c.known ? '' : `<button type="button" class="link" data-act="check" data-id="${id}">Check references</button>`}
+        <button type="button" class="go" data-act="hire" data-id="${id}" data-offer="0">Hire at ${CT.money(c.ask)}</button>
+        <div class="row">${low < c.ask ? `<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="-0.1">Offer ${CT.money(low)}</button>` : ''}<button type="button" class="plain" data-act="hire" data-id="${id}" data-offer="0.1">Offer ${CT.money(high)}</button></div></div>`}</article>`;
+  },
+
+  act(s, a, el) {
+    const T = CT.rules.team, id = +el.dataset.id, p = s.staff.find(x => x.id === id);
+    if (s.phase !== 'plan') return;
+    if (a === 'check') T.check(s, id);
+    if (a === 'hire') CT.ui.say(T.hire(s, id, +el.dataset.offer).text);
+    if (a === 'talk' && T.talk(s, id)) CT.ui.say(`You and ${p.name} talked it over. Morale is up.`);
+    if (a === 'train' && T.train(s, id)) CT.ui.say(`${p.name} finished the course. Skill is now ${p.skill * 10}.`);
+    if (a === 'dismiss' && p) return CT.app.ask(`Dismiss ${CT.ui.esc(p.name)}?`, T.onTrial(s, p) ? `${CT.ui.esc(p.name)} is still on trial, so you owe no severance${T.severance(s, p) ? `, only ${CT.money(T.severance(s, p))} of the aguinaldo earned so far` : ''}.` : `You owe ${CT.money(T.severance(s, p))} in severance: three months of pay, days for each year worked and the aguinaldo earned so far. The rest of the team will notice.`, 'dismiss-yes', 'Dismiss', id);
+    if (a === 'dismiss-yes') { T.dismiss(s, id); CT.ui.closeDialog(); }
+    CT.app.changed();
+  },
+  submit(s, form) {
+    const id = +form.dataset.raise, ok = CT.rules.team.raise(s, id, +document.getElementById('raise-' + id).value);
+    CT.ui.say(ok ? 'The new salary starts this month.' : 'A raise must be above the current salary, and no more than double it.');
+    if (ok) CT.app.changed();
+  }
+};

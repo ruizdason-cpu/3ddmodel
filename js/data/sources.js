@@ -15,7 +15,7 @@ CT.data.sources = [
   { id: 'wages', kind: 'official', checked: '2026-12-26',
     title: 'CONASAMI resolution on 2027 minimum wages (DOF 21-12-2026)',
     url: 'https://sidof.segob.gob.mx/notas/docFuente/5808309',
-    use: 'Which Coahuila municipalities are in the border zone. The 2027 wages ($348.12 general, $462.91 border, per day) will matter in Phase 2.' },
+    use: 'Which Coahuila municipalities are in the border zone. No employee can earn less than the 2027 minimum: $348.12 a day, or $462.91 at the border.' },
   { id: 'banxico', kind: 'official', checked: '2026-12-26',
     title: 'Banco de México, monetary policy announcement, 17 December 2026',
     url: 'https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/%7B14AC4FB4-390E-3B0C-BA3D-C035E78959FF%7D.pdf',
@@ -37,8 +37,21 @@ CT.data.sources = [
     url: 'https://casas.mitula.mx/casas/renta-locales-comerciales-consultorios-torreon',
     use: 'Small premises at about $5,500 to $10,000 a month. No listings were found for the small towns, so those rents are guesses.' }
 ];
+CT.data.sources.push(
+  { id: 'lft', kind: 'official', checked: '2026-12-26', title: 'Ley Federal del Trabajo, arts. 39-A, 50, 59, 66, 87 and 162, and the working-week decree (DOF 01-05-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
+    use: 'Legal week falling from 46 hours in 2027 to 40 in 2030, overtime limits and double pay, trial periods, severance, and the December aguinaldo of at least 15 days.' },
+  { id: 'lss', kind: 'official', checked: '2026-12-26', title: 'Ley del Seguro Social, arts. 25, 106, 107, 147, 168 and 211 (last reform DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf',
+    use: 'Employer contributions. The game rounds the separate quotas into one fixed amount plus a share of salary, with Infonavit included.' },
+  { id: 'isn', kind: 'official', checked: '2026-12-26', title: 'Coahuila, Decreto 563: Ley de Hacienda, art. 24', url: 'https://isn.coahuila.gob.mx/assets/pdf/Reforma-Ley-de-Hacienda.pdf',
+    use: 'State payroll tax of 3%, in force since 2024. A rate change for 2027 was not found.' },
+  { id: 'salaries', kind: 'secondary', checked: '2026-12-26', title: 'Job listings for Saltillo and Torreón, 2026', url: 'https://mx.computrabajo.com/trabajo-de-enfermera-en-saltillo',
+    use: 'Nurses at about $10,000 to $15,000 a month, receptionists at $10,000 to $12,000, general doctors at $12,000 to $20,000. No figures were found for administrators.' }
+);
 CT.data.simplified = [
-  'Patient numbers, price reactions, seasons, setup costs, utilities and living costs are game estimates.',
+  'Equipment prices, wear, supply prices, shelf lives and how often patients need each service are game estimates.',
+  'Vacations, vacation premium, profit sharing and sick pay are left out. So is dismissal for a proven cause.',
+  'Trial periods are one month for receptionists and nurses, and six for administrators and doctors.',
+  'Patient numbers, price reactions, seasons, salaries offered, setup costs, utilities and living costs are game estimates.',
   'Every consult is invoiced, and tax is paid the month after. Annual tax returns are left out.',
   'Above the RESICO limit, the game charges a flat 25% of profit in place of the real progressive rates.',
   'A new graduate can get a small bank loan at the start. In real life that is hard without a credit history or guarantor.',

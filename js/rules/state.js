@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 1,
+  VERSION: 2,
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
   background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
@@ -29,15 +29,34 @@ CT.rules.state = {
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
       energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
+      staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [],
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
-      event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none' }
+      event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {} }
     };
+    this.equip(state, 100);
     if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
     if (config.family) CT.rules.finance.makeLoan(state, 'family', config.family, 24, 0);
     state.startCash = p.cash;
     this.open(state);
     return state;
+  },
+
+  // The exam room set and first supplies that the setup cost pays for.
+  equip(state, condition) {
+    CT.rules.equipment.add(state, 'exam', condition);
+    for (const [item, qty] of Object.entries(CT.data.startStock)) CT.rules.stock.add(state, item, qty, CT.data.supplies[item].cost);
+    CT.rules.team.refresh(state);
+  },
+  // Brings a Phase 1 save up to date.
+  upgrade(s) {
+    if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
+    Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
+    Object.assign(s.totals, { waste: 0, dismissed: 0, quit: 0 });
+    Object.assign(s.choices, { maintenance: 'none', delegate: false, order: {} });
+    this.equip(s, 85);
+    s.notices.push('Phase 2 has arrived: you can now hire staff, buy equipment and order supplies. Your clinic starts with a used exam room set and some stock.');
+    return s;
   },
 
   // Snapshot at the start of a month, and a blank plan.
@@ -60,7 +79,15 @@ CT.rules.state = {
     const c = CT.data.countries.MX, ch = s.choices;
     if (![ch.fee, ch.days, ch.hours, ch.marketing, ch.pay, ch.charity].every(num) || !Object.hasOwn(c.premises, ch.premises) || !Object.hasOwn(c.insurance, ch.insurance) ||
       !Object.hasOwn(c.premises, s.premises) || !Object.hasOwn(c.insurance, s.insurance)) return 'This save has damaged choices.';
-    if (s.event && !CT.rules.events.byId(s.event.id)) return 'This save has an event the game does not know.';
+    const D = CT.data, arrays = [s.staff, s.candidates, s.equipment, s.stock];
+    if (!arrays.every(a => Array.isArray(a) && a.every(obj)) || !num(s.personCount) || !num(s.equipmentCount) || !obj(ch.order) || !Object.hasOwn(D.maintenance, ch.maintenance)) return 'This save is incomplete.';
+    if (![...s.staff, ...s.candidates].every(p => Object.hasOwn(D.staff.roles, p.role) && typeof p.name === 'string' && num(p.id) && num(p.skill) && num(p.reliability)) ||
+      !s.staff.every(p => [p.salary, p.morale, p.burnout, p.hired, p.unhappy, p.talked, p.trained].every(num)) || !s.candidates.every(p => num(p.ask))) return 'This save has damaged staff records.';
+    if (!s.equipment.every(e => Object.hasOwn(D.equipment, e.type) && num(e.id) && num(e.condition)) || !s.stock.every(l => Object.hasOwn(D.supplies, l.item) && num(l.qty) && num(l.cost) && num(l.last)) ||
+      !Object.entries(ch.order).every(([k, v]) => Object.hasOwn(D.supplies, k) && num(v) && v >= 0)) return 'This save has damaged equipment or supplies.';
+    const ev = s.event && CT.rules.events.byId(s.event.id);
+    if (s.event && !ev) return 'This save has an event the game does not know.';
+    if (s.phase === 'event' && ev && ev.staff && !s.staff.some(p => p.id === s.event.who)) return 'This save has an event about someone who is not on the team.';
     if (s.phase === 'event' && !s.event || s.phase === 'debrief' && !s.history.length || s.phase === 'over' && !s.ended) return 'This save is incomplete.';
     if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
     if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';

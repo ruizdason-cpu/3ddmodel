@@ -102,6 +102,9 @@ CT.rules.finance = {
     return income * row.rate;
   },
 
+  // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'maintenance', 'repair', 'severance', 'training'],
+
   // Bills you can predict before the month starts, given your choices.
   knownCosts(state, ch) {
     const c = CT.data.countries.MX, town = CT.rules.state.town(state), k = state.priceIndex * CT.rules.state.difficulty(state).costs;
@@ -109,9 +112,11 @@ CT.rules.finance = {
     const items = [
       { cat: 'rent', label: 'Rent', amount: town.rent * c.premises[ch.premises].rent * k },
       { cat: 'utilities', label: 'Power, water, phone', amount: (c.monthly.utilities * (0.6 + 0.4 * ch.days * ch.hours / 40) + (summer ? c.monthly.summerPower : 0) + c.monthly.phone) * k },
-      { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k },
+      { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k * (CT.rules.equipment.has(state, 'computer') ? 0.8 : 1) * (1 - 0.4 * Math.min(1, CT.rules.team.support(state, ch, 'administrator'))) },
       { cat: 'insurance', label: 'Liability insurance', amount: c.insurance[ch.insurance].monthly * k },
-      { cat: 'marketing', label: 'Marketing', amount: ch.marketing }
+      { cat: 'marketing', label: 'Marketing', amount: ch.marketing },
+      ...CT.rules.team.costs(state, ch),
+      { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
     if (ch.premises !== state.premises) items.push({ cat: 'moving', label: 'Moving premises', amount: this.movingCost(state, ch.premises) });
     return items.map(i => ({ ...i, amount: Math.round(i.amount) })).filter(i => i.amount);

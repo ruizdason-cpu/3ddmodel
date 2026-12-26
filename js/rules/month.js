@@ -3,8 +3,10 @@ CT.rules.month = {
   run(state) {
     if (state.phase !== 'plan') return;
     const f = CT.rules.finance, d = CT.rules.demand, c = CT.data.countries.MX;
-    const ch = { ...state.choices }, diff = CT.rules.state.difficulty(state);
-    const known = f.knownCosts(state, ch);
+    const ch = { ...state.choices, order: { ...state.choices.order } }, diff = CT.rules.state.difficulty(state);
+    const known = f.knownCosts(state, ch), team = CT.rules.team, stock = CT.rules.stock;
+    const orders = stock.orders(state, ch);
+    stock.receive(state, orders);
     if (ch.premises !== state.premises) state.panel *= 0.94;   // some regulars do not follow you
     state.premises = ch.premises;
     state.insurance = ch.insurance;
@@ -17,20 +19,40 @@ CT.rules.month = {
     const use = capacity ? wanted / capacity : 2;
     const free = Math.round(seen * ch.charity), paid = seen - free;
     const newSeen = wanted ? base.newcomers / base.total * seen : 0;
-    const satisfaction = d.satisfaction(state, ch, use);
+
+    // Services and supplies
+    let services = 0, missed = 0, emergency = 0;
+    const used = { basics: seen }, short = Math.max(0, seen - stock.take(state, 'basics', seen));
+    if (short) emergency = -f.post(state, 'supplies', 'Emergency supplies at double price', -short * CT.data.supplies.basics.cost * CT.data.emergencyPrice * state.priceIndex);
+    const missing = [];
+    const sold = CT.rules.equipment.services(state, ch, seen).map(s => {
+      const wantedCount = Math.round(s.count), count = s.supply ? stock.take(state, s.supply, wantedCount) : wantedCount;
+      if (count < wantedCount) { missed += (wantedCount - count) * s.price; missing.push(`${wantedCount - count} ${CT.data.supplies[s.supply].name.toLowerCase()}`); }
+      if (s.supply) used[s.supply] = count;
+      return { label: `${count} ${s.name.toLowerCase()}`, amount: Math.round(count * s.price * (1 - ch.charity)) };
+    });
+    const satisfaction = CT.clamp(d.satisfaction(state, ch, use) - (missing.length ? 3 : 0), 5, 98);
     const drivers = d.drivers(state, ch, wanted, seen);
 
     // Money
     const late = state.opening.cash < 0 ? -state.opening.cash * c.lateRate : 0;
-    const income = f.post(state, 'income', `${paid} paid consults`, paid * d.charged(state, ch));
-    const supplies = -f.post(state, 'supplies', 'Supplies used', -seen * c.monthly.suppliesPerVisit * state.priceIndex);
-    let operating = supplies;
-    for (const k of known) operating -= f.post(state, k.cat, k.label, -k.amount);
+    const consults = f.post(state, 'income', `${paid} paid consults`, paid * d.charged(state, ch));
+    for (const s of sold) services += f.post(state, 'income', s.label, s.amount);
+    const income = consults + services;
+    for (const k of known) f.post(state, k.cat, k.label, -k.amount);
     f.post(state, 'late', 'Late charges on unpaid bills', -late);
     f.post(state, 'tax', 'Income tax for last month', -state.taxDue);
     f.payLoans(state);
     f.post(state, 'pay', 'Your own pay', -ch.pay);
     const sum = cat => state.ledger.filter(l => l.cat === cat).reduce((t, l) => t + l.amount, 0);
+
+    // Staff and equipment at the end of the month
+    const news = [];
+    if (missing.length) news.push(`You ran out of supplies: ${missing.join(', ')} short. That was about ${CT.money(missed)} of lost income.`);
+    if (short) news.push(`You ran out of basic supplies and paid double for ${short}.`);
+    const expired = stock.expire(state);
+    news.push(...expired.news, ...CT.rules.equipment.close(state, ch.maintenance, use), ...team.close(state, ch, use));
+    const operating = -f.RUNNING.reduce((t, cat) => t + sum(cat), 0);
     const interest = -sum('interest') - sum('late');
     const newTax = Math.round(f.incomeTax(state, income, income - operating - interest));
     state.taxDue = newTax;
@@ -55,10 +77,10 @@ CT.rules.month = {
 
     const record = {
       month: state.month, plan: { ...state.plan }, choices: ch, event: state.event ? { ...state.event } : null,
-      ledger: state.ledger.slice(), drivers, warnings: [], reflection: '',
+      ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
-      result: { seen, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, operating, interest, tax: newTax,
+      result: { seen, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
         marketFee: d.marketFee(state), fee: d.charged(state, ch), living: Math.round(need), standardRent: Math.round(CT.rules.state.town(state).rent * state.priceIndex * diff.costs),
         clinicResult: income - operating - interest - newTax, pay: ch.pay,
         borrowed: sum('borrowed'), extraRepaid: -sum('extraRepayment'), events: sum('event') + sum('claim') + sum('scheduled'),
@@ -78,16 +100,24 @@ CT.rules.month = {
     state.month++;
     if (state.month % 12 === 0) { state.priceIndex *= 1 + CT.data.countries.MX.inflation; state.yearIncome = 0; }
     CT.rules.state.open(state);
+    state.choices.order = {};
+    CT.rules.team.refresh(state);
     state.notices = [];
     if (state.history[state.history.length - 1].result.ill) state.notices.push('You collapsed from exhaustion. Your own doctor has ordered two weeks of rest, so the clinic is closed for half of this month.');
     if (state.month % 12 === 0) state.notices.push('New year: rent, bills and the usual local consult fee all rose about 4%. Your own fee did not.');
+    if (state.month % 12 === 0) {
+      const minimum = CT.rules.team.minimum(state), low = state.staff.filter(p => p.salary < minimum), week = CT.rules.team.legalWeek(state);
+      low.forEach(p => { p.salary = minimum; });
+      if (low.length) state.notices.push(`The new minimum wage is ${CT.money(minimum)} a month. You now pay it to ${low.map(p => p.name).join(' and ')}.`);
+      if (state.staff.length) state.notices.push(`The legal working week for your staff is now ${week.hours} hours. Longer opening hours mean overtime.`);
+    }
     for (const s of state.scheduled.filter(x => x.label && x.month <= state.month)) {
       CT.rules.finance.post(state, 'scheduled', s.label, s.cash);
       state.notices.push(`${s.label}: ${CT.money(s.cash)} arrived.`);
     }
     state.scheduled = state.scheduled.filter(x => !x.label || x.month > state.month);
     const id = CT.rules.events.pick(state);
-    state.event = id ? { id, done: false } : null;
+    state.event = id ? CT.rules.events.open(state, id) : null;
     state.phase = id ? 'event' : 'plan';
   },
 
