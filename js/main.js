@@ -59,7 +59,7 @@ CT.app = {
   },
 // To the top of the new screen. On a tall window the picture stays in view.
   toTop() { const el = document.querySelector(innerHeight >= 800 && innerWidth > 860 ? '.picture' : '.stats'); scrollTo(0, el ? el.getBoundingClientRect().top + scrollY : 0); },
-  begin(state) { this.state = state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.play.more = null; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
+  begin(state) { this.state = state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.play.more = false; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
 
   input(el) {
     if (!this.state) return CT.screens.start.input(el);
@@ -88,6 +88,7 @@ CT.app = {
     if (a === 'view') { this.view = el.dataset.view; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
+    if (a.startsWith('h-')) return CT.screens.guide.act(s, a, el);
     if (a.startsWith('g-') || a.startsWith('u-')) return CT.screens.growth.act(s, a, el);
     if (a.startsWith('m-')) return CT.screens.play.act(s, a);
     if (a === 'q-answer') return CT.screens.questions.act(s, el);
@@ -119,7 +120,7 @@ CT.app = {
       <h3>Load a run</h3>${s ? '<p>Loading replaces your current run.</p>' : ''}<div class="field"><label for="file">Save file</label><input type="file" id="file" accept=".json,application/json"></div>
       <form id="paste-form" class="field"><label for="paste">Or paste save text</label><textarea id="paste" rows="2"></textarea><button type="submit" class="plain">Load pasted text</button></form>
       ${s ? `<h3>End this run</h3><div class="row"><button type="button" class="plain" data-act="new-run">Start a new run</button>${s.phase !== 'over' ? '<button type="button" class="plain" data-act="close-clinic">Close the clinic</button>' : ''}</div>` : ''}
-      <h3>Settings</h3>${CT.screens.motion.field()}
+      <h3>Settings</h3>${CT.screens.motion.field()}<div class="row"><button type="button" class="plain" data-act="h-help">How the game works</button>${s && !s.guide.on ? '<button type="button" class="plain" data-act="h-on">Bring back the advice</button>' : ''}</div>
       <div class="row end"><button type="button" class="link" data-act="close-dialog">Back to the game</button></div>`);
   },
   async copy() {

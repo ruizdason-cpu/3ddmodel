@@ -692,6 +692,15 @@ test('questions are built from the cases, have one right answer, and teach', () 
   Q.open(s); s.phase = 'plan'; assert(Q.answer(s, 'look') && s.quiz.total === 1, 'looking it up is not wrong');
 });
 
+test('the mentor has something for each of the first months, and advice when it applies', () => {
+  const G = CT.rules.guide, D = CT.data.guide, s = fresh(cfg({ town: 'saltillo' }), 3);
+  assert(G.now(s).steps.length === 4); for (const m of D.months) for (const x of m.steps) if (x.done) x.done(s);
+  M.run(s); M.next(s); skip(s); assert(G.now(s) === D.months[1]);
+  for (const a of D.advice) assert(a.say && (a.view || a.at) && typeof a.when(s, s.history[0]) !== 'undefined', a.id);
+  s.month = 9; s.energy = 20; G.open(s); assert(G.now(s).id === 'tired'); s.month = 10; G.open(s); assert(!G.now(s) || G.now(s).id !== 'tired', 'not twice in a row');
+  s.guide.on = false; assert(G.now(s) === null);
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

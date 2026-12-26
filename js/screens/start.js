@@ -32,7 +32,7 @@ CT.screens.start = {
           ${u.range('family', 'Family loan', f.family, 0, 60000, 5000, CT.money(f.family), 'No interest, and no contract. Repaid over 24 months.')}
           <div id="start-sum">${this.sum()}</div>
           <button class="go" type="submit">Open the clinic</button>
-          <button type="button" class="link" data-act="menu">Load a saved run</button>
+          <button type="button" class="link" data-act="menu">Load a saved run</button> <button type="button" class="link" data-act="h-help">How the game works</button>
         </section></aside>
       </form>
       ${this.about()}

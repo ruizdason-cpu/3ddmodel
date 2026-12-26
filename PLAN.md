@@ -28,3 +28,29 @@ I played fresh runs, looked at every screen on a computer and a phone, and let t
 - [x] **6. Goals and awards.** A goal chosen each year with a reward, and awards that remember special moments.
 - [x] **7. Movement.** A living picture with weather, numbers that count, smooth screen changes, and a setting to turn it off.
 - [x] **8. Teaching moments.** Questions from students that use the consult cases.
+
+## Round 2: what a first-time player sees
+
+I started from nothing with the default choices on a computer and a phone, then looked at four long runs of 150 months.
+
+**Better than before:** the picture, the paper and the people make each month feel different, and there is always something to aim for.
+
+**What still gets in the way, most important first:**
+
+1. **The first screen asks for everything at once.** Ten tabs, twelve choices, and nobody says what matters now. A newcomer loses money for several months without knowing whether that is normal.
+2. **Late in the game, money has no use.** A big hospital ends with 60 to 110 million pesos and nothing to do with them.
+3. **Events end when you answer them.** Few choices come back later.
+4. **The game does not show how things develop.** There is a chart for cash and nothing for patients, reputation, energy or profit, and no look back at the year.
+5. **The doctor is the only person without a face.**
+6. **27 consult cases** repeat after about three game years.
+7. **Small faults:** the little +/- numbers cover the labels, every slider movement writes the whole save, and the first month opens with all arrangements unfolded.
+
+### Steps
+
+- [x] **9. A guide for new owners.** A mentor who points out what matters this month and ticks it off, advice later when something goes wrong, a "How the game works" page, and a calmer first screen.
+- [ ] **10. Something to leave behind.** Projects for the town that cost real money, change the game and appear in the ending.
+- [ ] **11. Stories in several parts.** Choices that come back months later.
+- [ ] **12. How things develop.** Charts for the main numbers, and a report each January.
+- [ ] **13. You.** A portrait to choose, seen in the header and at the door of the clinic.
+- [ ] **14. More patients.** New consult cases with sources.
+- [ ] **15. Final check.** Lighter saving, the long run again, texts, and the documents.

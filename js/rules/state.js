@@ -34,7 +34,7 @@ CT.rules.state = {
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
       choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', booking: 'mixed', teach: 'teach', students: 1 },
-      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank(), home: config.town, politics: null
+      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank(), guide: CT.rules.guide.blank(), home: config.town, politics: null
     };
     state.politics = CT.rules.politics.blank(state);
     state.milestones.push({ month: 0, text: 'Opened ' + config.clinic + ' in ' + town.name });
@@ -64,7 +64,7 @@ CT.rules.state = {
     const add = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; };
     add(s.config, { paint: 'indigo', emblem: 'cross', motto: '' });
     add(s.choices, { booking: 'mixed' });
-    add(s, { focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank() });
+    add(s, { focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank(), guide: CT.rules.guide.blank() });
     return s;
   },
   fromOne(s) {
@@ -205,6 +205,7 @@ CT.rules.state = {
       !Array.isArray(P.coming) || !P.coming.every(c => person(c) && offices.includes(c.office) && num(c.month) && policy(c.policy)) || P.race !== null && !(obj(P.race) && offices.includes(P.race.office) && num(P.race.month) && num(P.race.polls) && person(P.race.a) && person(P.race.b) && policy(P.race.a.policy) && policy(P.race.b.policy) && [null, 'a', 'b'].includes(P.race.backed))) return 'This save has damaged politics.';
     if (s.event && s.event.vars !== undefined && !(obj(s.event.vars) && Object.values(s.event.vars).every(v => typeof v === 'string'))) return 'This save has a damaged event.';
     if (!Object.hasOwn(D.look.paints, s.config.paint) || !Object.hasOwn(D.look.emblems, s.config.emblem) || typeof s.config.motto !== 'string' || !Object.hasOwn(D.booking, ch.booking) || s.focus !== null && !(obj(s.focus) && Object.hasOwn(D.focus.kinds, s.focus.id) && num(s.focus.depth))) return 'This save has damaged clinic details.';
+    if (!obj(s.guide) || !obj(s.guide.told)) return 'This save has damaged advice.';
     const z = s.quiz, q = obj(z) && z.q, cs = q && CT.rules.questions.byId(q.id);
     if (!obj(z) || !num(z.right) || !num(z.total) || !obj(z.seen) || q !== null && !(obj(q) && cs && ['spot', 'apart'].includes(q.kind) && typeof q.from === 'string' && num(q.age) && Array.isArray(q.options) && q.options.every(o => typeof o === 'string' && (q.kind === 'spot' ? D.consult.diagnoses[cs.group][o] : CT.data.cases.some(c => Object.keys(c.ddx).some(k => c.id + ':' + k === o)))) && (q.kind === 'spot' || D.consult.diagnoses[cs.group][q.alt]))) return 'This save has a damaged question.';
     const goal = x => obj(x) && Object.hasOwn(D.goals.kinds, x.id) && num(x.target);
