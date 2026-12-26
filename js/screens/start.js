@@ -1,6 +1,6 @@
 // Custom start.
 CT.screens.start = {
-  form: { player: '', clinic: '', country: 'MX', state: 'COA', type: 'rural', town: 'parras', background: 'rural', difficulty: 'normal', savings: 100000, bank: 60000, family: 0 },
+  form: { player: '', clinic: '', country: 'MX', state: 'COA', type: 'rural', town: 'parras', background: 'rural', difficulty: 'normal', paint: 'indigo', emblem: 'cross', motto: '', savings: 100000, bank: 60000, family: 0 },
 
   render() {
     const u = CT.ui, f = this.form, d = CT.data, towns = d.towns.filter(t => t.type === f.type);
@@ -14,6 +14,7 @@ CT.screens.start = {
             <div class="field"><label for="clinic">Clinic name</label><input id="clinic" name="clinic" maxlength="26" autocomplete="off" value="${u.esc(f.clinic)}" placeholder="Consultorio Garza"></div></div>
             ${u.cards('background', 'Background', d.backgrounds.map(b => ({ value: b.id, label: b.name, text: b.blurb + `<span class="skills">${this.skills(b)}</span>` })), f.background)}
           </section>
+          <section><h2>How it looks</h2>${CT.screens.look.fields(f)}</section>
           <section><h2>Where you open</h2>
             <p>Coahuila, Mexico</p>
             ${u.segmented('type', 'Kind of place', [{ value: 'rural', label: 'Rural town' }, { value: 'urban', label: 'City' }], f.type)}
@@ -37,7 +38,7 @@ CT.screens.start = {
       ${this.about()}
     </div>`;
   },
-  scene() { const f = this.form; return CT.screens.scene({ name: f.clinic || 'Consultorio', type: f.type, town: this.current().name, premises: 'standard', month: 0, patients: 0 }); },
+  scene() { const f = this.form; return CT.screens.scene({ name: f.clinic || 'Consultorio', type: f.type, town: this.current().name, look: f, premises: 'standard', month: 0, patients: 0 }); },
   current() { return CT.data.towns.find(t => t.id === this.form.town); },
   skills(b) { return Object.entries(b.skills).map(([k, v]) => `<span>${CT.data.skills[k].name} <b>${v}</b></span>`).join(''); },
   town() {
@@ -71,7 +72,7 @@ CT.screens.start = {
     if (k === 'type') { f.town = f.type === 'rural' ? 'parras' : 'torreon'; CT.app.render(); document.querySelector(`[name=type][value=${f.type}]`).focus(); return; }
     if (k === 'bank' || k === 'family') document.getElementById(k + '-out').textContent = CT.money(f[k]);
     if (k === 'town') document.getElementById('town-info').innerHTML = this.town();
-    if (k === 'clinic' || k === 'town') document.querySelector('#start-scene .scene').outerHTML = this.scene();
+    if (['clinic', 'town', 'paint', 'emblem'].includes(k)) document.querySelector('#start-scene .scene').outerHTML = this.scene();
     document.getElementById('start-sum').innerHTML = this.sum();
   },
   submit() {
@@ -79,6 +80,6 @@ CT.screens.start = {
     if (CT.rules.state.preview(f).cash < 0) { CT.ui.say('You need more money to open.'); return; }
     const { type, ...rest } = f;
     const player = f.player.trim() || 'Alex Garza';
-    CT.app.begin(CT.rules.state.create({ ...rest, player, clinic: f.clinic.trim() || 'Consultorio ' + player.split(/\s+/).pop() }, (Math.random() * 2 ** 31) | 0));
+    CT.app.begin(CT.rules.state.create({ ...rest, player, motto: f.motto.trim(), clinic: f.clinic.trim() || 'Consultorio ' + player.split(/\s+/).pop() }, (Math.random() * 2 ** 31) | 0));
   }
 };

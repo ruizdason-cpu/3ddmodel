@@ -15,7 +15,7 @@ CT.rules.consult = {
     if (state.month === 0) pool = pool.filter(c => D.firstCases.includes(c.id));
     const least = Math.min(...pool.map(c => log.seen[c.id] || 0));
     pool = pool.filter(c => (log.seen[c.id] || 0) === least);
-    const weight = c => typeof c.weight === 'function' ? c.weight(state) : c.weight;
+    const weight = c => (typeof c.weight === 'function' ? c.weight(state) : c.weight) * CT.rules.identity.caseWeight(state, c.group);
     let roll = r() * pool.reduce((t, c) => t + weight(c), 0), c = pool[pool.length - 1];
     for (const x of pool) { roll -= weight(x); if (roll <= 0) { c = x; break; } }
     log.seen[c.id] = (log.seen[c.id] || 0) + 1; log.last = c.group;

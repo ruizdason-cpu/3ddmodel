@@ -43,6 +43,7 @@ CT.screens.play = {
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
         <div class="pair">${u.segmented('days', 'Days a week', [4, 5, 6, 7].map(v => ({ value: v, label: v })), ch.days)}
         ${u.range('hours', 'Hours a day', ch.hours, 3, 12, 1, ch.hours, this.hoursHint(s))}</div>
+        ${u.segmented('booking', 'How patients book', Object.entries(CT.data.booking).map(([k, b]) => ({ value: k, label: b.name })), ch.booking, this.bookHint(s))}
         ${s.tier >= 2 ? u.segmented('week', 'Your own week', Object.entries(CT.data.week).map(([id, w]) => ({ value: id, label: w.name })), ch.week, CT.data.week[ch.week].blurb) : ''}
         ${u.range('pay', 'Your own pay', ch.pay, 0, Math.max(60000, ch.pay), 500, CT.money(ch.pay), `Living modestly here costs about ${CT.money(living)}. Paying yourself less wears you down.`)}
         ${u.range('marketing', 'Marketing', ch.marketing, 0, Math.max(10000, ch.marketing), 500, CT.money(ch.marketing), 'Posters, social media and radio spots. The first pesos do the most.')}
@@ -71,6 +72,8 @@ CT.screens.play = {
     const ch = s.choices, T = CT.rules.team, h = T.hours(s, ch), w = T.legalWeek(s);
     return `${h.open} hours a week: time for up to ${CT.ui.num(CT.rules.demand.capacity(s, ch))} visits this month.` + (s.staff.length && h.overtime ? ` Your staff work ${h.overtime} hours of overtime a week at double pay${h.cover < 1 ? `, and cannot legally cover the last ${h.open - h.worked}` : ''}.` : !s.staff.length ? ` Staff may work ${w.hours} hours a week before overtime.` : '');
   },
+
+  bookHint(s) { const b = CT.rules.identity.booking(s.choices), c = CT.rules.identity.costs(s, s.choices)[0]; return b.blurb + (c ? ` ${CT.money(c.amount)} a month.` : ''); },
 
   supplies(s) {
     const u = CT.ui, K = CT.rules.stock, D = CT.data, ch = s.choices, admin = CT.rules.team.of(s, 'administrator').length > 0, auto = K.delegated(s);
@@ -144,12 +147,13 @@ CT.screens.play = {
     if (k === 'delegate') { ch.delegate = el.checked; document.getElementById('supplies').innerHTML = this.supplies(s); document.getElementById('known').innerHTML = this.known(s); document.querySelector('[name=delegate]').focus(); return; }
     if (!(k in ch)) return;
     if (k === 'stance' || k === 'answer') { ch[k] = el.value; CT.screens.local.input(s, k); document.getElementById('hours-hint').textContent = this.hoursHint(s); document.getElementById('known').innerHTML = this.known(s); return; }
-    ch[k] = ['premises', 'insurance', 'maintenance', 'week'].includes(k) ? el.value : +el.value;
+    ch[k] = ['premises', 'insurance', 'maintenance', 'week', 'booking'].includes(k) ? el.value : +el.value;
     if (out) out.textContent = k === 'hours' ? ch.hours : CT.money(ch[k]);
     if (k === 'insurance') hint.textContent = CT.rules.state.country(s).insurance[ch.insurance].blurb;
     if (k === 'week') hint.textContent = CT.data.week[ch.week].blurb;
     if (k === 'maintenance') hint.textContent = CT.data.maintenance[ch.maintenance].blurb;
-    if (['days', 'hours', 'premises', 'week'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
+    if (k === 'booking') hint.textContent = this.bookHint(s);
+    if (['days', 'hours', 'premises', 'week', 'booking'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
     document.getElementById('standing-now').textContent = this.standing(s);
     document.getElementById('known').innerHTML = this.known(s);
   },

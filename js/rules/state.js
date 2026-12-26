@@ -26,15 +26,15 @@ CT.rules.state = {
     if (p.cash < 0) throw new Error('Not enough money to open');
     const town = CT.data.towns.find(t => t.id === config.town), o = CT.data.startOptions;
     const state = {
-      version: this.VERSION, config: { ...config }, rng: seed | 0, month: 0, phase: 'plan',
+      version: this.VERSION, config: { paint: 'indigo', emblem: 'cross', motto: '', ...config }, rng: seed | 0, month: 0, phase: 'plan',
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
       energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, tree: CT.rules.skills.blank(), priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', teach: 'teach', students: 1 },
-      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, home: config.town, politics: null
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', booking: 'mixed', teach: 'teach', students: 1 },
+      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, focus: null, home: config.town, politics: null
     };
     state.politics = CT.rules.politics.blank(state);
     state.milestones.push({ month: 0, text: 'Opened ' + config.clinic + ' in ' + town.name });
@@ -57,7 +57,16 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromSeven(this.fromSix(this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s))))))); },
+  upgrade(s) { return this.fill(this.fromSeven(this.fromSix(this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s)))))))); },
+  // Small additions that need no new version: anything missing gets its ordinary value.
+  fill(s) {
+    if (!s || s.version !== this.VERSION || !s.config || !s.choices) return s;
+    const add = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; };
+    add(s.config, { paint: 'indigo', emblem: 'cross', motto: '' });
+    add(s.choices, { booking: 'mixed' });
+    add(s, { focus: null });
+    return s;
+  },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -137,7 +146,7 @@ CT.rules.state = {
     const kinds = Object.keys(CT.data.staff.traits);
     for (const p of [...s.staff, ...s.candidates]) p.trait = kinds[p.id % kinds.length];
     for (const p of s.staff) { p.away = 0; p.gone = false; }
-    if (s.phase !== 'over') s.notices.push('New in the game: your team members have a character, and every town now has its own advantages and drawbacks, situations that last for months, a newspaper and, sooner or later, a competitor.');
+    if (s.phase !== 'over') s.notices.push('New in the game: your team members have a character, and every town now has its own advantages and drawbacks, situations that last for months, a newspaper, a look and a field of your own in Growth, and, sooner or later, a competitor.');
     return s;
   },
 
@@ -195,6 +204,7 @@ CT.rules.state = {
     if (!obj(P) || !obj(P.gov) || !obj(P.next) || !offices.every(k => person(P.gov[k]) && num(P.next[k])) || !Array.isArray(P.policies) || !P.policies.every(p => obj(p) && Object.hasOwn(X.policies, p.id) && num(p.since) && num(p.until)) ||
       !Array.isArray(P.coming) || !P.coming.every(c => person(c) && offices.includes(c.office) && num(c.month) && policy(c.policy)) || P.race !== null && !(obj(P.race) && offices.includes(P.race.office) && num(P.race.month) && num(P.race.polls) && person(P.race.a) && person(P.race.b) && policy(P.race.a.policy) && policy(P.race.b.policy) && [null, 'a', 'b'].includes(P.race.backed))) return 'This save has damaged politics.';
     if (s.event && s.event.vars !== undefined && !(obj(s.event.vars) && Object.values(s.event.vars).every(v => typeof v === 'string'))) return 'This save has a damaged event.';
+    if (!Object.hasOwn(D.look.paints, s.config.paint) || !Object.hasOwn(D.look.emblems, s.config.emblem) || typeof s.config.motto !== 'string' || !Object.hasOwn(D.booking, ch.booking) || s.focus !== null && !(obj(s.focus) && Object.hasOwn(D.focus.kinds, s.focus.id) && num(s.focus.depth))) return 'This save has damaged clinic details.';
     const N = s.local, R = CT.data.rivals, sit = id => id === null || Object.hasOwn(CT.data.situations, id);
     if (!obj(N) || !num(N.next) || !sit(N.soon) || !(N.now === null || obj(N.now) && N.now.id !== null && sit(N.now.id) && num(N.now.since) && num(N.now.until)) || !obj(N.seen) || !Array.isArray(N.news) || !num(s.rivalNext) || !Object.hasOwn(R.answers, ch.answer) || typeof ch.stance !== 'string' ||
       s.rival !== null && !(obj(s.rival) && Object.hasOwn(R.types, s.rival.type) && R.places[s.rival.type].includes(s.rival.name) && num(s.rival.since) && num(s.rival.power))) return 'This save has damaged town news.';

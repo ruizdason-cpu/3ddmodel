@@ -1,6 +1,6 @@
 // The street picture. It changes with the town, the size of the clinic, premises, season, patients and unpaid bills.
 CT.screens.scene = function (o) {
-  const esc = CT.ui.esc, m = o.month % 12;
+  const esc = CT.ui.esc, m = o.month % 12, L = CT.rules.identity.look(o.look || {}), mark = CT.screens.look.emblem(L.emblem, L.base);
   const sky = m >= 4 && m <= 8 ? ['#ffb36b', '#ffe3b0'] : m >= 10 || m <= 1 ? ['#8fb7e8', '#f3d9d6'] : ['#5fb0e6', '#dff0ef'];
   const urban = o.type === 'urban';
   const far = urban
@@ -28,15 +28,15 @@ CT.screens.scene = function (o) {
   const seals = () => (o.shut ? `<g transform="rotate(-6 ${door + 25} 258)"><rect x="${door - 22}" y="246" width="96" height="22" fill="#fff" stroke="#a62f0e" stroke-width="3"/><text x="${door + 26}" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#a62f0e">${o.shut}</text></g>` : '') + (o.unpaid ? `<g transform="rotate(-6 ${door + 25} 278)"><rect x="${door + 8}" y="268" width="34" height="20" fill="#ff7fb0"/><path d="M${door + 13} 275h24m-24 7h17" stroke="#5a1230" stroke-width="3"/></g>` : '');
   function big() {
     const rows = { 2: 1, 3: 2, 4: 3, 5: 4 }[tier], wing = tier === 5 ? 210 : tier === 4 ? 160 : 0, tx = p.x + wing, tw = p.w - wing, signY = tier > 3 ? top + 10 : top + 12, rowH = (p.h - 100) / rows;
-    const block = (x, y, w, base) => `<path d="M${x + w} ${y + 12}l22 13V292h-22z" fill="#c9c3b4"/><rect x="${x}" y="${y}" width="${w}" height="${292 - y}" fill="${base}"/><rect x="${x - 6}" y="${y - 8}" width="${w + 12}" height="11" fill="#e4572e"/>`;
-    const low = wing ? block(p.x, 292 - 104, wing + 6, '#f4efe2') + glass(p.x + 12, 292 - 88, wing - 18, 26, 4) + `<rect x="${p.x}" y="248" width="${wing + 6}" height="44" fill="#2140a0"/><path d="M${p.x} 245h${wing + 6}" stroke="#e4572e" stroke-width="5"/><rect x="${p.x + 18}" y="236" width="${wing - 34}" height="20" fill="#c73d17"/><text x="${p.x + 18 + (wing - 34) / 2}" y="246.500" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#fff" font-family="Gill Sans,Trebuchet MS,sans-serif">URGENCIAS</text><path d="M${p.x + 26} 256h${wing - 50}v36h-${wing - 50}z" fill="#14265f"/>` : '';
+    const block = (x, y, w, base) => `<path d="M${x + w} ${y + 12}l22 13V292h-22z" fill="#c9c3b4"/><rect x="${x}" y="${y}" width="${w}" height="${292 - y}" fill="${base}"/><rect x="${x - 6}" y="${y - 8}" width="${w + 12}" height="11" fill="${L.trim}"/>`;
+    const low = wing ? block(p.x, 292 - 104, wing + 6, '#f4efe2') + glass(p.x + 12, 292 - 88, wing - 18, 26, 4) + `<rect x="${p.x}" y="248" width="${wing + 6}" height="44" fill="${L.base}"/><path d="M${p.x} 245h${wing + 6}" stroke="${L.trim}" stroke-width="5"/><rect x="${p.x + 18}" y="236" width="${wing - 34}" height="20" fill="#c73d17"/><text x="${p.x + 18 + (wing - 34) / 2}" y="246.500" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#fff" font-family="Gill Sans,Trebuchet MS,sans-serif">URGENCIAS</text><path d="M${p.x + 26} 256h${wing - 50}v36h-${wing - 50}z" fill="#14265f"/>` : '';
     const windows = Array.from({ length: rows }, (_, i) => glass(tx + 14, top + 56 + i * rowH, tw - 28, Math.min(30, rowH - 12), Math.round(tw / 58))).join('');
     return `<g>${tier === 5 ? `<path d="M${tx + tw * 0.62} ${top - 8}v-7h84v7z" fill="#565c78"/><text x="${tx + tw * 0.62 + 42}" y="${top - 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#14265f" font-family="Arial, sans-serif">H</text>` : ''}
-      ${block(tx, top, tw, '#fffdf6')}${low}${windows}
-      <rect x="${tx}" y="248" width="${tw}" height="44" fill="#2140a0"/><path d="M${tx} 245h${tw}" stroke="#e4572e" stroke-width="5"/>
-      <rect x="${tx + 14}" y="${signY}" width="${tw - 28}" height="34" fill="#2140a0"/>
+      ${block(tx, top, tw, L.wall)}${low}${windows}
+      <rect x="${tx}" y="248" width="${tw}" height="44" fill="${L.base}"/><path d="M${tx} 245h${tw}" stroke="${L.trim}" stroke-width="5"/>
+      <rect x="${tx + 14}" y="${signY}" width="${tw - 28}" height="34" fill="${L.base}"/>
       <text x="${tx + tw / 2}" y="${signY + 17.500}" text-anchor="middle" dominant-baseline="central" font-size="${Math.min(26, (tw - 40) / Math.max(8, name.length) * 1.75)}" font-weight="700" fill="#fff" font-family="Gill Sans,Gill Sans MT,Trebuchet MS,sans-serif">${esc(name)}</text>
-      <path d="M${door - 14} 226h82l8 12h-98z" fill="#e4572e"/><rect x="${door}" y="238" width="54" height="54" fill="#8fc7e8"/><path d="M${door + 27} 238v54M${door} 238h54v54" stroke="#fff" stroke-width="4" fill="none"/><path d="M${door + 27} ${227}v9m-4.500-4.500h9" stroke="#fff" stroke-width="3"/>${seals()}</g>`;
+      <path d="M${door - 14} 226h82l8 12h-98z" fill="${L.trim}"/><rect x="${door}" y="238" width="54" height="54" fill="#8fc7e8"/><path d="M${door + 27} 238v54M${door} 238h54v54" stroke="#fff" stroke-width="4" fill="none"/><g transform="translate(${door + 27} 222)"><circle r="17" fill="#fff" stroke="${L.base}" stroke-width="3"/><g transform="scale(.95)">${mark}</g></g>${seals()}</g>`;
   }
   const crane = o.building ? `<g stroke="#e0a100" stroke-width="5" fill="none"><path d="M905 292V92M905 104H820M905 104h110M905 92l-60 12M905 92l80 12M893 292h24"/><path d="M1000 104v52" stroke-width="2"/><path d="M986 156h28v14h-28z" fill="#c98b6d" stroke="none"/><path d="M845 262h130v30H845z" fill="#c98b6d" stroke="none"/><path d="M845 272h130m-130 10h130" stroke="#a96e50" stroke-width="2"/></g>` : '';
   return `<svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(o.name)}, a ${['', 'small clinic', 'community clinic', 'specialty center', 'hospital', 'large hospital'][tier]} on a street in ${esc(o.town)}">
@@ -55,14 +55,14 @@ CT.screens.scene = function (o) {
     ${crane}
     ${tier > 1 ? big() : `<g>
       <path d="M${p.x + p.w} ${top + 12}l26 14V292h-26z" fill="#c9c3b4"/>
-      <rect x="${p.x}" y="${top}" width="${p.w}" height="${p.h + 22}" fill="#fffdf6"/>
-      <rect x="${p.x}" y="${top + p.h - 26}" width="${p.w}" height="48" fill="#2140a0"/><path d="M${p.x} ${top + p.h - 29}h${p.w}" stroke="#e4572e" stroke-width="5"/>
-      <rect x="${p.x - 7}" y="${top - 9}" width="${p.w + 14}" height="12" fill="#e4572e"/>
-      <rect x="${p.x + 12}" y="${top + 12}" width="${p.w - 24}" height="34" fill="#2140a0"/>
+      <rect x="${p.x}" y="${top}" width="${p.w}" height="${p.h + 22}" fill="${L.wall}"/>
+      <rect x="${p.x}" y="${top + p.h - 26}" width="${p.w}" height="48" fill="${L.base}"/><path d="M${p.x} ${top + p.h - 29}h${p.w}" stroke="${L.trim}" stroke-width="5"/>
+      <rect x="${p.x - 7}" y="${top - 9}" width="${p.w + 14}" height="12" fill="${L.trim}"/>
+      <rect x="${p.x + 12}" y="${top + 12}" width="${p.w - 24}" height="34" fill="${L.base}"/>
       <text x="${p.x + p.w / 2}" y="${top + 29.500}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="700" fill="#fff" font-family="Gill Sans,Gill Sans MT,Trebuchet MS,sans-serif">${esc(name)}</text>
       ${o.premises === 'room' ? win(p.x + 26, 56) : win(p.x + 24, p.w * 0.3) + win(p.x + p.w * 0.66, p.w * 0.27)}
       <rect x="${door}" y="${top + 56}" width="36" height="${p.h - 34}" fill="#7a3f2a"/><rect x="${door + 5}" y="${top + 62}" width="26" height="30" fill="#f6dfa7"/><circle cx="${door + 30}" cy="${top + 104}" r="2.500" fill="#f2b431"/>
-      <path d="M${door + 18} ${top + 69}v16m-8-8h16" stroke="#e4572e" stroke-width="5"/>
+      <g transform="translate(${door + 18} ${top + 77}) scale(.92)">${mark}</g>
       ${o.shut ? `<g transform="rotate(-9 ${door + 18} ${top + 100})"><rect x="${door - 22}" y="${top + 90}" width="80" height="19" fill="#fff" stroke="#a62f0e" stroke-width="3"/><text x="${door + 18}" y="${top + 104}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#a62f0e">${o.shut}</text></g>` : ''}
       ${o.unpaid ? `<g transform="rotate(-6 ${door + 18} ${top + 108})"><rect x="${door + 1}" y="${top + 98}" width="34" height="22" fill="#ff7fb0"/><path d="M${door + 6} ${top + 105}h24m-24 7h17" stroke="#5a1230" stroke-width="3"/></g>` : ''}
     </g>`}

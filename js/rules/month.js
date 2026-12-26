@@ -56,7 +56,7 @@ CT.rules.month = {
     if (short) news.push(`You ran out of basic supplies and paid double for ${short}.`);
     const expired = stock.expire(state), staffThisMonth = state.staff.map(p => ({ ...p }));
     news.push(...units.news, ...expired.news, ...CT.rules.equipment.close(state, ch.maintenance, use), ...team.close(state, ch, use), ...law.close(state));
-    news.push(...CT.rules.local.close(state, ch, satisfaction));
+    news.push(...CT.rules.local.close(state, ch, satisfaction), ...CT.rules.identity.close(state, ch, satisfaction, share));
     const operating = -f.RUNNING.reduce((t, cat) => t + sum(cat), 0);
     const interest = -sum('interest') - sum('late');
     team.recordSharing({ sharing: state.sharing, staff: staffThisMonth }, income - operating - sum('sharing') - (state.regime === 'general' ? interest : 0));
@@ -120,6 +120,7 @@ CT.rules.month = {
     CT.rules.students.open(state);
     CT.rules.politics.open(state);
     CT.rules.local.open(state);
+    if (state.month === CT.data.focus.from && !state.focus) state.notices.push('People are starting to talk about you. In Growth you can now choose what you want to be known for.');
     if (state.month % 12 === 0) CT.rules.team.closeYear(state);
     if (state.history[state.history.length - 1].result.ill) state.notices.push('You collapsed from exhaustion. Your own doctor has ordered two weeks of rest, so the clinic is closed for half of this month.');
     if (state.month % 12 === 0) state.notices.push('New year: rent, bills and the usual local consult fee all rose about 4%. Your own fee did not.');

@@ -32,9 +32,9 @@ CT.app = {
     const u = CT.ui, points = CT.rules.skills.points(s), papers = s.phase === 'over' ? 0 : CT.rules.law.missing(s).length, town = CT.rules.state.town(s), last = s.history[s.history.length - 1];
     const stat = (label, value, bar, bad) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd>${value}</dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
     const tab = (id, label) => `<button type="button" data-act="view" data-view="${id}" ${this.view === id ? 'aria-current="page"' : ''}>${label}</button>`;
-    return `<header class="top"><div class="bar"><div class="who"><h1>${u.esc(s.config.clinic)}</h1><p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div>
+    return `<header class="top" style="--brand:${CT.rules.identity.look(s.config).base}"><div class="bar"><div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div></div>
       <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('growth', 'Growth')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('politics', 'Politics')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and load</button></nav></div>
-      ${CT.screens.scene({ name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.map(p => p.role) })}
+      ${CT.screens.scene({ look: s.config, name: s.config.clinic, type: town.type, town: town.name, premises: s.premises, tier: s.tier, building: !!s.project, month: s.month, patients: last ? +last.result.seen || 0 : 0, unpaid: s.negativeMonths > 0, shut: s.law.closed || s.ended && s.ended.type === 'shutdown' ? CT.rules.law.data(s).seal : '', staff: s.staff.map(p => p.role) })}
       <div class="sarape"></div>
       <dl class="stats">${stat('Month', CT.monthName(s.month))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0)}${stat('Reputation', u.num(s.reputation), s.reputation)}${stat('Your energy', u.num(s.energy), s.energy, s.energy < 40)}${stat('Regular patients', u.num(s.panel))}</dl>
       ${CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and load to keep a copy of your run.</p>'}</header>`;
@@ -47,7 +47,7 @@ CT.app = {
     if (top) this.toTop();
   },
   toTop() { const el = document.querySelector('.stats'); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY); else scrollTo(0, 0); },
-  begin(state) { this.state = state; this.view = 'month'; CT.screens.play.more = null; this.changed(); scrollTo(0, 0); },
+  begin(state) { this.state = state; this.view = 'month'; CT.screens.play.more = null; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
 
   input(el) {
     if (!this.state) return CT.screens.start.input(el);
@@ -64,6 +64,7 @@ CT.app = {
   submit(form) {
     if (form.id === 'start-form') CT.screens.start.submit();
     else if (form.id === 'plan-form') CT.screens.play.submit(this.state);
+    else if (form.id === 'look-form') CT.screens.look.submit(this.state);
     else if (form.id === 'paste-form') this.load(document.getElementById('paste').value);
     else if (form.dataset.raise) CT.screens.team.submit(this.state, form);
     else if (form.classList.contains('money-form')) CT.screens.finances.submit(this.state, form);

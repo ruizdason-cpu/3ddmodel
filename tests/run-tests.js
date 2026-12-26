@@ -644,6 +644,25 @@ test('someone on leave is paid by the IMSS, cannot be dismissed, and comes back'
   s.cash = s.opening.cash = 5e5; let n = 0; while (s.month < 12 && n++ < 9) { skip(s); s.cash = s.opening.cash = 5e5; M.run(s); M.next(s); } assert(!p.gone && p.away === 0 && s.staff.includes(p), 'back');
 });
 
+test('booking and a field of your own change demand, mood, costs and cases', () => {
+  const D = CT.rules.demand, I = CT.rules.identity, s = fresh(cfg({ town: 'saltillo' }), 3); s.panel = 300;
+  const at = b => { const ch = { ...s.choices, booking: b }; return [D.wanted(s, ch).newcomers, D.satisfaction(s, ch, 0.7), D.capacity(s, ch), D.energyChange(s, ch, 0.7), F.knownCosts(s, ch).reduce((t, i) => t + i.amount, 0)]; };
+  const base = at('mixed'), walk = at('walkin'), book = at('appointments'), text = at('messages');
+  assert(walk[0] > base[0] && walk[1] < base[1] && book[1] > base[1] && book[2] < base[2] && text[3] < base[3] && text[4] > base[4]);
+  team(s, 'receptionist'); assert(at('appointments')[2] > at('mixed')[2] && at('messages')[3] - at('mixed')[3] > -1.6, 'a receptionist solves the drawback');
+  assert(!I.setFocus(s, 'family'), 'not in the first months'); s.month = 5;
+  const groups = new Set(CT.data.cases.map(c => c.group));
+  for (const [id, k] of Object.entries(CT.data.focus.kinds)) { s.focus = null; const plain = D.wanted(s, s.choices).total; assert(I.setFocus(s, id) && k.groups.every(g => groups.has(g)), id); assert.strictEqual(Math.round(D.wanted(s, s.choices).total), Math.round(plain)); s.focus.depth = 100; assert(D.wanted(s, s.choices).total > plain, id); }
+  let n = 0; I.setFocus(s, 'chronic'); while (s.focus.depth < 100 && n < 60) { I.close(s, s.choices, 70, 1); n++; } assert(n > 12 && n < 30, 'months to make a name: ' + n);
+});
+
+test('the look can be changed, and only paint costs money', () => {
+  const I = CT.rules.identity, s = fresh(cfg({ paint: 'pecan', emblem: 'sun', motto: 'First, listen' }), 3), cash = s.cash;
+  assert(s.config.paint === 'pecan' && !S.problem(s)); assert(I.restyle(s, { paint: 'pecan', emblem: 'heart', motto: 'Hi' }) && s.cash === cash);
+  assert(I.restyle(s, { paint: 'pink', emblem: 'heart', motto: 'Hi' }) && s.cash < cash); s.cash = 5; assert(!I.restyle(s, { paint: 'coal', emblem: 'heart', motto: '' }) && !I.restyle(s, { paint: 'x', emblem: 'heart' }));
+  const old = JSON.parse(JSON.stringify(s)); delete old.config.paint; delete old.choices.booking; delete old.focus; const back = CT.save.parse(JSON.stringify(old)); assert(back.state && back.state.config.paint === 'indigo', back.error);
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

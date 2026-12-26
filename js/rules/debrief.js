@@ -123,6 +123,7 @@ CT.rules.debrief = {
     const papers = -b.ledger.filter(l => l.cat === 'permits').reduce((t, l) => t + l.amount, 0);
     if (papers) out.push(`spent ${CT.money(papers)} on permits`);
     if (y.stance && y.stance !== 'usual' && x.stance !== y.stance) out.push('changed how you answered the situation in town');
+    if (y.booking && y.booking !== x.booking) out.push(`changed how patients book, to ${CT.rules.identity.booking(x).name.toLowerCase()}`);
     if (y.answer && x.answer !== y.answer) out.push(y.answer === 'ignore' ? 'stopped answering your competitor' : 'answered your competitor');
     if (x.week && x.week !== y.week) out.push(`changed your week to ${CT.data.week[y.week].name.toLowerCase()}`);
     const un = a.result.units ? a.result.units.length : 0, um = b.result.units ? b.result.units.length : 0;

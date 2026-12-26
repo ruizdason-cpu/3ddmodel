@@ -7,6 +7,7 @@ CT.screens.growth = {
     const lock = open ? '' : `<p class="warn note">${s.phase === 'over' ? 'This run is over.' : `Finish this month's ${s.phase === 'event' ? 'situation' : s.phase === 'consult' ? 'visit' : 'debrief'} first. You can build and change departments when you plan.`}</p>`;
     return `<div class="wrap"><h2>Growth</h2>${lock}${this.path(s)}${s.project ? this.project(s, open) : this.next(s, open)}
       ${s.tier >= 2 ? `<section class="gap" id="units"><h2>Departments</h2>${this.units(s, open)}</section>` : ''}
+      ${CT.screens.look.focus(s, open)}${CT.screens.look.section(s, open)}
       <section class="gap"><h2>${CT.rules.state.town(s).name}</h2><p>${CT.rules.state.town(s).note}</p>${CT.ui.traits(CT.rules.state.town(s))}</section>
       <section class="gap"><h2>So far</h2>${this.story(s)}</section></div>`;
   },
@@ -102,6 +103,8 @@ CT.screens.growth = {
     if (a === 'u-open') document.getElementById('u-' + k)?.scrollIntoView({ block: 'center' });
   },
   input(s, el) {
+    if (CT.screens.look.input(s, el)) return;
+    if (el.name === 'focus') { if (s.phase === 'plan' && CT.rules.identity.setFocus(s, el.value)) { const y = scrollY; CT.app.changed(); scrollTo(0, y); document.querySelector(`[name=focus][value=${el.value}]`).focus({ preventScroll: true }); } return; }
     if (s.phase !== 'plan') return;
     const k = el.name;
     if (k === 'g-town') this.plan.town = el.value;

@@ -122,7 +122,7 @@ CT.rules.finance = {
       ...CT.rules.team.costs(state, ch),
       { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
-    items.push(...CT.rules.local.costs(state, ch));
+    items.push(...CT.rules.local.costs(state, ch), ...CT.rules.identity.costs(state, ch));
     if (state.project) items.push({ cat: 'project', label: 'New building: monthly payment', amount: CT.rules.growth.installment(state) });
     if (ch.premises !== state.premises) items.push({ cat: 'moving', label: 'Moving premises', amount: this.movingCost(state, ch.premises) });
     return items.map(i => ({ ...i, amount: Math.round(i.amount) })).filter(i => i.amount);
