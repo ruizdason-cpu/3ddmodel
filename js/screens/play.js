@@ -40,7 +40,7 @@ CT.screens.play = {
     const more = this.more, old = last && last.plan.priority && Object.hasOwn(CT.rules.debrief.priorities, last.plan.priority);
     return `<form id="plan-form" class="wrap two" novalidate><div>
       ${CT.screens.goals.render(s)}${CT.screens.local.render(s)}
-      <section><h2>Your choices for ${CT.monthName(s.month)}</h2>
+      <section id="your-choices"><h2>Your choices for ${CT.monthName(s.month)}</h2>
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
         <div class="pair">${u.segmented('days', 'Days a week', [4, 5, 6, 7].map(v => ({ value: v, label: v })), ch.days)}
         ${u.range('hours', 'Hours a day', ch.hours, 3, 12, 1, ch.hours, this.hoursHint(s))}</div>
@@ -115,7 +115,7 @@ CT.screens.play = {
       <dl class="sums">${row('Cash today', CT.money(s.cash))}${row('Regular patients', u.num(s.panel))}${recent.map(r => row('Visits in ' + CT.MONTHS[r.month % 12], u.num(r.result.seen))).join('')}</dl>
       ${this.ahead(s)}<p>${hint} ${c.seasonNote[s.month % 12]}</p>
       ${s.month === 0 ? `<p class="hint">Income is taxed under ${u.term('RESICO')}: 1% to 2.5% of everything you invoice, paid the month after. Consults are exempt from ${u.term('IVA')}.</p>` : ''}
-      <button type="button" class="link" data-act="view" data-view="finances">Borrow or repay in Finances</button>`;
+      <button type="button" class="link" data-act="view" data-view="finances" data-to="Loans">Borrow or repay in Finances</button>`;
   },
 
   act(s, a) {
@@ -160,7 +160,7 @@ CT.screens.play = {
     document.getElementById('known').innerHTML = this.known(s);
   },
   submit(s) {
-    const p = s.plan, bad = (id, text) => { document.getElementById('plan-error').textContent = text; if (id === 'premises') document.getElementById('standing').open = true; (document.getElementById(id) || document.querySelector(`[name=${id}]`)).focus(); };
+    const p = s.plan, bad = (id, text) => { const el = document.getElementById(id) || document.querySelector(`[name=${id}]`); document.getElementById('plan-error').textContent = text; if (id === 'premises') { document.getElementById('standing').open = true; CT.ui.say(text); } CT.screens.parts.reveal(el); el.focus(); };
     const place = CT.rules.growth.place(s, s.choices.premises), doctors = CT.rules.team.of(s, 'doctor').length;
     if (s.staff.length > place.people) return bad('premises', `Your team of ${s.staff.length} does not fit in those premises, which hold ${place.people}.`);
     if (doctors && s.choices.premises !== s.premises && doctors + 1 > place.rooms) return bad('premises', 'Those premises do not have enough consulting rooms for your doctors.');

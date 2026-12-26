@@ -8,9 +8,9 @@ CT.screens.growth = {
     return `<div class="wrap"><h2>Growth</h2>${lock}${this.path(s)}${s.project ? this.project(s, open) : this.next(s, open)}
       ${s.tier >= 2 ? `<section class="gap" id="units"><h2>Departments</h2>${this.units(s, open)}</section>` : ''}
       ${CT.screens.works.section(s, open)}${CT.screens.look.focus(s, open)}${CT.screens.look.section(s, open)}
-      <section class="gap"><h2>${CT.rules.state.town(s).name}</h2><p>${CT.rules.state.town(s).note}</p>${CT.ui.traits(CT.rules.state.town(s))}</section>
+      <section class="gap" id="here"><h2>${CT.rules.state.town(s).name}</h2><p>${CT.rules.state.town(s).note}</p>${CT.ui.traits(CT.rules.state.town(s))}</section>
       ${CT.screens.goals.shelf(s)}
-      <section class="gap"><h2>So far</h2>${this.story(s)}</section></div>`;
+      <section class="gap" id="so-far"><h2>So far</h2>${this.story(s)}</section></div>`;
   },
 
   // The five steps, from the first room to the hospital.

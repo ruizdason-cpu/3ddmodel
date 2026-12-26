@@ -18,6 +18,7 @@ CT.screens.guide = {
     if (a === 'h-go') {
       const t = document.querySelector(this.at[el.dataset.at]);
       if (!t) return;
+      CT.screens.parts.reveal(t);
       if (t.id === 'standing' && !t.open) { t.open = true; CT.screens.play.more = true; }
       t.scrollIntoView({ block: 'center', behavior: CT.screens.motion.on() ? 'smooth' : 'auto' });
       const f = t.matches('input, button') ? t : t.querySelector('input, button, summary'); if (f) f.focus({ preventScroll: true });

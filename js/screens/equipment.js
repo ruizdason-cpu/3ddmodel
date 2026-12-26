@@ -14,8 +14,8 @@ CT.screens.equipment = {
     const last = s.history[s.history.length - 1];
     return `<div class="wrap"><h2>Equipment and supplies</h2>${lock}${last ? `<p>You saw ${u.num(last.result.seen)} patients last month. Use that to work out how fast each purchase would pay for itself.</p>` : ''}
       ${own || '<p class="error">You have no equipment.</p>'}
-      <section class="gap"><h2>On the shelf</h2><div class="scroll"><table><thead><tr><th scope="col">Supply</th><th scope="col">In stock</th><th scope="col">Can be used</th></tr></thead><tbody>${stock}</tbody></table></div><p class="hint">You order supplies on the This month screen. The oldest are used first.</p></section>
-      <section><h2>For sale</h2><div class="people">${shop}</div></section></div>`;
+      <section class="gap" id="shelf"><h2>On the shelf</h2><div class="scroll"><table><thead><tr><th scope="col">Supply</th><th scope="col">In stock</th><th scope="col">Can be used</th></tr></thead><tbody>${stock}</tbody></table></div><p class="hint">You order supplies on the This month screen. The oldest are used first.</p></section>
+      <section id="for-sale"><h2>For sale</h2><div class="people">${shop}</div></section></div>`;
   },
   act(s, a, el) {
     const Q = CT.rules.equipment, id = +el.dataset.id, e = s.equipment.find(x => x.id === id);

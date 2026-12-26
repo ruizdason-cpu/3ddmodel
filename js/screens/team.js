@@ -14,7 +14,7 @@ CT.screens.team = {
       ${s.staff.map(p => this.person(s, p, open)).join('')}
       ${s.staff.length ? `<section class="gap"><h2>Sick pay</h2>${u.segmented('sickPay', 'When someone is ill, you pay', Object.entries(d.sickPay).map(([id, x]) => ({ value: id, label: x.name })), s.choices.sickPay, d.sickPay[s.choices.sickPay].blurb)}</section>` : ''}
       ${this.students(s, open)}
-      <h2 class="gap">Looking for work in ${CT.MONTHS[s.month % 12]}</h2>
+      <h2 class="gap" id="hiring">Looking for work in ${CT.MONTHS[s.month % 12]}</h2>
       <p>Salaries are before contributions. New people next month. Checking references takes a little of your energy, and shows how reliable someone is.</p>
       ${s.candidates.length ? `<div class="people">${s.candidates.map(c => this.candidate(s, c, open)).join('')}</div>` : '<p>Nobody suitable is looking this month.</p>'}
       <details class="about"><summary>What each role does</summary><dl class="roles">${Object.values(d.roles).map(r => `<div><dt>${r.name}</dt><dd>${r.blurb}</dd></div>`).join('')}</dl></details></div>`;
@@ -49,8 +49,8 @@ CT.screens.team = {
   // Medical students: the agreement with the school, how many, and how you teach.
   students(s, open) {
     const u = CT.ui, N = CT.rules.students, X = CT.data.teaching, max = N.max(s), why = N.blocked(s);
-    if (s.school === null) return `<section class="gap"><h2>Medical students</h2><p>The state medical school looks for clinics where fourth-year students can learn. Teaching takes time. It also builds your reputation, and some of them come back as doctors.</p>${why ? `<p class="hint">${why}</p>` : open ? '<button type="button" class="plain" data-act="s-sign">Sign an agreement with the school</button>' : ''}</section>`;
-    return `<section class="gap"><h2>Medical students</h2>${s.students.length ? `<div class="people">${s.students.map(x => `<article class="cand"><h3>${u.esc(x.name)}</h3><p>With you until the end of ${CT.MONTHS[x.until % 12]}.</p>${this.meter('Learned', x.learned)}</article>`).join('')}</div>` : `<p>${s.choices.students ? 'The next group arrives next month.' : 'You are not taking students at the moment.'}</p>`}
+    if (s.school === null) return `<section class="gap" id="pupils"><h2>Medical students</h2><p>The state medical school looks for clinics where fourth-year students can learn. Teaching takes time. It also builds your reputation, and some of them come back as doctors.</p>${why ? `<p class="hint">${why}</p>` : open ? '<button type="button" class="plain" data-act="s-sign">Sign an agreement with the school</button>' : ''}</section>`;
+    return `<section class="gap" id="pupils"><h2>Medical students</h2>${s.students.length ? `<div class="people">${s.students.map(x => `<article class="cand"><h3>${u.esc(x.name)}</h3><p>With you until the end of ${CT.MONTHS[x.until % 12]}.</p>${this.meter('Learned', x.learned)}</article>`).join('')}</div>` : `<p>${s.choices.students ? 'The next group arrives next month.' : 'You are not taking students at the moment.'}</p>`}
       ${open ? `<div class="pair gap-s">${u.segmented('teach', 'How you teach', Object.entries(X.styles).map(([id, x]) => ({ value: id, label: x.name })), s.choices.teach, X.styles[s.choices.teach].blurb)}
         ${u.segmented('students', 'Students in the next group', Array.from({ length: max + 1 }, (_, i) => ({ value: i, label: i || 'None' })), Math.min(max, s.choices.students), 'Each group stays four months.')}</div>${s.students.length ? '' : '<button type="button" class="link" data-act="s-end">End the agreement</button>'}` : ''}
       ${s.taught ? `<p class="hint">${u.num(s.taught)} ${s.taught === 1 ? 'student has' : 'students have'} finished a rotation with you${s.alumni.length ? `, and ${s.alumni.length} ${s.alumni.length === 1 ? 'is' : 'are'} still studying` : ''}.</p>` : ''}</section>`;

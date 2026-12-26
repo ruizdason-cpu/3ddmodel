@@ -22,15 +22,15 @@ CT.screens.consult = {
       <section class="patient"><h2>${t(c.title)}</h2><p><b>${u.esc(p.name)}</b>, ${u.num(p.age)} ${p.age === 1 ? 'year' : 'years'} old</p><blockquote><p>“${t(c.says)}”</p></blockquote>
         <p class="hint">You will not have time for everything. Choose what helps you decide.</p></section>
       <div class="clock" id="clock">${this.clock(s)}</div>
-      <section><h3>Interview</h3>${talk(p.asked, 'c-ask', R.questions(p), D.questions, k => `“${t(R.answer(p, k))}”`)}</section>
-      <section><h3>Examine</h3>${talk(p.examined, 'c-exam', Object.keys(D.exams), D.exams, k => t(R.finding(p, k)))}</section>
+      <section id="v-interview"><h3>Interview</h3>${talk(p.asked, 'c-ask', R.questions(p), D.questions, k => `“${t(R.answer(p, k))}”`)}</section>
+      <section id="v-examine"><h3>Examine</h3>${talk(p.examined, 'c-exam', Object.keys(D.exams), D.exams, k => t(R.finding(p, k)))}</section>
       ${p.examined.includes('vitals') && CT.rules.skills.sum(s, 'redflags') ? `<p class="warn ${c.need >= 2 ? 'warning' : 'note'}">${c.need >= 2 ? '<b>Red flags:</b> this patient needs a hospital today.' : '<b>Red flags:</b> nothing here needs a hospital today.'}</p>` : ''}
-      <section><h3>Order tests</h3><p>The patient pays for each one. Tests at an outside laboratory take hours or days.</p>${talk(p.tested, 'c-test', R.tests(p), D.tests, k => t(R.result(p, k)))}</section>
-      <section><h3>Diagnosis</h3><fieldset class="field"><legend>Your working diagnosis</legend>${chips('c-dx', 'radio', dx, [p.dx])}</fieldset>
+      <section id="v-tests"><h3>Order tests</h3><p>The patient pays for each one. Tests at an outside laboratory take hours or days.</p>${talk(p.tested, 'c-test', R.tests(p), D.tests, k => t(R.result(p, k)))}</section>
+      <section id="v-diagnosis"><h3>Diagnosis</h3><fieldset class="field"><legend>Your working diagnosis</legend>${chips('c-dx', 'radio', dx, [p.dx])}</fieldset>
         <fieldset class="field"><legend>What else must you keep in mind? Up to two</legend>${chips('c-alts', 'checkbox', dx, p.alts)}</fieldset></section>
-      <section><h3>Treatment</h3><p>Choose only what this patient needs. It can be nothing.</p>${groups.map(g => `<fieldset class="field drugs"><legend>${g}</legend>${chips('c-drugs', 'checkbox', Object.entries(D.drugs).filter(e => e[1].group === g).map(([k, d]) => [k, d.label]), p.drugs)}</fieldset>`).join('')}
+      <section id="v-treatment"><h3>Treatment</h3><p>Choose only what this patient needs. It can be nothing.</p>${groups.map(g => `<fieldset class="field drugs"><legend>${g}</legend>${chips('c-drugs', 'checkbox', Object.entries(D.drugs).filter(e => e[1].group === g).map(([k, d]) => [k, d.label]), p.drugs)}</fieldset>`).join('')}
         <fieldset class="field"><legend>Before they leave</legend>${Object.entries(D.advice).map(([k, a]) => `<label class="check"><input type="checkbox" name="c-advice" value="${k}" ${p.advice.includes(k) ? 'checked' : ''}><span>${u.terms(a.label)} <small>${a.minutes} min</small></span></label>`).join('')}</fieldset></section>
-      <section>${u.cards('c-place', 'Where does the patient go next?', Object.entries(D.places).map(([k, x]) => ({ value: k, label: x.label, text: x.text })), p.place)}
+      <section id="v-finish">${u.cards('c-place', 'Where does the patient go next?', Object.entries(D.places).map(([k, x]) => ({ value: k, label: x.label, text: x.text })), p.place)}
         <p id="c-error" class="error" role="alert"></p><button type="button" class="go" data-act="c-finish">Finish the visit</button></section></div>
       <aside><section class="panel"><h2>Your visit</h2><div id="c-side">${this.side(s)}</div>
         ${doc ? p.hint ? `<blockquote><p>“${t(c.hint)}”</p><footer>${u.esc(doc.name)}</footer></blockquote>` : `<button type="button" class="plain" data-act="c-hint">Ask ${u.esc(doc.name)} for advice (3 min)</button>` : ''}

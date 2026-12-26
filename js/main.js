@@ -32,7 +32,9 @@ CT.app = {
     root.querySelector('.top').style.setProperty('--brand', h.brand);
     put('.top > .bar', h.bar); put('.stats', h.stats); put('.nosave-box', h.note);
     if (this.drawn !== scene) { put('.picture', scene); this.drawn = scene; }
+    root.querySelector('main').classList.remove('enter');   // only a new screen fades in, not every small change
     put('main', body);
+    S.parts.mount(s, this.view);
     CT.screens.motion.count(s);
     document.title = `${s.config.clinic}, ${CT.monthName(s.month)}`;
     S.cashChart.mount(s);
@@ -42,10 +44,11 @@ CT.app = {
   header(s) {
     const u = CT.ui, points = CT.rules.skills.points(s), papers = s.phase === 'over' ? 0 : CT.rules.law.missing(s).length, town = CT.rules.state.town(s);
     const stat = (label, value, bar, bad, key) => `<div class="${bad ? 'bad' : ''}"><dt>${label}</dt><dd><span ${key ? `data-stat="${key}"` : ''}>${value}</span></dd>${bar === undefined ? '' : `<i class="meter"><i style="width:${CT.clamp(+bar || 0, 0, 100)}%"></i></i>`}</div>`;
+    const two = (wide, phone) => `<span class="wide">${wide}</span><span class="phone">${phone}</span>`;
     const tab = (id, label) => `<button type="button" data-act="view" data-view="${id}" ${this.view === id ? 'aria-current="page"' : ''}>${label}</button>`;
     return { brand: CT.rules.identity.look(s.config).base, bar: `<div class="who">${CT.screens.look.badge(s.config)}<div><h1>${u.esc(s.config.clinic)}</h1>${s.config.motto ? `<p class="motto">${u.esc(s.config.motto)}</p>` : ''}<p>Dr. ${u.esc(s.config.player)}, level ${CT.rules.growth.level(s)}. ${CT.rules.growth.name(s)} in ${town.name}</p></div></div>
       <nav>${tab('month', s.phase === 'over' ? 'Report' : 'This month')}${tab('growth', 'Growth')}${tab('team', 'Team')}${tab('equipment', 'Equipment')}${tab('permits', `Permits${papers ? ` <span class="count">${papers}<span class="sr"> missing</span></span>` : ''}`)}${tab('skills', `Skills${points ? ` <span class="count">${points}<span class="sr"> points to spend</span></span>` : ''}`)}${tab('finances', 'Finances')}${tab('politics', 'Politics')}${tab('logbook', 'Logbook')}<button type="button" data-act="menu">Save and settings</button></nav>`,
-      stats: `${stat('Month', CT.monthName(s.month))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0, 'cash')}${stat('Reputation', u.num(s.reputation), s.reputation, false, 'reputation')}${stat('Your energy', u.num(s.energy), s.energy, s.energy < 40, 'energy').replace('<div class="', `<div class="you `).replace('<dt>', CT.screens.look.me(s.config, s.energy) + '<dt>')}${stat('Regular patients', u.num(s.panel), undefined, false, 'panel')}`,
+      stats: `${stat('Month', two(CT.monthName(s.month), CT.shortMonth(s.month)))}${stat('Cash', CT.money(s.cash), undefined, s.cash < 0, 'cash')}${stat('Reputation', u.num(s.reputation), s.reputation, false, 'reputation')}${stat(two('Your energy', 'Energy'), u.num(s.energy), s.energy, s.energy < 40, 'energy').replace('<div class="', `<div class="you `).replace('<dt>', CT.screens.look.me(s.config, s.energy) + '<dt>')}${stat(two('Regular patients', 'Regulars'), u.num(s.panel), undefined, false, 'panel')}`,
       note: CT.save.ok ? '' : '<p class="nosave">Autosave is not working in this browser. Use Save and settings to keep a copy of your run.</p>' };
   },
   scene(s) {
@@ -59,9 +62,9 @@ CT.app = {
     this.render();
     if (top) { this.toTop(); CT.screens.motion.enter(document.querySelector('main')); }
   },
-// To the top of the new screen. On a tall window the picture stays in view.
-  toTop() { const el = document.querySelector(innerHeight >= 800 && innerWidth > 860 ? '.picture' : '.stats'); scrollTo(0, el ? el.getBoundingClientRect().top + scrollY : 0); },
-  begin(state) { this.state = state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.play.more = false; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
+// To the top of the new screen. On a tall window the picture stays in view. On a phone the tabs are always in view, so leave room for them.
+  toTop() { const el = document.querySelector(innerHeight >= 800 && innerWidth > 860 ? '.picture' : '.stats'), nav = innerWidth > 860 ? 0 : document.querySelector('nav')?.offsetHeight || 0; scrollTo(0, el ? el.getBoundingClientRect().top + scrollY - nav : 0); },
+  begin(state) { this.state = state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.play.more = false; CT.screens.parts.chosen = {}; CT.screens.look.draft = null; this.changed(); scrollTo(0, 0); },
 
   input(el) {
     if (!this.state) return CT.screens.start.input(el);
@@ -88,7 +91,8 @@ CT.app = {
   act(el) {
     const s = this.state, a = el.dataset.act;
     if (a === 'term') return CT.ui.showTerm(el);
-    if (a === 'view') { this.view = el.dataset.view; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
+    if (a === 'part') return CT.screens.parts.go(el.dataset.to);
+    if (a === 'view') { this.view = el.dataset.view; if (el.dataset.to) CT.screens.parts.chosen[this.view] = el.dataset.to; this.render(); this.toTop(); return CT.screens.motion.enter(document.querySelector('main')); }
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a.startsWith('c-')) return CT.screens.consult.act(s, a, el);
     if (a.startsWith('h-')) return CT.screens.guide.act(s, a, el);
@@ -134,7 +138,7 @@ CT.app = {
     const r = CT.save.parse(text);
     if (r.error) return this.menu(r.error);
     const before = this.state, view = this.view;
-    this.state = r.state; this.view = 'month'; CT.screens.motion.shown = null;
+    this.state = r.state; this.view = 'month'; CT.screens.motion.shown = null; CT.screens.parts.chosen = {};
     // Draw every screen once: a save that breaks one of them is rejected.
     try { for (const v of ['finances', 'logbook', 'team', 'equipment', 'skills', 'permits', 'growth', 'politics', 'month']) { this.view = v; this.render(); } } catch (e) {
       this.state = before; this.view = view; this.render();

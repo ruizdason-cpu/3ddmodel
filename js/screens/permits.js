@@ -9,11 +9,11 @@ CT.screens.permits = {
     return `<div class="wrap"><h2>Permits</h2>${lock}${this.closure(s, open)}
       ${todo.length ? `<p>${W.missing(s).length ? `${W.missing(s).length} ${W.missing(s).length === 1 ? 'thing is' : 'things are'} missing. ` : ''}Inspectors come about once a year, and sooner after a complaint. What they find depends on this list.</p>` : '<p>Your folder is complete. Inspectors come about once a year, and sooner after a complaint.</p>'}
       ${open && list.length > 1 ? `<div class="row"><button type="button" class="go" data-act="p-all">File all ${list.length} for ${total ? CT.money(total) : 'free'}</button></div>` : ''}
-      ${todo.length ? `<section><h3>To do</h3>${todo.map(i => this.item(s, i, open)).join('')}</section>` : ''}
-      <section class="gap"><h3>Every month</h3>${W.practices(s).map(p => this.practice(s, p, open)).join('')}</section>
-      <section class="gap"><h3>Where you stand</h3><div class="stand">${Object.entries(d.agencies).map(([k, a]) => this.agency(s, k, a)).join('')}
+      ${todo.length ? `<section id="to-file"><h3>To do</h3>${todo.map(i => this.item(s, i, open)).join('')}</section>` : ''}
+      <section class="gap" id="monthly"><h3>Every month</h3>${W.practices(s).map(p => this.practice(s, p, open)).join('')}</section>
+      <section class="gap" id="standings"><h3>Where you stand</h3><div class="stand">${Object.entries(d.agencies).map(([k, a]) => this.agency(s, k, a)).join('')}
         <div><h4>Your license</h4><p lang="${d.lang || 'es'}">${d.license.name}</p>${CT.screens.team.meter('Risk', L.conduct, L.conduct >= W.CONDUCT.warning)}<p class="hint">False documents, bribes and working while suspended raise it. At 100 you can no longer practice.</p></div></div></section>
-      ${done.length ? `<section class="gap"><h3>In your folder</h3>${done.map(i => this.item(s, i, open)).join('')}</section>` : ''}</div>`;
+      ${done.length ? `<section class="gap" id="folder"><h3>In your folder</h3>${done.map(i => this.item(s, i, open)).join('')}</section>` : ''}</div>`;
   },
 
   closure(s, open) {

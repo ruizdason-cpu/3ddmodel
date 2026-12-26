@@ -25,6 +25,11 @@ Choices made while improving the game without asking, what was tested, and what 
 6. Eight more patients (35 in total): stroke, pulmonary embolism, panic attack, heart failure, hyperthyroidism, measles, kidney stone and urethritis.
 7. Typing and sliders no longer write the whole save each time.
 
+**Phone layout**
+1. The tabs stay at the top of the screen while you scroll, and the numbers take one line.
+2. Long screens are split into short parts, such as News, Patient, Money, Choices, Supplies and Plan, with a row of buttons and a "Next" button. Only one part is open at a time. The list of parts is in `js/screens/parts.js`.
+3. This applies up to 860 pixels wide. Computers still show everything together.
+
 ## Choices
 
 - **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.
