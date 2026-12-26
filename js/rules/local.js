@@ -46,7 +46,7 @@ CT.rules.local = {
     if (r) {
       const a = this.answer(state, ch), grow = 3.5 - (satisfaction - 55) / 11;
       r.power = CT.clamp(r.power + grow + (a.push ? a.push(state, r) : 0) + CT.rules.random.spread(state) * 3, 0, 100);
-      if (r.power < 8 && state.month - r.since > 2) { out.push(`${r.name} has closed. Its patients are looking for a doctor.`); this.mark(state, r); state.rival = null; state.panel *= 1.05; state.rivalNext = state.month + 10 + Math.floor(CT.rules.random.next(state) * 14); }
+      if (r.power < 8 && state.month - r.since > 2) { out.push(`${r.name} has closed. Its patients are looking for a doctor.`); this.mark(state, r); state.rival = null; state.outlasted++; state.panel *= 1.05; state.rivalNext = state.month + 10 + Math.floor(CT.rules.random.next(state) * 14); }
     }
     return out;
   },

@@ -38,7 +38,7 @@ CT.screens.play = {
     const last = s.history[s.history.length - 1];
     const more = this.more === null ? s.month === 0 : this.more, old = last && last.plan.priority && Object.hasOwn(CT.rules.debrief.priorities, last.plan.priority);
     return `<form id="plan-form" class="wrap two" novalidate><div>
-      ${CT.screens.local.render(s)}
+      ${CT.screens.goals.render(s)}${CT.screens.local.render(s)}
       <section><h2>Your choices for ${CT.monthName(s.month)}</h2>
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
         <div class="pair">${u.segmented('days', 'Days a week', [4, 5, 6, 7].map(v => ({ value: v, label: v })), ch.days)}
@@ -145,6 +145,7 @@ CT.screens.play = {
       return;
     }
     if (k === 'delegate') { ch.delegate = el.checked; document.getElementById('supplies').innerHTML = this.supplies(s); document.getElementById('known').innerHTML = this.known(s); document.querySelector('[name=delegate]').focus(); return; }
+    if (k === 'aim') { CT.rules.goals.choose(s, el.value); return; }
     if (!(k in ch)) return;
     if (k === 'stance' || k === 'answer') { ch[k] = el.value; CT.screens.local.input(s, k); document.getElementById('hours-hint').textContent = this.hoursHint(s); document.getElementById('known').innerHTML = this.known(s); return; }
     ch[k] = ['premises', 'insurance', 'maintenance', 'week', 'booking'].includes(k) ? el.value : +el.value;

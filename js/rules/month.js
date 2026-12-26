@@ -102,6 +102,7 @@ CT.rules.month = {
     record.xp = CT.rules.skills.forMonth(record);
     record.xp.forEach(x => CT.rules.skills.earn(state, x.n));
     if (state.consult) record.xp.push({ label: state.consult.how === 'seen' ? 'A visit you did yourself' : 'A simulated visit', n: state.consult.review.xp });
+    if (!state.ended) CT.rules.goals.close(state, record);
     state.phase = 'debrief';
   },
 

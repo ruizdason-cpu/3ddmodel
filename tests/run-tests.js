@@ -622,7 +622,7 @@ test('a rival takes patients, reacts to answers, and can close', () => {
   const dear = { ...s.choices, fee: s.choices.fee * 1.3 }; assert(L.pull(s, dear).new > L.pull(s, s.choices).new, 'a discount clinic hurts expensive doctors more');
   assert(!L.answers(s).some(a => a.id === 'friends'), 'a discount clinic does not cooperate');
   s.choices.answer = 'price'; assert(Math.abs(D.charged(s, s.choices) - s.choices.fee * 0.92) < 0.01);
-  s.reputation = 90; for (let i = 0; i < 30 && s.rival; i++) { s.month++; L.close(s, s.choices, 90); } assert(!s.rival && s.rivalNext > s.month, 'a good clinic outlasts a rival');
+  s.reputation = 90; for (let i = 0; i < 30 && s.rival; i++) { s.month++; L.close(s, s.choices, 90); } assert(!s.rival && s.outlasted === 1 && s.rivalNext > s.month, 'a good clinic outlasts a rival');
 });
 
 test('every member of the team has a character that changes the numbers', () => {
@@ -661,6 +661,22 @@ test('the look can be changed, and only paint costs money', () => {
   assert(s.config.paint === 'pecan' && !S.problem(s)); assert(I.restyle(s, { paint: 'pecan', emblem: 'heart', motto: 'Hi' }) && s.cash === cash);
   assert(I.restyle(s, { paint: 'pink', emblem: 'heart', motto: 'Hi' }) && s.cash < cash); s.cash = 5; assert(!I.restyle(s, { paint: 'coal', emblem: 'heart', motto: '' }) && !I.restyle(s, { paint: 'x', emblem: 'heart' }));
   const old = JSON.parse(JSON.stringify(s)); delete old.config.paint; delete old.choices.booking; delete old.focus; const back = CT.save.parse(JSON.stringify(old)); assert(back.state && back.state.config.paint === 'indigo', back.error);
+});
+
+test('goals of the year: offered, fixed, judged and rewarded', () => {
+  const G = CT.rules.goals, s = fresh(cfg({ town: 'saltillo' }), 3); assert(!G.open(s), 'not in the first month'); s.month = 1; s.history = [];
+  const rows = Object.keys(CT.data.goals.kinds); team(s, 'nurse'); team(s, 'nurse');
+  for (const id of rows) { const n = G.target(s, id); assert(Number.isFinite(n) && n >= 0, id + n); s.aim = { id, since: 1, target: n, quit: 0 }; const p = G.progress(s); assert(Number.isFinite(p.now) && p.share >= 0 && p.share <= 1, id); assert(!S.problem(s), S.problem(s)); } s.aim = null;
+  const list = G.offer(s); assert(list.length === 4 && G.choose(s, list[0]) && G.choose(s, 'none') && s.aim === null && G.choose(s, list[1]) && !G.choose(s, 'x'));
+  s.month = 2; assert(!G.choose(s, list[0]), 'fixed after the first month');
+  const r = CT.data.goals.kinds; s.aim = { id: 'regulars', since: 1, target: 100, quit: 0 }; s.panel = 150; s.month = 11; const rep = s.reputation, rec = { month: 11, news: [], xp: [], review: { visits: {}, cash: {} }, result: { seen: 0, clinicResult: 0, free: 0 }, ledger: [], closing: { cash: 1 } };
+  G.close(s, rec); assert(s.aims[0].ok && s.aim === null && s.reputation > rep && rec.xp.length >= 1 && s.awards.some(a => a.id === 'goal'));
+  const again = { ...rec, news: [], xp: [] }; G.close(s, again); assert(again.awards.length === 0, 'awards come once');
+});
+
+test('awards can be won in ordinary play', () => {
+  const s = S.create(cfg({ town: 'saltillo', savings: 160000 }), 5); s.panel = 250; for (let i = 0; i < 120 && s.month < 14 && s.phase !== 'over'; i++) { s.cash = Math.max(s.cash, 80000); step(s); }
+  assert(s.awards.length >= 3, 'awards: ' + s.awards.length); assert(new Set(s.awards.map(a => a.id)).size === s.awards.length); assert(!S.problem(s), S.problem(s));
 });
 
 let failed = 0;
