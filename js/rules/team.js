@@ -14,7 +14,7 @@ CT.rules.team = {
   },
   social(state, salary) {
     const s = CT.data.staff.social, k = state.priceIndex;
-    return Math.round(s.fixed * k + salary * (salary >= s.highFrom * k ? s.highShare : s.lowShare) + salary * CT.data.staff.payrollTax);
+    return Math.round((s.fixed * k + salary * (salary >= s.highFrom * k ? s.highShare : s.lowShare) + salary * CT.data.staff.payrollTax) * CT.rules.politics.factor(state, 'social'));
   },
   // Hours a week that staff cover, and the overtime inside them.
   hours(state, ch) {
@@ -64,8 +64,8 @@ CT.rules.team = {
     const s = CT.data.staff.sick, daily = p.salary / CT.data.staff.daysPerMonth, long = Math.max(0, p.sick - s.freeDays);
     return ch.sickPay === 'law' ? daily * p.sick : ch.sickPay === 'three' ? daily * long : daily * long * s.imss;
   },
-  // Share of the month someone is at work.
-  presence(ch, p) { return Math.max(0, 1 - p.sick / CT.data.staff.daysPerMonth - this.vacationNow(ch, p) / (ch.days * 4.33)); },
+  // Share of the month someone is at work. Leading a department takes a third of it.
+  presence(ch, p) { return (p.leads ? 0.65 : 1) * Math.max(0, 1 - p.sick / CT.data.staff.daysPerMonth - this.vacationNow(ch, p) / (ch.days * 4.33)); },
 
   // New anniversaries, vacations that can wait no longer, and illness. Runs as each month opens.
   open(state) {
@@ -136,7 +136,7 @@ CT.rules.team = {
   },
   // Hired doctors who have a room and a working exam set. You use the first of each.
   doctorsWorking(state, ch) {
-    const rooms = CT.data.staff.places[ch.premises].rooms, sets = state.equipment.filter(e => e.type === 'exam' && !e.broken).length;
+    const rooms = CT.rules.growth.place(state, ch.premises).rooms, sets = state.equipment.filter(e => e.type === 'exam' && !e.broken).length;
     return this.of(state, 'doctor').slice(0, Math.max(0, Math.min(rooms, sets) - 1));
   },
 
@@ -160,7 +160,7 @@ CT.rules.team = {
     return true;
   },
   room(state, role, premises) {
-    const place = CT.data.staff.places[premises || state.choices.premises];
+    const place = CT.rules.growth.place(state, premises || state.choices.premises);
     if (state.staff.length >= place.people) return `Your premises have space for ${place.people} employees.`;
     if (role === 'doctor' && this.of(state, 'doctor').length + 1 >= place.rooms) return `Your premises have ${place.rooms === 1 ? 'only one consulting room, and you use it' : `${place.rooms} consulting rooms, and all are taken`}.`;
     return '';
@@ -176,7 +176,7 @@ CT.rules.team = {
     if (salary < c.ask && CT.rules.random.next(state) > 0.55) { c.refused = true; return { ok: false, text: `${c.name} turned down your offer and took another job.` }; }
     state.candidates.splice(state.candidates.indexOf(c), 1);
     state.staff.push({ id: c.id, name: c.name, role: c.role, skill: c.skill, reliability: c.reliability, known: c.known, salary, hired: state.month,
-      morale: CT.clamp(68 + (salary / c.ask - 1) * 110, 0, 100), burnout: 5, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0 });
+      morale: CT.clamp(68 + (salary / c.ask - 1) * 110 + (c.alum ? 12 : 0), 0, 100), burnout: 5, leads: null, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0 });
     return { ok: true, text: `${c.name} starts now at ${CT.money(salary)} a month.` };
   },
 
@@ -240,7 +240,7 @@ CT.rules.team = {
       const strain = Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2;
       p.burnout = CT.clamp(p.burnout + strain * (strain > 0 ? 1 - CT.rules.skills.sum(state, 'workload') : 1), 0, 100);
       const fair = p.salary / this.market(state, p.role, p.skill) - 1;
-      const goal = 63 + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
+      const goal = 63 + CT.rules.units.week(state, ch).morale + (p.leads ? 2 : 0) + CT.rules.skills.sum(state, 'morale') + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
       p.morale = CT.clamp(p.morale + (goal - p.morale) * 0.28 + (r() - 0.5) * 6, 0, 100);
       const was = p.unhappy;
       p.unhappy = p.morale < 40 ? was + 1 : 0;

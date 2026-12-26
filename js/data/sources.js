@@ -69,6 +69,16 @@ CT.data.sources.push(
   { id: 'lfpdppp', kind: 'official', checked: '2026-12-26', title: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares (new law, DOF 20-03-2025, last reform 14-11-2025)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf',
     use: 'Privacy notices, and fines from 100 UMA.' },
   { id: 'uma', kind: 'official', checked: '2026-12-26', title: 'INEGI, UMA 2026', url: 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf', use: 'The unit for fines: $117.31 a day in 2026.' },
+  { id: 'sanitaria', kind: 'secondary', checked: '2026-12-26', title: 'Licencia sanitaria for surgery and obstetrics: Ley General de Salud art. 198, and the 2026 fee in Ley Federal de Derechos art. 195 (reported by Infobae, 22-07-2026)', url: 'https://www.infobae.com/mexico/2026/07/22/cofepris-exenta-de-pago-11-tramites-sanitarios-para-dependencias-federales-instituciones-y-profesionales-del-sector-publico/',
+    use: 'Which places need it, and a fee of about $29,900. Read in search results, not in the law itself.' },
+  { id: 'nom016', kind: 'official', checked: '2026-12-26', title: 'NOM-016-SSA3-2012, infrastructure and equipment of hospitals (DOF 08-01-2013)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5284306',
+    use: 'What a hospital building needs. In force, and under revision in 2026. Read in search results only.' },
+  { id: 'nom033', kind: 'official', checked: '2026-12-26', title: 'NOM-033-SSA-2023, clinical fields for medical students', url: 'https://platiica.economia.gob.mx/normalizacion/nom-033-ssa-2023/',
+    use: 'Students need an agreement with their school and supervision. What it asks of private clinics could not be confirmed.' },
+  { id: 'elections', kind: 'secondary', checked: '2026-12-26', title: 'Guía electoral 2027 (Expansión Política, 30-09-2026)', url: 'https://politica.expansion.mx/mexico/2026/09/30/guia-electoral-2027-fechas-y-ruta-por-estado',
+    use: 'City halls in Coahuila vote on 6 June 2027. The next governor vote is expected in 2029, and the exact date was not confirmed.' },
+  { id: 'art85', kind: 'secondary', checked: '2026-12-26', title: 'Reglamento de la Ley General de Salud en Materia de Prestación de Servicios de Atención Médica, art. 85', url: 'https://mley.mx/Reg_LGS_MPSAM/articulo/85/',
+    use: 'A hospital may not hold patients or bodies to force payment.' },
   { id: 'cpf', kind: 'official', checked: '2026-12-26', title: 'Código Penal Federal, arts. 187, 222, 228 and 250', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf',
     use: 'Breaking official seals, bribery, suspension from a profession, and practicing without a license.' }
 );
@@ -97,8 +107,14 @@ CT.data.simplified = [
   'Permits: processing times, the price of the extinguisher and signs, the waste contract, the exam area and the privacy notice are game estimates.',
   'Permits: the law asks for the aviso de funcionamiento 30 days before opening. The game lets you file it in your first months.',
   'Permits: which office registers small generators of biohazard waste in Coahuila, and what it costs, could not be confirmed. The game makes it free.',
-  'Permits: controlled prescriptions, X-rays, advertising permits, the IMSS employer registration and city sign permits are left out. A sanitary license (licencia sanitaria) is needed for surgery and arrives with the bigger clinics.',
+  'Permits: controlled prescriptions, X-rays, advertising permits, the IMSS employer registration and city sign permits are left out.',
   'Inspections: how often inspectors come, what counts as serious and how fast sanctions grow are game rules based on the Ley General de Salud. Real fines can be far higher: up to 2,000 UMA (about $234,000) for a missing aviso.',
   'Permits: Coahuila health rules and the towns\' own bylaws were not read. The game relies on federal law and Saltillo\'s fee law.',
+  'Growth: building costs, department prices and profits, and the levels each step asks for are game estimates. A real hospital costs many times more.',
+  'Growth: people who work in departments are part of the department\'s fixed cost. They have no names, and they are left out of profit sharing.',
+  'Growth: you remain the only owner and pay tax as a person. In real life a hospital would be a company, with partners, a board and other taxes.',
+  'Growth: many permits that a real hospital, pharmacy, laboratory, X-ray room or dialysis unit needs are left out. The game keeps the sanitary license and one hospital standard.',
+  'Students: rotations last four months, and students are not paid. What the clinical-field norm asks of private clinics could not be confirmed.',
+  'Politics: every party, politician and policy is invented, and so are the effects on a clinic. Only the election calendar follows real life.',
   'Your license: Mexican law allows a judge to suspend a doctor from one month to two years, and for good after a repeat offence. The game turns this into a risk from 0 to 100.'
 ];

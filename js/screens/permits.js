@@ -25,13 +25,13 @@ CT.screens.permits = {
   },
 
   item(s, i, open) {
-    const u = CT.ui, W = CT.rules.law, st = W.status(s, i), p = s.law.papers[i.id], [label, tone] = this.STATUS[st], cost = W.cost(s, i), renew = W.renewable(s, i), block = W.blockedBy(s, i);
+    const u = CT.ui, W = CT.rules.law, st = W.status(s, i), p = s.law.papers[i.id], [label, tone] = st === 'missing' && W.optional(s, i) ? ['Not needed yet', ''] : this.STATUS[st], cost = W.cost(s, i), renew = W.renewable(s, i), block = W.blockedBy(s, i);
     const when = i.kind === 'held' ? '' : st === 'filed' ? `Arrives in ${CT.MONTHS[p.ready % 12]}.` : p && p.until ? `${st === 'expired' ? 'Expired at the end of' : 'Valid until the end of'} ${CT.monthName(+p.until)}.` : '';
     const facts = [block.length ? cost ? CT.money(cost) : 'free' : '', i.months ? (i.months === 1 ? 'ready next month' : `takes ${i.months} months`) : 'ready at once', i.renew ? `renew every ${i.renew === 12 ? 'year' : i.renew === 24 ? 'two years' : i.renew === 36 ? 'three years' : i.renew + ' months'}` : '', i.place ? 'tied to this address' : ''].filter(Boolean).join(', ');
     const needsAct = i.kind !== 'held' && (!W.good(s, i) || renew);
     return `<article class="person" id="p-${i.id}" tabindex="-1"><div class="p-who"><h3>${u.esc(i.name)}</h3><p lang="${W.data(s).lang || 'es'}">${u.esc(i.term)}</p></div>
       <div><p>${u.terms(i.text)}</p></div>
-      <div class="p-act"><p><span class="tag ${tone}">${label}</span>${!W.good(s, i) && i.grave ? ' <span class="tag bad">Serious if found</span>' : ''}</p>${when ? `<p>${when}</p>` : ''}
+      <div class="p-act"><p><span class="tag ${tone}">${label}</span>${!W.good(s, i) && i.grave ? W.optional(s, i) ? ' <span class="tag">Only for surgery, births or dialysis</span>' : ' <span class="tag bad">Serious if found</span>' : ''}</p>${when ? `<p>${when}</p>` : ''}
         ${needsAct ? (open ? block.length ? `<p>First: ${block.map(b => b.name.toLowerCase()).join(' and ')}.</p>` : `<button type="button" class="plain" data-act="p-file" data-k="${i.id}">${renew || st === 'expired' ? 'Renew' : i.kind === 'paper' ? 'File' : 'Set up'}${cost ? ' for ' + CT.money(cost) : ', free'}</button>` : '') + `<p class="hint">${facts[0].toUpperCase() + facts.slice(1)}.</p>` : ''}</div></article>`;
   },
 

@@ -37,6 +37,27 @@ const bots = {
     for (const p of s.staff) { if (p.morale < 55) T.talk(s, p.id); if (p.salary < T.market(s, p.role, p.skill) * 0.97) T.raise(s, p.id, T.market(s, p.role, p.skill)); }
     order(s, 1.2);
   },
+  // Plays for the big city hospital: grows, moves, delegates and invests.
+  founder(s) {
+    const G = CT.rules.growth, U = CT.rules.units, C = s.choices, last = s.history[s.history.length - 1], use = last ? last.result.use : 0, out = last ? last.result.operating + last.result.pay : 40000, k = s.priceIndex;
+    bots.builder(s);
+    const hire = role => { const c = best(s, role); if (c && !T.room(s, role)) T.hire(s, c.id, 0); }, has = r => T.of(s, r).length;
+    if (s.tier >= 2) {
+      C.week = use > 0.9 || has('doctor') < 2 || s.units.length < 3 ? 'doctor' : has('doctor') > 3 && s.units.length > 5 ? 'director' : 'both'; C.insurance = 'broad'; C.delegate = has('administrator') > 0;
+      if (s.cash > out * 0.8) {
+        if (!has('administrator')) hire('administrator'); else if (!has('receptionist')) hire('receptionist'); else if (has('nurse') < 1 + (s.tier > 2)) hire('nurse');
+        else if (use > 0.8 && has('doctor') < G.place(s, C.premises).rooms - 1) { if (s.equipment.filter(e => e.type === 'exam' && !e.broken).length < has('doctor') + 2) Q.buy(s, 'exam'); hire('doctor'); }
+        else if (s.staff.length < (G.data(s.tier + 1)?.need.staff || 10)) hire('nurse');
+      }
+      const free = U.leaders(s).filter(p => !p.leads).sort((a, b) => b.skill - a.skill); U.yours(s).slice(s.units.length > 3 ? 1 : 2).forEach((u, i) => { if (free[i]) U.setHead(s, u.id, free[i].id); });
+      for (const i of W.items(s)) if (s.cash > 60000 * k) W.file(s, i.id);
+      if (!s.project) for (const id of Object.keys(CT.data.units).filter(id => U.canOpen(s, id)).sort((a, b) => U.forecast(s, b).net - U.forecast(s, a).net)) if (U.forecast(s, id).net > 0 && s.cash - U.openCost(s, id) > out * 0.8) { U.open(s, id); break; }
+      if (s.units.length === G.tier(s).slots && s.tier < 5) { const w = s.units.slice().sort((a, b) => U.forecast(s, a.id).net - U.forecast(s, b.id).net)[0], n = Object.keys(CT.data.units).filter(id => !U.get(s, id) && U.blocked(s, id).startsWith('All ')).map(id => ({ id, f: U.forecast(s, id).net })).sort((a, b) => b.f - a.f)[0]; if (n && n.f > U.forecast(s, w.id).net + 40000 * k && s.cash > U.openCost(s, n.id) * 1.3 + out) U.shut(s, w.id); }
+      for (const u of s.units) U.setBudget(s, u.id, u.q < 60 ? 'generous' : 'standard');
+    }
+    if (G.ready(s)) { const list = G.towns(s.tier + 1), here = CT.rules.state.town(s).id, town = s.tier === 1 && CT.rules.state.town(s).people < 30000 ? 'monclova' : s.tier === 1 || CT.rules.state.town(s).people > 200000 && list.some(t => t.id === here) ? here : 'torreon', q = G.quote(s, town, true); if (s.cash > q.own * 1.1 + out * 0.7) G.start(s, town, true); }
+    order(s, 1.2);
+  },
   // Hires two people on opening day.
   overhire(s) {
     bots.solo(s);
@@ -50,7 +71,7 @@ const bots = {
   }
 };
 // These bots simulate every visit. Add 'manual' to give them the experience of doing it themselves: node tests/balance.js normal manual
-const V = CT.rules.consult, L = CT.rules.skills, WISH = { solo: ['listening', 'word', 'stamina', 'time', 'boundaries', 'practice'], builder: ['leader', 'talent', 'numbers', 'purchasing', 'roles', 'lease'] };
+const V = CT.rules.consult, L = CT.rules.skills, WISH = { solo: ['listening', 'word', 'stamina', 'time', 'boundaries', 'practice'], builder: ['leader', 'talent', 'numbers', 'purchasing', 'roles', 'lease'], founder: ['practice', 'listening', 'leader', 'numbers', 'delegate', 'planning', 'contracts', 'stamina', 'boundaries', 'vision', 'roles'] };
 const MANUAL = process.argv.includes('manual');
 function learn(s, bot) { for (const id of [...(WISH[bot] || []), ...(WISH[bot] ? L.all().map(k => k.id) : [])]) while (L.learn(s, id)); }
 // A good student: the visit goes as well as a simulated one, and earns a visit's experience.
@@ -67,7 +88,7 @@ function play(bot, cfg, seed, months) {
 module.exports = { play, bots, order, best };
 if (require.main === module) {
   const N = 40, only = process.argv[2];
-  for (const difficulty of only ? [only] : ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots)) for (const town of ['viesca', 'cepeda', 'parras', 'monclova', 'saltillo']) {
+  for (const difficulty of only ? [only] : ['relaxed', 'normal', 'hard']) for (const bot of Object.keys(bots).filter(b => b !== 'founder')) for (const town of ['viesca', 'cepeda', 'parras', 'monclova', 'saltillo']) {
     const runs = Array.from({ length: N }, (_, i) => play(bot, { town, difficulty }, i * 7919 + 1, 48));
     const dead = runs.filter(r => r.ended && r.ended.type === 'bankruptcy'), shut = runs.filter(r => r.ended && ['shutdown', 'license'].includes(r.ended.type)), sued = runs.filter(r => r.ended && r.ended.type === 'malpractice'), med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
     const at = (k, fn) => { const a = runs.filter(r => r.history[k]).map(r => fn(r.history[k])); return a.length ? Math.round(med(a)) : '-'; };

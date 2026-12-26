@@ -46,5 +46,13 @@ CT.data.tree = [
     { id: 'calm', name: 'Calm under pressure', ranks: 1, cost: 2, effect: { calm: 0.4 }, text: 'Bad news and hard decisions cost 40% less energy.' },
     { id: 'recovery', name: 'Real rest', ranks: 1, cost: 2, effect: { recovery: 3 }, text: 'You recover 3 more energy a month.' },
     { id: 'steady', name: 'Steady hands', ranks: 1, cost: 3, effect: { steady: 1 }, text: 'Tiredness slows you down only below 20 energy, not below 40.' }
+  ] },
+  { id: 'direction', name: 'Direction', text: 'For bigger clinics: departments, buildings and the world outside.', skills: [
+    { id: 'delegate', name: 'Delegation', ranks: 3, cost: 1, effect: { heads: 3 }, text: 'Departments led by your team reach 3 more quality.' },
+    { id: 'planning', name: 'Project planning', ranks: 2, cost: 1, effect: { project: 0.05 }, text: 'New buildings and departments cost 5% less.' },
+    { id: 'teacher', name: 'Born teacher', ranks: 1, cost: 2, effect: { teaching: 0.35 }, text: 'Your students learn 35% faster, and the town hears about it.' },
+    { id: 'contracts', name: 'Firm contracts', ranks: 1, cost: 2, effect: { unitcost: 0.05 }, text: 'Departments have 5% lower fixed costs.' },
+    { id: 'publicface', name: 'Public affairs', ranks: 1, cost: 2, effect: { shield: 0.3 }, text: 'Events that hurt your reputation hurt it 30% less.' },
+    { id: 'vision', name: 'A name people know', ranks: 1, cost: 3, effect: { units: 0.06 }, text: 'Departments earn 6% more.' }
   ] }
 ];

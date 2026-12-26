@@ -26,7 +26,8 @@ CT.data.countries = {
     loans: {
       bank: { name: 'Bank loan', baseRate: 0.19, perBusinessPoint: 0.003, months: 36, max: 300000 },  // estimate, see 'smeRates'
       family: { name: 'Family loan', rate: 0, months: 24, max: 60000 },                               // estimate
-      financiera: { name: 'Quick loan (financiera)', rate: 0.52, months: 12, max: 60000 }             // estimate
+      financiera: { name: 'Quick loan (financiera)', rate: 0.52, months: 12, max: 60000 },            // estimate
+      expansion: { name: 'Expansion loan' }                                                           // estimate: set up when a building opens
     },
     lateRate: 0.04,               // estimate: monthly charge on unpaid bills
 

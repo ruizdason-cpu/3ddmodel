@@ -98,6 +98,7 @@ CT.rules.debrief = {
     return {
       law: { fines: L.fines, visits: L.visits, clean: L.clean, closed: shut.length, conduct: L.conduct, missing: state.phase === 'over' ? CT.rules.law.missing(state).map(i => i.name) : [] },
       visits: scored.length, score: scored.length ? scored.reduce((t, v) => t + v.p.review.score, 0) / scored.length : null, right: scored.filter(v => v.p.dx === CT.rules.consult.byId(v.p.id).dx).length, harmed: harmed.slice(-6),
+      tier: state.tier, taught: state.taught, units: state.units.length, milestones: state.milestones, served: sum(r => r.result.seen + (r.result.units || []).reduce((t, u) => t + u.patients, 0)),
       months: h.length, seen: sum(r => r.result.seen), income: sum(r => r.result.income), pay: sum(r => r.result.pay),
       result: sum(r => r.result.clinicResult), causes: causes.slice(0, 4), warned: warned.slice(-6),
       met: h.filter(r => r.review && r.review.priority && r.review.priority.met).length,
@@ -113,7 +114,7 @@ CT.rules.debrief = {
     if (x.pay !== y.pay) out.push(`${dir(x.pay, y.pay)} your pay to ${CT.money(y.pay)}`);
     if (x.marketing !== y.marketing) out.push(`${dir(x.marketing, y.marketing)} marketing to ${CT.money(y.marketing)}`);
     if (x.days * x.hours !== y.days * y.hours) out.push(`${dir(x.days * x.hours, y.days * y.hours)} your hours to ${y.days * y.hours} a week`);
-    if (x.premises !== y.premises) out.push(`moved to "${c.premises[y.premises].name}"`);
+    if (x.premises !== y.premises) out.push(`moved to "${CT.rules.growth.premises(state, y.premises).name.toLowerCase()}"`);
     if (x.insurance !== y.insurance) out.push(`changed insurance to ${c.insurance[y.insurance].name.toLowerCase()}`);
     if (x.charity !== y.charity) out.push(`${dir(x.charity, y.charity)} free care to ${CT.pct(y.charity)}`);
     if (x.maintenance && x.maintenance !== y.maintenance) out.push(`changed maintenance to ${CT.data.maintenance[y.maintenance].name.toLowerCase()}`);
@@ -121,6 +122,9 @@ CT.rules.debrief = {
     for (const i of CT.rules.law.practices(state)) if (x[i.id] && x[i.id] !== y[i.id]) out.push(`changed ${i.name.toLowerCase()} to ${i.options[y[i.id]].name.toLowerCase()}`);
     const papers = -b.ledger.filter(l => l.cat === 'permits').reduce((t, l) => t + l.amount, 0);
     if (papers) out.push(`spent ${CT.money(papers)} on permits`);
+    if (x.week && x.week !== y.week) out.push(`changed your week to ${CT.data.week[y.week].name.toLowerCase()}`);
+    const un = a.result.units ? a.result.units.length : 0, um = b.result.units ? b.result.units.length : 0;
+    if (um > un) out.push(`opened ${um - un === 1 ? 'a department' : um - un + ' departments'}`); else if (um < un) out.push('closed a department');
     const p = a.result.team || 0, q = b.result.team || 0;
     if (p !== q) out.push(q > p ? `grew your team to ${q}` : `cut your team to ${q}`);
     if (b.result.borrowed) out.push(`borrowed ${CT.money(b.result.borrowed)}`);

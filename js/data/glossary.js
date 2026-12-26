@@ -1,5 +1,6 @@
 // Spanish terms explained where they appear. Keys are matched as [[key]] in game text.
 CT.data.glossary = {
+  'licencia sanitaria': 'License from the COFEPRIS for places with surgery, births or dialysis. A general clinic only needs the aviso de funcionamiento.',
   'consultorio': 'A doctor\'s office or small clinic.',
   'RESICO': 'Régimen Simplificado de Confianza. A simplified income tax: a small percentage of everything you invoice, with no deductions.',
   'ISR': 'Impuesto Sobre la Renta. Mexico\'s federal income tax.',

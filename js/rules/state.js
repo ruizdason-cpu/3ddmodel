@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 6,
+  VERSION: 7,
   country(state) { return CT.data.countries[state.config.country]; },
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
@@ -33,8 +33,11 @@ CT.rules.state = {
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false }
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', teach: 'teach', students: 1 },
+      tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, home: config.town, politics: null
     };
+    state.politics = CT.rules.politics.blank(state);
+    state.milestones.push({ month: 0, text: 'Opened ' + config.clinic + ' in ' + town.name });
     state.law = CT.rules.law.blank(state);
     this.equip(state, 100);
     if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
@@ -52,7 +55,7 @@ CT.rules.state = {
     CT.rules.team.refresh(state);
   },
   // Brings older saves up to date, one version at a time.
-  upgrade(s) { return this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s))))); },
+  upgrade(s) { return this.fromSix(this.fromFive(this.fromFour(this.fromThree(this.fromTwo(this.fromOne(s)))))); },
   fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
@@ -112,6 +115,17 @@ CT.rules.state = {
     return s;
   },
 
+  // Adds levels, facility tiers, departments, students and politics.
+  fromSix(s) {
+    if (!s || s.version !== 6 || !s.config || !Array.isArray(s.notices) || !s.choices || !Array.isArray(s.staff) || !this.town(s) || typeof s.month !== 'number') return s;
+    Object.assign(s, { version: 7, tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, goal: null, home: s.config.town, milestones: [{ month: 0, text: 'Opened ' + s.config.clinic + ' in ' + this.town(s).name }] });
+    Object.assign(s.choices, { week: 'doctor', teach: 'teach', students: 1 });
+    s.staff.forEach(p => { p.leads = null; });
+    s.politics = CT.rules.politics.blank(s);
+    if (s.phase !== 'over') s.notices.push('Phase 5 has arrived: you can grow into a bigger clinic and, in time, a hospital. See Growth for what the next step needs. You can also teach medical students in Team, and follow elections in Politics.');
+    return s;
+  },
+
   // Snapshot at the start of a month, and a blank plan.
   open(state) {
     state.ledger = [];
@@ -150,12 +164,22 @@ CT.rules.state = {
       !Array.isArray(s.cases.claims) || !s.cases.claims.every(x => this.claimOk(x))) return 'This save has damaged patient records.';
     if (s.consult !== null && !this.consultOk(s.consult) || s.phase === 'consult' && !s.consult || !s.history.every(h => !h.consult || this.consultOk(h.consult))) return 'This save has a damaged consult.';
     if (ev && ev.patient && !this.claimOk(s.event.claim)) return 'This save has an event about a patient it does not know.';
-    if (s.ended && !['bankruptcy', 'malpractice', 'shutdown', 'license', 'closed'].includes(s.ended.type)) return 'This save is incomplete.';
+    if (s.ended && !['bankruptcy', 'malpractice', 'shutdown', 'license', 'closed', 'legacy'].includes(s.ended.type)) return 'This save is incomplete.';
     const L = s.law, W = CT.rules.law, A = this.country(s) && this.country(s).law && this.country(s).law.agencies;
     if (!A || !obj(L) || !obj(L.papers) || !Object.values(L.papers).every(p => obj(p) && ['filed', 'ok'].includes(p.status) && num(p.ready) && num(p.until)) || !Array.isArray(L.orders) || !L.orders.every(o => obj(o) && Object.hasOwn(A, o.agency) && num(o.due) && typeof o.id === 'string') ||
       !obj(L.next) || !obj(L.strikes) || !Object.keys(A).every(k => num(L.next[k]) && num(L.strikes[k])) || L.closed !== null && !Object.hasOwn(A, L.closed) || ![L.since, L.conduct, L.fines, L.visits, L.clean].every(num) ||
       !W.practices(s).every(i => Object.hasOwn(i.options, ch[i.id]))) return 'This save has damaged permits.';
     if (s.event && s.event.id === 'inspection' && !(obj(s.event.visit) && Object.hasOwn(A, s.event.visit.agency) && Array.isArray(s.event.visit.found) && num(s.event.visit.strikes))) return 'This save has a damaged inspection.';
+    const U = CT.data.units, X = CT.data.politics, person = p => obj(p) && Object.hasOwn(X.parties, p.party) && typeof p.name === 'string', policy = id => id === null || Object.hasOwn(X.policies, id);
+    if (!CT.data.towns.some(t => t.id === s.home) || ![1, 2, 3, 4, 5].includes(s.tier) || !num(s.since) || !num(s.taught) || s.goal !== null && !num(s.goal) || s.school !== null && !num(s.school) || !Array.isArray(s.milestones) || !s.milestones.every(m => obj(m) && num(m.month) && typeof m.text === 'string') ||
+      s.project !== null && !(obj(s.project) && [2, 3, 4, 5].includes(s.project.tier) && CT.data.towns.some(t => t.id === s.project.town) && [s.project.months, s.project.left, s.project.cost, s.project.loan, s.project.rest].every(num))) return 'This save has a damaged building project.';
+    if (!Array.isArray(s.units) || !s.units.every(u => obj(u) && Object.hasOwn(U, u.id) && Object.hasOwn(CT.data.budgets, u.budget) && num(u.since) && num(u.q)) || new Set(s.units.map(u => u.id)).size !== s.units.length || !s.staff.every(p => p.leads === null || Object.hasOwn(U, p.leads)) ||
+      !Object.hasOwn(CT.data.week, ch.week) || !Object.hasOwn(CT.data.teaching.styles, ch.teach) || !num(ch.students)) return 'This save has damaged departments.';
+    if (!Array.isArray(s.students) || !s.students.every(x => obj(x) && typeof x.name === 'string' && num(x.id) && num(x.learned) && num(x.until)) || !Array.isArray(s.alumni) || !s.alumni.every(x => obj(x) && typeof x.name === 'string' && num(x.learned) && num(x.ready))) return 'This save has damaged student records.';
+    const P = s.politics, offices = Object.keys(X.offices);
+    if (!obj(P) || !obj(P.gov) || !obj(P.next) || !offices.every(k => person(P.gov[k]) && num(P.next[k])) || !Array.isArray(P.policies) || !P.policies.every(p => obj(p) && Object.hasOwn(X.policies, p.id) && num(p.since) && num(p.until)) ||
+      !Array.isArray(P.coming) || !P.coming.every(c => person(c) && offices.includes(c.office) && num(c.month) && policy(c.policy)) || P.race !== null && !(obj(P.race) && offices.includes(P.race.office) && num(P.race.month) && num(P.race.polls) && person(P.race.a) && person(P.race.b) && policy(P.race.a.policy) && policy(P.race.b.policy) && [null, 'a', 'b'].includes(P.race.backed))) return 'This save has damaged politics.';
+    if (s.event && s.event.vars !== undefined && !(obj(s.event.vars) && Object.values(s.event.vars).every(v => typeof v === 'string'))) return 'This save has a damaged event.';
     if (!s.loans.every(l => obj(l) && num(l.balance) && num(l.rate) && num(l.monthsLeft))) return 'This save has damaged loans.';
     if (!s.history.every(h => obj(h) && obj(h.result) && obj(h.plan) && obj(h.choices) && Array.isArray(h.ledger) && Array.isArray(h.drivers) && Array.isArray(h.warnings))) return 'This save has a damaged logbook.';
     return '';

@@ -29,12 +29,16 @@ CT.rules.warnings = {
       if (e.broken) add('broken' + e.id, e.type === 'exam' ? 'warning' : 'note', name + ' is out of order', e.type === 'exam' ? 'Without a working set, a doctor sees far fewer patients. Repair or replace it in Equipment.' : 'It earns nothing until you repair or replace it in Equipment.');
       else if (e.condition < 35) add('worn' + e.id, 'note', name + ' is worn out', 'A breakdown is getting likely. Better maintenance slows the wear.');
     }
+    const unhappy = state.staff.filter(p => p.unhappy);
+    if (unhappy.length > 2) add('unhappyall', 'warning', `${unhappy.length} people are thinking of leaving`, `${unhappy.map(p => p.name).join(', ')}. When this many want to go at once, the cause is usually the workload, the pay or you being too tired to lead.`);
     for (const p of state.staff) {
-      if (p.unhappy) add('unhappy' + p.id, 'warning', p.name + ' is thinking of leaving', 'Morale is very low. Talk, look at the pay and the workload, or accept that they may resign.');
+      if (p.unhappy && unhappy.length < 3) add('unhappy' + p.id, 'warning', p.name + ' is thinking of leaving', 'Morale is very low. Talk, look at the pay and the workload, or accept that they may resign.');
       else if (p.burnout > 60) add('burnout' + p.id, 'note', p.name + ' is burning out', 'Mistakes are more likely. Shorter hours or another pair of hands would help.');
     }
     if (last && last.result.payroll > 0 && last.result.income > 0 && last.result.payroll / last.result.income > 0.5) add('payroll', 'warning', 'Payroll is taking over half your income', `Staff cost ${CT.pct(last.result.payroll / last.result.income)} of what you earned last month. Rent, supplies, loans and your own pay come out of the rest.`);
     this.law(state, add);
+    if (state.project) { const due = CT.rules.growth.installment(state); if (state.cash < due * 1.5) add('project', 'warning', 'The new building needs money soon', `The next payment is ${CT.money(due)}, and you have ${CT.money(state.cash)}. You can borrow in Finances, or stop the project in Growth and lose what you have paid.`); }
+    for (const u of state.units) if (u.q < 38) { const h = CT.rules.units.head(state, u.id); add('unit' + u.id, 'warning', `${CT.data.units[u.id].name} is not working well`, `Its quality is ${Math.round(u.q)} of 100, so mistakes are more likely. ${h ? 'A better leader' : 'A leader from your team'} or a bigger budget would help. See Growth.`); }
     const risk = state.cases.risk, R = CT.data.consult.risk;
     if (risk >= R.final) add('legal', 'final', 'A malpractice case is building against you', 'Several patients were harmed, and lawyers are comparing their stories. One more serious mistake could close the clinic for good. Take the time each patient needs, refer when you are not sure, and let the months pass without harm.');
     else if (risk >= R.warning) add('legal', 'warning', 'Your legal risk is high', `It stands at ${Math.round(risk)} of ${R.end}. Avoidable harm to patients raises it, and at ${R.end} a malpractice case ends the run. Careful consults and a complete record bring it down.`);

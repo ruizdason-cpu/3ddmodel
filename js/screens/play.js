@@ -2,7 +2,7 @@
 CT.screens.play = {
   render(s) {
     const u = CT.ui, notices = s.notices.map(n => `<div class="warn note"><p>${u.esc(n)}</p></div>`).join('');
-    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
+    return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : this.event(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
   event(s) {
@@ -22,11 +22,12 @@ CT.screens.play = {
         ${u.range('fee', 'Fee per consult', ch.fee, 50, Math.max(Math.round(market * 2 / 10) * 10, ch.fee), 10, CT.money(ch.fee), `The usual private fee here is about ${CT.money(market)}.`)}
         <div class="pair">${u.segmented('days', 'Days a week', [4, 5, 6, 7].map(v => ({ value: v, label: v })), ch.days)}
         ${u.range('hours', 'Hours a day', ch.hours, 3, 12, 1, ch.hours, this.hoursHint(s))}</div>
+        ${s.tier >= 2 ? u.segmented('week', 'Your own week', Object.entries(CT.data.week).map(([id, w]) => ({ value: id, label: w.name })), ch.week, CT.data.week[ch.week].blurb) : ''}
         ${u.range('pay', 'Your own pay', ch.pay, 0, Math.max(60000, ch.pay), 500, CT.money(ch.pay), `Living modestly here costs about ${CT.money(living)}. Paying yourself less wears you down.`)}
         ${u.range('marketing', 'Marketing', ch.marketing, 0, Math.max(10000, ch.marketing), 500, CT.money(ch.marketing), 'Posters, social media and radio spots. The first pesos do the most.')}
         ${u.segmented('insurance', `Liability insurance (<span lang="es">responsabilidad civil</span>)`, Object.entries(c.insurance).map(([id, i]) => ({ value: id, label: `${i.name} ${i.monthly ? CT.money(i.monthly * k) : ''}` })), ch.insurance, c.insurance[ch.insurance].blurb)}
         ${u.segmented('charity', 'Free consults for people who cannot pay', [0, 0.05, 0.1, 0.2].map(v => ({ value: v, label: v ? CT.pct(v) : 'None' })), ch.charity, 'Free care builds trust. It also uses your time and supplies.')}
-        ${u.cards('premises', 'Premises', Object.entries(c.premises).map(([id, p]) => ({ value: id, label: p.name, text: `${p.blurb} Rent ${CT.money(CT.rules.finance.rent(s, id))}.${id !== s.premises ? ` Moving costs ${CT.money(CT.rules.finance.movingCost(s, id))}${CT.rules.law.movedList(s).length ? ', and a new address needs new permits' : ''}.` : ''}` })), ch.premises)}
+        ${u.cards('premises', 'Premises', Object.keys(c.premises).map(id => [id, CT.rules.growth.premises(s, id)]).map(([id, p]) => ({ value: id, label: p.name, text: `${p.blurb} Rent ${CT.money(CT.rules.finance.rent(s, id))}.${id !== s.premises ? ` Moving costs ${CT.money(CT.rules.finance.movingCost(s, id))}${CT.rules.law.movedList(s).length ? ', and a new address needs new permits' : ''}.` : ''}` })), ch.premises)}
         ${u.segmented('maintenance', 'Equipment maintenance', Object.entries(CT.data.maintenance).map(([id, x]) => ({ value: id, label: `${x.name} ${x.rate ? CT.money(CT.rules.equipment.maintenanceCost(s, id)) : ''}` })), ch.maintenance, CT.data.maintenance[ch.maintenance].blurb)}
       </section>
       <section id="supplies">${this.supplies(s)}</section>
@@ -79,7 +80,8 @@ CT.screens.play = {
     const orders = CT.rules.stock.orders(s, ch).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
     const loans = f.debtService(s), late = s.opening.cash < 0 ? -s.opening.cash * c.lateRate : 0;
     const rows = [...items.map(i => [i.label, i.amount]), ['Supply orders', orders], ['Your own pay', ch.pay], ['Loan payments', loans], ['Income tax for last month', s.taxDue], ['Late charges', late]].filter(r => Math.round(r[1]));
-    const total = rows.reduce((t, r) => t + r[1], 0), fee = CT.rules.demand.charged(s, ch), extra = CT.rules.equipment.services(s, ch, 100).reduce((t, x) => t + x.count * x.price, 0) / 100;
+    const U = CT.rules.units, dept = s.units.map(x => { const n = U.expected(s, x, ch) * CT.rules.law.openShare(s); return { income: n * U.price(s, x), cost: n * U.each(s, x) + U.fixed(s, x) }; }), net = dept.reduce((t, x) => t + x.income - x.cost, 0);
+    const total = rows.reduce((t, r) => t + r[1], 0) - net, fee = CT.rules.demand.charged(s, ch), extra = CT.rules.equipment.services(s, ch, 100).reduce((t, x) => t + x.count * x.price, 0) / 100;
     const each = (fee + extra) * (1 - ch.charity), recent = s.history.slice(-3);
     const row = (a, b, k) => `<div class="${k || ''}"><dt>${a}</dt><dd>${b}</dd></div>`;
     let hint = '';
@@ -87,8 +89,8 @@ CT.screens.play = {
       const mid = CT.rules.demand.wanted(s, { ...ch, fee: CT.rules.demand.marketFee(s), days: 5, hours: 8, marketing: 0, premises: 'standard' }).total, w = 0.5 - s.skills.business * 0.035;
       hint = `New clinics here that charge the usual fee and do not advertise see about ${u.num(mid * (1 - w) / 5) * 5} to ${u.num(mid * (1 + w) / 5) * 5} patients in their first month.`;
     }
-    return `<h2>What you know</h2><dl class="sums">${rows.map(r => row(r[0], CT.money(r[1]))).join('')}${row('Bills this month', CT.money(total), 'total')}</dl>
-      <p>${each > 0 ? `Each visit brings in about ${CT.money(each)}, counting injections${s.equipment.length > 1 ? ' and tests' : ''}${fee !== ch.fee ? ', at the promotional fee' : ''}. You need <b>${u.num(Math.ceil(total / each))} visits</b> to cover the month.` : 'At this fee you earn nothing.'}</p>
+    return `<h2>What you know</h2><dl class="sums">${rows.map(r => row(r[0], CT.money(r[1]))).join('')}${s.units.length ? row('Departments, income less costs', CT.signed(net)) : ''}${row(s.units.length ? 'Still to cover' : 'Bills this month', CT.money(total), 'total')}</dl>
+      <p>${each > 0 ? `Each visit brings in about ${CT.money(each)}, counting injections${s.equipment.length > 1 ? ' and tests' : ''}${fee !== ch.fee ? ', at the promotional fee' : ''}. ${total > 0 ? `You need <b>${u.num(Math.ceil(total / each))} visits</b> to cover the month.` : 'Your departments already cover this month\'s bills.'}` : 'At this fee you earn nothing.'}</p>
       <dl class="sums">${row('Cash today', CT.money(s.cash))}${row('Regular patients', u.num(s.panel))}${recent.map(r => row('Visits in ' + CT.MONTHS[r.month % 12], u.num(r.result.seen))).join('')}</dl>
       ${this.ahead(s)}<p>${hint} ${c.seasonNote[s.month % 12]}</p>
       ${s.month === 0 ? `<p class="hint">Income is taxed under ${u.term('RESICO')}: 1% to 2.5% of everything you invoice, paid the month after. Consults are exempt from ${u.term('IVA')}.</p>` : ''}
@@ -111,16 +113,17 @@ CT.screens.play = {
     }
     if (k === 'delegate') { ch.delegate = el.checked; document.getElementById('supplies').innerHTML = this.supplies(s); document.getElementById('known').innerHTML = this.known(s); document.querySelector('[name=delegate]').focus(); return; }
     if (!(k in ch)) return;
-    ch[k] = ['premises', 'insurance', 'maintenance'].includes(k) ? el.value : +el.value;
+    ch[k] = ['premises', 'insurance', 'maintenance', 'week'].includes(k) ? el.value : +el.value;
     if (out) out.textContent = k === 'hours' ? ch.hours : CT.money(ch[k]);
     if (k === 'insurance') hint.textContent = CT.rules.state.country(s).insurance[ch.insurance].blurb;
+    if (k === 'week') hint.textContent = CT.data.week[ch.week].blurb;
     if (k === 'maintenance') hint.textContent = CT.data.maintenance[ch.maintenance].blurb;
-    if (['days', 'hours', 'premises'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
+    if (['days', 'hours', 'premises', 'week'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
     document.getElementById('known').innerHTML = this.known(s);
   },
   submit(s) {
     const p = s.plan, bad = (id, text) => { document.getElementById('plan-error').textContent = text; (document.getElementById(id) || document.querySelector(`[name=${id}]`)).focus(); };
-    const place = CT.data.staff.places[s.choices.premises], doctors = CT.rules.team.of(s, 'doctor').length;
+    const place = CT.rules.growth.place(s, s.choices.premises), doctors = CT.rules.team.of(s, 'doctor').length;
     if (s.staff.length > place.people) return bad('premises', `Your team of ${s.staff.length} does not fit in those premises, which hold ${place.people}.`);
     if (doctors && s.choices.premises !== s.premises && doctors + 1 > place.rooms) return bad('premises', 'Those premises do not have enough consulting rooms for your doctors.');
     if (!p.priority) return bad('priority', 'Choose a main priority first.');

@@ -12,7 +12,7 @@ CT.rules.law = {
     for (const [k, a] of Object.entries(this.data(state).agencies)) { next[k] = state.month + this.between(state, a.first); strikes[k] = 0; }
     return { papers: {}, orders: [], next, strikes, closed: null, since: 0, conduct: 0, finalConduct: false, finalShut: false, fines: 0, visits: 0, clean: 0 };
   },
-  between(state, [a, b]) { return a + Math.floor(CT.rules.random.next(state) * (b - a + 1)); },
+  between(state, [a, b]) { const f = CT.rules.politics.factor(state, 'inspect'); a = Math.round(a * f); b = Math.round(b * f); return a + Math.floor(CT.rules.random.next(state) * (b - a + 1)); },
 
   // ok | filed | expired | missing
   status(state, item, ch) {
@@ -23,12 +23,14 @@ CT.rules.law = {
     return p.status === 'filed' ? 'filed' : p.until && state.month > p.until ? 'expired' : 'ok';
   },
   good(state, item) { return ['ok', 'filed'].includes(this.status(state, item)); },
-  missing(state, agency) { return [...this.items(state), ...this.practices(state)].filter(i => (!agency || i.agency === agency) && !this.good(state, i)); },
+  missing(state, agency) { return [...this.items(state), ...this.practices(state)].filter(i => (!agency || i.agency === agency) && !this.good(state, i) && !this.optional(state, i)); },
+  // A paper you only need for something you do not do yet.
+  optional(state, item) { return !!item.optional && item.optional(state); },
   // An expired paper, or one that expires within two months, can be renewed.
   renewable(state, item) { const p = state.law.papers[item.id]; return !!item.renew && !!p && p.status === 'ok' && p.until - state.month <= 2; },
   cost(state, item) {
     const renew = state.law.papers[item.id] && item.renew;
-    return Math.round((renew ? item.renewCost : item.cost) * state.priceIndex / 10) * 10;
+    return Math.round((renew ? item.renewCost : item.cost) * state.priceIndex * (item.place && item.agency === 'city' ? CT.rules.growth.tier(state).papers : 1) * CT.rules.politics.factor(state, 'papers') / 10) * 10;
   },
   blockedBy(state, item) { return (item.needs || []).map(n => this.item(state, n)).filter(n => n && !this.good(state, n)); },
   canFile(state, item) { return state.phase === 'plan' && ['paper', 'setup'].includes(item.kind) && (!this.good(state, item) || this.renewable(state, item)) && !this.blockedBy(state, item).length; },
@@ -43,10 +45,10 @@ CT.rules.law = {
     return true;
   },
   // Everything that can be filed today, in order.
-  fileAll(state) { let n = 0; for (const i of this.items(state)) if (this.canFile(state, i) && this.file(state, i.id)) n++; return n; },
+  fileAll(state) { let n = 0; for (const i of this.items(state)) if (!this.optional(state, i) && this.canFile(state, i) && this.file(state, i.id)) n++; return n; },
   fileable(state) {   // counts papers whose requirements would be filed in the same go
     const out = [];
-    for (const i of this.items(state)) if (['paper', 'setup'].includes(i.kind) && (!this.good(state, i) || this.renewable(state, i)) && this.blockedBy(state, i).every(n => out.includes(n))) out.push(i);
+    for (const i of this.items(state)) if (['paper', 'setup'].includes(i.kind) && (!this.good(state, i) || this.renewable(state, i)) && this.blockedBy(state, i).every(n => out.includes(n)) && !this.optional(state, i)) out.push(i);
     return out;
   },
   helper(state) { return CT.rules.team.of(state, 'administrator').length > 0; },
@@ -78,6 +80,8 @@ CT.rules.law = {
   // A new address needs new papers.
   moved(state) { for (const i of this.items(state)) if (i.place) delete state.law.papers[i.id]; },
   movedList(state) { return this.items(state).filter(i => i.place && state.law.papers[i.id]); },
+  // After moving, inspectors give you time to file the new papers.
+  orderly(state) { const L = state.law, d = this.data(state); for (const k of Object.keys(d.agencies)) { L.next[k] = Math.max(L.next[k], state.month + (k === 'city' ? 5 : 3)); L.strikes[k] = 0; } L.orders = []; },
   // A complaint or serious harm brings the health inspectors sooner.
   complaint(state, months) { const L = state.law; L.next.health = Math.min(L.next.health, state.month + months); },
 
@@ -91,7 +95,7 @@ CT.rules.law = {
   fineFor(state, agency, visit) {
     const d = this.data(state), grave = visit.found.map(id => this.item(state, id)).filter(i => i && i.grave).length, times = Math.pow(2, Math.min(2, visit.strikes));
     const units = grave ? d.fine[agency] * (1 + 0.5 * (grave - 1)) : visit.again || visit.strikes ? d.fine[agency] / 3 : 0;
-    return Math.round(units * d.uma * times * state.priceIndex * CT.rules.state.difficulty(state).eventCost / 10) * 10;
+    return Math.round(units * d.uma * times * state.priceIndex * CT.rules.state.difficulty(state).eventCost * CT.rules.growth.tier(state).size / 10) * 10;
   },
   // Would this visit suspend the clinic? Two grave findings, or grave findings after an earlier sanction.
   suspends(state, visit) {
@@ -160,7 +164,7 @@ CT.rules.law = {
   },
 
   // The bill for the waste contract, and the time that complete records take.
-  wasteCost(state, ch) { const o = this.data(state).waste.options[ch.waste]; return o.cost * state.priceIndex * CT.rules.state.difficulty(state).costs; },
+  wasteCost(state, ch) { const o = this.data(state).waste.options[ch.waste]; return o.cost * CT.rules.growth.tier(state).papers * state.priceIndex * CT.rules.state.difficulty(state).costs; },
   paperTime(state, ch) { const t = this.data(state).records.options[ch.records].time; return 1 - (t && CT.rules.equipment.has(state, 'computer') ? 0.02 : t); },
   complete(state) { return this.data(state).records.options[state.choices.records].time > 0; }
 };

@@ -5,7 +5,7 @@ CT.rules.demand = {
   REFERRALS: 0.014,      // new patients a month sent by each regular patient
 
   marketFee(state) { return Math.round(CT.rules.state.town(state).fee * state.priceIndex / 5) * 5; },
-  mod(state, target) { return state.mods.filter(m => m.target === target).reduce((f, m) => f * m.factor, 1); },
+  mod(state, target) { return state.mods.filter(m => m.target === target).reduce((f, m) => f * m.factor, 1) * CT.rules.politics.factor(state, target); },
   charged(state, ch) { return ch.fee * this.mod(state, 'fee'); },
 
   priceFactor(state, fee) {
@@ -30,7 +30,7 @@ CT.rules.demand = {
     const appeal = neutral.equipment ? 0 : CT.rules.equipment.appeal(state);
     const space = CT.clamp(1 - state.panel / (t.municipality * 0.25), 0.2, 1);   // small towns run out of new people
     const words = state.panel * this.REFERRALS * (1 + K.sum(state, 'referrals')) * state.reputation / 60;
-    const newcomers = (t.flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers'));
+    const newcomers = (t.flow * CT.rules.growth.tier(state).flow * aware + words) * d.demand * price * access * site * season * all * fresh * (1 + 0.1 * team.rec + 0.16 * team.admin) * (1 + appeal) * space * (1 + K.sum(state, 'newcomers')) * (neutral.units ? 1 : 1 + CT.rules.units.sum(state, 'newcomers'));
     const returning = state.panel * this.RETURN_RATE * Math.sqrt(price) * Math.min(1, 0.6 + 0.4 * access) * season * all * (1 + 0.1 * team.rec) * (1 + 0.17 * team.nurse);
     return { newcomers, returning, total: newcomers + returning };
   },
@@ -38,9 +38,9 @@ CT.rules.demand = {
   capacity(state, ch) {
     const tired = state.energy < 20 ? 0.7 : state.energy < 40 && !CT.rules.skills.sum(state, 'steady') ? 0.9 : 1;
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
-    const own = ch.days * ch.hours * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
+    const own = ch.days * ch.hours * CT.rules.units.week(state, ch).own * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
     const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
-    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity') * CT.rules.law.paperTime(state, ch) * CT.rules.law.openShare(state));
+    return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity') * CT.rules.law.paperTime(state, ch) * (1 - CT.rules.students.time(state, ch)) * CT.rules.law.openShare(state));
   },
   // Visits an hour for each doctor.
   speed(state, ch) {
@@ -54,7 +54,8 @@ CT.rules.demand = {
     const docs = CT.rules.team.doctorsWorking(state, ch), clinical = docs.reduce((t, p) => t + p.skill, s.clinical) / (docs.length + 1);
     const others = state.staff.filter(p => p.role === 'receptionist' || p.role === 'nurse');
     const service = others.length ? others.reduce((t, p) => t + (p.skill - 3.5) * 1.1 + (p.morale - 55) * 0.08, 0) / Math.sqrt(others.length) : 0;
-    return CT.clamp(48 + clinical * 2 + s.people * 2.2 + CT.rules.skills.sum(state, 'satisfaction') + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
+    const q = CT.rules.units.quality(state), units = q === null ? 0 : (q - 60) * 0.2 * Math.min(1, state.units.length / 3);
+    return CT.clamp(units + 48 + clinical * 2 + s.people * 2.2 + CT.rules.skills.sum(state, 'satisfaction') + service - (CT.rules.equipment.has(state, 'exam') ? 0 : 10) + c.premises[ch.premises].quality
       - Math.max(0, use - 0.85) * 60
       - Math.max(0, 45 - state.energy) * 0.5
       - Math.max(0, ratio - 1) * 30 + Math.max(0, 1 - ratio) * 8
@@ -68,7 +69,8 @@ CT.rules.demand = {
     return 5 + (state.skills.resilience - 5) * 0.9
       - Math.max(0, week - 36) * 0.62 + Math.max(0, 36 - week) * 0.3
       - Math.max(0, Math.min(use, 1.5) - 0.8) * 42 * (1 - K.sum(state, 'boundaries')) - short * 15
-      + 2 * CT.rules.team.support(state, ch, 'receptionist') + 1.5 * CT.rules.team.support(state, ch, 'nurse') + 3.5 * CT.rules.team.support(state, ch, 'administrator') - state.staff.length * 0.8
+      + 2 * CT.rules.team.support(state, ch, 'receptionist') + 1.5 * CT.rules.team.support(state, ch, 'nurse') + 3.5 * CT.rules.team.support(state, ch, 'administrator') - Math.min(6, state.staff.length) * 0.8 - Math.max(0, state.staff.length - 6) * 0.4
+      + CT.rules.units.week(state, ch).energy - CT.rules.units.yours(state).length * 0.9 - (state.units.length - CT.rules.units.yours(state).length) * 0.25 - (state.project ? 1.5 : 0) + state.students.length * CT.rules.students.style(state, ch).energy
       + (ch.pay > need * 1.5 ? 2 : 0) + K.sum(state, 'recovery') + (state.staff.length > 1 ? K.sum(state, 'selfrun') : 0);
   },
 
@@ -83,8 +85,9 @@ CT.rules.demand = {
     add('premises', 'Premises', `Compared with an ordinary local.`, base - this.wanted(state, ch, { premises: 1 }).total);
     add('team', 'Your team', 'Bookings, reminders, follow-up and company agreements.', base - this.wanted(state, ch, { team: 1 }).total);
     add('equipment', 'Your equipment', 'Patients who come because of what you can offer.', base - this.wanted(state, ch, { equipment: 1 }).total);
+    add('units', 'Your departments', 'People who come for a department and stay as your patients.', base - this.wanted(state, ch, { units: 1 }).total);
     add('season', 'Time of year', `Outside your control, but predictable.`, base - this.wanted(state, ch, { season: 1 }).total);
-    const names = [...new Set(state.mods.filter(m => m.target === 'new' || m.target === 'all').map(m => m.label))];
+    const names = [...new Set([...state.mods.filter(m => m.target === 'new' || m.target === 'all').map(m => m.label), ...state.politics.policies.filter(p => { const f = CT.rules.politics.policy(p.id).f; return f.new || f.all; }).map(p => CT.rules.politics.policy(p.id).name)])];
     add('mods', 'Recent events', names.join(', ') + '.', base - this.wanted(state, ch, { mods: 1 }).total);
     if (share < 1) add('closed', 'Suspended by inspectors', share ? 'You could open for only half of the month.' : 'The clinic stayed closed.', -base * (1 - share));
     add('luck', 'Luck', 'Random variation. Do not take credit or blame for this part.', actualWanted - base * share);

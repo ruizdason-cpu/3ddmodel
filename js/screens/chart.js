@@ -12,7 +12,7 @@ CT.screens.cashChart = {
       const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw);
       lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
       const x = i => pts.length === 1 ? L : L + i * (W - L - R) / (pts.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
-      const kilo = v => (v < 0 ? '−$' : '$') + (Math.abs(v) >= 1000 ? +(Math.abs(v) / 1000).toFixed(1) + 'k' : Math.abs(v));
+      const kilo = v => (v < 0 ? '−$' : '$') + (Math.abs(v) >= 1e6 ? +(Math.abs(v) / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? +(Math.abs(v) / 1000).toFixed(1) + 'k' : Math.abs(v));
       let grid = '';
       for (let v = lo; v <= hi + step / 2; v += step) grid += `<path d="M${L} ${y(v)}H${W - R}" class="${Math.abs(v) < step / 100 ? 'zero' : 'grid'}"/><text x="${L - 8}" y="${y(v)}" text-anchor="end" dominant-baseline="central">${kilo(Math.abs(v) < step / 100 ? 0 : v)}</text>`;
       const every = Math.max(1, Math.ceil((pts.length - 1) / Math.max(1, Math.floor((W - L - R) / 74))));

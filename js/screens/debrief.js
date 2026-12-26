@@ -33,8 +33,13 @@ CT.screens.debrief = {
       <section><h3>What moved patient numbers</h3>${r.drivers.length ? `<ul class="drivers">${r.drivers.map(d => { const n = Math.round(+d.visits) || 0, w = Math.abs(n) / max * 50; return `<li><div class="d-head"><b>${u.esc(d.label)}</b><span>${n > 0 ? '+' : '−'}${Math.abs(n)} visits</span></div><div class="d-bar"><i class="${n > 0 ? 'up' : 'down'}" style="width:${w}%"></i></div><small>${u.esc(d.text)}</small></li>`; }).join('')}</ul>` : '<p>Nothing stood out. This was an ordinary month for a clinic like yours.</p>'}
         <p class="hint">Each bar is an estimate of visits gained or lost against a neutral choice.</p></section>
       ${r.news && r.news.length ? `<section class="full"><h3>Also this month</h3><ul class="news">${r.news.map(n => `<li>${u.esc(n)}</li>`).join('')}</ul></section>` : ''}
+      ${x.units && x.units.length ? `<section class="full"><h3>Departments</h3>${this.units(x.units)}</section>` : ''}
       <section class="full"><h3>Where the money went</h3>${this.cash(r)}
         <p>Before your own pay and loan repayments, the clinic itself ${x.clinicResult >= 0 ? 'earned' : 'lost'} <b>${CT.money(Math.abs(x.clinicResult))}</b>. That figure counts this month's tax, which you pay next month, and leaves out equipment you bought.</p></section></div>`;
+  },
+  units(list) {
+    const u = CT.ui, sum = k => list.reduce((t, x) => t + (+x[k] || 0), 0);
+    return `<div class="scroll"><table><thead><tr>${['Department', 'Patients', 'Income', 'Costs', 'Result', 'Quality'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${list.filter(x => CT.data.units[x.id]).map(x => `<tr><th scope="row">${CT.data.units[x.id].name}</th><td>${u.num(x.patients)}</td><td>${CT.money(+x.income)}</td><td>${CT.money(+x.cost)}</td><td class="${x.income < x.cost ? 'neg' : ''}">${CT.money(x.income - x.cost)}</td><td>${u.num(x.q)}</td></tr>`).join('')}${list.length > 1 ? `<tr><th scope="row">Together</th><td>${u.num(sum('patients'))}</td><td>${CT.money(sum('income'))}</td><td>${CT.money(sum('cost'))}</td><td class="${sum('income') < sum('cost') ? 'neg' : ''}">${CT.money(sum('income') - sum('cost'))}</td><td></td></tr>` : ''}</tbody></table></div>`;
   },
   cash(r) {
     const sums = {}, names = { principal: 'Loan repayments', interest: 'Loan interest' };

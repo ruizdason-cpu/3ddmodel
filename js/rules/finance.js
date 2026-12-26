@@ -64,7 +64,7 @@ CT.rules.finance = {
     const avg = last.reduce((t, h) => t + h.result.income - h.result.operating, 0) / 3;
     const spare = avg * 0.45 - this.debtService(state);
     const bankDebt = state.loans.filter(l => l.lender === 'bank').reduce((t, l) => t + l.balance, 0);
-    out.max = Math.floor(CT.clamp(this.principalFor(Math.max(0, spare), rate, info.months), 0, Math.max(0, info.max - bankDebt)) / 5000) * 5000;
+    out.max = Math.floor(CT.clamp(this.principalFor(Math.max(0, spare), rate, info.months), 0, Math.max(0, info.max * CT.rules.growth.tier(state).bank - bankDebt)) / 5000) * 5000;
     out.why = out.max ? 'Based on what your clinic earned in the last three months.' : 'Your recent earnings do not cover another loan payment.';
     return out;
   },
@@ -103,30 +103,31 @@ CT.rules.finance = {
   },
 
   // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
-  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste'],
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training', 'permits', 'waste', 'units'],
 
   rent(state, premises) {
-    return CT.rules.state.town(state).rent * CT.rules.state.country(state).premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent'));
+    return CT.rules.state.town(state).rent * CT.rules.state.country(state).premises[premises].rent * state.priceIndex * CT.rules.state.difficulty(state).costs * (1 - CT.rules.skills.sum(state, 'rent')) * CT.rules.growth.tier(state).rent * CT.rules.politics.factor(state, 'rent');
   },
   // Bills you can predict before the month starts, given your choices.
   knownCosts(state, ch) {
     const c = CT.rules.state.country(state), k = state.priceIndex * CT.rules.state.difficulty(state).costs;
-    const m = state.month % 12, summer = m >= 4 && m <= 8;
+    const g = CT.rules.growth.tier(state), m = state.month % 12, summer = m >= 4 && m <= 8;
     const items = [
       { cat: 'rent', label: 'Rent', amount: this.rent(state, ch.premises) },
-      { cat: 'utilities', label: 'Power, water, phone', amount: (c.monthly.utilities * (0.6 + 0.4 * ch.days * ch.hours / 40) + (summer ? c.monthly.summerPower : 0) + c.monthly.phone) * k },
-      { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k * (CT.rules.equipment.has(state, 'computer') ? 0.8 : 1) * (1 - 0.4 * Math.min(1, CT.rules.team.support(state, ch, 'administrator'))) },
-      { cat: 'insurance', label: 'Liability insurance', amount: c.insurance[ch.insurance].monthly * k },
+      { cat: 'utilities', label: 'Power, water, phone', amount: (c.monthly.utilities * (0.6 + 0.4 * ch.days * ch.hours / 40) + (summer ? c.monthly.summerPower : 0) + c.monthly.phone) * k * g.bills },
+      { cat: 'accountant', label: 'Accountant', amount: c.monthly.accountant * k * Math.sqrt(g.bills) * (CT.rules.equipment.has(state, 'computer') ? 0.8 : 1) * (1 - 0.4 * Math.min(1, CT.rules.team.support(state, ch, 'administrator'))) },
+      { cat: 'insurance', label: 'Liability insurance', amount: c.insurance[ch.insurance].monthly * k * Math.pow(g.size, 1.5) },
       { cat: 'marketing', label: 'Marketing', amount: ch.marketing },
       { cat: 'waste', label: 'Biohazard waste pickup', amount: CT.rules.law.wasteCost(state, ch) },
       ...CT.rules.team.costs(state, ch),
       { cat: 'maintenance', label: 'Equipment maintenance', amount: CT.rules.equipment.maintenanceCost(state, ch.maintenance) }
     ];
+    if (state.project) items.push({ cat: 'project', label: 'New building: monthly payment', amount: CT.rules.growth.installment(state) });
     if (ch.premises !== state.premises) items.push({ cat: 'moving', label: 'Moving premises', amount: this.movingCost(state, ch.premises) });
     return items.map(i => ({ ...i, amount: Math.round(i.amount) })).filter(i => i.amount);
   },
   movingCost(state, premises) {
     const town = CT.rules.state.town(state);
-    return Math.round((town.rent * CT.rules.state.country(state).premises[premises].rent + 9000) * state.priceIndex);
+    return Math.round((town.rent * CT.rules.state.country(state).premises[premises].rent * CT.rules.growth.tier(state).rent + 9000 * CT.rules.growth.tier(state).size) * state.priceIndex);
   }
 };
