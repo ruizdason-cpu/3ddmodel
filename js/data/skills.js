@@ -42,7 +42,7 @@ CT.data.tree = [
   { id: 'resilience', name: 'Resilience', text: 'You last ten years, not ten months.', skills: [
     { id: 'stamina', name: 'Stamina', ranks: 3, cost: 1, attribute: 'resilience', text: 'Resilience +1. Long hours tire you less.' },
     { id: 'time', name: 'Time management', ranks: 2, cost: 1, effect: { speed: 0.06 }, text: 'You fit in about 5% more visits an hour.' },
-    { id: 'boundaries', name: 'Firm boundaries', ranks: 1, cost: 2, effect: { boundaries: 0.25 }, text: 'A full waiting room drains 25% less energy.' },
+    { id: 'boundaries', name: 'Firm boundaries', ranks: 1, cost: 2, effect: { boundaries: 0.5 }, text: 'Having more patients than you can see drains half as much energy.' },
     { id: 'calm', name: 'Calm under pressure', ranks: 1, cost: 2, effect: { calm: 0.4 }, text: 'Bad news and hard decisions cost 40% less energy.' },
     { id: 'recovery', name: 'Real rest', ranks: 1, cost: 2, effect: { recovery: 3 }, text: 'You recover 3 more energy a month.' },
     { id: 'steady', name: 'Steady hands', ranks: 1, cost: 3, effect: { steady: 1 }, text: 'Tiredness slows you down only below 20 energy, not below 40.' }

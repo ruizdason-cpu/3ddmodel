@@ -5,6 +5,7 @@ CT.screens.debrief = {
     return `<div class="wrap debrief">
       <section class="headline"><h2>${CT.monthName(r.month)}: ${this.headline(r)}</h2></section>
       ${over ? `<div class="warn final">${over.type === 'shutdown' ? '<b>The clinic is closed for good</b><p>You did not correct what the inspectors ordered, and the closure is now permanent.</p>' : over.type === 'license' ? '<b>You can no longer practice</b><p>A judge has suspended your license.</p>' : `<b>The clinic is bankrupt</b><p>Your cash was below zero for ${u.num(s.negativeMonths)} month-ends in a row, and your creditors have closed you down.</p>`}</div>` : u.warnings(r.warnings)}
+      ${r.result.ill ? '<div class="warn"><b>You collapsed</b><p>Your body stopped before you did. Below, under "What moved your energy", you can see why. What it cost is under "Also this month".</p></div>' : ''}
       ${CT.rules.year.due(r) ? CT.screens.year.render(s, r.month) : ''}${CT.screens.goals.fresh(r)}${CT.screens.skills.earned(r)}${CT.rules.skills.points(s) && !over ? `<button type="button" class="link" data-act="view" data-view="skills">Spend ${CT.rules.skills.points(s) === 1 ? 'your skill point' : `your ${CT.rules.skills.points(s)} skill points`}</button>` : ''}
       ${r.consult ? CT.screens.consult.card(r.consult) : ''}
       ${this.body(r)}
@@ -29,13 +30,17 @@ CT.screens.debrief = {
         ${compare('Patients', v.visits.plan, v.visits.actual, v.visits.grade, n => u.num(n))}${compare('Cash at month end', v.cash.plan, v.cash.actual, v.cash.grade, n => CT.money(+n))}</tbody></table>
         ${p ? `<p>Priority: <b>${p.name}</b> <span class="tag ${v.priority.met ? 'good' : 'bad'}">${v.priority.met ? 'Met' : 'Not met'}</span><br><small>${p.test}.</small></p>` : ''}
         ${r.plan.intention ? `<blockquote><p>${u.esc(r.plan.intention)}</p><footer>What you were trying to do</footer></blockquote>` : ''}${r.plan.risk ? `<blockquote><p>${u.esc(r.plan.risk)}</p><footer>What you thought could go wrong</footer></blockquote>` : ''}
-        <dl class="facts">${change('Reputation', r.opening.reputation, r.closing.reputation, n => u.num(n))}${change('Energy', r.opening.energy, r.closing.energy, n => u.num(n))}${change('Regular patients', r.opening.panel, r.closing.panel, n => u.num(n))}${r.result.use === undefined ? '' : `<div><dt>Capacity used</dt><dd>${CT.pct(+r.result.use || 0)}</dd></div>`}</dl></section>
+        <dl class="facts">${change('Reputation', r.opening.reputation, r.closing.reputation, n => u.num(n))}${change('Energy', r.opening.energy, r.closing.energy, n => u.num(n))}${change('Regular patients', r.opening.panel, r.closing.panel, n => u.num(n))}${r.result.use === undefined ? '' : `<div><dt>Capacity used</dt><dd>${CT.pct(+r.result.use || 0)}</dd></div>`}</dl>${this.drain(r)}</section>
       <section><h3>What moved patient numbers</h3>${r.drivers.length ? `<ul class="drivers">${r.drivers.map(d => { const n = Math.round(+d.visits) || 0, w = Math.abs(n) / max * 50; return `<li><div class="d-head"><b>${u.esc(d.label)}</b><span>${n > 0 ? '+' : '−'}${Math.abs(n)} visits</span></div><div class="d-bar"><i class="${n > 0 ? 'up' : 'down'}" style="width:${w}%"></i></div><small>${u.esc(d.text)}</small></li>`; }).join('')}</ul>` : '<p>Nothing stood out. This was an ordinary month for a clinic like yours.</p>'}
         <p class="hint">Each bar is an estimate of visits gained or lost against a neutral choice.</p></section>
       ${r.news && r.news.length ? `<section class="full"><h3>Also this month</h3><ul class="news">${r.news.map(n => `<li>${u.esc(n)}</li>`).join('')}</ul></section>` : ''}
       ${x.units && x.units.length ? `<section class="full"><h3>Departments</h3>${this.units(x.units)}</section>` : ''}
       <section class="full"><h3>Where the money went</h3>${this.cash(r)}
         <p>Before your own pay and loan repayments, the clinic itself ${x.clinicResult >= 0 ? 'earned' : 'lost'} <b>${CT.money(Math.abs(x.clinicResult))}</b>. That figure counts this month's tax, which you pay next month, and leaves out equipment you bought.</p></section></div>`;
+  },
+  drain(r) {
+    const list = Array.isArray(r.drain) ? r.drain.filter(p => p && Math.round(+p.n)) : [];
+    return list.length ? `<h3 class="gap">What moved your energy</h3><dl class="sums">${list.map(p => `<div><dt>${CT.ui.esc(p.label)}</dt><dd>${p.n < 0 ? '−' : '+'}${Math.abs(Math.round(+p.n))}</dd></div>`).join('')}</dl>` : '';
   },
   units(list) {
     const u = CT.ui, sum = k => list.reduce((t, x) => t + (+x[k] || 0), 0);

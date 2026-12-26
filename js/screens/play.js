@@ -47,6 +47,7 @@ CT.screens.play = {
         ${u.segmented('booking', 'How patients book', Object.entries(CT.data.booking).map(([k, b]) => ({ value: k, label: b.name })), ch.booking, this.bookHint(s))}
         ${s.tier >= 2 ? u.segmented('week', 'Your own week', Object.entries(CT.data.week).map(([id, w]) => ({ value: id, label: w.name })), ch.week, CT.data.week[ch.week].blurb) : ''}
         ${u.range('pay', 'Your own pay', ch.pay, 0, Math.max(60000, ch.pay), 500, CT.money(ch.pay), `Living modestly here costs about ${CT.money(living)}. Paying yourself less wears you down.`)}
+        <div id="energy-now" class="energy-now">${this.energy(s)}</div>
         ${u.range('marketing', 'Marketing', ch.marketing, 0, Math.max(10000, ch.marketing), 500, CT.money(ch.marketing), 'Posters, social media and radio spots. The first pesos do the most.')}
         <details class="fold" id="standing" ${more ? 'open' : ''}><summary><b>Standing arrangements</b><small id="standing-now">${this.standing(s)}</small></summary><div>
         ${u.segmented('insurance', `Liability insurance (<span lang="es">responsabilidad civil</span>)`, Object.entries(c.insurance).map(([id, i]) => ({ value: id, label: `${i.name} ${i.monthly ? CT.money(i.monthly * k) : ''}` })), ch.insurance, c.insurance[ch.insurance].blurb)}
@@ -76,16 +77,29 @@ CT.screens.play = {
 
   bookHint(s) { const b = CT.rules.identity.booking(s.choices), c = CT.rules.identity.costs(s, s.choices)[0]; return b.blurb + (c ? ` ${CT.money(c.amount)} a month.` : ''); },
 
+  // Your energy at the end of the month, and what takes and gives the most.
+  energy(s) {
+    const E = CT.rules.energy, f = E.forecast(s), end = Math.round(f.end), low = f.end <= CT.data.energy.collapse.at, say = p => `${CT.ui.esc(p.label.toLowerCase())} <b class="lots">${p.n < 0 ? '−' : '+'}${Math.max(1, Math.round(Math.abs(p.n)))}</b>`;
+    const takes = E.main(f.parts.filter(p => p.n < 0), 3), gives = E.main(f.parts.filter(p => p.n > 0), 2);
+    return `<p><b>Your energy: ${CT.ui.num(s.energy)} now, about ${end} at the end of the month.</b>${low ? ' <strong class="error">You will collapse.</strong> The clinic would close, and patients would leave. Work less, or pay yourself more.' : end < 40 && end <= s.energy ? ' Below 40 you work more slowly.' : ''}</p>
+      ${takes.length ? `<p class="hint">Takes most: ${takes.map(say).join(', ')}.</p>` : ''}${gives.length ? `<p class="hint">Gives back: ${gives.map(say).join(', ')}.</p>` : ''}`;
+  },
+
   supplies(s) {
-    const u = CT.ui, K = CT.rules.stock, D = CT.data, ch = s.choices, admin = CT.rules.team.of(s, 'administrator').length > 0, auto = K.delegated(s);
-    const last = s.history[s.history.length - 1], used = k => last && last.used ? u.num(last.used[k] || 0) : null;
-    return `<h2>Supplies</h2><p>They arrive at once and spoil if you keep them too long. An order of ${CT.money(D.bulk[1].from)} of one item is ${CT.pct(D.bulk[1].off)} cheaper, and ${CT.money(D.bulk[0].from)} is ${CT.pct(D.bulk[0].off)} cheaper.</p>
-      ${admin ? `<label class="check"><input type="checkbox" name="delegate" ${ch.delegate ? 'checked' : ''}> Let your administrator order what is needed</label>` : ''}
-      ${auto ? `<p>Expected order: ${K.orders(s, ch).map(o => `${u.num(o.qty)} ${D.supplies[o.item].name.toLowerCase()}`).join(', ') || 'nothing this month'}.</p>` : `<div class="orders">${K.items(s).map(k => { const soon = K.expiring(s, k, 1), n = ch.order[k] || 0;
+    const u = CT.ui, K = CT.rules.stock, D = CT.data, ch = s.choices, admin = K.delegated(s), hand = K.byHand(ch), list = K.orders(s, ch), last = s.history[s.history.length - 1], used = k => last && last.used ? u.num(last.used[k] || 0) : null;
+    const stock = k => { const soon = K.expiring(s, k, 1); return `In stock: ${u.num(K.onHand(s, k))}${soon ? `, ${u.num(soon)} of them expiring by ${CT.MONTHS[(s.month + 1) % 12]}` : ''}.${used(k) !== null ? ` Used last month: ${used(k)}.` : ''}`; };
+    if (!hand) {
+      const total = list.reduce((t, o) => t + K.orderCost(s, o.item, o.qty), 0), qty = k => (list.find(o => o.item === k) || { qty: 0 }).qty;
+      return `<h2>Supplies</h2><p>${admin ? 'Your administrator fills the shelves every month, looking at how many patients are coming.' : 'Your standing order fills the shelves every month, with a fifth more than you have been using. You do not need to do anything.'}</p>
+        <div class="orders">${K.items(s).map(k => `<div class="order auto"><b>${D.supplies[k].name}</b><span>${qty(k) ? `${u.num(qty(k))} for ${CT.money(K.orderCost(s, k, qty(k)))}` : 'Nothing needed'}</span><p class="hint">${stock(k)}</p></div>`).join('')}</div>
+        <p><b>This month's order: ${total ? CT.money(total) : 'nothing'}.</b></p><button type="button" class="plain quick" id="m-byhand" data-act="m-byhand">Change this month's order</button>`;
+    }
+    return `<h2>Supplies</h2><p>You are writing this month's order yourself. Next month the standing order comes back. An order of ${CT.money(D.bulk[1].from)} of one item is ${CT.pct(D.bulk[1].off)} cheaper, and ${CT.money(D.bulk[0].from)} is ${CT.pct(D.bulk[0].off)} cheaper. Supplies spoil if you keep them too long.</p>
+      <div class="orders">${K.items(s).map(k => { const n = ch.order[k] || 0;
         return `<div class="order"><label for="order-${k}">${D.supplies[k].name}<small>${D.supplies[k].blurb} ${CT.money(D.supplies[k].cost * s.priceIndex * CT.rules.demand.mod(s, 'supplies'))} each, lasts ${D.supplies[k].life} months.</small></label>
           <div><input type="number" id="order-${k}" name="order-${k}" min="0" max="5000" step="1" inputmode="numeric" value="${n || ''}" placeholder="0"><output id="cost-${k}">${n ? CT.money(K.orderCost(s, k, n)) : ''}</output></div>
-          <p class="hint">In stock: ${u.num(K.onHand(s, k))}${soon ? `, ${u.num(soon)} of them expiring by ${CT.MONTHS[(s.month + 1) % 12]}` : ''}.${used(k) !== null ? ` Used last month: ${used(k)}.` : ''}</p></div>`; }).join('')}</div>
-        <p id="need" class="hint">${this.need(s)}</p><button type="button" class="plain quick" data-act="m-order">Order enough for ${+s.plan.visits > 0 ? 'my forecast' : last ? 'a month like the last one' : '60 patients'}</button>`}`;
+          <p class="hint">${stock(k)}</p></div>`; }).join('')}</div>
+        <p id="need" class="hint">${this.need(s)}</p><button type="button" class="plain quick" data-act="m-standing">Go back to the standing order</button>`;
   },
   need(s) {
     const n = +s.plan.visits;
@@ -123,13 +137,8 @@ CT.screens.play = {
     if (s.phase !== 'plan') return;
     if (a === 'm-same' && last) { p.priority = last.plan.priority === 'debt' && !s.loans.length ? 'grow' : last.plan.priority; p.visits = String(Math.round(last.result.seen)); p.cash = String(this.cashFor(s, last.result.seen)); again('visits'); }
     if (a === 'm-cash') { if (!(+p.visits > 0)) { document.getElementById('plan-error').textContent = 'Write how many patients you expect first.'; return document.getElementById('visits').focus(); } p.cash = String(this.cashFor(s, +p.visits)); again('cash'); }
-    if (a === 'm-order') {
-      const n = +p.visits > 0 ? +p.visits : last ? last.result.seen : 60, need = CT.rules.stock.need(s, s.choices, n * 1.1);
-      for (const k of CT.rules.stock.items(s)) s.choices.order[k] = Math.max(0, Math.ceil((need[k] || 0) - CT.rules.stock.onHand(s, k)));
-      const total = CT.rules.stock.orders(s, s.choices).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
-      CT.ui.say(total ? `Order written: ${CT.money(total)}. It includes a tenth more than you expect to use.` : 'You already have enough in stock.');
-      again('need');
-    }
+    if (a === 'm-byhand') { const K = CT.rules.stock, now = K.orders(s, s.choices); s.choices.order = Object.fromEntries(K.items(s).map(k => [k, (now.find(o => o.item === k) || { qty: 0 }).qty])); again('order-basics'); }
+    if (a === 'm-standing') { s.choices.order = {}; again('m-byhand'); }
   },
   input(s, el) {
     const k = el.name, ch = s.choices, out = document.getElementById(k + '-out'), hint = document.getElementById(k + '-hint');
@@ -145,10 +154,9 @@ CT.screens.play = {
       document.getElementById('known').innerHTML = this.known(s);
       return;
     }
-    if (k === 'delegate') { ch.delegate = el.checked; document.getElementById('supplies').innerHTML = this.supplies(s); document.getElementById('known').innerHTML = this.known(s); document.querySelector('[name=delegate]').focus(); return; }
     if (k === 'aim') { CT.rules.goals.choose(s, el.value); return; }
     if (!(k in ch)) return;
-    if (k === 'stance' || k === 'answer') { ch[k] = el.value; CT.screens.local.input(s, k); document.getElementById('hours-hint').textContent = this.hoursHint(s); document.getElementById('known').innerHTML = this.known(s); return; }
+    if (k === 'stance' || k === 'answer') { ch[k] = el.value; CT.screens.local.input(s, k); document.getElementById('hours-hint').textContent = this.hoursHint(s); document.getElementById('energy-now').innerHTML = this.energy(s); document.getElementById('known').innerHTML = this.known(s); return; }
     ch[k] = ['premises', 'insurance', 'maintenance', 'week', 'booking'].includes(k) ? el.value : +el.value;
     if (out) out.textContent = k === 'hours' ? ch.hours : CT.money(ch[k]);
     if (k === 'insurance') hint.textContent = CT.rules.state.country(s).insurance[ch.insurance].blurb;
@@ -156,6 +164,7 @@ CT.screens.play = {
     if (k === 'maintenance') hint.textContent = CT.data.maintenance[ch.maintenance].blurb;
     if (k === 'booking') hint.textContent = this.bookHint(s);
     if (['days', 'hours', 'premises', 'week', 'booking'].includes(k)) document.getElementById('hours-hint').textContent = this.hoursHint(s);
+    document.getElementById('energy-now').innerHTML = this.energy(s);
     document.getElementById('standing-now').textContent = this.standing(s);
     document.getElementById('known').innerHTML = this.known(s);
   },

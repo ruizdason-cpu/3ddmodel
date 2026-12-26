@@ -69,7 +69,7 @@ function fuzz(seed, months, check, well) {
       if (r() < 0.15) Q.buy(s, pickOf(Object.keys(CT.data.equipment), r));
       for (const e of s.equipment.slice()) { if (e.broken && r() < 0.5) Q.repair(s, e.id); else if (r() < 0.02) Q.sell(s, e.id); }
       for (const i of K.items(s)) s.choices.order[i] = r() < 0.6 ? Math.floor(r() * 150) : 0;
-      s.choices.maintenance = pickOf(Object.keys(CT.data.maintenance), r); s.choices.delegate = r() < 0.5;
+      s.choices.maintenance = pickOf(Object.keys(CT.data.maintenance), r); if (r() < 0.3) s.choices.order = {};
       Object.assign(s.plan, { priority: pickOf(Object.keys(CT.rules.debrief.priorities), r), visits: '80', cash: '50000' });
       M.run(s); check(s);
     } else M.next(s);
@@ -178,7 +178,7 @@ test('supplies are used oldest first and thrown away after their last month', ()
 });
 test('running out of basic supplies costs double, and other shortages lose income', () => {
   const a = fresh(cfg(), 1), b = fresh(cfg(), 1); b.stock = [];
-  M.run(a); M.run(b);
+  b.choices.order = { basics: 0 }; M.run(a); M.run(b);
   assert(b.ledger.some(l => l.label.startsWith('Emergency')) && !a.ledger.some(l => l.label.startsWith('Emergency')));
   assert(b.history[0].result.missed > 0 && b.history[0].result.income < a.history[0].result.income && b.history[0].news.length >= 2);
 });
@@ -284,8 +284,32 @@ test('worn equipment breaks more often than maintained equipment', () => {
   const none = count('none'), full = count('full'); assert(none > full * 4, none + ' ' + full);
 });
 test('an administrator orders what is needed', () => {
-  const s = fresh(cfg(), 1); team(s, 'administrator'); s.choices.delegate = true; s.stock = [];
+  const s = fresh(cfg(), 1); team(s, 'administrator'); s.stock = [];
   M.run(s); assert.strictEqual(s.history[0].result.missed + s.history[0].result.emergency, 0);
+});
+test('the standing order keeps the shelves full, and an order by hand lasts one month', () => {
+  let short = 0, months = 0, spent = 0, waste = 0;
+  for (let i = 1; i <= 25; i++) {
+    const s = S.create(cfg({ savings: 160000 }), i);
+    while (s.month < 36 && !s.ended) { calm(s); if (s.phase === 'plan') { s.cash = 90000; s.opening.cash = 90000; } step(s); s.negativeMonths = 0; s.ended = null; }
+    for (const h of s.history) { months++; if (h.result.missed + h.result.emergency > 0) short++; spent -= h.ledger.filter(l => l.label.startsWith('Order')).reduce((t, l) => t + l.amount, 0); waste += h.result.expired; }
+  }
+  assert(short / months < 0.12, 'short in ' + short / months); assert(waste < spent * 0.05, 'waste ' + waste / spent);
+  const s = fresh(cfg(), 1); s.stock = []; assert(K.orders(s, s.choices).find(o => o.item === 'basics').qty === 72); s.choices.order = { basics: 0 }; assert(K.orders(s, s.choices).length === 0); M.run(s); assert(s.history[0].result.emergency > 0); M.next(s); assert(!K.byHand(s.choices));
+  s.law.closed = 'health'; s.stock = []; s.choices.defy = false; assert(K.orders(s, s.choices).reduce((t, o) => t + o.qty, 0) <= 90 * CT.rules.law.openShare(s) + 60);
+});
+test('being tired does not tire you more, and a queue costs less than long hours', () => {
+  const N = CT.rules.energy, s = fresh(cfg(), 1), at = (e, wanted, o) => { s.energy = e; Object.assign(s.choices, { days: 5, hours: 8 }, o); return N.change(s, s.choices, wanted / D.capacity(s, s.choices)); };
+  for (const w of [60, 200, 280, 600]) assert(Math.abs(at(90, w) - at(15, w)) < 0.3, `${w}: ${at(90, w)} ${at(15, w)}`);
+  assert(at(90, 600) > at(90, 600, { days: 6, hours: 12 }) + 10); assert(at(90, 5000) > at(90, 100) - 16); assert(at(90, 100, { pay: 0 }) < at(90, 100, { pay: s.config.pay || 60000 }) - 14);
+  const f = N.forecast(s); s.energy = 60; const g = N.forecast(s); assert(f.parts.length === g.parts.length && g.end >= 0 && g.end <= 100);
+});
+test('a collapse costs money, patients and reputation, says why, and is worse the second time', () => {
+  const run = (again, doctors) => { const s = fresh(cfg(), 3); s.law.next && calm(s); s.panel = 200; s.reputation = 60; s.energy = 6; s.opening.energy = 6; Object.assign(s.choices, { days: 7, hours: 12, pay: 0 }); if (again) s.history.push({ month: -1, result: { ill: true, seen: 60 } }); if (doctors) { team(s, 'doctor'); Q.buy(s, 'exam'); } const cash = s.cash, parts = CT.rules.energy.parts(s, s.choices, 1); s.energy = 0; const news = CT.rules.energy.collapse(s, s.choices, parts); return { news, lost: 200 - s.panel, rep: 60 - s.reputation, bill: cash - s.cash, closed: 1 - s.mods.find(m => m.label === 'You were ill').factor, energy: s.energy }; };
+  const one = run(false), two = run(true); assert(/84 hours/.test(one.news) && /pay/.test(one.news), one.news); assert(one.lost > 10 && one.rep >= 4 && one.bill > 0 && one.closed >= 0.45 && one.energy > 20);
+  assert(two.lost > one.lost && two.rep > one.rep && two.bill > one.bill && two.closed > one.closed);
+  const s = fresh(cfg(), 3); s.energy = 40; assert(CT.rules.energy.collapse(s, s.choices, []) === null);
+  let n = 0; for (let i = 1; i <= 20; i++) { const s = S.create(cfg({ savings: 160000 }), i); while (s.month < 24 && !s.ended) { calm(s); if (s.phase === 'plan') { Object.assign(s.choices, { days: 7, hours: 12, pay: 0 }); s.cash = 90000; s.opening.cash = 90000; } step(s); s.negativeMonths = 0; s.ended = null; } for (const [k, h] of s.history.entries()) if (h.result.ill) { n++; assert(h.news[0].startsWith('You collapsed') && k && s.history[k - 1].closing.energy < 45, 'warned'); assert(h.ledger.some(l => l.label === 'Your own medical care' && l.amount < 0)); } } assert(n > 20, n);
 });
 test('a Phase 1 save is brought up to date and keeps playing', () => {
   const s = JSON.parse(JSON.stringify(fuzz(4, 5, () => {})));

@@ -12,8 +12,8 @@ CT.data.guide = {
       { text: 'Think about liability insurance, in Standing arrangements. One claim can cost several months.', at: 'standing', done: s => s.choices.insurance !== 'none' },
       { text: 'Finish the serious papers.', view: 'permits', done: s => !CT.rules.law.missing(s).some(i => i.grave) },
       { text: 'Choose a goal for the year, if you like having one.', at: 'aim', done: s => !!s.aim } ] },
-    { say: 'Your cupboard is getting empty, and your head is getting full.', steps: [
-      { text: 'Order supplies before they run out. The corner pharmacy charges double.', at: 'supplies', done: s => Object.values(s.choices.order).some(n => n > 0) },
+    { say: 'Your cupboard fills itself. Your head is another matter.', steps: [
+      { text: 'Look at your supplies. The standing order fills the shelves, so you only step in when you want to.', at: 'supplies' },
       { text: 'Spend your first skill point.', view: 'skills', done: s => CT.rules.skills.spent(s) > 0 },
       { text: 'Try some marketing. The first pesos do the most.', at: 'marketing', done: s => s.choices.marketing > 0 } ] },
     { say: 'People are starting to say your name. Decide what they say after it.', steps: [
@@ -51,7 +51,7 @@ CT.data.help = [
   ['Patients you see yourself', 'At most one patient a month needs you. You ask, examine, order tests, prescribe and decide. A good visit earns experience and reputation. A bad one costs reputation, and usually a regular patient. You can simulate the visit instead: no experience, no change to your reputation, and 5% less in consult fees that month.'],
   ['Cash and profit', 'Profit is what the clinic earns. Cash is what is in the bank today. Loans, equipment and last month\'s tax move cash without changing profit. Clinics close because they run out of cash.'],
   ['Reputation and regular patients', 'Satisfied patients come back and send others. Reputation moves slowly in both directions. Long waits, high fees and a tired doctor lower satisfaction.'],
-  ['Your energy', 'Long weeks, a full waiting room and low pay wear you down. Below 40 you work more slowly. At 5 you collapse.'],
+  ['Your energy', 'The hours you really work and low pay wear you down most. Under your pay, in your choices, you see where your energy is heading and what takes it. Below 40 you work more slowly. At 5 you collapse: the clinic closes for half a month, you pay for your care, and patients leave. A second time in a year is much worse.'],
   ['Your team', 'At the start you work alone, and a salary would sink you. More regular patients and bigger buildings need more people. Team shows who is missing. With too few, everyone burns out faster and is likelier to leave. A large team also needs an administrator, a leader in each department and regular meetings.'],
   ['Growing', 'Finished months, met priorities, close forecasts and visits give experience. Experience gives skill points and raises your level. Growth shows what the next kind of clinic asks for.'],
   ['Saving', 'The run saves itself in this browser. Export a file in Save and settings to keep a copy or to move to another computer.']

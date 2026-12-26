@@ -53,6 +53,13 @@ Choices made while improving the game without asking, what was tested, and what 
 4. Students learn a little when they watch you do a visit well, because there are fewer questions now.
 5. The numbers are `bad` and `handover` in `js/data/consult.js`.
 
+**Energy and supplies**
+1. Energy follows the work you really do: busy hours cost more than empty ones. Turning patients away costs at most 8 a month. It is measured against a rested doctor, so being tired does not tire you more.
+2. Under your pay, the plan shows where your energy is heading and what takes and gives the most. The debrief shows what moved it.
+3. A collapse closes your share of the clinic for half a month, and costs 6% of regular patients, 4 reputation and half a month's living costs. A second one within a year costs about twice that. With other doctors, each cost is smaller.
+4. A standing order fills the shelves every month: a fifth more than the busier of the last two months. An administrator orders from what is coming instead. An order by hand lasts one month.
+5. The numbers are in `js/data/energy.js` and at the top of `js/rules/stock.js`.
+
 ## Choices
 
 - **The public page was left alone during both rounds.** It was updated afterwards, when you asked for it.
@@ -71,12 +78,14 @@ Choices made while improving the game without asking, what was tested, and what 
 
 ## What was tested
 
-- **Rules:** 90 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
+- **Rules:** 93 automatic tests, all passing. They cover money, staff law, permits, consults, saves, elections, goals, stories and works.
 - **Every screen:** 1,141 screens at computer and phone width, including every choice of every event. No errors, nothing cut off or wider than the page.
 - **Old saves:** a Phase 4 save is upgraded at each point of the month, then played on for 14 months.
 - **Difficulty:** thousands of runs. A careful doctor working alone almost never goes bankrupt on Normal (up to 10% on Hard). Growing in the two smallest towns is risky, with about a third bankrupt. Careless play goes bankrupt in about five months on Normal.
 - **Teams:** 24 runs of ten years for each way of playing. Hiring from the fifth month: all bankrupt. Always alone: 2 bankrupt, and never past the first clinic. The fewest people the next building allows: 18 bankrupt, none at the big hospital. Hiring who the game says you need: 12 bankrupt, 7 at the big hospital. Growing is still a real risk.
 - **Visits:** 110 runs of four years with the same careful solo doctor. Seeing every patient well: 10% bankrupt, about 729,000 pesos and level 18. Simulating every visit: 27% bankrupt, about 490,000 and level 9. A cut of 10% was tried first, and it bankrupted 42%.
+- **Energy:** 55 runs of three years. With low fees and a long queue at normal hours, 18% closed (65% before). Paying yourself nothing ends with 113,000 pesos, against 461,000 for a proper wage (339,000 against 494,000 before).
+- **Supplies:** 110 runs of three years by a player who files permits and presses the button. Never touching supplies: 42% closed (90% before). Ordering by hand every month: 41%.
 - **Length:** test players reached the big city hospital in Saltillo and Torreón after about ten years. A 150-month save takes about 1 MB, which browsers accept.
 - **Not tested:** real phones, Safari and Firefox. Everything ran in Chromium with a phone-sized window.
 

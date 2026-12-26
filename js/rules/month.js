@@ -71,20 +71,18 @@ CT.rules.month = {
     state.panel = d.nextPanel(state, satisfaction, use, newSeen);
     state.reputation = CT.clamp(state.reputation + (satisfaction - state.reputation) * 0.09 * CT.rules.towns.fx(state, 'word'), 0, 100);
     state.reputation = CT.clamp(state.reputation + CT.rules.students.close(state, ch) + CT.rules.works.sum(state, 'rep'), 0, 100);
-    state.energy = CT.clamp(state.energy + d.energyChange(state, ch, use), 0, 100);
-
-    state.negativeMonths = state.cash < 0 ? state.negativeMonths + 1 : 0;
+    const drain = CT.rules.energy.parts(state, ch, use), before = state.energy - state.opening.energy;
+    state.energy = CT.clamp(state.energy + drain.reduce((t, p) => t + p.n, 0), 0, 100);
+    drain.push({ label: 'Events, visits and meetings', n: before });
     state.mods.forEach(m => m.months--);
     state.mods = state.mods.filter(m => m.months > 0);
-    const ill = state.energy <= 5;   // the energy warnings come first, from 40 and again from 20
-    if (ill) {
-      state.energy = 22;
-      state.mods.push({ label: 'You were ill', target: 'capacity', factor: 0.45, months: 1 }, { label: 'You were ill', target: 'all', factor: 0.55, months: 1 });
-    }
+    const collapsed = CT.rules.energy.collapse(state, ch, drain), ill = !!collapsed;   // the energy warnings come first, from 40 and again from 20
+    if (ill) news.unshift(collapsed);
+    state.negativeMonths = state.cash < 0 ? state.negativeMonths + 1 : 0;
 
     const record = {
       month: state.month, plan: { ...state.plan }, choices: ch, event: state.event ? { ...state.event } : null, consult: state.consult,
-      ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
+      ledger: state.ledger.slice(), drivers, drain: CT.rules.energy.main(drain, 5).map(p => ({ label: p.label, n: Math.round(p.n * 10) / 10 })), news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
       result: { seen, open: share, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, units: units.units, unitIncome: units.income, unitCost: units.cost, tier: state.tier, students: state.students.length, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, crew, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
@@ -111,7 +109,7 @@ CT.rules.month = {
     state.month++;
     if (state.month % 12 === 0) { state.priceIndex *= 1 + CT.rules.state.country(state).inflation; state.yearIncome = 0; }
     CT.rules.state.open(state);
-    state.choices.order = {};
+    state.choices.order = {};   // back to the standing order
     CT.rules.team.refresh(state);
     state.notices = [];
     CT.rules.team.open(state);
@@ -123,7 +121,7 @@ CT.rules.month = {
     CT.rules.local.open(state);
     if (state.month === CT.data.focus.from && !state.focus) state.notices.push('People are starting to talk about you. In Growth you can now choose what you want to be known for.');
     if (state.month % 12 === 0) CT.rules.team.closeYear(state);
-    if (state.history[state.history.length - 1].result.ill) state.notices.push('You collapsed from exhaustion. Your own doctor has ordered two weeks of rest, so the clinic is closed for half of this month.');
+    if (state.history[state.history.length - 1].result.ill) state.notices.push('Your own doctor has ordered you to rest, so you see far fewer patients this month. If you collapse again within a year, it will cost you much more. Look at what takes your energy, in Choices.');
     if (state.month % 12 === 0) state.notices.push('New year: rent, bills and the usual local consult fee all rose about 4%. Your own fee did not.');
     if (state.month % 12 === 0) {
       const minimum = CT.rules.team.minimum(state), low = state.staff.filter(p => p.salary < minimum), week = CT.rules.team.legalWeek(state);

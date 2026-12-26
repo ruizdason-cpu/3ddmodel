@@ -33,7 +33,7 @@ CT.rules.state = {
       staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       cases: CT.rules.consult.blank(), consult: null, event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', booking: 'mixed', teach: 'teach', students: 1 },
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', order: {}, sickPay: 'law', waste: 'none', records: 'quick', defy: false, week: 'doctor', booking: 'mixed', teach: 'teach', students: 1 },
       tier: 1, since: 0, project: null, units: [], students: [], alumni: [], school: null, taught: 0, milestones: [], goal: null, met: -1, focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank(), guide: CT.rules.guide.blank(), works: [], home: config.town, politics: null
     };
     state.politics = CT.rules.politics.blank(state);
@@ -71,7 +71,7 @@ CT.rules.state = {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
     Object.assign(s.totals, { waste: 0, dismissed: 0, quit: 0 });
-    Object.assign(s.choices, { maintenance: 'none', delegate: false, order: {} });
+    Object.assign(s.choices, { maintenance: 'none', order: {} });
     this.equip(s, 85);
     s.notices.push('Phase 2 has arrived: you can now hire staff, buy equipment and order supplies. Your clinic starts with a used exam room set and some stock.');
     return s;

@@ -43,7 +43,7 @@ const bots = {
     bots.builder(s);
     const hire = role => { const c = best(s, role); if (c && !T.room(s, role)) T.hire(s, c.id, 0); }, has = r => T.of(s, r).length;
     if (s.tier >= 2) {
-      C.week = use > 0.9 || has('doctor') < 2 || s.units.length < 3 ? 'doctor' : has('doctor') > 3 && s.units.length > 5 ? 'director' : 'both'; C.insurance = 'broad'; C.delegate = has('administrator') > 0;
+      C.week = use > 0.9 || has('doctor') < 2 || s.units.length < 3 ? 'doctor' : has('doctor') > 3 && s.units.length > 5 ? 'director' : 'both'; C.insurance = 'broad';
       if (s.cash > out * 0.8) {
         if (!has('administrator')) hire('administrator'); else if (!has('receptionist')) hire('receptionist'); else if (has('nurse') < 1 + (s.tier > 2)) hire('nurse');
         else if (use > 0.8 && has('doctor') < G.place(s, C.premises).rooms - 1) { if (s.equipment.filter(e => e.type === 'exam' && !e.broken).length < has('doctor') + 2) Q.buy(s, 'exam'); hire('doctor'); }

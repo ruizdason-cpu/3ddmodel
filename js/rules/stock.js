@@ -17,13 +17,20 @@ CT.rules.stock = {
     for (const s of CT.rules.equipment.services(state, ch, visits)) if (s.supply) out[s.supply] = Math.round(s.count);
     return out;
   },
-  delegated(state) { return state.choices.delegate && CT.rules.team.of(state, 'administrator').length > 0; },
-  // The orders that will be placed: yours, or the administrator's.
+  // The standing order fills the shelves for the month. Writing any amount replaces it for one month.
+  byHand(ch) { return Object.keys(ch.order).length > 0; },
+  delegated(state) { return CT.rules.team.of(state, 'administrator').length > 0; },
+  MARGIN: 1.2, FIRST: 60,   // extra over the busier of the last two months, and the visits planned for before there is one
   orders(state, ch) {
-    if (!this.delegated(state)) return this.items(state).map(item => ({ item, qty: ch.order[item] || 0 })).filter(o => o.qty > 0);
-    const expected = CT.rules.demand.wanted(state, ch).total, visits = Math.min(expected, CT.rules.demand.capacity(state, ch));
-    const skill = Math.max(...CT.rules.team.of(state, 'administrator').map(p => p.skill)), need = this.need(state, ch, visits);
-    return this.items(state).map(item => ({ item, qty: Math.max(0, Math.ceil((need[item] || 0) * (1.35 - skill * 0.02) - this.onHand(state, item))) })).filter(o => o.qty > 0);
+    if (this.byHand(ch)) return this.items(state).map(item => ({ item, qty: ch.order[item] || 0 })).filter(o => o.qty > 0);
+    const recent = state.history.slice(-2).map(r => r.result.seen), open = CT.rules.law.openShare(state);
+    let visits = recent.length ? Math.max(...recent) : this.FIRST, margin = this.MARGIN;
+    if (this.delegated(state)) {   // an administrator looks at what is coming, and not only at last month
+      visits = Math.min(CT.rules.demand.wanted(state, ch).total, CT.rules.demand.capacity(state, ch));
+      margin = 1.35 - Math.max(...CT.rules.team.of(state, 'administrator').map(p => p.skill)) * 0.02;
+    }
+    const need = this.need(state, ch, visits * open);
+    return this.items(state).map(item => ({ item, qty: Math.max(0, Math.ceil((need[item] || 0) * margin - this.onHand(state, item))) })).filter(o => o.qty > 0);
   },
   receive(state, orders) {
     for (const o of orders) {

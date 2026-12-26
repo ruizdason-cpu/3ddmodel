@@ -21,8 +21,8 @@ CT.rules.warnings = {
       const share = CT.rules.finance.debtService(state) / last.result.income;
       if (share > 0.4) add('debt', 'warning', 'Debt is eating your income', `Loan payments are ${CT.pct(share)} of what you earned last month. Above 40% there is little left when something goes wrong.`);
     }
-    if (state.energy < 20) add('energy', 'warning', 'You are burning out', 'You see fewer patients and make more mistakes, and complaints are more likely. If your energy reaches 5 you will collapse and the clinic will close for two weeks. Cut your hours, or pay yourself enough to live on.');
-    else if (state.energy < 40) add('energy', 'note', 'You are tired', 'Below 40 energy you work more slowly and patients notice. Fewer hours or proper pay for yourself would help.');
+    if (state.energy < 20) add('energy', 'warning', 'You are burning out', 'You see fewer patients and make more mistakes, and complaints are more likely. If your energy reaches 5 you will collapse: the clinic closes for half a month, you pay for your care, and patients leave. Under your pay, in your choices, you can see what takes the most.');
+    else if (state.energy < 40) add('energy', 'note', 'You are tired', 'Below 40 energy you work more slowly and patients notice. Under your pay, in your choices, you can see what takes the most.');
     if (state.reputation < 22) add('rep', 'note', 'People are talking', 'Your reputation is low, so fewer new patients come.');
     for (const e of state.equipment) {
       const name = CT.data.equipment[e.type].name;

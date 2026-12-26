@@ -38,7 +38,7 @@ CT.rules.demand = {
   },
 
   capacity(state, ch) {
-    const tired = state.energy < 20 ? 0.7 : state.energy < 40 && !CT.rules.skills.sum(state, 'steady') ? 0.9 : 1;
+    const tired = CT.rules.energy.slow(state);
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
     const own = ch.days * ch.hours * CT.rules.units.week(state, ch).own * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
     const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
@@ -69,17 +69,7 @@ CT.rules.demand = {
       + ch.charity * 30, 5, 98);
   },
 
-  energyChange(state, ch, use) {
-    const week = ch.days * ch.hours, t = CT.rules.state.town(state), K = CT.rules.skills;
-    const need = t.living * state.priceIndex;
-    const short = Math.max(0, 1 - ch.pay / need);
-    return 5 + (state.skills.resilience - 5) * 0.9
-      - Math.max(0, week - 36) * 0.62 + Math.max(0, 36 - week) * 0.3
-      - Math.max(0, Math.min(use, 1.5) - 0.8) * 42 * (1 - K.sum(state, 'boundaries')) - short * 15
-      + 2 * CT.rules.team.support(state, ch, 'receptionist') + 1.5 * CT.rules.team.support(state, ch, 'nurse') + 3.5 * CT.rules.team.support(state, ch, 'administrator') - Math.min(6, state.staff.length) * 0.8 - Math.max(0, state.staff.length - 6) * 0.4
-      + CT.rules.crew.effects(state, ch).energy + CT.rules.local.energy(state, ch) + CT.rules.identity.energy(state, ch) + CT.rules.works.sum(state, 'energy') + CT.rules.units.week(state, ch).energy - CT.rules.units.yours(state).length * 0.9 - (state.units.length - CT.rules.units.yours(state).length) * 0.25 - (state.project ? 1.5 : 0) + state.students.length * CT.rules.students.style(state, ch).energy
-      + (ch.pay > need * 1.5 ? 2 : 0) + K.sum(state, 'recovery') + (state.staff.length > 1 ? K.sum(state, 'selfrun') : 0);
-  },
+  energyChange(state, ch, use) { return CT.rules.energy.change(state, ch, use); },
 
   // What caused this month's visits, in visits gained or lost against a neutral choice.
   drivers(state, ch, actualWanted, seen, share) {
