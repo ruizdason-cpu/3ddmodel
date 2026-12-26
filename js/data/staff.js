@@ -20,6 +20,17 @@ CT.data.staff = {
   social: { fixed: 740, lowShare: 0.175, highShare: 0.2, highFrom: 14000 },
   payrollTax: 0.03,                                           // Coahuila, source: isn
   aguinaldoDays: 15, severanceMonths: 3, severanceDaysPerYear: 32, // source: lft, arts. 87, 50 and 162 (20 + 12 days)
+  // Vacation days by completed years. From the sixth year on, 2 more for every 5 years. source: lft, arts. 76 to 81
+  vacationDays: [0, 12, 14, 16, 18, 20], vacationWithin: 6, vacationPremium: 0.25,
+  // Profit sharing (PTU). source: lft, arts. 117 to 127, and sat
+  sharing: { rate: 0.1, payMonth: 5, capMonths: 1, capMonthsWithDoctors: 3 },
+  // The IMSS pays 60% of salary from the fourth day of an ordinary illness. source: lss, arts. 96 to 98
+  sick: { chance: 0.045, perBurnout: 0.0008, freeDays: 3, imss: 0.6 },
+  sickPay: {
+    law: { name: 'Legal minimum', morale: -5, blurb: 'You pay nothing for days off sick. The IMSS pays 60% from the fourth day, so your employee loses the first three.' },
+    three: { name: 'First three days', morale: 2, blurb: 'You pay the three days the IMSS does not cover. It pays 60% after that.' },
+    full: { name: 'Full pay', morale: 5, blurb: 'You pay the first three days, then top up the IMSS payment to a full salary.' }
+  },
   trainingCost: 3800, trainingEvery: 4,
 
   places: { room: { rooms: 1, people: 2 }, standard: { rooms: 2, people: 4 }, plaza: { rooms: 3, people: 6 } },

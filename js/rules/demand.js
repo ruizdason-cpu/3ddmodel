@@ -39,7 +39,7 @@ CT.rules.demand = {
     const tired = state.energy < 20 ? 0.7 : state.energy < 40 ? 0.9 : 1;
     const speed = this.speed(state, ch), h = CT.rules.team.hours(state, ch);
     const own = ch.days * ch.hours * tired * (CT.rules.equipment.has(state, 'exam') ? 1 : 0.6);
-    const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1), 0);
+    const hired = CT.rules.team.doctorsWorking(state, ch).reduce((t, p) => t + h.worked * Math.min(1, CT.rules.team.strength(state, p) + 0.1) * CT.rules.team.presence(ch, p), 0);
     return Math.floor((own + hired) * 4.33 * speed * this.mod(state, 'capacity'));
   },
   // Visits an hour for each doctor.

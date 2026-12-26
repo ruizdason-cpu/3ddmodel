@@ -103,7 +103,7 @@ CT.rules.finance = {
   },
 
   // Ledger categories that count as running the clinic. Equipment purchases are kept apart.
-  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'maintenance', 'repair', 'severance', 'training'],
+  RUNNING: ['rent', 'utilities', 'accountant', 'insurance', 'marketing', 'moving', 'supplies', 'staff', 'social', 'overtime', 'sharing', 'maintenance', 'repair', 'severance', 'training'],
 
   // Bills you can predict before the month starts, given your choices.
   knownCosts(state, ch) {

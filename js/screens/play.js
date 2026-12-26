@@ -67,6 +67,13 @@ CT.screens.play = {
   },
 
   // What a careful owner could work out before the month starts.
+  // Yearly staff costs worth saving for.
+  ahead(s) {
+    const m = s.month % 12, T = CT.rules.team, list = [];
+    if (s.sharingDue && m < CT.data.staff.sharing.payMonth) list.push(`${CT.money(s.sharingDue.amount)} of profit sharing (${CT.ui.term('PTU')}) in June`);
+    if (s.staff.length && m >= 8 && m < 11) list.push(`about ${CT.money(s.staff.reduce((t, p) => t + T.aguinaldo(s, p, 12 - m), 0))} of ${CT.ui.term('aguinaldo')} in December`);
+    return list.length ? `<p><b>Coming up:</b> ${list.join(', and ')}.</p>` : '';
+  },
   known(s) {
     const u = CT.ui, f = CT.rules.finance, c = CT.data.countries.MX, ch = s.choices, items = f.knownCosts(s, ch);
     const orders = CT.rules.stock.orders(s, ch).reduce((t, o) => t + CT.rules.stock.orderCost(s, o.item, o.qty), 0);
@@ -83,7 +90,7 @@ CT.screens.play = {
     return `<h2>What you know</h2><dl class="sums">${rows.map(r => row(r[0], CT.money(r[1]))).join('')}${row('Bills this month', CT.money(total), 'total')}</dl>
       <p>${each > 0 ? `Each visit brings in about ${CT.money(each)}, counting injections${s.equipment.length > 1 ? ' and tests' : ''}${fee !== ch.fee ? ', at the promotional fee' : ''}. You need <b>${u.num(Math.ceil(total / each))} visits</b> to cover the month.` : 'At this fee you earn nothing.'}</p>
       <dl class="sums">${row('Cash today', CT.money(s.cash))}${row('Regular patients', u.num(s.panel))}${recent.map(r => row('Visits in ' + CT.MONTHS[r.month % 12], u.num(r.result.seen))).join('')}</dl>
-      <p>${hint} ${c.seasonNote[s.month % 12]}</p>
+      ${this.ahead(s)}<p>${hint} ${c.seasonNote[s.month % 12]}</p>
       ${s.month === 0 ? `<p class="hint">Income is taxed under ${u.term('RESICO')}: 1% to 2.5% of everything you invoice, paid the month after. Consults are exempt from ${u.term('IVA')}.</p>` : ''}
       <button type="button" class="link" data-act="view" data-view="finances">Borrow or repay in Finances</button>`;
   },

@@ -50,10 +50,12 @@ CT.rules.month = {
     const news = [];
     if (missing.length) news.push(`You ran out of supplies: ${missing.join(', ')} short. That was about ${CT.money(missed)} of lost income.`);
     if (short) news.push(`You ran out of basic supplies and paid double for ${short}.`);
-    const expired = stock.expire(state);
+    const expired = stock.expire(state), staffThisMonth = state.staff.map(p => ({ ...p }));
     news.push(...expired.news, ...CT.rules.equipment.close(state, ch.maintenance, use), ...team.close(state, ch, use));
     const operating = -f.RUNNING.reduce((t, cat) => t + sum(cat), 0);
     const interest = -sum('interest') - sum('late');
+    team.recordSharing({ sharing: state.sharing, staff: staffThisMonth }, income - operating - sum('sharing') - (state.regime === 'general' ? interest : 0));
+    if (sum('sharing')) state.sharingDue = null;
     const newTax = Math.round(f.incomeTax(state, income, income - operating - interest));
     state.taxDue = newTax;
     state.yearIncome += income;
@@ -80,7 +82,7 @@ CT.rules.month = {
       ledger: state.ledger.slice(), drivers, news, used, warnings: [], reflection: '',
       opening: { ...state.opening },
       closing: { cash: state.cash, reputation: state.reputation, energy: state.energy, panel: state.panel, debt: f.totalDebt(state) },
-      result: { seen, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
+      result: { seen, paid, free, wanted: Math.round(wanted), capacity, newSeen: Math.round(newSeen), satisfaction, ill, income, consults, services, missed: Math.round(missed), emergency: Math.round(emergency / 2), expired: expired.value, team: state.staff.length, sharing: -sum('sharing'), payroll: -sum('staff') - sum('social') - sum('overtime'), use, operating, interest, tax: newTax,
         marketFee: d.marketFee(state), fee: d.charged(state, ch), living: Math.round(need), standardRent: Math.round(CT.rules.state.town(state).rent * state.priceIndex * diff.costs),
         clinicResult: income - operating - interest - newTax, pay: ch.pay,
         borrowed: sum('borrowed'), extraRepaid: -sum('extraRepayment'), events: sum('event') + sum('claim') + sum('scheduled'),
@@ -103,6 +105,8 @@ CT.rules.month = {
     state.choices.order = {};
     CT.rules.team.refresh(state);
     state.notices = [];
+    CT.rules.team.open(state);
+    if (state.month % 12 === 0) CT.rules.team.closeYear(state);
     if (state.history[state.history.length - 1].result.ill) state.notices.push('You collapsed from exhaustion. Your own doctor has ordered two weeks of rest, so the clinic is closed for half of this month.');
     if (state.month % 12 === 0) state.notices.push('New year: rent, bills and the usual local consult fee all rose about 4%. Your own fee did not.');
     if (state.month % 12 === 0) {

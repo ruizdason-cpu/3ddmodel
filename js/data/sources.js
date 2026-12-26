@@ -38,10 +38,12 @@ CT.data.sources = [
     use: 'Small premises at about $5,500 to $10,000 a month. No listings were found for the small towns, so those rents are guesses.' }
 ];
 CT.data.sources.push(
-  { id: 'lft', kind: 'official', checked: '2026-12-26', title: 'Ley Federal del Trabajo, arts. 39-A, 50, 59, 66, 87 and 162, and the working-week decree (DOF 01-05-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
-    use: 'Legal week falling from 46 hours in 2027 to 40 in 2030, overtime limits and double pay, trial periods, severance, and the December aguinaldo of at least 15 days.' },
-  { id: 'lss', kind: 'official', checked: '2026-12-26', title: 'Ley del Seguro Social, arts. 25, 106, 107, 147, 168 and 211 (last reform DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf',
-    use: 'Employer contributions. The game rounds the separate quotas into one fixed amount plus a share of salary, with Infonavit included.' },
+  { id: 'lft', kind: 'official', checked: '2026-12-26', title: 'Ley Federal del Trabajo, arts. 39-A, 42, 50, 59, 66, 76 to 81, 87, 117 to 127 and 162, and the working-week decree (DOF 01-05-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
+    use: 'Legal week falling from 46 hours in 2027 to 40 in 2030, overtime limits and double pay, trial periods, severance, the December aguinaldo of at least 15 days, vacations of 12 days after a year with a 25% premium, and profit sharing with its limits.' },
+  { id: 'lss', kind: 'official', checked: '2026-12-26', title: 'Ley del Seguro Social, arts. 25, 96 to 98, 106, 107, 147, 168 and 211 (last reform DOF 15-01-2026)', url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf',
+    use: 'Employer contributions. The game rounds the separate quotas into one fixed amount plus a share of salary, with Infonavit included. Sick leave: the IMSS pays 60% of salary from the fourth day.' },
+  { id: 'ptu', kind: 'official', checked: '2026-12-26', title: 'SAT, Reparto de utilidades 2026 (leaflet), and Ley del ISR, art. 113-G', url: 'https://www.sat.gob.mx/minisitio/RepartodeUtilidades/documentos/infografia2026.pdf',
+    use: 'Individual employers pay profit sharing between 1 May and 29 June. Art. 113-G says how to work out the profit under RESICO.' },
   { id: 'isn', kind: 'official', checked: '2026-12-26', title: 'Coahuila, Decreto 563: Ley de Hacienda, art. 24', url: 'https://isn.coahuila.gob.mx/assets/pdf/Reforma-Ley-de-Hacienda.pdf',
     use: 'State payroll tax of 3%, in force since 2024. A rate change for 2027 was not found.' },
   { id: 'salaries', kind: 'secondary', checked: '2026-12-26', title: 'Job listings for Saltillo and Torreón, 2026', url: 'https://mx.computrabajo.com/trabajo-de-enfermera-en-saltillo',
@@ -49,7 +51,12 @@ CT.data.sources.push(
 );
 CT.data.simplified = [
   'Equipment prices, wear, supply prices, shelf lives and how often patients need each service are game estimates.',
-  'Vacations, vacation premium, profit sharing and sick pay are left out. So is dismissal for a proven cause.',
+  'Profit sharing: the first year is exempt, as the labor law says for new businesses. The SAT leaflet mentions only companies there, so an accountant might disagree.',
+  'Profit sharing: salaries are subtracted from the profit and equipment purchases are not. The law does not mention salaries, and accountants differ.',
+  'Profit sharing: the limit is one month of salary each while you are the only doctor, because your income comes from your own work. If you employ another doctor, the game uses the general limit of three months.',
+  'Administrators do not receive profit sharing, because the law excludes general managers.',
+  'Vacations are taken all at once. The law lets employees split them.',
+  'How often people fall ill is a game estimate. Work accidents, maternity leave and dismissal for a proven cause are left out.',
   'Trial periods are one month for receptionists and nurses, and six for administrators and doctors.',
   'Patient numbers, price reactions, seasons, salaries offered, setup costs, utilities and living costs are game estimates.',
   'Every consult is invoiced, and tax is paid the month after. Annual tax returns are left out.',

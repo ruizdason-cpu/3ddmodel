@@ -31,6 +31,7 @@ CT.rules.debrief = {
     if (r.closing.cash < 0) return 'If you could only pay some of your bills this month, which would you pay first, and who would you talk to?';
     if (x.team && x.use < 0.5) return 'Your team was busy less than half the time. Are you paying for today\'s patients or for the ones you hope to have?';
     if (r.news && r.news.some(n => n.includes('resigned'))) return 'Someone left. What were the signs, and when did you first see them?';
+    if (x.sharing) return 'You shared last year\'s profit with your team. Had you put the money aside, or did it come as a surprise?';
     if (x.expired > 800) return 'You threw supplies away. Was the discount worth it, or was the forecast wrong?';
     if (x.missed > 1500) return 'You ran out of something patients wanted. How would you set a minimum stock level?';
     if (x.clinicResult > 0 && x.cashChange < 0) return 'The clinic made a profit and your cash still fell. Where did the difference go?';
@@ -101,6 +102,7 @@ CT.rules.debrief = {
     if (x.insurance !== y.insurance) out.push(`changed insurance to ${c.insurance[y.insurance].name.toLowerCase()}`);
     if (x.charity !== y.charity) out.push(`${dir(x.charity, y.charity)} free care to ${CT.pct(y.charity)}`);
     if (x.maintenance && x.maintenance !== y.maintenance) out.push(`changed maintenance to ${CT.data.maintenance[y.maintenance].name.toLowerCase()}`);
+    if (x.sickPay && x.sickPay !== y.sickPay) out.push(`changed sick pay to ${CT.data.staff.sickPay[y.sickPay].name.toLowerCase()}`);
     const p = a.result.team || 0, q = b.result.team || 0;
     if (p !== q) out.push(q > p ? `grew your team to ${q}` : `cut your team to ${q}`);
     if (b.result.borrowed) out.push(`borrowed ${CT.money(b.result.borrowed)}`);

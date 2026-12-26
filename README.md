@@ -6,7 +6,7 @@ A browser game about running a small medical clinic in Coahuila, Mexico. You pla
 
 The game saves itself in your browser. Use **Save and load** to export a run, or to load one a friend sent you.
 
-The full design is in [GAME_DESIGN.md](GAME_DESIGN.md). Phases 1 and 2 of 5 are built: running the clinic's money, then staff, equipment and supplies. Phase 1 saves still load.
+The full design is in [GAME_DESIGN.md](GAME_DESIGN.md). Phases 1 and 2 of 5 are built: running the clinic's money, then staff, equipment and supplies. Staff also earn vacations, sick pay and profit sharing. Older saves still load.
 
 ## Files
 

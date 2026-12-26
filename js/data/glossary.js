@@ -9,6 +9,7 @@ CT.data.glossary = {
   'IMSS': 'Instituto Mexicano del Seguro Social. Public insurance and clinics for formally employed workers and their families.',
   'Infonavit': 'The national housing fund. Employers pay in 5% of each salary.',
   'aguinaldo': 'A yearly bonus of at least 15 days of pay, due before 20 December.',
+  'PTU': 'Participación de los Trabajadores en las Utilidades. By law, employees receive a tenth of the yearly profit. Doctors and other people who employ staff pay it by 29 June.',
   'financiera': 'A non-bank lender. Fast money at a very high rate.',
   'servicio social': 'The year of community service medical graduates complete before getting their title.',
   'pasante': 'A medical graduate doing their servicio social.',

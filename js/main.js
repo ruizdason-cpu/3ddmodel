@@ -51,6 +51,7 @@ CT.app = {
     if (!this.state) return CT.screens.start.input(el);
     if (el.name === 'reflection') this.state.history[this.state.history.length - 1].reflection = el.value;
     else if (this.view === 'finances') return CT.screens.finances.input(this.state, el);
+    else if (this.view === 'team') CT.screens.team.input(this.state, el);
     else if (this.view !== 'month') return;
     else if (this.state.phase === 'plan') CT.screens.play.input(this.state, el);
     CT.save.store(this.state);
@@ -70,7 +71,7 @@ CT.app = {
     if (a === 'event' && s.phase === 'event') { CT.rules.events.choose(s, +el.dataset.i); return this.changed(true); }
     if (a === 'next') { CT.rules.month.next(s); return this.changed(true); }
     if (a === 'restructure') { if (CT.rules.finance.restructure(s)) CT.ui.say('Your lenders agreed to four months of interest-only payments.'); return this.changed(); }
-    if (['check', 'hire', 'talk', 'train', 'dismiss', 'dismiss-yes'].includes(a)) return CT.screens.team.act(s, a, el);
+    if (['check', 'hire', 'talk', 'train', 'rest', 'dismiss', 'dismiss-yes'].includes(a)) return CT.screens.team.act(s, a, el);
     if (['buy', 'repair', 'sell', 'sell-yes'].includes(a)) return CT.screens.equipment.act(s, a, el);
     if (a === 'menu') return this.menu();
     if (a === 'close-dialog') return CT.ui.closeDialog();

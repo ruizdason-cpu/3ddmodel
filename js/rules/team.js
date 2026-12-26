@@ -31,17 +31,97 @@ CT.rules.team = {
   },
   costs(state, ch) {
     const sum = fn => Math.round(state.staff.reduce((t, p) => t + fn(p), 0));
-    const items = [{ cat: 'staff', label: 'Staff salaries', amount: sum(p => p.salary) }, { cat: 'social', label: 'IMSS, Infonavit and payroll tax', amount: sum(p => this.social(state, p.salary)) },
+    const items = [{ cat: 'staff', label: 'Staff salaries', amount: sum(p => p.salary - this.sickCut(state, ch, p)) }, { cat: 'social', label: 'IMSS, Infonavit and payroll tax', amount: sum(p => this.social(state, p.salary)) },
       { cat: 'overtime', label: 'Staff overtime', amount: sum(p => this.overtimePay(state, ch, p)) }];
     if (state.month % 12 === 11) items.push({ cat: 'staff', label: 'Aguinaldo (December bonus)', amount: sum(p => this.aguinaldo(state, p)) });
+    items.push({ cat: 'staff', label: 'Vacation premium', amount: sum(p => this.vacationPremium(state, ch, p)) });
+    if (state.sharingDue && state.month % 12 === CT.data.staff.sharing.payMonth) items.push({ cat: 'sharing', label: 'Profit sharing (PTU)', amount: state.sharingDue.amount });
     return items;
   },
+
+  // --- Vacations ---
+  years(state, p) { return Math.floor((state.month - p.hired) / 12); },
+  daysFor(years) { const v = CT.data.staff.vacationDays; return years < v.length ? v[Math.max(0, years)] : v[v.length - 1] + 2 * Math.ceil((years - 5) / 5); },
+  // Days off this month. A day or two too many for the month are not carried over.
+  vacationNow(ch, p) { const work = Math.floor(ch.days * 4.33); return !p.off ? 0 : p.leave - work <= 2 ? p.leave : work; },
+  vacationPremium(state, ch, p) { return p.salary / CT.data.staff.daysPerMonth * this.vacationNow(ch, p) * CT.data.staff.vacationPremium; },
+  mustRest(state, p) { return p.leave > 0 && state.month >= p.leaveBy; },
+  rest(state, id) {
+    const p = state.staff.find(x => x.id === id);
+    if (!p || !p.leave || this.mustRest(state, p)) return false;
+    p.off = !p.off;
+    return true;
+  },
+  // Vacation still owed when someone leaves, with the premium.
+  vacationOwed(state, p) {
+    const d = CT.data.staff, part = this.daysFor(this.years(state, p) + 1) * ((state.month - p.hired) % 12) / 12;
+    return p.salary / d.daysPerMonth * (p.leave + part) * (1 + d.vacationPremium);
+  },
+
+  // --- Sick leave ---
+  // Salary you do not pay because the employee is off sick.
+  sickCut(state, ch, p) {
+    const s = CT.data.staff.sick, daily = p.salary / CT.data.staff.daysPerMonth, long = Math.max(0, p.sick - s.freeDays);
+    return ch.sickPay === 'law' ? daily * p.sick : ch.sickPay === 'three' ? daily * long : daily * long * s.imss;
+  },
+  // Share of the month someone is at work.
+  presence(ch, p) { return Math.max(0, 1 - p.sick / CT.data.staff.daysPerMonth - this.vacationNow(ch, p) / (ch.days * 4.33)); },
+
+  // New anniversaries, vacations that can wait no longer, and illness. Runs as each month opens.
+  open(state) {
+    const s = CT.data.staff.sick, r = () => CT.rules.random.next(state);
+    for (const p of state.staff) {
+      if (state.month > p.hired && (state.month - p.hired) % 12 === 0) {
+        p.leave += this.daysFor(this.years(state, p)); p.leaveBy = state.month + CT.data.staff.vacationWithin - 1;
+        state.notices.push(`${p.name} completed ${this.years(state, p) === 1 ? 'a year' : this.years(state, p) + ' years'} with you and has ${p.leave} days of vacation to take by ${CT.monthName(p.leaveBy)}. Choose the month in Team.`);
+      }
+      if (this.mustRest(state, p)) { p.off = true; state.notices.push(`${p.name} is on vacation this month. The law gives you six months to grant it, and time is up.`); }
+      if (r() < s.chance + p.burnout * s.perBurnout) {
+        const kind = r(), n = r();
+        p.sick = kind < 0.6 ? 1 + Math.floor(n * 3) : kind < 0.9 ? 4 + Math.floor(n * 7) : 11 + Math.floor(n * 12);
+        state.notices.push(`${p.name} is off sick for ${p.sick} ${p.sick === 1 ? 'day' : 'days'} this month.`);
+      }
+    }
+  },
+
+  // --- Profit sharing (PTU) ---
+  blankSharing() { return { base: 0, doctor: false, people: [] }; },
+  // Adds this month to the year's record: profit, and what each person worked and earned.
+  recordSharing(state, profit) {
+    const y = state.sharing;
+    y.base += profit;
+    for (const p of state.staff) {
+      if (p.role === 'doctor') y.doctor = true;
+      if (p.role === 'administrator') continue;   // general managers do not take part
+      let e = y.people.find(x => x.id === p.id);
+      if (!e) y.people.push(e = { id: p.id, name: p.name, time: 0, wages: 0, salary: 0 });
+      const worked = 1 - p.sick / CT.data.staff.daysPerMonth;
+      e.time += worked; e.wages += p.salary * worked; e.salary = p.salary;
+    }
+  },
+  // Half is split by days worked and half by salary earned, up to the legal limit for each person.
+  shareOut(y) {
+    const d = CT.data.staff.sharing, pool = Math.max(0, y.base) * d.rate, sum = k => y.people.reduce((t, e) => t + e[k], 0) || 1, time = sum('time'), wages = sum('wages');
+    const people = y.people.map(e => ({ id: e.id, name: e.name, amount: Math.round(Math.min(e.salary * (y.doctor ? d.capMonthsWithDoctors : d.capMonths), pool / 2 * (e.time / time + e.wages / wages))) })).filter(e => e.amount > 0);
+    return { amount: people.reduce((t, e) => t + e.amount, 0), people };
+  },
+  closeYear(state) {
+    const due = this.shareOut(state.sharing), any = state.sharing.people.length;
+    state.sharing = this.blankSharing(); state.sharingDue = null;
+    if (!any) return;
+    if (state.month === 12) state.notices.push('New businesses do not share profits for their first year. From this year on, a tenth of your profit goes to your team.');
+    else if (due.amount) { state.sharingDue = due; state.notices.push(`Your team's share of last year's profit is ${CT.money(due.amount)}, and you pay it in June. Put it aside now.`); }
+    else state.notices.push('The clinic made no profit last year, so there is nothing to share with your team.');
+  },
+
   onTrial(state, p) { return state.month - p.hired <= CT.data.staff.roles[p.role].trialMonths; },
   severance(state, p) {
-    const d = CT.data.staff, final = this.aguinaldo(state, p, 0);
+    const d = CT.data.staff, final = this.finalPay(state, p);
     if (this.onTrial(state, p)) return Math.round(final);
     return Math.round(p.salary * d.severanceMonths + p.salary / d.daysPerMonth * d.severanceDaysPerYear * (state.month - p.hired) / 12 + final);
   },
+
+  finalPay(state, p) { return this.aguinaldo(state, p, 0) + this.vacationOwed(state, p); },
 
   // Usable strength of one person: about 0.5 to 1.2.
   strength(state, p) {
@@ -51,7 +131,7 @@ CT.rules.team = {
   // Support per doctor. A second receptionist adds little until there is a second doctor.
   support(state, ch, role) {
     const list = this.of(state, role), doctors = role === 'administrator' ? 1 : this.doctorsWorking(state, ch).length + 1;
-    const total = list.reduce((t, p) => t + this.strength(state, p), 0) * this.hours(state, ch).cover / doctors;
+    const total = list.reduce((t, p) => t + this.strength(state, p) * this.presence(ch, p), 0) * this.hours(state, ch).cover / doctors;
     return total <= 1 ? total : Math.min(1.35, 1 + (total - 1) * 0.35);
   },
   // Hired doctors who have a room and a working exam set. You use the first of each.
@@ -96,7 +176,7 @@ CT.rules.team = {
     if (salary < c.ask && CT.rules.random.next(state) > 0.55) { c.refused = true; return { ok: false, text: `${c.name} turned down your offer and took another job.` }; }
     state.candidates.splice(state.candidates.indexOf(c), 1);
     state.staff.push({ id: c.id, name: c.name, role: c.role, skill: c.skill, reliability: c.reliability, known: c.known, salary, hired: state.month,
-      morale: CT.clamp(68 + (salary / c.ask - 1) * 110, 0, 100), burnout: 5, talked: -1, trained: -9, unhappy: 0 });
+      morale: CT.clamp(68 + (salary / c.ask - 1) * 110, 0, 100), burnout: 5, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0 });
     return { ok: true, text: `${c.name} starts now at ${CT.money(salary)} a month.` };
   },
 
@@ -136,7 +216,7 @@ CT.rules.team = {
     return true;
   },
   leave(state, p, label) {
-    CT.rules.finance.post(state, 'severance', label || 'Final pay for ' + p.name, -this.aguinaldo(state, p, 0));
+    CT.rules.finance.post(state, 'severance', label || 'Final pay for ' + p.name, -this.finalPay(state, p));
     state.staff = state.staff.filter(x => x !== p);
     state.totals.quit++;
   },
@@ -151,9 +231,14 @@ CT.rules.team = {
         const notes = CT.rules.events.apply(state, { title: 'Mistake by ' + p.name }, m.effects);
         news.push(m.text.replace('{name}', p.name) + ' ' + notes.join('. ') + '.');
       }
+      const days = this.vacationNow(ch, p), share = state.month % 12 === CT.data.staff.sharing.payMonth && state.sharingDue && state.sharingDue.people.find(e => e.id === p.id);
+      if (days) { p.leave -= days; p.burnout = Math.max(0, p.burnout - days * 1.6); p.morale = Math.min(100, p.morale + 6); news.push(`${p.name} took ${days} days of vacation and came back rested.`); }
+      if (p.sick) { p.morale = CT.clamp(p.morale + CT.data.staff.sickPay[ch.sickPay].morale, 0, 100); news.push(`${p.name} missed ${p.sick} ${p.sick === 1 ? 'day' : 'days'} through illness${ch.sickPay === 'law' ? ', and lost pay for ' + (p.sick > 3 ? 'the first three' : 'the time off') : ''}.`); }
+      if (share) p.morale = Math.min(100, p.morale + Math.min(8, share.amount / p.salary * 10));
+      p.off = false; p.sick = 0;
       p.burnout = CT.clamp(p.burnout + Math.max(-10, (Math.min(use, 1.4) - 0.82) * 38) + h.overtime * 1.1 - 2, 0, 100);
       const fair = p.salary / this.market(state, p.role, p.skill) - 1;
-      const goal = 63 + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) + (state.reputation - 50) * 0.12;
+      const goal = 63 + CT.clamp(fair, -0.4, 0.3) * 130 - Math.max(0, use - 0.9) * 40 - h.overtime * 1.2 - (p.burnout > 60 ? 12 : 0) - (state.energy < 30 ? 7 : 0) - (p.leave ? 4 : 0) + (state.reputation - 50) * 0.12;
       p.morale = CT.clamp(p.morale + (goal - p.morale) * 0.28 + (r() - 0.5) * 6, 0, 100);
       const was = p.unhappy;
       p.unhappy = p.morale < 40 ? was + 1 : 0;

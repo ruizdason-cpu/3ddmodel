@@ -1,6 +1,6 @@
 // Creates and checks the saved state of a run.
 CT.rules.state = {
-  VERSION: 2,
+  VERSION: 3,
   town(state) { return CT.data.towns.find(t => t.id === state.config.town); },
   difficulty(state) { return CT.data.difficulty[state.config.difficulty]; },
   background(state) { return CT.data.backgrounds.find(b => b.id === state.config.background); },
@@ -29,10 +29,10 @@ CT.rules.state = {
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
       energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
-      staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [],
+      staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [], sharing: CT.rules.team.blankSharing(), sharingDue: null,
       taxDue: 0, yearIncome: 0, regime: 'resico', negativeMonths: 0, graceMonths: CT.data.difficulty[config.difficulty].graceMonths,
       event: null, notices: [], ledger: [], history: [], warnings: [], totals: { claims: 0, waste: 0, dismissed: 0, quit: 0 }, ended: null,
-      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {} }
+      choices: { fee: town.fee, days: 5, hours: 8, premises: 'standard', marketing: 0, pay: town.living, charity: 0, insurance: 'none', maintenance: 'none', delegate: false, order: {}, sickPay: 'law' }
     };
     this.equip(state, 100);
     if (config.bank) CT.rules.finance.makeLoan(state, 'bank', config.bank, 36, p.rate);
@@ -48,14 +48,32 @@ CT.rules.state = {
     for (const [item, qty] of Object.entries(CT.data.startStock)) CT.rules.stock.add(state, item, qty, CT.data.supplies[item].cost);
     CT.rules.team.refresh(state);
   },
-  // Brings a Phase 1 save up to date.
-  upgrade(s) {
+  // Brings older saves up to date, one version at a time.
+  upgrade(s) { return this.fromTwo(this.fromOne(s)); },
+  fromOne(s) {
     if (!s || s.version !== 1 || !s.config || !Array.isArray(s.notices) || !s.choices || !s.totals || !this.town(s)) return s;
     Object.assign(s, { version: 2, staff: [], candidates: [], personCount: 0, equipment: [], equipmentCount: 0, stock: [] });
     Object.assign(s.totals, { waste: 0, dismissed: 0, quit: 0 });
     Object.assign(s.choices, { maintenance: 'none', delegate: false, order: {} });
     this.equip(s, 85);
     s.notices.push('Phase 2 has arrived: you can now hire staff, buy equipment and order supplies. Your clinic starts with a used exam room set and some stock.');
+    return s;
+  },
+
+  // Adds vacations, sick pay and profit sharing.
+  fromTwo(s) {
+    if (!s || s.version !== 2 || !Array.isArray(s.staff) || !Array.isArray(s.history) || !Array.isArray(s.notices) || !s.choices) return s;
+    const T = CT.rules.team, from = s.month - s.month % 12;
+    s.version = 3; s.choices.sickPay = 'law'; s.sharingDue = null; s.sharing = T.blankSharing();
+    for (const p of s.staff) {
+      const since = (s.month - p.hired) % 12, years = T.years(s, p), owed = years > 0 && since < CT.data.staff.vacationWithin;
+      Object.assign(p, { leave: owed ? T.daysFor(years) : 0, leaveBy: owed ? s.month - since + CT.data.staff.vacationWithin - 1 : 0, off: false, sick: 0 });
+      const time = s.month - Math.max(from, p.hired);
+      if (p.role === 'doctor' && time) s.sharing.doctor = true;
+      if (p.role !== 'administrator' && time) s.sharing.people.push({ id: p.id, name: p.name, time, wages: p.salary * time, salary: p.salary });
+    }
+    s.sharing.base = s.history.filter(h => h.month >= from && h.month < s.month).reduce((t, h) => t + h.result.income - h.result.operating, 0);
+    if (s.staff.length) s.notices.push('Your team now earns vacations and a share of the profit, and can fall ill. Choose your sick pay in Team.');
     return s;
   },
 
@@ -82,9 +100,11 @@ CT.rules.state = {
     const D = CT.data, arrays = [s.staff, s.candidates, s.equipment, s.stock];
     if (!arrays.every(a => Array.isArray(a) && a.every(obj)) || !num(s.personCount) || !num(s.equipmentCount) || !obj(ch.order) || !Object.hasOwn(D.maintenance, ch.maintenance)) return 'This save is incomplete.';
     if (![...s.staff, ...s.candidates].every(p => Object.hasOwn(D.staff.roles, p.role) && typeof p.name === 'string' && num(p.id) && num(p.skill) && num(p.reliability)) ||
-      !s.staff.every(p => [p.salary, p.morale, p.burnout, p.hired, p.unhappy, p.talked, p.trained].every(num)) || !s.candidates.every(p => num(p.ask))) return 'This save has damaged staff records.';
+      !s.staff.every(p => [p.salary, p.morale, p.burnout, p.hired, p.unhappy, p.talked, p.trained, p.leave, p.leaveBy, p.sick].every(num)) || !s.candidates.every(p => num(p.ask))) return 'This save has damaged staff records.';
     if (!s.equipment.every(e => Object.hasOwn(D.equipment, e.type) && num(e.id) && num(e.condition)) || !s.stock.every(l => Object.hasOwn(D.supplies, l.item) && num(l.qty) && num(l.cost) && num(l.last)) ||
       !Object.entries(ch.order).every(([k, v]) => Object.hasOwn(D.supplies, k) && num(v) && v >= 0)) return 'This save has damaged equipment or supplies.';
+    const people = (o, keys) => obj(o) && Array.isArray(o.people) && o.people.every(e => obj(e) && keys.every(k => num(e[k])));
+    if (!Object.hasOwn(D.staff.sickPay, ch.sickPay) || !people(s.sharing, ['id', 'time', 'wages', 'salary']) || !num(s.sharing.base) || s.sharingDue !== null && !(people(s.sharingDue, ['id', 'amount']) && num(s.sharingDue.amount))) return 'This save has damaged staff records.';
     const ev = s.event && CT.rules.events.byId(s.event.id);
     if (s.event && !ev) return 'This save has an event the game does not know.';
     if (s.phase === 'event' && ev && ev.staff && !s.staff.some(p => p.id === s.event.who)) return 'This save has an event about someone who is not on the team.';

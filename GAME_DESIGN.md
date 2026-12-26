@@ -51,3 +51,4 @@ PHASES
 4. **Length and difficulty:** 5 to 10 minutes per month and about 10 game years to reach the big city hospital. On normal difficulty, careless play goes bankrupt within the first year, after at least two months of warnings.
 5. **Consults (Phase 3):** the player is a medical student. Use realistic cases with real differentials, test choices and drug classes.
 6. **Friend:** each person plays their own run. Runs can be shared as save files.
+7. **Staff rights (added after Phase 2):** include vacations, sick pay and profit sharing (PTU) where they apply in real life. The rules follow the Ley Federal del Trabajo and the Ley del Seguro Social.

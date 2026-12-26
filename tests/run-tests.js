@@ -7,7 +7,7 @@ const finite = o => JSON.stringify(o, (k, v) => { if (typeof v === 'number') ass
 const pickOf = (a, r) => a[Math.floor(r() * a.length)];
 
 // Adds one employee with the given role, whoever is looking for work.
-function team(s, role, o) { s.staff.push({ id: ++s.personCount, name: 'P' + s.personCount, role, skill: 6, reliability: 8, known: true, salary: T.market(s, role, 6), hired: s.month, morale: 70, burnout: 0, talked: -1, trained: -9, unhappy: 0, ...o }); return s.staff[s.staff.length - 1]; }
+function team(s, role, o) { s.staff.push({ id: ++s.personCount, name: 'P' + s.personCount, role, skill: 6, reliability: 8, known: true, salary: T.market(s, role, 6), hired: s.month, morale: 70, burnout: 0, talked: -1, trained: -9, unhappy: 0, leave: 0, leaveBy: 0, off: false, sick: 0, ...o }); return s.staff[s.staff.length - 1]; }
 
 // Plays randomly, using every lever, and calls check(state) after each month.
 function fuzz(seed, months, check) {
@@ -21,7 +21,8 @@ function fuzz(seed, months, check) {
       if (r() < 0.2 && s.loans.length) F.repay(s, pickOf(s.loans, r).id, r() * 20000);
       if (r() < 0.05) F.restructure(s);
       if (r() < 0.12 && s.candidates.length) { const c = pickOf(s.candidates, r); if (r() < 0.5) T.check(s, c.id); T.hire(s, c.id, pickOf([-0.1, 0, 0.1], r)); }
-      for (const p of s.staff.slice()) { const x = r(); if (x < 0.1) T.talk(s, p.id); else if (x < 0.15) T.raise(s, p.id, p.salary * 1.1); else if (x < 0.2) T.train(s, p.id); else if (x < 0.23) T.dismiss(s, p.id); }
+      for (const p of s.staff.slice()) { const x = r(); if (x < 0.1) T.talk(s, p.id); else if (x < 0.15) T.raise(s, p.id, p.salary * 1.1); else if (x < 0.2) T.train(s, p.id); else if (x < 0.23) T.dismiss(s, p.id); else if (x < 0.4) T.rest(s, p.id); }
+      s.choices.sickPay = pickOf(Object.keys(CT.data.staff.sickPay), r);
       if (r() < 0.15) Q.buy(s, pickOf(Object.keys(CT.data.equipment), r));
       for (const e of s.equipment.slice()) { if (e.broken && r() < 0.5) Q.repair(s, e.id); else if (r() < 0.02) Q.sell(s, e.id); }
       for (const i of K.items(s)) s.choices.order[i] = r() < 0.6 ? Math.floor(r() * 150) : 0;
@@ -38,6 +39,7 @@ test('every peso in the ledger explains the change in cash', () => {
     const h = s.history[s.history.length - 1];
     assert.strictEqual(h.opening.cash + h.ledger.reduce((t, l) => t + l.amount, 0), h.closing.cash);
     if (s.history.length > 1) assert.strictEqual(s.history[s.history.length - 2].closing.cash, h.opening.cash);
+    assert(s.staff.every(p => p.leave >= 0 && p.sick === 0 && !p.off && (!p.leave || p.leaveBy >= h.month)));
     assert(s.staff.every(p => p.salary >= T.minimum(s) && p.morale >= 0 && p.morale <= 100 && p.burnout >= 0 && p.burnout <= 100) && s.stock.every(l => l.qty > 0 && l.last > h.month) && s.equipment.every(e => e.condition >= 0));
     assert(s.loans.every(l => l.balance > 0) && s.energy >= 0 && s.energy <= 100 && s.reputation >= 0 && s.reputation <= 100);
     finite(s);
@@ -130,11 +132,50 @@ test('running out of basic supplies costs double, and other shortages lose incom
   assert(b.ledger.some(l => l.label.startsWith('Emergency')) && !a.ledger.some(l => l.label.startsWith('Emergency')));
   assert(b.history[0].result.missed > 0 && b.history[0].result.income < a.history[0].result.income && b.history[0].news.length >= 2);
 });
-test('severance follows the law, and a trial month costs only the aguinaldo earned', () => {
+test('severance follows the law, and a new hire costs nothing to let go', () => {
   const s = S.create(cfg(), 1), p = team(s, 'nurse', { salary: 15200 });
   s.month = 24;   // two years: 3 months + (20 + 12) days for each year, January so no aguinaldo yet
   assert.strictEqual(T.severance(s, p), 15200 * 3 + 500 * 32 * 2);
   p.hired = 24; assert.strictEqual(T.severance(s, p), 0);
+});
+test('leaving pays the vacation earned, with its premium', () => {
+  const s = S.create(cfg(), 1), p = team(s, 'nurse', { salary: 30400, hired: 0 }); s.month = 6;   // half of 12 days, plus 25%
+  assert.strictEqual(Math.round(T.vacationOwed(s, p)), 7500);
+  p.leave = 4; assert.strictEqual(Math.round(T.vacationOwed(s, p)), 12500);
+});
+test('vacation days follow the table in the law', () => assert.deepStrictEqual([0, 1, 2, 3, 4, 5, 6, 10, 11, 16].map(y => T.daysFor(y)), [0, 12, 14, 16, 18, 20, 22, 22, 24, 26]));
+test('vacation is earned after a year, costs the premium, lowers capacity and cannot wait past six months', () => {
+  const s = S.create(cfg({ savings: 160000 }), 1), p = team(s, 'nurse', { salary: 30400 });
+  const turn = () => { s.cash = 200000; s.opening.cash = 200000; M.run(s); M.next(s); if (s.phase === 'event') { s.event = null; s.phase = 'plan'; } p.morale = 80; };
+  while (s.month < 12) turn();
+  p.sick = 0; assert(p.leave === 12 && p.leaveBy === 17 && !p.off);
+  const before = D.capacity(s, s.choices); assert(T.rest(s, p.id) && p.off && D.capacity(s, s.choices) < before);
+  assert.strictEqual(F.knownCosts(s, s.choices).find(k => k.label === 'Vacation premium').amount, 3000);
+  T.rest(s, p.id); while (s.month < 17) turn();
+  assert(p.off && !T.rest(s, p.id)); turn(); assert(p.leave === 0 && !p.off);
+});
+test('sick pay: the IMSS covers 60% from the fourth day, and each policy pays its part', () => {
+  const s = S.create(cfg(), 1), p = team(s, 'nurse', { salary: 30400, sick: 13 });
+  for (const [id, cut] of [['law', 13000], ['three', 10000], ['full', 6000]]) assert.strictEqual(Math.round(T.sickCut(s, { ...s.choices, sickPay: id }, p)), cut, id);
+});
+test('profit sharing: a tenth, half by days and half by salary, with the legal limits', () => {
+  const y = (base, doctor) => ({ base, doctor, people: [{ id: 1, name: 'a', time: 12, wages: 120000, salary: 10000 }, { id: 2, name: 'b', time: 6, wages: 120000, salary: 20000 }] });
+  assert.deepStrictEqual(T.shareOut(y(120000)).people.map(e => e.amount), [7000, 5000]);
+  assert.deepStrictEqual(T.shareOut(y(900000)).people.map(e => e.amount), [10000, 20000]);
+  assert.deepStrictEqual(T.shareOut(y(900000, true)).people.map(e => e.amount), [30000, 37500]);
+  assert.strictEqual(T.shareOut(y(-5000)).amount, 0);
+});
+test('profit sharing skips the first year and is paid in June, also to people who left', () => {
+  const s = S.create(cfg({ town: 'saltillo', savings: 160000 }), 3); team(s, 'nurse'); team(s, 'administrator');
+  const paid = [];
+  while (s.month < 31) {
+    if (s.month === 26) s.staff = [];
+    s.cash = 300000; s.opening.cash = 300000; s.panel = Math.max(s.panel, 500); s.staff.forEach(p => { p.morale = 80; });
+    M.run(s); const x = s.history[s.history.length - 1]; if (x.result.sharing) paid.push([x.month, x.result.sharing]);
+    M.next(s); if (s.phase === 'event') { s.event = null; s.phase = 'plan'; }
+    if (s.month === 24) assert(s.sharingDue && s.sharingDue.people.length >= 1);
+  }
+  assert(paid.length === 1 && paid[0][0] === 29 && paid[0][1] > 1000 && s.sharingDue === null, JSON.stringify(paid));
 });
 test('aguinaldo is 15 days for a full year and in proportion for less', () => {
   const s = S.create(cfg(), 1), p = team(s, 'nurse', { salary: 30400, hired: 0 }); s.month = 11;
@@ -162,7 +203,7 @@ test('neglected staff show it at least a month before they resign', () => {
     const s = S.create(cfg({ difficulty: 'relaxed', savings: 160000 }), i); team(s, 'nurse', { salary: T.minimum(s) }); s.staff[0].skill = 9;
     let warned = false;
     while (s.phase !== 'over' && s.month < 24 && s.staff.length) {
-      if (s.phase === 'event') E.choose(s, 2); else if (s.phase === 'debrief') M.next(s);
+      if (s.phase === 'event') E.choose(s, E.byId(s.event.id).choices.length - 1); else if (s.phase === 'debrief') M.next(s);
       else { warned = s.warnings.some(w => w.id.startsWith('unhappy')); Object.assign(s.choices, { days: 7, hours: 9 }); s.cash = 90000; s.opening.cash = 90000; M.run(s); if (!s.staff.length) { quits++; assert(warned, 'seed ' + i); } }
     }
   }
@@ -186,6 +227,15 @@ test('a Phase 1 save is brought up to date and keeps playing', () => {
   for (let i = 0; i < 60 && r.state.phase !== 'over'; i++) r.state.phase === 'event' ? E.choose(r.state, 0) : r.state.phase === 'plan' ? M.run(r.state) : M.next(r.state);
   finite(CT.rules.debrief.report(r.state));
   assert(CT.save.parse('{"version":1}').error);
+});
+test('a save from before vacations and profit sharing is brought up to date', () => {
+  const s = S.create(cfg({ savings: 160000 }), 4); team(s, 'nurse');
+  while (s.month < 15) { s.cash = 200000; s.staff.forEach(p => { p.morale = 80; }); M.run(s); M.next(s); if (s.phase === 'event') { s.event = null; s.phase = 'plan'; } }
+  const old = JSON.parse(JSON.stringify(s)); old.version = 2; delete old.sharing; delete old.sharingDue; delete old.choices.sickPay;
+  for (const p of old.staff) for (const k of ['leave', 'leaveBy', 'off', 'sick']) delete p[k];
+  const r = CT.save.parse(JSON.stringify(old)); assert(!r.error, r.error);
+  assert(r.state.staff[0].leave === 12 && r.state.staff[0].leaveBy === 17 && r.state.sharing.people[0].time === 3);
+  for (let i = 0; i < 80 && r.state.phase !== 'over'; i++) { r.state.phase === 'event' ? E.choose(r.state, 0) : r.state.phase === 'plan' ? M.run(r.state) : M.next(r.state); finite(r.state); }
 });
 
 let failed = 0;
