@@ -2,6 +2,7 @@
 // effects: cash, claim (insurance pays part), claimCase (share of the claim in a queja), risk (legal risk), rep, energy, panel (share gained or lost),
 //   mods [{ label, target: 'new'|'all'|'capacity'|'fee'|'supplies', factor, months }], later { in, event } or { in, cash, label }, flag,
 //   staff and other { pay, morale, burnout, skill, leave }, addStock, loseStock, addEquipment
+// once: one time in a game. from: the earlier part of its story. candidate: someone who wants to work with you.
 // An event with `staff` is about one employee who passes that test: {name}. With `other`, a second one: {other}.
 // A choice has `effects`, or `outcomes` with a probability p for each.
 CT.data.events = [

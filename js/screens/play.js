@@ -5,11 +5,12 @@ CT.screens.play = {
     return `<div class="wrap">${u.warnings(s.warnings)}${notices}${s.phase === 'consult' ? '' : CT.screens.local.paper(s) + this.event(s) + CT.screens.guide.render(s)}${s.phase === 'plan' ? CT.screens.permits.card(s) + (s.law.closed ? '' : CT.screens.growth.card(s)) : ''}${s.phase !== 'plan' ? '' : s.law.closed && !s.consult ? '' : !s.consult ? '<p class="quiet">Nobody needs your full attention this month, so there is no consult. The next patient comes next month.</p>' : s.consult.done ? CT.screens.consult.card(s.consult) : CT.screens.consult.waiting(s)}${s.phase === 'plan' ? CT.screens.questions.render(s) : ''}</div>${s.phase === 'consult' ? CT.screens.consult.render(s) : s.phase === 'plan' ? this.planner(s) : ''}`;
   },
 
+  earlier(s) { const e = CT.rules.events.earlier(s); return e ? `<p class="earlier">${CT.monthName(e.month)}, ${CT.ui.esc(e.title)}. You chose: ${CT.ui.esc(e.choice)}</p>` : ''; },
   event(s) {
     if (!s.event) return s.month === 0 && !s.guide.on ? `<section class="intro"><h2>Opening month</h2><p>The paint is dry and the sign is up. Set your fee, hours and pay, write down what you expect, then run the month.</p></section>` : '';
     const u = CT.ui, ev = CT.rules.events.byId(s.event.id), t = str => u.terms(CT.rules.events.text(s, str));
     if (s.event.done) return `<section class="event done"><h2>${u.esc(s.event.title || ev.title)}</h2><p>You chose: <b>${u.esc(s.event.choice)}</b></p><p>${u.esc(s.event.result)}</p>${s.event.notes.length ? `<p class="notes">${s.event.notes.map(n => `<span>${u.esc(n)}</span>`).join('')}</p>` : ''}${CT.screens.permits.report(s)}</section>`;
-    return `<section class="event"><h2>${t(ev.title)}</h2><p>${t(ev.text)}</p>${CT.screens.permits.report(s)}<div class="options">${CT.rules.events.choices(s).map((c, i) => `<button type="button" data-act="event" data-i="${i}">${t(c.label)}</button>`).join('')}</div>
+    return `<section class="event"><h2>${t(ev.title)}</h2>${this.earlier(s)}<p>${t(ev.text)}</p>${CT.screens.permits.report(s)}<div class="options">${CT.rules.events.choices(s).map((c, i) => `<button type="button" data-act="event" data-i="${i}">${t(c.label)}</button>`).join('')}</div>
       <p class="hint">You have ${CT.money(s.cash)}. Decide this first. Then plan the month.</p></section>`;
   },
 

@@ -38,7 +38,7 @@ CT.rules.events = {
     const due = state.scheduled.find(x => x.event && x.month <= state.month && this.stands(state, x.event));
     if (due) { state.scheduled.splice(state.scheduled.indexOf(due), 1); return due.event; }
     if (CT.rules.random.next(state) > CT.rules.state.difficulty(state).eventChance) return null;
-    const pool = CT.data.events.filter(e => !e.scheduled && (!e.when || e.when(state)) && (!e.staff || this.people(state, e).length) &&
+    const pool = CT.data.events.filter(e => !e.scheduled && !(e.once && state.eventSeen[e.id] !== undefined) && (!e.when || e.when(state)) && (!e.staff || this.people(state, e).length) &&
       (state.eventSeen[e.id] === undefined || state.month - state.eventSeen[e.id] > (e.id === 'burnout' ? 2 : 8)));
     const weight = e => typeof e.weight === 'function' ? e.weight(state) : e.weight;
     let roll = CT.rules.random.next(state) * pool.reduce((t, e) => t + weight(e), 0);
@@ -46,6 +46,11 @@ CT.rules.events = {
     return null;
   },
 
+  // What the player chose in the earlier part of a story: { month, title, choice } or null.
+  earlier(state) {
+    const from = this.byId(state.event.id).from, r = from && state.history.slice().reverse().find(x => x.event && x.event.id === from && x.event.done);
+    return r ? { month: r.month, title: r.event.title, choice: r.event.choice } : null;
+  },
   // A scheduled event still makes sense: the person it is about may have left.
   stands(state, id) { const e = this.byId(id); return !!e && (!e.staff || this.people(state, e).length > 0) && (!e.still || e.still(state)); },
 
@@ -125,6 +130,7 @@ CT.rules.events = {
     if (fx.delay && state.project) { state.project.left += fx.delay; state.project.months += fx.delay; notes.push(`The building opens ${fx.delay === 1 ? 'a month' : fx.delay + ' months'} later`); }
     if (fx.policy) { CT.rules.politics.add(state, fx.policy); notes.push('New policy: ' + CT.rules.politics.policy(fx.policy).name); }
     if (fx.back && state.politics.race) { state.politics.race.backed = fx.back; notes.push(`You support ${state.politics.race[fx.back].name}`); }
+    if (fx.candidate) { state.candidates.unshift({ id: ++state.personCount, ...fx.candidate, known: true, alum: true, ask: Math.max(CT.rules.team.minimum(state), CT.rules.team.market(state, fx.candidate.role, fx.candidate.skill)), impression: 'You already know everything you need to know.' }); notes.push(`${fx.candidate.name} wants to work with you. See Team this month`); }
     if (fx.flag) state.flags[fx.flag] = state.month;
     for (const m of fx.mods || []) { state.mods.push({ label: m.label, target: m.target, factor: m.factor, months: m.months }); }
     for (const l of [fx.later, fx.later2]) if (l) {

@@ -116,6 +116,7 @@ CT.data.simplified = [
   'Permits: controlled prescriptions, X-rays, advertising permits, the IMSS employer registration and city sign permits are left out.',
   'Inspections: how often inspectors come, what counts as serious and how fast sanctions grow are game rules based on the Ley General de Salud. Real fines can be far higher: up to 2,000 UMA (about $234,000) for a missing aviso.',
   'Permits: Coahuila health rules and the towns\' own bylaws were not read. The game relies on federal law and Saltillo\'s fee law.',
+  'Stories: the people are invented. Measles did reach Coahuila in 2025 and 2026, and arsenic in the wells of La Laguna is a real, old problem. The numbers in those two stories are invented.',
   'Growth: building costs, department prices and profits, and the levels each step asks for are game estimates. A real hospital costs many times more.',
   'Growth: people who work in departments are part of the department\'s fixed cost. They have no names, and they are left out of profit sharing.',
   'Growth: you remain the only owner and pay tax as a person. In real life a hospital would be a company, with partners, a board and other taxes.',

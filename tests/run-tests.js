@@ -712,6 +712,22 @@ test('works for the town cost money once and every month, and change the clinic'
   assert(s.milestones.length > 11); s.config.town = 'saltillo'; assert(W.sum(s, 'rep') === 0 && W.keep(s) === 0, 'they stay in the old town');
 });
 
+test('stories: every later part exists, comes once, and remembers what you chose', () => {
+  const ids = new Set(CT.data.events.map(e => e.id)), all = CT.data.events.flatMap(e => [...e.choices, ...(e.clean || [])].flatMap(c => c.outcomes ? c.outcomes.map(o => o.effects) : [c.effects])).filter(Boolean);
+  for (const fx of all) for (const l of [fx.later, fx.later2]) assert(!l || !l.event || ids.has(l.event), l && l.event);
+  for (const e of CT.data.events) if (e.from) assert(ids.has(e.from) && e.scheduled, e.id);
+  const E = CT.rules.events, s = fresh(cfg(), 3); s.month = 5; s.phase = 'event'; s.event = E.open(s, 'girl'); E.choose(s, 0); M.run(s);
+  const due = s.scheduled.find(x => x.event === 'girl2'); assert(due && due.month === 18);
+  s.month = 18; s.phase = 'event'; s.event = E.open(s, 'girl2'); assert(E.earlier(s).choice.startsWith('She can sit') && E.earlier(s).month === 5);
+  for (let i = 0; i < 400; i++) { s.month = 20 + i % 40; s.scheduled = []; assert(E.pick(s) !== 'girl'); }
+  s.phase = 'event'; s.event = E.open(s, 'girl3'); E.choose(s, 0); const c = s.candidates[0]; assert(c.name === 'Itzel Robledo' && !S.problem(s), S.problem(s) || c.name);
+  assert(CT.rules.team.hire(s, c.id, 0).ok && s.staff[0].morale > 75);
+});
+
+test('anyone an event sends to you has a real role and trait', () => {
+  for (const e of CT.data.events) for (const c of e.choices) for (const o of c.outcomes || [c]) { const x = o.effects && o.effects.candidate; if (x) assert(Object.hasOwn(CT.data.staff.roles, x.role) && Object.hasOwn(CT.data.staff.traits, x.trait), e.id); }
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

@@ -49,7 +49,7 @@ I started from nothing with the default choices on a computer and a phone, then 
 
 - [x] **9. A guide for new owners.** A mentor who points out what matters this month and ticks it off, advice later when something goes wrong, a "How the game works" page, and a calmer first screen.
 - [x] **10. Something to leave behind.** Projects for the town that cost real money, change the game and appear in the ending.
-- [ ] **11. Stories in several parts.** Choices that come back months later.
+- [x] **11. Stories in several parts.** Choices that come back months later.
 - [ ] **12. How things develop.** Charts for the main numbers, and a report each January.
 - [ ] **13. You.** A portrait to choose, seen in the header and at the door of the clinic.
 - [ ] **14. More patients.** New consult cases with sources.
