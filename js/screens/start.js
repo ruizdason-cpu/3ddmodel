@@ -15,8 +15,7 @@ CT.screens.start = {
             ${u.cards('background', 'Background', d.backgrounds.map(b => ({ value: b.id, label: b.name, text: b.blurb + `<span class="skills">${this.skills(b)}</span>` })), f.background)}
           </section>
           <section><h2>Where you open</h2>
-            <div class="pair"><div class="field"><label for="country">Country</label><select id="country" name="country"><option value="MX">Mexico</option><option value="US" disabled>USA (${d.countries.US.note})</option></select></div>
-            <div class="field"><label for="state">State</label><select id="state" name="state"><option value="COA">Coahuila</option></select></div></div>
+            <p>Coahuila, Mexico</p>
             ${u.segmented('type', 'Kind of place', [{ value: 'rural', label: 'Rural town' }, { value: 'urban', label: 'City' }], f.type)}
             <div class="field"><label for="town">${f.type === 'rural' ? 'Town' : 'City'}</label><select id="town" name="town">${towns.map(t => `<option value="${t.id}" ${t.id === f.town ? 'selected' : ''}>${t.name}</option>`).join('')}</select></div>
             <div id="town-info">${this.town()}</div>

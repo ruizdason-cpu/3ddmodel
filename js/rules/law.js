@@ -1,4 +1,4 @@
-// Permits, inspections, sanctions, and your own standing as a doctor. Works for any country with a `law` data block.
+// Permits, inspections, sanctions, and your own standing as a doctor. The papers and agencies are in js/data/law-mx.js.
 // state.law: papers { id: { status: filed|ok, ready, until } }, orders [{ id, agency, due }], strikes and next per agency,
 //   closed (agency or null), conduct 0 to 100, and the final notices already shown.
 CT.rules.law = {

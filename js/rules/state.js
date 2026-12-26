@@ -108,7 +108,7 @@ CT.rules.state = {
     Object.assign(s.choices, { waste: 'none', records: 'quick', defy: false });
     s.law = CT.rules.law.blank(s);
     for (const id of ['aviso', 'uso', 'pc', 'licencia']) { const i = CT.rules.law.item(s, id); s.law.papers[id] = { status: 'ok', ready: s.month, until: i.renew ? s.month + i.renew - 1 : 0 }; }
-    s.notices.push('Phase 4 has arrived: permits and inspections. Your basic papers count as filed, and the rest is waiting in the new Permits tab. No inspector comes for at least three months.');
+    s.notices.push('New in the game: permits and inspections. Your basic papers count as filed, and the rest is waiting in the new Permits tab. No inspector comes for at least three months.');
     return s;
   },
 

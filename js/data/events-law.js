@@ -2,7 +2,7 @@
 // Extra effects: inspect (how the visit ends), conduct (risk to your license), complaint (inspectors come within n months), set (changes a choice).
 // `clean` holds the answers when the inspector finds nothing wrong.
 CT.data.events.push(
-  { id: 'inspection', country: 'any', title: 'Inspectors at the door', scheduled: true, text: '{arrives}',
+  { id: 'inspection', title: 'Inspectors at the door', scheduled: true, text: '{arrives}',
     choices: [
       { label: 'Show them everything and sign the report', effects: { inspect: 'sign' }, result: 'The report is written and signed. You keep a copy, and you know what to correct.' },
       { label: 'Ask for more time to correct it', outcomes: [
@@ -17,7 +17,7 @@ CT.data.events.push(
       { label: 'Ask what they see go wrong in other clinics', effects: { inspect: 'sign', rep: 1, energy: 2 }, result: 'Expired papers, they say, and people who did not know. You write both down.' }
     ] },
 
-  { id: 'mordida2', country: 'any', title: 'He remembers you', scheduled: true,
+  { id: 'mordida2', title: 'He remembers you', scheduled: true,
     text: 'The inspector you paid is back, alone and without a written order. He says the price has gone up to {6000}.',
     choices: [
       { label: 'Pay again', effects: { cash: -6000, conduct: 15, energy: -5 }, result: 'You pay. You are now a regular expense in someone else\'s budget.' },

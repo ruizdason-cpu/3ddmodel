@@ -61,6 +61,5 @@ CT.data.countries = {
       'An average month. Families are paying for school supplies.', 'Usually the slowest month of autumn.',
       'An average month.', 'The first cold fronts arrive. Visits start to climb.', 'Respiratory season begins. Usually busy.'
     ]
-  },
-  US: { name: 'USA', available: false, note: 'arrives in Phase 4' }
+  }
 };

@@ -1,7 +1,5 @@
 // Picks a monthly situation and applies the player's choice.
 CT.rules.events = {
-  // Events belong to Mexico unless they say otherwise.
-  here(state, e) { return e.country === 'any' || (e.country || 'MX') === state.config.country; },
   byId(id) { return CT.data.events.find(e => e.id === id); },
   scale(state, n) { return Math.round(n * state.priceIndex * CT.rules.state.difficulty(state).eventCost / 50) * 50; },
   text(state, str) {
@@ -35,7 +33,7 @@ CT.rules.events = {
     const due = state.scheduled.find(x => x.event && x.month <= state.month);
     if (due) { state.scheduled.splice(state.scheduled.indexOf(due), 1); return due.event; }
     if (CT.rules.random.next(state) > CT.rules.state.difficulty(state).eventChance) return null;
-    const pool = CT.data.events.filter(e => !e.scheduled && this.here(state, e) && (!e.when || e.when(state)) && (!e.staff || this.people(state, e).length) &&
+    const pool = CT.data.events.filter(e => !e.scheduled && (!e.when || e.when(state)) && (!e.staff || this.people(state, e).length) &&
       (state.eventSeen[e.id] === undefined || state.month - state.eventSeen[e.id] > (e.id === 'burnout' ? 2 : 8)));
     const weight = e => typeof e.weight === 'function' ? e.weight(state) : e.weight;
     let roll = CT.rules.random.next(state) * pool.reduce((t, e) => t + weight(e), 0);

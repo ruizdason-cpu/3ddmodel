@@ -99,5 +99,6 @@ CT.data.simplified = [
   'Permits: which office registers small generators of biohazard waste in Coahuila, and what it costs, could not be confirmed. The game makes it free.',
   'Permits: controlled prescriptions, X-rays, advertising permits, the IMSS employer registration and city sign permits are left out. A sanitary license (licencia sanitaria) is needed for surgery and arrives with the bigger clinics.',
   'Inspections: how often inspectors come, what counts as serious and how fast sanctions grow are game rules based on the Ley General de Salud. Real fines can be far higher: up to 2,000 UMA (about $234,000) for a missing aviso.',
+  'Permits: Coahuila health rules and the towns\' own bylaws were not read. The game relies on federal law and Saltillo\'s fee law.',
   'Your license: Mexican law allows a judge to suspend a doctor from one month to two years, and for good after a repeat offence. The game turns this into a risk from 0 to 100.'
 ];

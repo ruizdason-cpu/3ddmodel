@@ -2,8 +2,6 @@
 const assert = require('assert'), CT = require('./load.js');
 const { team: T, stock: K, equipment: Q, state: S, month: M, finance: F, events: E, random: R, demand: D, consult: V, skills: L, law: W } = CT.rules;
 const cfg = o => ({ player: 'T', clinic: 'T', country: 'MX', state: 'COA', town: 'parras', background: 'pharmacy', difficulty: 'normal', savings: 100000, bank: 60000, family: 20000, ...o });
-// The new-game settings each country is tested with.
-const COUNTRIES = [{ country: 'MX' }];
 const tests = [], test = (name, fn) => tests.push([name, fn]);
 const finite = o => JSON.stringify(o, (k, v) => { if (typeof v === 'number') assert(Number.isFinite(v), 'bad number at ' + k); return v; });
 const pickOf = (a, r) => a[Math.floor(r() * a.length)];
@@ -444,25 +442,23 @@ test('every month of a long run can be saved and loaded', () => {
 const kept = (s, all) => { if (all) { s.choices.waste = Object.keys(W.data(s).waste.options)[1]; s.choices.records = 'complete'; } W.fileAll(s); };
 const rich = s => { s.cash = 200000; s.opening.cash = 200000; s.negativeMonths = 0; };
 // Plays with plenty of money. plan(s) runs before each month, and pick(s) answers events.
-function run(seed, months, plan, pick, check, c) {
-  const s = S.create(cfg({ savings: 160000, ...c }), seed);
+function run(seed, months, plan, pick, check) {
+  const s = S.create(cfg({ savings: 160000 }), seed);
   while (!s.ended && s.month < months) { if (s.phase === 'event') E.choose(s, pick(s)); else if (s.phase === 'consult') { V.simulate(s); V.leave(s); } else if (s.phase === 'plan') { rich(s); plan(s); M.run(s); if (check) check(s); s.negativeMonths = 0; } else M.next(s); }
   return s;
 }
 const honest = s => { const i = E.choices(s).findIndex(c => !(c.outcomes || [c]).some(o => (o.effects.conduct || 0) > 0 || /bribe|caught/.test(o.effects.inspect))); return Math.max(0, i); };
 test('every paper can be filed, arrives, expires when it should and can be renewed', () => {
-  for (const c of COUNTRIES) {
-    const s = fresh(cfg({ savings: 160000, ...c }), 1), items = W.items(s).filter(i => ['paper', 'setup'].includes(i.kind));
-    assert(items.length >= 6); for (const i of items) { assert(!W.good(s, i)); assert(i.missing && i.text && W.data(s).agencies[i.agency], i.id); }
-    const later = items.find(i => i.needs); if (later) assert(!W.file(s, later.id), 'needs other papers first');
-    assert.strictEqual(W.fileable(s).length, items.length); const cost = W.fileable(s).reduce((t, i) => t + W.cost(s, i), 0), cash = s.cash;
-    assert.strictEqual(W.fileAll(s), items.length); assert(Math.abs(cash - s.cash - cost) < 1); assert.strictEqual(W.missing(s).filter(i => !i.options).length, 0); assert.strictEqual(W.fileAll(s), 0);
-    const slow = Math.max(...items.map(i => i.months || 0)); for (let i = 0; i < slow; i++) { rich(s); M.run(s); M.next(s); skip(s); }
-    for (const i of items) assert.strictEqual(W.status(s, i), 'ok', i.id);
-    const year = items.find(i => i.renew), until = s.law.papers[year.id].until; let told = false;
-    while (s.month <= until) { rich(s); M.run(s); M.next(s); skip(s); told = told || s.notices.some(n => n.includes(year.name) && n.includes('expires')); if (s.month === until - 5) assert(!W.file(s, year.id), 'too early to renew'); }
-    assert(told, 'no reminder'); assert.strictEqual(W.status(s, year), 'expired'); assert(W.cost(s, year) > 0 && W.file(s, year.id) && W.good(s, year));
-  }
+  const s = fresh(cfg({ savings: 160000 }), 1), items = W.items(s).filter(i => ['paper', 'setup'].includes(i.kind));
+  assert(items.length >= 6); for (const i of items) { assert(!W.good(s, i)); assert(i.missing && i.text && W.data(s).agencies[i.agency], i.id); }
+  const later = items.find(i => i.needs); if (later) assert(!W.file(s, later.id), 'needs other papers first');
+  assert.strictEqual(W.fileable(s).length, items.length); const cost = W.fileable(s).reduce((t, i) => t + W.cost(s, i), 0), cash = s.cash;
+  assert.strictEqual(W.fileAll(s), items.length); assert(Math.abs(cash - s.cash - cost) < 1); assert.strictEqual(W.missing(s).filter(i => !i.options).length, 0); assert.strictEqual(W.fileAll(s), 0);
+  const slow = Math.max(...items.map(i => i.months || 0)); for (let i = 0; i < slow; i++) { rich(s); M.run(s); M.next(s); skip(s); }
+  for (const i of items) assert.strictEqual(W.status(s, i), 'ok', i.id);
+  const year = items.find(i => i.renew), until = s.law.papers[year.id].until; let told = false;
+  while (s.month <= until) { rich(s); M.run(s); M.next(s); skip(s); told = told || s.notices.some(n => n.includes(year.name) && n.includes('expires')); if (s.month === until - 5) assert(!W.file(s, year.id), 'too early to renew'); }
+  assert(told, 'no reminder'); assert.strictEqual(W.status(s, year), 'expired'); assert(W.cost(s, year) > 0 && W.file(s, year.id) && W.good(s, year));
 });
 test('renewing early keeps the remaining months, and an administrator does it for you', () => {
   const s = fresh(cfg({ savings: 160000 }), 1); kept(s);
@@ -475,24 +471,22 @@ test('moving voids the papers of the old address, and only those', () => {
   for (const i of W.items(s)) assert.strictEqual(W.good(s, i), !i.place, i.id);
 });
 test('a clinic that keeps its papers in order passes every inspection', () => {
-  for (const c of COUNTRIES) for (let i = 1; i <= 25; i++) {
-    const s = run(i, 60, s => kept(s, true), honest, s => { assert(!s.law.closed); assert.strictEqual(s.law.fines, 0); }, c);
+  for (let i = 1; i <= 25; i++) {
+    const s = run(i, 60, s => kept(s, true), honest, s => { assert(!s.law.closed); assert.strictEqual(s.law.fines, 0); });
     assert(!s.ended, JSON.stringify(s.ended)); assert(s.law.visits >= 5 && s.law.clean === s.law.visits, `${s.law.clean} of ${s.law.visits}`); assert(!s.warnings.some(w => /^(shut|order|papers|license|closed)/.test(w.id)));
   }
 });
 test('a permanent closure always follows warnings, a suspension and a final notice', () => {
-  for (const c of COUNTRIES) {
-    let n = 0;
-    for (let i = 1; i <= 60; i++) {
-      const seen = new Set(), fix = i % 3;   // some fix just enough to open again, and then let it slide
-      const s = run(i, 70, s => { if (fix && s.law.closed) kept(s, true); else if (fix && s.month % 5 === 0) { s.choices.waste = 'none'; for (const k of W.items(s)) if (k.grave) delete s.law.papers[k.id]; } }, () => 0, s => { s.warnings.forEach(w => seen.add(w.level + w.id)); s.law.conduct = 0; }, c);
-      if (!s.ended) continue;
-      assert.strictEqual(s.ended.type, 'shutdown'); n++;
-      assert(seen.has('warningpapers') || seen.has('notepapers')); assert([...seen].some(x => x.startsWith('final')), 'seed ' + i); assert(s.history.some(h => h.warnings.some(w => w.level === 'final')));
-      const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); const rep = CT.rules.debrief.report(s); finite(rep); assert(rep.law.fines > 0 && rep.causes.some(x => x.title === 'Fines'));
-    }
-    assert(n > 25, 'too few to test: ' + n);
+  let n = 0;
+  for (let i = 1; i <= 60; i++) {
+    const seen = new Set(), fix = i % 3;   // some fix just enough to open again, and then let it slide
+    const s = run(i, 70, s => { if (fix && s.law.closed) kept(s, true); else if (fix && s.month % 5 === 0) { s.choices.waste = 'none'; for (const k of W.items(s)) if (k.grave) delete s.law.papers[k.id]; } }, () => 0, s => { s.warnings.forEach(w => seen.add(w.level + w.id)); s.law.conduct = 0; });
+    if (!s.ended) continue;
+    assert.strictEqual(s.ended.type, 'shutdown'); n++;
+    assert(seen.has('warningpapers') || seen.has('notepapers')); assert([...seen].some(x => x.startsWith('final')), 'seed ' + i); assert(s.history.some(h => h.warnings.some(w => w.level === 'final')));
+    const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); const rep = CT.rules.debrief.report(s); finite(rep); assert(rep.law.fines > 0 && rep.causes.some(x => x.title === 'Fines'));
   }
+  assert(n > 25, 'too few to test: ' + n);
 });
 test('a suspended clinic earns nothing, opens for half a month once corrected, and then fully', () => {
   const s = fresh(cfg({ savings: 160000 }), 4); rich(s); s.month = 3; s.law.next.health = 3; s.event = E.open(s, 'inspection'); s.phase = 'event'; E.choose(s, 0);
@@ -502,16 +496,14 @@ test('a suspended clinic earns nothing, opens for half a month once corrected, a
   M.next(s); s.event = null; s.phase = 'plan'; M.run(s); assert.strictEqual(s.history[s.history.length - 1].result.open, 1);
 });
 test('losing your license always follows a final warning, and honest answers never risk it', () => {
-  for (const c of COUNTRIES) {
-    let n = 0;
-    const worst = s => { const score = c => Math.max(...(c.outcomes || [c]).map(o => (o.effects.conduct || 0) + (/bribe|caught/.test(o.effects.inspect) ? 20 : 0))), list = E.choices(s).map(score); return list.indexOf(Math.max(...list)); };
-    for (let i = 1; i <= 80; i++) {
-      let final = false; const s = run(i, 100, s => { s.choices.defy = !!s.law.closed; if (s.law.closed && s.month % 2) kept(s, true); }, worst, s => { if (!s.ended && s.warnings.some(w => w.id === 'license' && w.level === 'final')) final = true; }, c);
-      if (s.ended && s.ended.type === 'license') { n++; assert(final, 'seed ' + i); const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); finite(CT.rules.debrief.report(s)); }
-    }
-    assert(n > 20, 'too few to test: ' + n);
-    for (let i = 1; i <= 20; i++) assert.strictEqual(run(i, 60, s => kept(s, true), honest, null, c).law.conduct, 0);
+  let n = 0;
+  const worst = s => { const score = c => Math.max(...(c.outcomes || [c]).map(o => (o.effects.conduct || 0) + (/bribe|caught/.test(o.effects.inspect) ? 20 : 0))), list = E.choices(s).map(score); return list.indexOf(Math.max(...list)); };
+  for (let i = 1; i <= 80; i++) {
+    let final = false; const s = run(i, 100, s => { s.choices.defy = !!s.law.closed; if (s.law.closed && s.month % 2) kept(s, true); }, worst, s => { if (!s.ended && s.warnings.some(w => w.id === 'license' && w.level === 'final')) final = true; });
+    if (s.ended && s.ended.type === 'license') { n++; assert(final, 'seed ' + i); const r = CT.save.parse(JSON.stringify(s)); assert(!r.error, r.error); finite(CT.rules.debrief.report(s)); }
   }
+  assert(n > 20, 'too few to test: ' + n);
+  for (let i = 1; i <= 20; i++) assert.strictEqual(run(i, 60, s => kept(s, true), honest, null).law.conduct, 0);
 });
 test('a complaint or serious harm brings the health inspectors sooner', () => {
   const s = fresh(cfg(), 2); s.law.next.health = 30; s.insurance = 'basic'; s.phase = 'debrief'; s.history.push({ result: {} }); s.cases.claims.push({ month: 1, name: 'Ana Reyna', title: 'A visit', harm: 3, record: true, amount: 9000 });

@@ -45,7 +45,7 @@ PHASES
 
 *The text above is the original description, unchanged. These answers take priority where they differ.*
 
-1. **First country:** Mexico. The USA follows in Phase 4.
+1. **Country:** Mexico only. The USA was planned for Phase 4 and was left out at the player's request (see 11).
 2. **Language:** mainly English, with official Mexican terms in Spanish and explained in the game.
 3. **Location:** choosing Mexico means Coahuila only. The player picks a city or town there. Towns get fuller pros and cons (rural against urban, and other factors) once the rest of the game is complete.
 4. **Length and difficulty:** 5 to 10 minutes per month and about 10 game years to reach the big city hospital. On normal difficulty, careless play goes bankrupt within the first year, after at least two months of warnings.
@@ -54,3 +54,5 @@ PHASES
 7. **Staff rights (added after Phase 2):** include vacations, sick pay and profit sharing (PTU) where they apply in real life. The rules follow the Ley Federal del Trabajo and the Ley del Seguro Social.
 8. **How consults work (built in Phase 3):** about four months in five bring one patient who needs your full attention, before you plan the month, and never two months in a row without one. Outcomes follow from the choices, not from luck. Harm raises a legal risk from 0 to 100, and a malpractice case ends the run at 100, but only after a final warning.
 9. **Simulated visits and the skill tree (added after Phase 3):** every consult can be simulated, and that is the default. The month moves on as normal. Doing the visit yourself earns more experience. Experience gives points for a detailed skill tree: Clinical, Communication, Business, Leadership and Resilience. Later phases can add branches and skills.
+10. **Permits and inspections (Phase 4):** papers are filed in the Permits tab during the first months. State health, city and data protection inspectors visit about once a year, and sooner after a complaint or serious harm. Serious faults lead to fines and suspension. A permanent closure needs repeated sanctions or an ignored suspension, and always follows a final notice. False documents, bribes and working while suspended raise a separate risk to the medical license, from 0 to 100. At 100 the run ends, also only after a final warning.
+11. **No second country:** the game stays in Mexico. Do not add the USA.
