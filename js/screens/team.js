@@ -24,9 +24,8 @@ CT.screens.team = {
   face(p) {
     let h = 7; for (const c of String(p.name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const pick = (a, n) => a[(h >>> n) % a.length], skin = pick(['#d9a878', '#c58a5c', '#a86f45', '#8d5636', '#e2b78d'], 2), hair = pick(['#2b1c18', '#1c1a22', '#4a2d1e', '#6b4a35', '#8f8a86'], 7), coat = { receptionist: '#c2378b', nurse: '#dfe5ff', administrator: '#565c78', doctor: '#2a9d8f' }[p.role] || '#e4572e';
-    const cut = [`<path d="M16 30c-2-22 34-22 32 0-2-9-8-12-16-12s-14 3-16 12z" fill="${hair}"/>`, `<path d="M13 44c-5-40 43-40 38 0l-6 2c3-18 0-24-13-24S16 28 19 46z" fill="${hair}"/>`, `<path d="M16 29c0-20 32-20 32 0-7-1-10-6-12-9-4 5-12 8-20 9z" fill="${hair}"/>`, `<circle cx="32" cy="9" r="7" fill="${hair}"/><path d="M16 29c0-20 32-20 32 0-5-7-10-9-16-9s-11 2-16 9z" fill="${hair}"/>`, `<path d="M15 32c-3-26 37-26 34 0 2-3-1-10-5-12-8 3-18 3-24 0-4 2-7 9-5 12z" fill="${hair}"/>`][(h >>> 12) % 5];
-    const m = p.morale === undefined ? 62 : +p.morale || 0, mouth = m < 40 ? 'M27 41q5-4 10 0' : m < 60 ? 'M27 40h10' : 'M26 38q6 6 12 0';
-    return `<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#fdf0cf"/><path d="M8 64c0-16 11-19 24-19s24 3 24 19z" fill="${coat}"/><path d="M27 42h10v7q-5 5-10 0z" fill="${skin}"/><ellipse cx="32" cy="31" rx="14" ry="16" fill="${skin}"/>${cut}<path d="M26 31v2M38 31v2" stroke="#1b2036" stroke-width="2.600" stroke-linecap="round"/><path d="${mouth}" stroke="#1b2036" stroke-width="2" fill="none" stroke-linecap="round"/>${(h >>> 17) % 4 === 0 ? '<path d="M21 31h9v5h-9zM34 31h9v5h-9zM30 33h4" stroke="#1b2036" stroke-width="1.400" fill="none"/>' : ''}</svg>`;
+    const m = p.morale === undefined ? 62 : +p.morale || 0, L = CT.data.look;
+    return CT.screens.look.portrait({ skin, hair, coat, cut: L.cuts[pick(['short', 'long', 'side', 'bun', 'full'], 12)].d, mood: m < 40 ? 'low' : m < 60 ? 'flat' : 'good', glasses: (h >>> 17) % 4 === 0 });
   },
   trait(s, p) { const t = CT.rules.team.trait(p); return CT.rules.team.traitKnown(s, p) ? `<p class="trait"><b>${t.name}.</b> ${t.text}</p>` : ''; },
 

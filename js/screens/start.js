@@ -1,6 +1,6 @@
 // Custom start.
 CT.screens.start = {
-  form: { player: '', clinic: '', country: 'MX', state: 'COA', type: 'rural', town: 'parras', background: 'rural', difficulty: 'normal', paint: 'indigo', emblem: 'cross', motto: '', savings: 100000, bank: 60000, family: 0 },
+  form: { player: '', clinic: '', country: 'MX', state: 'COA', type: 'rural', town: 'parras', background: 'rural', difficulty: 'normal', paint: 'indigo', emblem: 'cross', motto: '', ...CT.data.look.me, savings: 100000, bank: 60000, family: 0 },
 
   render() {
     const u = CT.ui, f = this.form, d = CT.data, towns = d.towns.filter(t => t.type === f.type);
@@ -14,6 +14,7 @@ CT.screens.start = {
             <div class="field"><label for="clinic">Clinic name</label><input id="clinic" name="clinic" maxlength="26" autocomplete="off" value="${u.esc(f.clinic)}" placeholder="Consultorio Garza"></div></div>
             ${u.cards('background', 'Background', d.backgrounds.map(b => ({ value: b.id, label: b.name, text: b.blurb + `<span class="skills">${this.skills(b)}</span>` })), f.background)}
           </section>
+          <section><h2>You</h2>${CT.screens.look.meFields(f)}</section>
           <section><h2>How it looks</h2>${CT.screens.look.fields(f)}</section>
           <section><h2>Where you open</h2>
             <p>Coahuila, Mexico</p>
@@ -70,9 +71,10 @@ CT.screens.start = {
     if (!(k in f)) return;
     f[k] = ['savings', 'bank', 'family'].includes(k) ? +el.value : el.value;
     if (k === 'type') { f.town = f.type === 'rural' ? 'parras' : 'torreon'; CT.app.render(); document.querySelector(`[name=type][value=${f.type}]`).focus(); return; }
+    if (k in CT.data.look.me) document.getElementById('me-face').innerHTML = CT.screens.look.me(f, 80);
     if (k === 'bank' || k === 'family') document.getElementById(k + '-out').textContent = CT.money(f[k]);
     if (k === 'town') document.getElementById('town-info').innerHTML = this.town();
-    if (['clinic', 'town', 'paint', 'emblem'].includes(k)) document.querySelector('#start-scene .scene').outerHTML = this.scene();
+    if (['clinic', 'town', 'paint', 'emblem', 'skin', 'hair', 'cut'].includes(k)) document.querySelector('#start-scene .scene').outerHTML = this.scene();
     document.getElementById('start-sum').innerHTML = this.sum();
   },
   submit() {

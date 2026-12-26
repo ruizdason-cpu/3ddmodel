@@ -2,12 +2,15 @@
 // state.focus is { id, depth, since } or null. The look is in state.config: paint, emblem, motto.
 CT.rules.identity = {
   look(config) { const L = CT.data.look; return { ...L.paints[config.paint] || L.paints.indigo, emblem: L.emblems[config.emblem] ? config.emblem : 'cross' }; },
+  // Your portrait, with defaults for anything unknown.
+  me(config) { const L = CT.data.look, ok = (set, k) => Object.hasOwn(set, config[k]) ? config[k] : L.me[k]; return { skin: ok(L.skins, 'skin'), hair: ok(L.hairs, 'hair'), cut: ok(L.cuts, 'cut'), extra: ok(L.extras, 'extra') }; },
   repaintCost(state) { return Math.round(CT.data.look.repaint * state.priceIndex * CT.rules.growth.tier(state).bills / 100) * 100; },
   // Changes the look. Only new paint costs money. Returns false when there is not enough cash.
   restyle(state, look) {
     const L = CT.data.look, c = state.config, cost = look.paint !== c.paint ? this.repaintCost(state) : 0;
     if (!Object.hasOwn(L.paints, look.paint) || !Object.hasOwn(L.emblems, look.emblem) || cost > state.cash) return false;
     if (cost) CT.rules.finance.post(state, 'marketing', 'New paint', -cost);
+    Object.assign(c, this.me(look));
     c.paint = look.paint; c.emblem = look.emblem; c.motto = String(look.motto || '').trim().slice(0, 40);
     return true;
   },

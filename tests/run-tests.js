@@ -739,6 +739,13 @@ test('the report of the year adds up to the months', () => {
   assert(two.year === 2028 && Y.report(s, 40) === null);
 });
 
+test('your portrait is saved, checked and free to change', () => {
+  const s = fresh(cfg({ hair: 'gray', extra: 'glasses' }), 2), cash = s.cash, I = CT.rules.identity;
+  assert(s.config.hair === 'gray' && s.config.skin === CT.data.look.me.skin && !S.problem(s));
+  assert(I.restyle(s, { ...s.config, cut: 'curly', skin: 'nonsense' }) && s.config.cut === 'curly' && s.config.skin === CT.data.look.me.skin && s.cash === cash);
+  s.config.cut = '<b>'; assert(S.problem(s));
+});
+
 let failed = 0;
 const [part, of] = (process.argv[2] || '1/1').split('/').map(Number), total = tests.length;
 tests.splice(0, tests.length, ...tests.filter((_, i) => i % of === part - 1));

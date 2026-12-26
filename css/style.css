@@ -260,3 +260,8 @@ dialog { border: 0; border-radius: 8px; padding: 26px; width: min(560px, calc(10
 .year { border-top: 5px solid var(--gold); background: #fffaf0; border-radius: 6px; padding: 24px 26px; margin-bottom: 26px; } .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 0 0 24px; } .tiles dt { color: var(--soft); font-size: 15px; } .tiles dd { margin: 0; font-size: 24px; font-weight: 700; color: var(--deep); } .tiles small { display: block; color: var(--soft); } .year .question { margin: 18px 0 0; }
 @media (max-width: 700px) { .year { padding: 18px 16px; } }
 .year .c-bar i { background: var(--blue); } .d-head b { min-width: 0; } @media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } .tiles dd { font-size: 21px; } }
+
+/* Your portrait */
+.me { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 22px; } #me-face .face { width: 128px; height: 128px; } .stats .you .face { position: absolute; left: -48px; top: 2px; width: 40px; height: 40px; } .stats .you { margin-left: 48px; }
+@media (max-width: 860px) { .stats .you { margin-left: 0; padding-left: 50px; } .stats .you .face { left: 0; } } @media (max-width: 700px) { .me { grid-template-columns: 1fr; } #me-face .face { width: 104px; height: 104px; } }
+.me [name=cut] + span, .me [name=extra] + span { padding-left: 12px; }

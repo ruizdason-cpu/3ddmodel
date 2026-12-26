@@ -20,6 +20,20 @@ CT.data.look = {
     pulse:    { name: 'Pulse', line: 'M-11 1h5l3-8 4 15 3-7h7', width: 2.8 },
     star:     { name: 'Star', fill: 'M0-11l3 7 8 .6-6 5 2 7.400-7-4-7 4 2-7.400-6-5 8-.6z' }
   },
+  // Your own portrait. cuts are drawn over a head at 32,31.
+  me: { skin: 'tan', hair: 'black', cut: 'short', extra: 'none' },
+  skins: { light: { name: 'Light', color: '#f0cdb0' }, fair: { name: 'Fair', color: '#e2b78d' }, tan: { name: 'Tan', color: '#c58a5c' }, brown: { name: 'Brown', color: '#a86f45' }, dark: { name: 'Dark', color: '#7a4628' }, deep: { name: 'Deep', color: '#54301d' } },
+  hairs: { black: { name: 'Black', color: '#1c1a22' }, brown: { name: 'Brown', color: '#4a2d1e' }, chestnut: { name: 'Chestnut', color: '#8a4b26' }, blond: { name: 'Blond', color: '#c99a4b' }, gray: { name: 'Gray', color: '#8f8a86' }, red: { name: 'Red', color: '#b0441f' } },
+  cuts: {
+    short: { name: 'Short', d: 'M16 30c-2-22 34-22 32 0-2-9-8-12-16-12s-14 3-16 12z' },
+    side:  { name: 'Side part', d: 'M16 29c0-20 32-20 32 0-7-1-10-6-12-9-4 5-12 8-20 9z' },
+    long:  { name: 'Long', d: 'M13 44c-5-40 43-40 38 0l-6 2c3-18 0-24-13-24S16 28 19 46z' },
+    bun:   { name: 'Bun', d: 'M16 29c0-20 32-20 32 0-5-7-10-9-16-9s-11 2-16 9zM25 9a7 7 0 1 0 14 0a7 7 0 1 0-14 0z' },
+    full:  { name: 'Full', d: 'M15 32c-3-26 37-26 34 0 2-3-1-10-5-12-8 3-18 3-24 0-4 2-7 9-5 12z' },
+    curly: { name: 'Curly', d: 'M15 33c-6-3-5-10-1-11-2-6 4-10 8-8 2-6 9-7 12-3 5-4 11 0 11 5 6 0 7 7 4 10 3 3 1 7-1 8 0-8-4-13-8-13-6 3-13 2-17 0-4 1-8 5-8 12z' },
+    none:  { name: 'None', d: '' }
+  },
+  extras: { none: 'Nothing', glasses: 'Glasses', beard: 'Beard', both: 'Glasses and beard', earrings: 'Earrings', scarf: 'Surgical cap' },
   mottos: ['We have time for you', 'Tell me everything', 'Close to home', 'First, listen', 'Open when it matters'],
   repaint: 3800   // pesos for a small clinic, more for bigger buildings
 };

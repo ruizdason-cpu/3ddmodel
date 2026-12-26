@@ -26,7 +26,7 @@ CT.rules.state = {
     if (p.cash < 0) throw new Error('Not enough money to open');
     const town = CT.data.towns.find(t => t.id === config.town), o = CT.data.startOptions;
     const state = {
-      version: this.VERSION, config: { paint: 'indigo', emblem: 'cross', motto: '', ...config }, rng: seed | 0, month: 0, phase: 'plan',
+      version: this.VERSION, config: { paint: 'indigo', emblem: 'cross', motto: '', ...CT.data.look.me, ...config }, rng: seed | 0, month: 0, phase: 'plan',
       cash: p.cash, reputation: o.startingReputation + (config.background === 'rural' && town.type === 'rural' ? 4 : 0),
       energy: o.startingEnergy, panel: 0, skills: { ...bg.skills }, tree: CT.rules.skills.blank(), priceIndex: 1,
       premises: 'standard', insurance: 'none', loans: [], loanCount: 0, mods: [], scheduled: [], flags: {}, eventSeen: {},
@@ -62,7 +62,7 @@ CT.rules.state = {
   fill(s) {
     if (!s || s.version !== this.VERSION || !s.config || !s.choices) return s;
     const add = (o, d) => { for (const k in d) if (!(k in o)) o[k] = d[k]; };
-    add(s.config, { paint: 'indigo', emblem: 'cross', motto: '' });
+    add(s.config, { paint: 'indigo', emblem: 'cross', motto: '', ...CT.data.look.me });
     add(s.choices, { booking: 'mixed' });
     add(s, { focus: null, aim: null, aims: [], awards: [], outlasted: 0, quiz: CT.rules.questions.blank(), guide: CT.rules.guide.blank(), works: [] });
     return s;
@@ -204,7 +204,7 @@ CT.rules.state = {
     if (!obj(P) || !obj(P.gov) || !obj(P.next) || !offices.every(k => person(P.gov[k]) && num(P.next[k])) || !Array.isArray(P.policies) || !P.policies.every(p => obj(p) && Object.hasOwn(X.policies, p.id) && num(p.since) && num(p.until)) ||
       !Array.isArray(P.coming) || !P.coming.every(c => person(c) && offices.includes(c.office) && num(c.month) && policy(c.policy)) || P.race !== null && !(obj(P.race) && offices.includes(P.race.office) && num(P.race.month) && num(P.race.polls) && person(P.race.a) && person(P.race.b) && policy(P.race.a.policy) && policy(P.race.b.policy) && [null, 'a', 'b'].includes(P.race.backed))) return 'This save has damaged politics.';
     if (s.event && s.event.vars !== undefined && !(obj(s.event.vars) && Object.values(s.event.vars).every(v => typeof v === 'string'))) return 'This save has a damaged event.';
-    if (!Object.hasOwn(D.look.paints, s.config.paint) || !Object.hasOwn(D.look.emblems, s.config.emblem) || typeof s.config.motto !== 'string' || !Object.hasOwn(D.booking, ch.booking) || s.focus !== null && !(obj(s.focus) && Object.hasOwn(D.focus.kinds, s.focus.id) && num(s.focus.depth))) return 'This save has damaged clinic details.';
+    if (Object.entries(CT.rules.identity.me(s.config)).some(([k, v]) => s.config[k] !== v) || !Object.hasOwn(D.look.paints, s.config.paint) || !Object.hasOwn(D.look.emblems, s.config.emblem) || typeof s.config.motto !== 'string' || !Object.hasOwn(D.booking, ch.booking) || s.focus !== null && !(obj(s.focus) && Object.hasOwn(D.focus.kinds, s.focus.id) && num(s.focus.depth))) return 'This save has damaged clinic details.';
     if (!Array.isArray(s.works) || !s.works.every(w => obj(w) && Object.hasOwn(D.works, w.id) && CT.data.towns.some(t => t.id === w.town) && typeof w.name === 'string' && num(w.since) && num(w.left))) return 'This save has damaged works for the town.';
     if (!obj(s.guide) || !obj(s.guide.told)) return 'This save has damaged advice.';
     const z = s.quiz, q = obj(z) && z.q, cs = q && CT.rules.questions.byId(q.id);
