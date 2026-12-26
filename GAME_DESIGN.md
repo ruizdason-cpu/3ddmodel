@@ -1,0 +1,40 @@
+Help me build a browser tycoon game about running a medical clinic. It's for me and maybe one friend, to practice management, leadership and decision-making. 
+FIRST STEPS
+Before writing code, save this whole description as GAME_DESIGN.md, propose a plan and file structure, and ask me your most important questions. Then build one phase at a time, and stop after each so I can play it.
+
+TECH
+- Plain HTML, CSS and JavaScript. No frameworks or build step. It must run by opening index.html.
+- Keep game rules, game data (countries, laws, equipment, events, patients) and screen code in separate files.
+- Autosave in the browser, with export and import of save files.
+
+CONCEPT
+I'm a young, newly qualified doctor with just enough money to open a small clinic. I grow it from a rural clinic into a large hospital in a big city.
+
+CUSTOM START
+Let me choose: name, country (USA or Mexico), U.S. state or Mexican state, rural or urban location, background (affects skills), starting money and loans, and difficulty.
+
+SYSTEMS
+- Money: income, rent, salaries, taxes, insurance, loans, interest and debt.
+- Equipment and supplies: buying, maintenance, breakdowns, restocking, shortages, expiry dates.
+- Staff: hire nurses, receptionists, administrators and other doctors, each with skills, salary, morale and burnout. They can quit or make mistakes.
+- Medical students: they can shadow. Teaching takes time but raises reputation and can lead to future hires.
+- Patient consults: I interview, examine, order tests, diagnose and treat fictional patients. Results affect health, reputation, money and legal risk.
+- Progression: experience, levels, skill points, upgrades, and facility tiers (rural clinic, community clinic, specialty center, small hospital, big city hospital) with requirements to advance.
+- Leadership: staff conflicts, delegation and ethical dilemmas with no perfect answer.
+- Debrief: I write a plan before each month, and the game compares it with what happened.
+
+LEGAL AND POLITICAL
+Each country needs its own permits, inspections, costs, timelines and events. Research current requirements from official sources, record each source and date checked in a data file, and tell me what you simplified or couldn't confirm.
+- USA starting points: state medical license, business entity and corporate practice of medicine rules, NPI, DEA and state controlled-substance registration, HIPAA, OSHA, CLIA, insurer and Medicare/Medicaid enrollment, malpractice insurance.
+- Mexico starting points: título and cédula profesional, RFC, aviso de funcionamiento and responsable sanitario (COFEPRIS), licencia sanitaria where needed, uso de suelo, municipal and civil protection permits, NOM-004-SSA3, NOM-005-SSA3, NOM-087 for biohazard waste.
+- Political events: policy, budget, reimbursement and election changes that affect the clinic. Use fictional politicians and parties, and stay neutral.
+
+FAILING
+A run can end through bankruptcy, a shutdown for legal violations, losing my license, or a major malpractice case. Show warnings first, so failure comes from my choices, and end with a report of what led to it.
+
+PHASES
+1. Custom start, one rural clinic, monthly cycle, money, debt, bankruptcy (one country).
+2. Staff, equipment, supplies.
+3. Patient consults.
+4. Permits, inspections, shutdowns, then the second country.
+5. Levels, facility tiers, students, leadership and political events..
